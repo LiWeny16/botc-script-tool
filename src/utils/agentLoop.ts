@@ -5,6 +5,7 @@ import { createDeepSeek } from '@ai-sdk/deepseek';
 import { ALL_TOOLS } from './agentTools/index';
 import { getSystemPrompt } from './agentKnowledge';
 import type { AgentApiConfig } from './agentApiConfig';
+import { configStore } from '../stores/ConfigStore';
 
 interface AgentLoopInput {
   apiConfig: AgentApiConfig;
@@ -117,7 +118,7 @@ function splitSystemMessages(messages: ModelMessage[]): {
     }
   }
 
-  const baseSystem = getSystemPrompt();
+  const baseSystem = getSystemPrompt(configStore.language);
   const system = systemParts.length > 0
     ? `${baseSystem}\n\n${systemParts.join('\n\n')}`
     : baseSystem;
@@ -492,7 +493,10 @@ async function runAgentLoopWithStream(input: AgentLoopInput): Promise<AgentLoopO
       const err = errPart.error;
       throw err instanceof Error ? err : new Error(String(err ?? '模型流式响应出错'));
     }
-    if (part.type === 'text-delta') {
+    if (part.type === 'text-start' && fullText.trim() && !fullText.endsWith('\n\n')) {
+      fullText += '\n\n';
+      onTextDelta?.('\n\n');
+    } else if (part.type === 'text-delta') {
       fullText += part.text;
       onTextDelta?.(part.text);
     } else if (part.type === 'tool-call') {
