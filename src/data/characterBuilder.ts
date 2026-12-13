@@ -88,13 +88,9 @@ export function resolveLocale(
   locales: Partial<Record<Language, Partial<CharacterLocale>>>,
   language: Language,
 ): CharacterLocale {
-  if (language === 'de') {
+  if (language !== 'en' && language !== 'cn') {
     const enFilled = mergeLocale(locales['en'], locales['cn']);
-    return mergeLocale(locales['de'], enFilled);
-  }
-  if (language === 'es') {
-    const enFilled = mergeLocale(locales['en'], locales['cn']);
-    return mergeLocale(locales['es'], enFilled);
+    return mergeLocale(locales[language], enFilled);
   }
   if (language === 'en') {
     return mergeLocale(locales['en'], locales['cn']);

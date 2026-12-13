@@ -29,7 +29,7 @@ const ShareDialog = ({ open, onClose, script, originalJson, normalizedJson }: Sh
     }
     setCloudSharing(true);
     const json = normalizedJson || originalJson;
-    const name = script?.title || 'Untitled Script';
+    const name = script?.title || t('site.share.untitled');
     const id = await shareScript(name, json);
     setCloudSharing(false);
     if (id) {
@@ -48,7 +48,7 @@ const ShareDialog = ({ open, onClose, script, originalJson, normalizedJson }: Sh
       <DialogTitle sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
         <Cloud size={20} strokeWidth={1.8} />
         <Typography fontWeight={700} sx={{ flex: 1 }}>{t('share.title')}</Typography>
-        <IconButton onClick={onClose} size="small"><Close /></IconButton>
+        <IconButton onClick={onClose} size="small" aria-label={t('common.close')} title={t('common.close')}><Close /></IconButton>
       </DialogTitle>
 
       <DialogContent sx={{ pt: 0, pb: 3, display: 'flex', flexDirection: 'column', gap: 2 }}>
@@ -69,7 +69,7 @@ const ShareDialog = ({ open, onClose, script, originalJson, normalizedJson }: Sh
               <Cloud size={44} strokeWidth={1} style={{ color: alpha('#6366f1', 0.6) }} />
             </Box>
             <Typography color="text.secondary" sx={{ mb: 3 }}>
-              Create a public link anyone can open. No login required for viewers.
+              {t('site.share.publicInfo')}
             </Typography>
             <Button
               variant="contained"
@@ -82,7 +82,7 @@ const ShareDialog = ({ open, onClose, script, originalJson, normalizedJson }: Sh
                 bgcolor: '#6366f1', '&:hover': { bgcolor: '#4f46e5' },
               }}
             >
-              {cloudSharing ? 'Creating...' : 'Generate Share Link'}
+              {cloudSharing ? t('site.share.creating') : t('site.share.generate')}
             </Button>
           </Box>
         ) : (
@@ -101,7 +101,7 @@ const ShareDialog = ({ open, onClose, script, originalJson, normalizedJson }: Sh
                 }}
               />
               <Typography variant="body2" fontWeight={600} color="#16a34a">
-                Link created! Anyone can view this script.
+                {t('site.share.created')}
               </Typography>
             </Box>
             <TextField
@@ -113,7 +113,7 @@ const ShareDialog = ({ open, onClose, script, originalJson, normalizedJson }: Sh
               autoFocus
               onFocus={e => e.target.select()}
             />
-            <Tooltip title="Copied!" arrow>
+            <Tooltip title={t('site.share.copied')} arrow>
               <Button
                 fullWidth
                 variant="outlined"
@@ -121,7 +121,7 @@ const ShareDialog = ({ open, onClose, script, originalJson, normalizedJson }: Sh
                 onClick={() => { navigator.clipboard.writeText(cloudShareUrl); }}
                 sx={{ borderRadius: 2, textTransform: 'none' }}
               >
-                Copy Link
+                {t('site.share.copyLink')}
               </Button>
             </Tooltip>
           </Box>

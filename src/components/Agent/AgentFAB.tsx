@@ -1,73 +1,39 @@
-import { Fab, Zoom, Badge, Box } from '@mui/material';
-import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import { Badge, CircularProgress, Fab } from '@mui/material';
+import { BookOpenText, ChevronDown } from 'lucide-react';
 import { observer } from 'mobx-react-lite';
 import { useTranslation } from '../../utils/i18n';
-import { keyframes } from '@mui/material';
 import { agentStore } from '../../stores/AgentStore';
-import { agentGradient } from './agentStyles';
 
-const pulse = keyframes`
-  0% { box-shadow: 0 0 0 0 rgba(156, 39, 176, 0.45); }
-  70% { box-shadow: 0 0 0 14px rgba(156, 39, 176, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(156, 39, 176, 0); }
-`;
+const AgentDialog = lazy(() => import('./AgentDialog'));
 
 const AgentFAB = observer(() => {
   const { t } = useTranslation();
-  const isThinking = agentStore.status === 'thinking';
-
-  return (
-    <Zoom in>
-      <Fab
-        aria-label={t('agent.title')}
-        onClick={() => agentStore.toggleDialog()}
-        sx={{
-          position: 'fixed',
-          bottom: { xs: 20, sm: 24 },
-          left: { xs: 20, sm: 24 },
-          zIndex: 1199,
-          width: 52,
-          height: 52,
-          background: agentGradient,
-          color: '#fff',
-          border: '1px solid rgba(255,255,255,0.35)',
-          animation: isThinking ? `${pulse} 1.8s infinite` : 'none',
-          boxShadow: isThinking
-            ? '0 6px 28px rgba(142, 36, 170, 0.45)'
-            : '0 4px 20px rgba(106, 27, 154, 0.32)',
-          transition: 'transform 0.2s ease, box-shadow 0.2s ease',
-          '&:hover': {
-            background: 'linear-gradient(135deg, #ba68c8 0%, #9c27b0 45%, #7b1fa2 100%)',
-            boxShadow: '0 8px 32px rgba(142, 36, 170, 0.5)',
-            transform: 'scale(1.06)',
-          },
-          '&:active': {
-            transform: 'scale(0.98)',
-          },
-          '@media print': { display: 'none' },
-        }}
-      >
-        <Badge
-          color="error"
-          variant="dot"
-          invisible={!agentStore.error}
-          overlap="circular"
-          anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
-        >
-          <Box
-            sx={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              filter: 'drop-shadow(0 1px 2px rgba(0,0,0,0.15))',
-            }}
-          >
-            <AutoAwesomeIcon sx={{ fontSize: 26 }} />
-          </Box>
-        </Badge>
-      </Fab>
-    </Zoom>
-  );
+  const [mounted, setMounted] = useState(false);
+  const open = agentStore.dialogOpen;
+  useEffect(() => {
+    if (import.meta.env.DEV && new URLSearchParams(location.hash.split('?')[1]).get('ai') === '1') {
+      setMounted(true);
+      agentStore.setDialogOpen(true);
+    }
+  }, []);
+  return <>
+    <Fab aria-label={t('agent.title')} aria-expanded={open}
+      onClick={() => { setMounted(true); agentStore.toggleDialog(); }}
+      sx={{
+        position: 'fixed', bottom: { xs: 20, sm: 24 }, left: { xs: 20, sm: 24 }, zIndex: 1199,
+        width: 52, height: 52, display: { xs: open ? 'none' : 'flex', sm: 'flex' },
+        bgcolor: '#1e1e1e', color: '#fff', border: '1px solid #ffffff33', boxShadow: '0 4px 16px #2c24162b',
+        '&:hover': { bgcolor: '#333333' }, '&:active': { transform: 'scale(.96)' },
+        '@media print': { display: 'none' },
+      }}>
+      <Badge color="error" variant="dot" invisible={agentStore.status !== 'error'}>
+        {agentStore.status === 'thinking' ? <CircularProgress size={22} color="inherit" /> :
+          open ? <ChevronDown /> : <BookOpenText />}
+      </Badge>
+    </Fab>
+    {mounted && <Suspense fallback={null}><AgentDialog /></Suspense>}
+  </>;
 });
 
 export default AgentFAB;

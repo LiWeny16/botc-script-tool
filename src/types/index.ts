@@ -13,6 +13,7 @@ export interface Character {
   team: Team;
   teamColor?: string;  // custom team color (optional)
   image: string;
+  iconOrnament?: string;  // built-in choice, validated raster data URL, or undefined for automatic
   firstNight: number;
   otherNight: number;
   firstNightReminder?: string;
@@ -34,6 +35,13 @@ export interface JinxInfo {
   reason: string;  // jinx rule text
   display?: boolean;  // whether to display, defaults to true
   isOfficial?: boolean;  // whether this is an official jinx rule
+  backgroundColor?: string;  // optional #RRGGBB override for this character pair
+}
+
+export interface JinxBackground {
+  character1: string;
+  character2: string;
+  color: string;
 }
 
 export interface ScriptMeta {
@@ -59,6 +67,9 @@ export interface ScriptMeta {
   use_storyteller_other_night_title_image?: boolean;
   storyteller_other_night_title_image_size?: number;
   playerCount?: string;
+  team_titles?: Record<string, string>;  // optional display titles by team
+  icon_ornaments?: Record<string, string>;  // per-character ornament choices keyed by original ID
+  jinx_backgrounds?: JinxBackground[];
   text_alignment?: 'left' | 'center' | 'right';
   author_alignment?: 'left' | 'center' | 'right';
 }
@@ -156,9 +167,11 @@ export interface Script {
   characters: {
     [key: string]: Character[];  // supports dynamic team types, including standard teams
   };
+  teamTitles?: Record<string, string>;  // display titles only; never changes character teams
   firstnight: NightAction[];
   othernight: NightAction[];
   jinx: Record<string, Record<string, JinxInfo>>;
+  jinxBackgrounds?: JinxBackground[];
   all: Character[];
   specialRules: SpecialRule[];
   footerComponents?: FooterComponent[];

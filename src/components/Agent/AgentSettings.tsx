@@ -1,497 +1,155 @@
-import { useState, useCallback } from 'react';
-import { motion } from 'framer-motion';
-import {
-  Box, Typography, TextField, IconButton, Button, alpha, Alert, Popover, Tooltip,
-  Slider, Collapse, MenuItem,
-  InputAdornment,
-} from '@mui/material';
-import SettingsOutlinedIcon from '@mui/icons-material/SettingsOutlined';
-import CloudUploadOutlinedIcon from '@mui/icons-material/CloudUploadOutlined';
-import CloudDownloadOutlinedIcon from '@mui/icons-material/CloudDownloadOutlined';
-import TuneIcon from '@mui/icons-material/Tune';
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import VisibilityOffOutlinedIcon from '@mui/icons-material/VisibilityOffOutlined';
-import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined';
-import FiberManualRecordIcon from '@mui/icons-material/FiberManualRecord';
+import { useState } from 'react';
+import { Alert, Autocomplete, Box, Button, Dialog, DialogActions, DialogContent, DialogTitle,
+  IconButton, InputAdornment, MenuItem, Slider, Stack, TextField, Typography } from '@mui/material';
+import { CloudDownload, CloudUpload, Eye, EyeOff, LoaderCircle } from 'lucide-react';
 import { observer } from 'mobx-react-lite';
 import { useTranslation } from '../../utils/i18n';
-import { agentStore } from '../../stores/AgentStore';
 import { authStore } from '../../stores/AuthStore';
+import { agentStore } from '../../stores/AgentStore';
 import {
-  PROVIDER_PRESETS, getProviderConfig, saveProviderConfig,
-  saveApiConfigToCloud, loadApiConfigFromCloud, getSelectedProvider,
-  type ProviderConfig,
+  PROVIDER_PRESETS, getProviderConfig, saveProviderConfig, modelSupportsVision, readGenerationSettings,
+  saveApiConfigToCloud, loadApiConfigFromCloud, requestError, type ProviderConfig,
 } from '../../utils/agentApiConfig';
-import { agentAccent, agentPanelSurface, agentRadiusLg, agentRadiusSm } from './agentStyles';
 
-type ProviderId = string;
-
-function loadNum(key: string, fallback: number): number {
-  try {
-    const v = sessionStorage.getItem(key);
-    if (v === null) return fallback;
-    const n = Number(v);
-    return isNaN(n) ? fallback : n;
-  } catch { return fallback; }
+function cleanConfig(draft: ProviderConfig) {
+  return { ...draft, apiKey: draft.apiKey.trim(), model: draft.model.trim(), baseURL: draft.baseURL.trim().replace(/\/+$/, '') };
 }
 
-function saveNum(key: string, value: number): void {
-  try { sessionStorage.setItem(key, String(value)); } catch { /* */ }
-}
-
-const AgentSettings = observer(() => {
-  const { t } = useTranslation();
-  const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
-  const open = Boolean(anchorEl);
-
-  // Which provider tab is selected
-  const [providerId, setProviderId] = useState<ProviderId>(() => getSelectedProvider());
-
-  // Per-provider fields loaded from localStorage
-  const [apiKey, setApiKey] = useState('');
-  const [model, setModel] = useState('');
-  const [baseURL, setBaseURL] = useState('');
-  const [showKey, setShowKey] = useState(false);
-
-  // Advanced
-  const [temperature, setTemperature] = useState(() => loadNum('botc-agent-temperature', 0.7));
-  const [maxTokens, setMaxTokens] = useState(() => loadNum('botc-agent-max-tokens', 4096));
-  const [showAdvanced, setShowAdvanced] = useState(false);
-
-  const [saving, setSaving] = useState(false);
-  const [message, setMessage] = useState<{ text: string; severity: 'success' | 'warning' } | null>(null);
-
-  // Load provider config into local state
-  const loadProvider = useCallback((pid: ProviderId) => {
-    const cfg = getProviderConfig(pid);
-    setApiKey(cfg.apiKey);
-    setModel(cfg.model);
-    setBaseURL(cfg.baseURL);
-  }, []);
-
-  const handleOpen = (e: React.MouseEvent<HTMLElement>) => {
-    // Sync from MobX store (single source of truth) + localStorage
-    const current = getSelectedProvider();
-    setProviderId(current);
-    const cfg = { ...getProviderConfig(current), ...agentStore.apiConfig };
-    setApiKey(cfg.apiKey);
-    setModel(cfg.model);
-    setBaseURL(cfg.baseURL);
-    setTemperature(loadNum('botc-agent-temperature', 0.7));
-    setMaxTokens(loadNum('botc-agent-max-tokens', 4096));
-    setMessage(null);
-    setAnchorEl(e.currentTarget);
+const AgentSettings = observer(({ onClose, initialProvider }: { onClose: () => void; initialProvider: string }) => {
+  const { t, language } = useTranslation();
+  const [provider, setProvider] = useState(initialProvider);
+  const [initial] = useState<Record<string, ProviderConfig>>(() =>
+    Object.fromEntries([...PROVIDER_PRESETS.map(p => p.id), 'custom'].map(id => [id, getProviderConfig(id)])));
+  const [drafts, setDrafts] = useState(initial);
+  const [visible, setVisible] = useState(false);
+  const [advanced, setAdvanced] = useState(false);
+  const [settings, setSettings] = useState(readGenerationSettings);
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState<{ ok: boolean; text: string }>();
+  const preset = PROVIDER_PRESETS.find(p => p.id === provider);
+  const draft = drafts[provider];
+  const config = cleanConfig(draft);
+  const valid = config.model && /^https?:\/\//.test(config.baseURL) && URL.canParse(config.baseURL);
+  const patch = (value: Partial<ProviderConfig>) => {
+    setMessage(undefined);
+    setDrafts(current => ({ ...current, [provider]: { ...current[provider], ...value } }));
   };
-
-  const handleClose = () => {
-    setAnchorEl(null);
-    setMessage(null);
-  };
-
-  const applyConfig = (pid: ProviderId, cfg: { apiKey?: string; model?: string; baseURL?: string }) => {
-    saveProviderConfig(pid, cfg);
-    if (agentStore.selectedProvider === pid || pid === providerId) {
-      agentStore.setProvider(pid);
-      agentStore.refreshApiConfig();
+  const save = () => {
+    for (const [id, pending] of Object.entries(drafts)) {
+      if (id !== provider && pending === initial[id]) continue;
+      if (!saveProviderConfig(id, cleanConfig(pending))) {
+        setMessage({ ok: false, text: t('agent.saveFailed') });
+        return;
+      }
     }
-  };
-
-  const switchProvider = (pid: ProviderId) => {
-    // Save current + switch → auto-apply
-    saveProviderConfig(providerId, { apiKey, model, baseURL });
-    setProviderId(pid);
-    loadProvider(pid);
-    // Auto-apply new provider
-    const cfg = getProviderConfig(pid);
-    agentStore.setProvider(pid);
-    agentStore.refreshApiConfig();
-    // Also update local state from freshly loaded config
-    setApiKey(cfg.apiKey);
-    setModel(cfg.model);
-    setBaseURL(cfg.baseURL);
-  };
-
-  const handleModelChange = (newModel: string) => {
-    setModel(newModel);
-    applyConfig(providerId, { model: newModel });
-  };
-
-  const handleSave = () => {
-    saveProviderConfig(providerId, { apiKey, model, baseURL });
-    saveNum('botc-agent-temperature', temperature);
-    saveNum('botc-agent-max-tokens', maxTokens);
-    agentStore.setProvider(providerId);
-    agentStore.refreshApiConfig();
-    setMessage({ text: t('agent.saved'), severity: 'success' });
-    setTimeout(() => setMessage(null), 2000);
-  };
-
-  const handleSaveToCloud = async () => {
-    setSaving(true);
-    const preset = PROVIDER_PRESETS.find(p => p.id === providerId);
-    const ok = await saveApiConfigToCloud({
-      format: preset?.format ?? 'openai',
-      apiKey,
-      baseURL,
-      model,
-    });
-    setMessage({
-      text: ok ? t('agent.syncedToCloud') : t('agent.saveFailed'),
-      severity: ok ? 'success' : 'warning',
-    });
-    setSaving(false);
-    setTimeout(() => setMessage(null), 3000);
-  };
-
-  const handleLoadFromCloud = async () => {
-    const cloud = await loadApiConfigFromCloud();
-    if (cloud) {
-      if (cloud.apiKey) setApiKey(cloud.apiKey);
-      if (cloud.baseURL) setBaseURL(cloud.baseURL);
-      if (cloud.model) setModel(cloud.model);
-      saveProviderConfig(providerId, {
-        apiKey: cloud.apiKey ?? apiKey,
-        baseURL: cloud.baseURL ?? baseURL,
-        model: cloud.model ?? model,
-      });
-      agentStore.refreshApiConfig();
-      setMessage({ text: t('agent.loadedFromCloud'), severity: 'success' });
-    } else {
-      setMessage({ text: t('agent.noCloudConfig'), severity: 'warning' });
+    try {
+      localStorage.setItem('botc-agent-max-tokens', String(settings.maxTokens));
+      localStorage.setItem('botc-agent-temperature', String(settings.temperature));
+    } catch {
+      setMessage({ ok: false, text: t('agent.saveFailed') });
+      return;
     }
-    setTimeout(() => setMessage(null), 3000);
+    agentStore.setProvider(provider);
+    onClose();
   };
 
-  const preset = PROVIDER_PRESETS.find(p => p.id === providerId);
-  const isCustom = providerId === 'custom';
-  const presetModels = preset?.models ?? [];
-  const isCustomModel = !isCustom && model && !presetModels.includes(model);
-
-  const sharedFieldSx = {
-    '& .MuiOutlinedInput-root': { borderRadius: agentRadiusSm, fontSize: '0.82rem' },
-    '& .MuiInputLabel-root': { fontSize: '0.78rem' },
+  const run = async (action: 'test' | 'upload' | 'download') => {
+    setBusy(true);
+    setMessage(undefined);
+    try {
+      if (action === 'test') {
+        const { testConnection } = await import('../../utils/agentLoop');
+        try {
+          const ok = await testConnection(config, AbortSignal.timeout(30000));
+          setMessage({ ok, text: ok ? t('agent.connected') : t('agent.errorEmptyResponse') });
+        } catch (error) {
+          const reason = requestError(error, config.apiKey);
+          setMessage({ ok: false, text: language === 'cn' || language === 'en' ? reason : t('agent.errorRequestFailed') + reason });
+        }
+      } else if (action === 'upload') {
+        const ok = await saveApiConfigToCloud(config);
+        setMessage({ ok, text: t(ok ? 'agent.syncedToCloud' : 'agent.saveFailed') });
+      } else {
+        const cloud = await loadApiConfigFromCloud();
+        if (!cloud?.apiKey) return setMessage({ ok: false, text: t('agent.noCloudConfig') });
+        const url = cloud.baseURL?.replace(/\/+$/, '');
+        if (url !== config.baseURL && !(provider === 'gemini' && url === config.baseURL + '/openai')) {
+          return setMessage({ ok: false, text: t('agent.cloudMismatch') });
+        }
+        patch({ apiKey: cloud.apiKey });
+        setVisible(false);
+        setMessage({ ok: true, text: t('agent.loadedFromCloud') });
+      }
+    } catch { setMessage({ ok: false, text: t('agent.saveFailed') }); }
+    finally { setBusy(false); }
   };
 
   return (
-    <>
-      <Tooltip title={t('agent.apiConfig')}>
-        <IconButton
-          size="small"
-          onClick={handleOpen}
-          sx={{
-            color: open ? agentAccent : alpha('#000', 0.45),
-            bgcolor: open ? alpha(agentAccent, 0.08) : 'transparent',
-            '&:hover': { bgcolor: alpha(agentAccent, 0.06), color: agentAccent },
-          }}
-        >
-          <SettingsOutlinedIcon fontSize="small" />
-        </IconButton>
-      </Tooltip>
-
-      <Popover
-        open={open}
-        anchorEl={anchorEl}
-        onClose={handleClose}
-        anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
-        transformOrigin={{ vertical: 'top', horizontal: 'left' }}
-        slotProps={{
-          paper: {
-            sx: {
-              ...agentPanelSurface,
-              borderRadius: agentRadiusLg,
-              mt: 0.5,
-              width: 380,
-              maxWidth: 'calc(100vw - 32px)',
-              maxHeight: 'calc(100vh - 120px)',
-              overflowY: 'auto',
-              '&::-webkit-scrollbar': { width: 4 },
-              '&::-webkit-scrollbar-thumb': { bgcolor: alpha('#000', 0.12), borderRadius: 2 },
-            },
-          },
-        }}
-      >
-        <Box sx={{ p: 2.5, display: 'flex', flexDirection: 'column', gap: 1.5 }}>
-          {/* Header */}
-          <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-            <Typography variant="subtitle2" sx={{ fontWeight: 600, fontSize: '0.85rem' }}>
-              {t('agent.apiConfig')}
-            </Typography>
-            {authStore.isLoggedIn && (
-              <Box sx={{ display: 'flex', gap: 0.5 }}>
-                <Tooltip title={t('agent.saveToCloud')}>
-                  <IconButton size="small" onClick={handleSaveToCloud} disabled={saving}>
-                    <CloudUploadOutlinedIcon sx={{ fontSize: 15, color: alpha('#000', 0.4) }} />
-                  </IconButton>
-                </Tooltip>
-                <Tooltip title={t('agent.loadFromCloud')}>
-                  <IconButton size="small" onClick={handleLoadFromCloud}>
-                    <CloudDownloadOutlinedIcon sx={{ fontSize: 15, color: alpha('#000', 0.4) }} />
-                  </IconButton>
-                </Tooltip>
-              </Box>
-            )}
+    <Dialog className="st-dialog" open onClose={onClose} fullWidth maxWidth="xs" aria-labelledby="agent-settings-title">
+      <DialogTitle id="agent-settings-title">{t('agent.apiConfig')}</DialogTitle>
+      <DialogContent dividers>
+        <Stack spacing={2}>
+          <Box sx={{ display: 'flex', gap: 0.5, flexWrap: 'wrap' }}>
+            {[...PROVIDER_PRESETS, { id: 'custom', name: t('agent.custom'), icon: '' }].map(item =>
+              <Button key={item.id} size="small" disabled={busy} variant={item.id === provider ? 'outlined' : 'text'}
+                aria-pressed={item.id === provider} sx={{ textTransform: 'none', minWidth: 0, px: 0.8, gap: 0.6, color: '#242424', fontSize: 12 }}
+                onClick={() => { setProvider(item.id); setVisible(false); setMessage(undefined); }}>
+                {item.icon && <img src={item.icon} width={16} height={16} alt="" />}
+                {item.id === 'gemini' ? 'Gemini' : item.name}
+              </Button>)}
           </Box>
-
-          {/* ── Provider Tabs ── */}
-          <Box
-            sx={{
-              display: 'flex',
-              border: '1px solid',
-              borderColor: alpha('#000', 0.12),
-              borderRadius: agentRadiusSm,
-              overflow: 'hidden',
-            }}
-          >
-            {PROVIDER_PRESETS.map((p, i) => (
-              <Tooltip key={p.id} title={p.name} placement="top">
-                <Box
-                  onClick={() => switchProvider(p.id)}
-                  sx={{
-                    flex: 1,
-                    position: 'relative',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    py: 0.65,
-                    cursor: 'pointer',
-                    borderRight: i < PROVIDER_PRESETS.length - 1 ? '1px solid' : 'none',
-                    borderRightColor: alpha('#000', 0.12),
-                    '&:hover': { bgcolor: alpha(agentAccent, 0.04) },
-                  }}
-                >
-                  {providerId === p.id && (
-                    <motion.div
-                      layoutId="provider-tab-bg"
-                      style={{ position: 'absolute', inset: 0, background: alpha(agentAccent, 0.09) }}
-                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                    />
-                  )}
-                  <Box
-                    component="img"
-                    src={p.icon}
-                    sx={{ width: 22, height: 22, position: 'relative', zIndex: 1 }}
-                  />
-                </Box>
-              </Tooltip>
-            ))}
-            <Tooltip title={t('agent.custom')} placement="top">
-              <Box
-                onClick={() => switchProvider('custom')}
-                sx={{
-                  position: 'relative',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  py: 0.65,
-                  px: 1.2,
-                  cursor: 'pointer',
-                  borderLeft: '1px solid',
-                  borderLeftColor: alpha('#000', 0.12),
-                  color: isCustom ? agentAccent : alpha('#000', 0.5),
-                  '&:hover': { bgcolor: alpha(agentAccent, 0.04) },
-                }}
-              >
-                {isCustom && (
-                  <motion.div
-                    layoutId="provider-tab-bg"
-                    style={{ position: 'absolute', inset: 0, background: alpha(agentAccent, 0.09) }}
-                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                  />
-                )}
-                <TuneIcon sx={{ fontSize: 18, position: 'relative', zIndex: 1 }} />
-              </Box>
-            </Tooltip>
-          </Box>
-
-          {/* Provider status line */}
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.6, mt: -0.5 }}>
-            <FiberManualRecordIcon
-              sx={{
-                fontSize: 8,
-                color: agentStore.selectedProvider === providerId ? '#4caf50' : alpha('#000', 0.2),
-              }}
-            />
-            <Typography variant="caption" sx={{ color: alpha('#000', 0.45), fontSize: '0.7rem' }}>
-              {isCustom
-                ? t('agent.manualConfig')
-                : `${preset?.name ?? ''} · ${preset?.format === 'anthropic' ? t('agent.anthropicApi') : t('agent.openaiCompatible')}`}
-              {agentStore.selectedProvider === providerId ? t('agent.currentlyActive') : ''}
-            </Typography>
-          </Box>
-
-          {/* ── API Key ── */}
-          <TextField
-            size="small"
-            label={t('agent.apiKey')}
-            type={showKey ? 'text' : 'password'}
-            value={apiKey}
-            onChange={e => setApiKey(e.target.value)}
-            fullWidth
-            placeholder={preset?.format === 'anthropic' ? 'sk-ant-api03-...' : 'sk-...'}
-            InputProps={{
-              endAdornment: (
-                <InputAdornment position="end">
-                  <IconButton
-                    size="small"
-                    onClick={() => setShowKey(!showKey)}
-                    edge="end"
-                    sx={{ p: 0.25 }}
-                  >
-                    {showKey
-                      ? <VisibilityOffOutlinedIcon sx={{ fontSize: 18 }} />
-                      : <VisibilityOutlinedIcon sx={{ fontSize: 18 }} />
-                    }
-                  </IconButton>
-                </InputAdornment>
-              ),
-            }}
-            sx={sharedFieldSx}
-          />
-
-          {/* ── Model ── */}
-          <TextField
-            size="small"
-            label={t('agent.model')}
-            value={model}
-            onChange={e => handleModelChange(e.target.value)}
-            fullWidth
-            select={!isCustom && presetModels.length > 0}
-            sx={sharedFieldSx}
-          >
-            {!isCustom && presetModels.map(m => (
-              <MenuItem key={m} value={m} sx={{ fontSize: '0.82rem' }}>
-                {m}
-              </MenuItem>
-            ))}
-            {isCustomModel && (
-              <MenuItem value={model} sx={{ fontSize: '0.82rem', color: agentAccent }}>
-                {model}{t('agent.customModelSuffix')}
-              </MenuItem>
-            )}
-          </TextField>
-
-          {/* ── Base URL ── */}
-          <TextField
-            size="small"
-            label={t('agent.baseUrl')}
-            value={baseURL}
-            onChange={e => setBaseURL(e.target.value)}
-            fullWidth
-            sx={sharedFieldSx}
-          />
-
-          {/* ── Advanced ── */}
-          <Box
-            onClick={() => setShowAdvanced(!showAdvanced)}
-            sx={{
-              display: 'flex', alignItems: 'center', gap: 0.5, cursor: 'pointer',
-              color: alpha('#000', 0.5), userSelect: 'none',
-              '&:hover': { color: alpha('#000', 0.7) },
-            }}
-          >
-            <ExpandMoreIcon sx={{
-              fontSize: 16,
-              transition: 'transform 0.2s',
-              transform: showAdvanced ? 'rotate(180deg)' : 'rotate(0deg)',
-            }} />
-            <Typography variant="caption" sx={{ fontSize: '0.72rem' }}>
-              {t('agent.advanced')}
-            </Typography>
-          </Box>
-
-          <Collapse in={showAdvanced}>
-            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-              {/* Temperature */}
-              <Box>
-                <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-                  <Typography variant="caption" sx={{ fontSize: '0.72rem', color: alpha('#000', 0.6) }}>
-                    {t('agent.temperature')}
-                  </Typography>
-                  <Typography variant="caption" sx={{ fontSize: '0.72rem', fontWeight: 600 }}>
-                    {temperature.toFixed(1)}
-                  </Typography>
-                </Box>
-                <Slider
-                  size="small" min={0} max={2} step={0.1}
-                  value={temperature}
-                  onChange={(_, v) => setTemperature(v as number)}
-                  sx={{ py: 0.3, '& .MuiSlider-thumb': { width: 12, height: 12 } }}
-                />
-                <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
-                  <Typography variant="caption" sx={{ fontSize: '0.6rem', color: alpha('#000', 0.3) }}>{t('agent.precise')}</Typography>
-                  <Typography variant="caption" sx={{ fontSize: '0.6rem', color: alpha('#000', 0.3) }}>{t('agent.creative')}</Typography>
-                </Box>
-              </Box>
-
-              {/* Max Tokens */}
-              <Box>
-                <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-                  <Typography variant="caption" sx={{ fontSize: '0.72rem', color: alpha('#000', 0.6) }}>
-                    {t('agent.maxTokens')}
-                  </Typography>
-                  <Typography variant="caption" sx={{ fontSize: '0.72rem', fontWeight: 600 }}>
-                    {maxTokens}
-                  </Typography>
-                </Box>
-                <Slider
-                  size="small" min={512} max={16384} step={512}
-                  value={maxTokens}
-                  onChange={(_, v) => setMaxTokens(v as number)}
-                  sx={{ py: 0.3, '& .MuiSlider-thumb': { width: 12, height: 12 } }}
-                />
-                <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
-                  <Typography variant="caption" sx={{ fontSize: '0.6rem', color: alpha('#000', 0.3) }}>512</Typography>
-                  <Typography variant="caption" sx={{ fontSize: '0.6rem', color: alpha('#000', 0.3) }}>16384</Typography>
-                </Box>
-              </Box>
-            </Box>
-          </Collapse>
-
-          {/* ── Save ── */}
-          <Button
-            size="small"
-            variant="contained"
-            onClick={handleSave}
-            fullWidth
-            sx={{
-              mt: 0.5,
-              borderRadius: agentRadiusSm,
-              textTransform: 'none',
-              fontWeight: 600,
-              fontSize: '0.82rem',
-              py: 0.7,
-              background: 'linear-gradient(135deg, #ab47bc, #7b1fa2)',
-              boxShadow: 'none',
-              '&:hover': { background: 'linear-gradient(135deg, #ba68c8, #8e24aa)', boxShadow: 'none' },
-            }}
-          >
-            {t('agent.saveLocal')}
-          </Button>
-
-          {message && (
-            <Alert severity={message.severity}
-              sx={{ py: 0, borderRadius: agentRadiusSm, fontSize: '0.76rem' }}>
-              {message.text}
-            </Alert>
-          )}
-
-          {/* ── Privacy Notice ── */}
-          <Typography
-            variant="caption"
-            sx={{
-              textAlign: 'center',
-              color: alpha('#000', 0.3),
-              fontSize: '0.65rem',
-              mt: -0.25,
-              lineHeight: 1.4,
-            }}
-          >
-            {t('agent.privacyNotice')}
-          </Typography>
-        </Box>
-      </Popover>
-    </>
+          <TextField label={t('agent.apiKey')} size="small" autoComplete="off" value={draft.apiKey}
+            disabled={busy} type={visible ? 'text' : 'password'} onChange={e => patch({ apiKey: e.target.value })}
+            slotProps={{ input: { endAdornment: <InputAdornment position="end">
+              <IconButton size="small" aria-label={t('agent.keyVisibility')} onClick={() => setVisible(!visible)}>
+                {visible ? <EyeOff size={17} /> : <Eye size={17} />}
+              </IconButton></InputAdornment> } }} />
+          <Autocomplete freeSolo forcePopupIcon disableClearable disabled={busy} options={preset?.models ?? []} slotProps={{ paper: { className: 'st-model-menu' } }}
+            inputValue={draft.model} value={draft.model} size="small" onInputChange={(_, value, reason) => {
+              if (reason !== 'reset') patch({ model: value });
+            }} onChange={(_, value) => patch({ model: value })}
+            renderInput={params => <TextField {...params} label={t('agent.model')}
+              helperText={!modelSupportsVision(config.model) && t('agent.textOnly')} />} />
+          <Button variant="text" aria-expanded={advanced} onClick={() => setAdvanced(!advanced)}
+            sx={{ alignSelf: 'start', p: 0, fontSize: 12 }}>{advanced ? '−' : '+'} {t('agent.advanced')}</Button>
+          {(advanced || !preset || config.baseURL !== preset.baseURL) && <>
+            <TextField size="small" disabled={busy} label={t('agent.baseUrl')} value={draft.baseURL}
+              onChange={e => patch({ baseURL: e.target.value })} />
+            {!preset && <TextField size="small" disabled={busy} select label="API" value={draft.format}
+              onChange={e => patch({ format: e.target.value as ProviderConfig['format'] })}>
+              <MenuItem value="openai">{t('agent.openaiCompatible')}</MenuItem>
+              <MenuItem value="anthropic">{t('agent.anthropicApi')}</MenuItem>
+            </TextField>}
+          </>}
+          {advanced && <Box sx={{ px: 1 }}>
+            {(!preset && draft.format === 'openai') && <>
+              <Typography variant="caption">{t('agent.temperature')} · {settings.temperature}</Typography>
+              <Slider aria-label={t('agent.temperature')} size="small" value={settings.temperature} min={0} max={2} step={0.1}
+                onChange={(_, temperature) => setSettings({ ...settings, temperature: Number(temperature) })} />
+            </>}
+            <Typography variant="caption">{t('agent.maxTokens')} · {settings.maxTokens}</Typography>
+            <Slider aria-label={t('agent.maxTokens')} size="small" value={settings.maxTokens} min={512} max={16384} step={512}
+              onChange={(_, maxTokens) => setSettings({ ...settings, maxTokens: Number(maxTokens) })} />
+          </Box>}
+          <Typography variant="caption" color="text.secondary">{t('agent.privacyNotice')} {t('agent.testHint')}</Typography>
+          {authStore.isLoggedIn && <Box>
+            <Typography variant="caption" display="block">{t('agent.cloudWarning')}</Typography>
+            <Button size="small" disabled={busy || !config.apiKey || !valid} startIcon={<CloudUpload size={16} />}
+              onClick={() => run('upload')}>{t('agent.saveToCloud')}</Button>
+            <Button size="small" disabled={busy} startIcon={<CloudDownload size={16} />}
+              onClick={() => run('download')}>{t('agent.loadFromCloud')}</Button>
+          </Box>}
+          {message && <Alert severity={message.ok ? 'success' : 'warning'} sx={{ overflowWrap: 'anywhere' }}>{message.text}</Alert>}
+        </Stack>
+      </DialogContent>
+      <DialogActions sx={{ flexWrap: 'wrap' }}>
+        <Button disabled={busy || !valid || !config.apiKey} sx={{ mr: 'auto' }} onClick={() => run('test')}>
+          {busy && <LoaderCircle size={15} />} {t('agent.test')}
+        </Button>
+        <Button onClick={onClose}>{t('common.cancel')}</Button>
+        <Button variant="contained" disabled={busy || !valid} onClick={save}>{t('agent.saveLocal')}</Button>
+      </DialogActions>
+    </Dialog>
   );
 });
-
 export default AgentSettings;

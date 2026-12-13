@@ -17,7 +17,10 @@ import {
 } from '@mui/material';
 import { observer } from 'mobx-react-lite';
 import type { Script, Character, FooterComponent, RichTextDocument } from './types';
-import type { Language } from './utils/languages';
+import { isAdditionalLanguage, LANGUAGE_LABELS, type Language } from './utils/languages';
+import { localePacks } from './utils/i18n/localePacks';
+import { legacyPacks } from './utils/i18n/legacyPacks';
+import { siteText } from './utils/siteText';
 import InputPanel from './components/InputPanel';
 import ShareDialog from './components/ShareDialog';
 import CharacterEditDialog from './components/CharacterEditDialog';
@@ -29,6 +32,7 @@ import SpecialRuleEditDialog from './components/SpecialRuleEditDialog';
 import AddCustomRuleDialog from './components/AddCustomRuleDialog';
 import CustomJinxDialog from './components/CustomJinxDialog';
 import ScriptRenderer from './components/ScriptRenderer';
+import TeamTitleEditor, { type TeamTitleEditorHandle } from './components/TeamTitleEditor';
 import { generateScript } from './utils/scriptGenerator';
 import { appTheme as theme } from './theme/appTheme';
 import { useTranslation } from './utils/i18n';
@@ -39,7 +43,8 @@ import { DEFAULT_EXPLANATION_WIDTH, withDefaultFooterComponents } from './utils/
 import { configStore } from './stores/ConfigStore';
 import { getSpecialRuleTemplate } from './data/utils/specialRules';
 import { deepStripHtml } from './utils/richTextEditorUtils';
-import { getAllCharacterDictionaries, getCharacterDictionary, getCharacterInDictionary } from './data';
+import { findIdInDictionary, getAllCharacterDictionaries, getCharacterDictionary, getCharacterInDictionary } from './data';
+import { isSameCharacter } from './data/utils/characterIdMapping';
 import UISettingsDrawer from './components/UISettingsDrawer';
 import TowerImageDialog from './components/TowerImageDialog';
 import FooterComponentDialog from './components/FooterComponentDialog';
@@ -56,11 +61,11 @@ import ImageExportDialog, { type ExportMode } from './components/AppSub/ImageExp
 import A4LayoutGuide from './components/A4LayoutGuide';
 import UnlockModeDialog from './components/AppSub/UnlockModeDialog';
 import ExportJsonDialog from './components/AppSub/ExportJsonDialog';
-import { trackGenerateScript, trackExportJson, trackExportImage, trackExportPdf, trackClearScript, trackAddCharacter, trackRemoveCharacter, trackEditCharacter } from './utils/analytics';
+import { trackGenerateScript, trackExportJson, trackClearScript, trackAddCharacter, trackRemoveCharacter, trackEditCharacter } from './utils/analytics';
 import AgentFAB from './components/Agent/AgentFAB';
-import AgentDialog from './components/Agent/AgentDialog';
 import { normalizeOfficialStateCopy } from './utils/officialStateCopy';
 import { defaultExplanationDocuments, explanationForPage, splitExplanationDocument } from './utils/explanationRichText';
+import { iconOrnamentForId, normalizeIconOrnament, normalizeIconOrnaments } from './utils/iconOrnament';
 
 // Place this above the App component, or below the theme definition
 const printStyles = {
@@ -183,16 +188,16 @@ class AppErrorBoundary extends Component<{ children: ReactNode }, { error: Error
     if (this.state.error) {
       return (
         <Box sx={{ display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', minHeight:'100vh', gap:3, px:4, textAlign:'center', bgcolor:'#f5f5f5' }}>
-          <Typography variant="h5" color="error" fontWeight={700}>Application Error</Typography>
+          <Typography variant="h5" color="error" fontWeight={700}>{siteText('applicationError')}</Typography>
           <Typography variant="body1" color="text.secondary" sx={{ maxWidth:500 }}>
-            {this.state.error.message || 'An unexpected error occurred.'}
+            {this.state.error.message || siteText('unexpectedError')}
           </Typography>
           <Box sx={{ display:'flex', gap:2 }}>
             <Button variant="contained" color="error" onClick={() => { this.setState({ error: null }); window.location.reload(); }}>
-              Reload Page
+              {siteText('reloadPage')}
             </Button>
             <Button variant="outlined" onClick={() => { try { localStorage.clear(); } catch {} window.location.reload(); }}>
-              Reset All Data &amp; Reload
+              {siteText('resetAndReload')}
             </Button>
           </Box>
         </Box>
@@ -230,6 +235,8 @@ const App = observer(() => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const { t, language } = useTranslation();
+  const editorCopy = isAdditionalLanguage(language) ? localePacks[language].editor
+    : language === 'de' || language === 'es' ? legacyPacks[language].editor : undefined;
   const [shareDialogOpen, setShareDialogOpen] = useState<boolean>(false);
   const [editDialogOpen, setEditDialogOpen] = useState<boolean>(false);
   const [editingCharacter, setEditingCharacter] = useState<Character | null>(null);
@@ -257,6 +264,7 @@ const App = observer(() => {
   const [exportJsonDialogOpen, setExportJsonDialogOpen] = useState<boolean>(false); // Export JSON options dialog
   const [exportMode, setExportMode] = useState<ExportMode | null>(null);
   const a4PreviewFrameRef = useRef<HTMLIFrameElement>(null);
+  const teamTitleEditorRef = useRef<TeamTitleEditorHandle>(null);
   const [unlockModeDialogOpen, setUnlockModeDialogOpen] = useState<boolean>(false); // Unlock mode dialog
   const [pendingEditCharacter, setPendingEditCharacter] = useState<Character | null>(null); // Pending character to edit
   const [towerImageDialogOpen, setTowerImageDialogOpen] = useState<boolean>(false);
@@ -303,7 +311,7 @@ const App = observer(() => {
             console.error('Failed to regenerate script from stored data:', error);
             // Preserve originalJson so user can fix it; clear only the broken script
             scriptStore.setScript(null);
-            setJsonParseError(`Startup error: ${error instanceof Error ? error.message : 'Invalid cached data'}. You can edit and re-generate.`);
+            setJsonParseError(siteText('startupError', { message: error instanceof Error ? error.message : siteText('invalidCachedData') }));
           }
         }
       }
@@ -340,40 +348,41 @@ const App = observer(() => {
           // Save to localStorage
           const stored = localStorage.getItem('botc-script-data');
           if (stored) {
-            const message = language === 'cn'
+            const message = editorCopy?.saved ?? (language === 'cn'
               ? `Saved to local storage`
               : language === 'es'
                 ? `Guardado en almacenamiento local`
-                : `Saved to local storage`;
+                : `Saved to local storage`);
             showSaveAlert(message, 2500);
           }
 
           // Cloud auto-save (if logged in)
           if (authStore.isLoggedIn) {
-            const title = scriptStore.script?.title || 'Untitled';
+            const title = scriptStore.script?.title || (isAdditionalLanguage(language) ? localePacks[language].editor.defaultScriptTitle
+              : language === 'de' || language === 'es' ? t('site.untitledProject') : 'Untitled');
             saveScript(title, jsonToSave).then(result => {
               if (result.ok) {
-                const msg = language === 'cn' ? '☁ Saved to cloud' : '☁ Saved to cloud';
+                const msg = editorCopy?.synced ?? '☁ Saved to cloud';
                 showSaveAlert(msg, 1500);
               }
             });
           }
         } catch (error) {
           console.error('JSON format error:', error);
-          const message = language === 'cn'
+          const message = editorCopy?.invalidJson ?? (language === 'cn'
             ? '✗ Invalid JSON format'
             : language === 'es'
               ? '✗ Formato JSON no válido'
-              : '✗ Invalid JSON format';
+              : '✗ Invalid JSON format');
           alertUseMui(message, 2500, { kind: 'error' });
         }
       } else {
         console.log('No JSON data to save');
-        const message = language === 'cn'
+        const message = editorCopy?.empty ?? (language === 'cn'
           ? '⚠ No JSON to save'
           : language === 'es'
             ? '⚠ No hay JSON para guardar'
-            : '⚠ No JSON to save';
+            : '⚠ No JSON to save');
         alertUseMui(message, 2000, { kind: 'warning' });
       }
     };
@@ -384,18 +393,18 @@ const App = observer(() => {
     return () => {
       unregisterSaveCallback();
     };
-  }, [language]); // Only depends on language
+  }, [language, editorCopy, t]);
 
   // Handle JSON input change - only save to store, no auto-parse
-  const handleJsonChange = (json: string) => {
+  const handleJsonChange = useCallback((json: string) => {
     // Only update originalJson, save input content, don't trigger auto-generation
     scriptStore.setOriginalJson(json);
 
     // Clear previous error (user may be editing)
     setJsonParseError('');
-  };
+  }, []);
 
-  const handleGenerate = (json: string, title?: string, author?: string) => {
+  const handleGenerate = useCallback((json: string, title?: string, author?: string) => {
     try {
       const normalizedStateCopy = normalizeOfficialStateCopy(json);
       const sourceJson = withDefaultFooterComponents(normalizedStateCopy.json);
@@ -426,7 +435,7 @@ const App = observer(() => {
       const errorMessage = error instanceof Error ? error.message : t('input.errorParse');
       setJsonParseError(`${t('input.errorParse')}: ${errorMessage}`);
     }
-  };
+  }, [language, t]);
 
   // Listen for language changes, regenerate script
   useEffect(() => {
@@ -453,6 +462,10 @@ const App = observer(() => {
   // Update character order and sync to JSON
   const handleReorderCharacters = useCallback((team: string, newOrder: Character[], columnLeftCount?: number) => {
     scriptStore.reorderCharacters(team, newOrder, columnLeftCount);
+  }, []);
+
+  const handleEditTeamTitle = useCallback((team: string, title: string, hasCustomTitle: boolean) => {
+    teamTitleEditorRef.current?.open(team, title, hasCustomTitle);
   }, []);
 
   // Update character info and sync to JSON
@@ -566,6 +579,15 @@ const App = observer(() => {
     });
   }, []);
 
+  const handleEditNightOrderTitle = useCallback((side: 'first' | 'other') => {
+    setNightOrderTitleEdit({ side, text: side === 'first'
+      ? scriptStore.script?.sideFirstNightTitle || t('firstNight') : scriptStore.script?.sideOtherNightTitle || t('otherNight') });
+  }, [t]);
+
+  const handleEditExplanation = useCallback((value: RichTextDocument, layout: FooterComponent) => {
+    setEditingExplanation({ value, layout, language });
+  }, [language]);
+
   // Handle creating a custom character via right-click context menu
   const handleAddCustomCharacter = useCallback((team: string) => {
     const customId = `custom_${Date.now()}`;
@@ -648,10 +670,10 @@ const App = observer(() => {
   }, []);
 
   // Handle adding custom rule
-  const handleAddCustomRule = () => {
+  const handleAddCustomRule = useCallback(() => {
     setAddCustomRuleInitialType(undefined);
     setAddCustomRuleDialogOpen(true);
-  };
+  }, []);
 
   // Handle night order reordering
   const handleNightOrderReorder = useCallback((nightType: 'first' | 'other', oldIndex: number, newIndex: number) => {
@@ -755,12 +777,14 @@ const App = observer(() => {
         newRule = {
           id: `custom_rule_${Date.now()}`,
           title: {
+            ...template.title,
             'cn': template.title['cn'] || '',
             'en': template.title['en'] || template.title['cn'] || '',
             'es': template.title['es'] || template.title['en'] || template.title['cn'] || '',
           },
           team: "special_rule",
           content: {
+            ...template.content,
             'cn': template.content['cn'] || '',
             'en': template.content['en'] || template.content['cn'] || '',
             'es': template.content['es'] || template.content['en'] || template.content['cn'] || '',
@@ -776,12 +800,14 @@ const App = observer(() => {
             'cn': 'New Rule',
             'en': 'New Rule',
             'es': 'Nueva regla',
+            ...((isAdditionalLanguage(language) || language === 'de') && editorCopy?.newRule ? { [language]: editorCopy.newRule } : {}),
           },
           team: "special_rule",
           content: {
             'cn': 'Enter rule content...',
             'en': 'Enter rule content...',
             'es': 'Introduce el contenido de la regla...',
+            ...((isAdditionalLanguage(language) || language === 'de') && editorCopy?.blankRule ? { [language]: editorCopy.blankRule } : {}),
           },
           sourceType: 'special_rule' as const,
           sourceIndex: 0,
@@ -819,10 +845,10 @@ const App = observer(() => {
 
 
   // Export JSON file - show options dialog
-  const handleExportJson = () => {
+  const handleExportJson = useCallback(() => {
     if (!originalJson) return;
     setExportJsonDialogOpen(true);
-  };
+  }, [originalJson]);
 
   // Export option 1: full JSON in current language (using normalizedJson)
   const handleExportCurrentLanguageJson = () => {
@@ -832,6 +858,16 @@ const App = observer(() => {
       // Use normalizedJson as base, which already contains all supplemented fields
       const parsedJson = JSON.parse(normalizedJson);
       const jsonArray = Array.isArray(parsedJson) ? parsedJson : [];
+      let originalItems: any[] = [];
+      try {
+        const parsedOriginal = JSON.parse(originalJson);
+        if (Array.isArray(parsedOriginal)) originalItems = parsedOriginal;
+      } catch { /* Keep the last valid normalized script exportable. */ }
+      const originalEntry = (id: unknown) => {
+        if (typeof id !== 'string' || !id) return undefined;
+        return originalItems.find(entry => entry && typeof entry === 'object'
+          && typeof entry.id === 'string' && isSameCharacter(entry.id, id));
+      };
 
       // Character dictionary for current language
       const currentDict = getCharacterDictionary(language);
@@ -840,17 +876,20 @@ const App = observer(() => {
       const findCharacterInDict = (item: any): Character | null => {
         const itemObj = typeof item === 'string' ? { id: item } : item;
 
-        // 1. Find by name
-        if (itemObj.name && typeof itemObj.name === 'string') {
-          for (const char of Object.values(currentDict)) {
-            if ((char as Character).name === itemObj.name) {
-              return char as Character;
-            }
-          }
-        }
-
+        // Stable IDs take priority over names, which can collide across languages.
         const byId = getCharacterInDictionary(currentDict, itemObj.id);
         if (byId) return byId;
+
+        if (itemObj.name && typeof itemObj.name === 'string') {
+          const currentId = findIdInDictionary(currentDict, itemObj.name);
+          if (currentId !== null) return currentDict[currentId];
+          for (const [, dict] of getAllCharacterDictionaries()) {
+            const id = findIdInDictionary(dict, itemObj.name);
+            if (id === null) continue;
+            const translated = getCharacterInDictionary(currentDict, dict[id].id);
+            if (translated) return translated;
+          }
+        }
 
         return null;
       };
@@ -859,10 +898,13 @@ const App = observer(() => {
 
       jsonArray.forEach((item: any) => {
         const itemObj = typeof item === 'string' ? { id: item } : item;
+        if (!itemObj || typeof itemObj !== 'object') { newJsonArray.push(item); return; }
+        const original = originalEntry(itemObj.id);
+        const mergedItem = original ? { ...original, ...itemObj } : itemObj;
 
         // Keep _meta, jinxed, special_rule
         if (itemObj.id === '_meta' || itemObj.team === 'a jinxed' || itemObj.team === 'special_rule') {
-          newJsonArray.push(item);
+          newJsonArray.push(mergedItem);
         } else {
           // Try to find in current language dictionary
           const foundChar = findCharacterInDict(item);
@@ -870,27 +912,28 @@ const App = observer(() => {
           if (foundChar) {
             // Found, use full info in current language
             const fullCharJson: any = {
+              ...mergedItem,
               id: foundChar.id,
-              name: foundChar.name,
-              ability: foundChar.ability,
-              team: foundChar.team,
-              image: foundChar.image,
+              name: mergedItem.name || foundChar.name,
+              ability: mergedItem.ability || foundChar.ability,
+              team: mergedItem.team ?? foundChar.team,
+              image: mergedItem.image || foundChar.image,
             };
 
             // Add optional fields
-            if (foundChar.firstNight) fullCharJson.firstNight = foundChar.firstNight;
-            if (foundChar.otherNight) fullCharJson.otherNight = foundChar.otherNight;
-            if (foundChar.firstNightReminder) fullCharJson.firstNightReminder = foundChar.firstNightReminder;
-            if (foundChar.otherNightReminder) fullCharJson.otherNightReminder = foundChar.otherNightReminder;
-            if (foundChar.reminders && foundChar.reminders.length > 0) fullCharJson.reminders = foundChar.reminders;
-            if (foundChar.remindersGlobal && foundChar.remindersGlobal.length > 0) fullCharJson.remindersGlobal = foundChar.remindersGlobal;
-            if (foundChar.setup) fullCharJson.setup = foundChar.setup;
+            if (fullCharJson.firstNight === undefined && foundChar.firstNight) fullCharJson.firstNight = foundChar.firstNight;
+            if (fullCharJson.otherNight === undefined && foundChar.otherNight) fullCharJson.otherNight = foundChar.otherNight;
+            if (fullCharJson.firstNightReminder === undefined && foundChar.firstNightReminder) fullCharJson.firstNightReminder = foundChar.firstNightReminder;
+            if (fullCharJson.otherNightReminder === undefined && foundChar.otherNightReminder) fullCharJson.otherNightReminder = foundChar.otherNightReminder;
+            if (fullCharJson.reminders === undefined && foundChar.reminders?.length) fullCharJson.reminders = foundChar.reminders;
+            if (fullCharJson.remindersGlobal === undefined && foundChar.remindersGlobal?.length) fullCharJson.remindersGlobal = foundChar.remindersGlobal;
+            if (fullCharJson.setup === undefined && foundChar.setup) fullCharJson.setup = foundChar.setup;
 
             newJsonArray.push(fullCharJson);
             console.log(`Exported full info in current language: ${foundChar.name}`);
           } else {
             // Not found, keep original JSON
-            newJsonArray.push(item);
+            newJsonArray.push(mergedItem);
             console.warn(`Unable to find in ${language} dictionary, keeping original JSON:`, itemObj.id);
           }
         }
@@ -906,7 +949,7 @@ const App = observer(() => {
         ? t('export.chineseLang')
         : language === 'es'
           ? t('export.spanishLang')
-          : t('export.englishLang');
+          : language === 'en' ? t('export.englishLang') : LANGUAGE_LABELS[language];
       const scriptName = script?.title || t('export.defaultScriptName');
       link.download = `${scriptName}-${langSuffix}${t('export.currentLangSuffix')}.json`;
       link.click();
@@ -958,21 +1001,16 @@ const App = observer(() => {
 
         const allDictionaries = getAllCharacterDictionaries();
 
-        // 1. Find by name across language dictionaries
-        if (itemObj.name && typeof itemObj.name === 'string') {
-          for (const [, dict] of allDictionaries) {
-            for (const [id, char] of Object.entries(dict)) {
-              if ((char as Character).name === itemObj.name) {
-                return { found: true, id };
-              }
-            }
-          }
-        }
-
         for (const [, dict] of allDictionaries) {
           const found = getCharacterInDictionary(dict, itemObj.id);
-          if (found) {
-            return { found: true, id: found.id };
+          if (found) return { found: true, id: found.id };
+        }
+
+        // Name lookup is a fallback for older files without a recognized ID.
+        if (itemObj.name && typeof itemObj.name === 'string') {
+          for (const [, dict] of allDictionaries) {
+            const id = findIdInDictionary(dict, itemObj.name);
+            if (id !== null) return { found: true, id };
           }
         }
 
@@ -981,16 +1019,22 @@ const App = observer(() => {
 
       // Convert to ID-only format
       const idOnlyArray: any[] = [];
+      const sourceMeta = jsonArray.find((item: any) => item && typeof item === 'object' && item.id === '_meta');
+      const sourceOrnaments = normalizeIconOrnaments(sourceMeta?.icon_ornaments);
+      const exportedOrnaments: Record<string, string> = Object.create(null);
 
       jsonArray.forEach((item: any) => {
         const itemObj = typeof item === 'string' ? { id: item } : item;
 
         // Keep full info for _meta, jinxed, special_rule
         if (itemObj.id === '_meta' || itemObj.team === 'a jinxed' || itemObj.team === 'special_rule') {
-          idOnlyArray.push(item);
+          idOnlyArray.push(itemObj.id === '_meta' ? { ...itemObj } : item);
         } else {
           // Try to find official ID
           const result = findOfficialIdByNameOrId(item);
+          const exportedId = result.found && result.id ? result.id : itemObj.id;
+          const ornament = iconOrnamentForId(sourceOrnaments, itemObj.id) ?? normalizeIconOrnament(itemObj.iconOrnament);
+          if (typeof exportedId === 'string' && exportedId && ornament !== undefined) exportedOrnaments[exportedId] = ornament;
 
           if (result.found && result.id) {
             // Found official ID, export as ID string
@@ -1003,6 +1047,12 @@ const App = observer(() => {
           }
         }
       });
+
+      const exportedMeta = idOnlyArray.find(item => item && typeof item === 'object' && item.id === '_meta');
+      if (exportedMeta) {
+        if (Object.keys(exportedOrnaments).length) exportedMeta.icon_ornaments = exportedOrnaments;
+        else delete exportedMeta.icon_ornaments;
+      }
 
       const cleanedIdOnly = deepStripHtml(idOnlyArray);
       const jsonString = JSON.stringify(cleanedIdOnly, null, 2);
@@ -1022,18 +1072,16 @@ const App = observer(() => {
     }
   };
 
-  const handleExportPDF = () => {
-    trackExportPdf();
+  const handleExportPDF = useCallback(() => {
     setExportMode('print');
-  };
+  }, []);
 
-  const handleExportImage = () => {
-    trackExportImage();
+  const handleExportImage = useCallback(() => {
     setExportMode('image');
-  };
+  }, []);
 
   // Clear all data, but keep default JSON framework
-  const handleClear = () => {
+  const handleClear = useCallback(() => {
     trackClearScript();
     // Create a default JSON framework
     const defaultJson = JSON.stringify([
@@ -1062,7 +1110,11 @@ const App = observer(() => {
       scriptStore.setCustomTitle('');
       scriptStore.setCustomAuthor('');
     }
-  };
+  }, [language]);
+
+  const handleOpenShareDialog = useCallback(() => setShareDialogOpen(true), []);
+  const handleOpenUISettings = useCallback(() => setUiSettingsOpen(true), []);
+  const handleOpenAboutDialog = useCallback(() => setAboutDialogOpen(true), []);
 
   return (
     <AppErrorBoundary>
@@ -1088,11 +1140,11 @@ const App = observer(() => {
             onExportPDF={handleExportPDF}
             onExportImage={handleExportImage}
             onExportJson={handleExportJson}
-            onShare={() => setShareDialogOpen(true)}
+            onShare={handleOpenShareDialog}
             onClear={handleClear}
-            onOpenUISettings={() => setUiSettingsOpen(true)}
+            onOpenUISettings={handleOpenUISettings}
             onAddCustomRule={handleAddCustomRule}
-            onOpenAboutDialog={() => setAboutDialogOpen(true)}
+            onOpenAboutDialog={handleOpenAboutDialog}
             onJsonChange={handleJsonChange}
             hasScript={script !== null}
             currentJson={originalJson}
@@ -1118,7 +1170,7 @@ const App = observer(() => {
               fallback={
                 <Paper sx={{ p: 4, textAlign: 'center', backgroundColor: 'rgba(255, 255, 255, 0.9)' }}>
                   <Typography color="error">
-                    Script preview failed to render. Please check the script JSON for invalid data.
+                    {siteText('scriptPreviewFailed')}
                   </Typography>
                 </Paper>
               }
@@ -1133,9 +1185,9 @@ const App = observer(() => {
                 onDeleteCharacter={handleRemoveCharacter}
                 onReplaceCharacter={handleReplaceCharacter}
                 onAddCustomCharacter={handleAddCustomCharacter}
+                onEditTeamTitle={handleEditTeamTitle}
                 onTitleEdit={handleTitleEdit}
-                onEditNightOrderTitle={(side) => setNightOrderTitleEdit({ side, text: side === 'first'
-                  ? scriptStore.script?.sideFirstNightTitle || t('firstNight') : scriptStore.script?.sideOtherNightTitle || t('otherNight') })}
+                onEditNightOrderTitle={handleEditNightOrderTitle}
                 onSecondPageTitleEdit={handleSecondPageTitleEdit}
                 onSpecialRuleEdit={handleSpecialRuleEdit}
                 onSpecialRuleDelete={handleSpecialRuleDelete}
@@ -1143,7 +1195,7 @@ const App = observer(() => {
                 onNightOrderReorder={handleNightOrderReorder}
                 onOpenTowerImageDialog={handleOpenTowerImageDialog}
                 onEditFooterComponent={setEditingFooter}
-                onEditExplanation={(value, layout) => setEditingExplanation({ value, layout, language })}
+                onEditExplanation={handleEditExplanation}
               />
             </ScriptRendererErrorBoundary>
           )}
@@ -1168,9 +1220,9 @@ const App = observer(() => {
               </Typography>
             </Paper>
           )}
-          <Box component="nav" aria-label={language === 'cn' ? '剧本资源' : 'Script resources'}
+          <Box component="nav" aria-label={editorCopy?.resources ?? (language === 'cn' ? '剧本资源' : 'Script resources')}
             sx={{ py: 2, textAlign: 'center', fontSize: '0.875rem', '@media print': { display: 'none' } }}>
-            <a href="/scripts/">{language === 'cn' ? '浏览剧本目录' : language === 'es' ? 'Directorio de guiones' : 'Browse the script directory'}</a>
+            <a href="/scripts/">{editorCopy?.directory ?? (language === 'cn' ? '浏览剧本目录' : language === 'es' ? 'Directorio de guiones' : 'Browse the script directory')}</a>
           </Box>
         </Container >
       </Box >
@@ -1267,6 +1319,8 @@ const App = observer(() => {
           setEditingExplanation(null);
         }} />}
 
+      <TeamTitleEditor ref={teamTitleEditorRef} />
+
       {nightOrderTitleEdit && <Dialog open onClose={() => setNightOrderTitleEdit(null)} fullWidth maxWidth="xs">
         <DialogTitle>{t('ui.edit')} · {nightOrderTitleEdit.side === 'first' ? t('firstNight') : t('otherNight')}</DialogTitle>
         <DialogContent dividers><TextField autoFocus fullWidth label={nightOrderTitleEdit.side === 'first' ? t('firstNight') : t('otherNight')} value={nightOrderTitleEdit.text}
@@ -1316,7 +1370,7 @@ const App = observer(() => {
           playerCount={script?.playerCount || ''}
           textAlignment={(script as any)?.textAlignment || 'center'}
           authorAlignment={script?.authorAlignment}
-          defaultAuthorAlignment={script?.specialRules?.length || uiConfigStore.config.legacyCenteredAuthorLineTargets?.includes(isMobileLayout ? 'authorLineMobile' : 'authorLine') ? 'center' : 'right'}
+          defaultAuthorAlignment={script?.specialRules?.length || (!isMobileLayout && uiConfigStore.config.normalHeaderStyle === 'reference') || uiConfigStore.config.legacyCenteredAuthorLineTargets?.includes(isMobileLayout ? 'authorLineMobile' : 'authorLine') ? 'center' : 'right'}
           onClose={() =>
             setTitleEditState({ open: false, mode: null })
           }
@@ -1433,7 +1487,6 @@ const App = observer(() => {
       )}
       {/* AI Agent */}
       <AgentFAB />
-      <AgentDialog />
     </ThemeProvider >
     </AppErrorBoundary>
   );

@@ -1,4 +1,5 @@
 import { supabase } from './supabase';
+import { siteText } from '../utils/siteText';
 
 const MAX_BYTES = 2 * 1024 * 1024; // 2MB per user
 const CACHE_TTL = 2 * 60 * 1000; // 2 minutes
@@ -33,7 +34,7 @@ export function invalidateCache() {
 
 export async function saveScript(name: string, json: string): Promise<{ ok: boolean; error?: string; id?: string }> {
   const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return { ok: false, error: 'Not logged in' };
+  if (!user) return { ok: false, error: siteText('cloudNotLoggedIn') };
 
   const contentHash = hash(json);
   const sizeBytes = new TextEncoder().encode(json).length;
@@ -56,7 +57,7 @@ export async function saveScript(name: string, json: string): Promise<{ ok: bool
   const { data: usage } = await supabase.rpc('get_storage_usage', { p_user_id: user.id }) as { data: number };
   const currentUsage = typeof usage === 'number' ? usage : 0;
   if (currentUsage + sizeBytes > MAX_BYTES) {
-    return { ok: false, error: 'Storage quota exceeded (2MB). Delete old scripts first.' };
+    return { ok: false, error: siteText('cloudQuotaExceeded') };
   }
 
   // Delete old version if updating

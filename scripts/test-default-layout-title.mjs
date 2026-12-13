@@ -5,9 +5,16 @@ import { createServer } from 'vite';
 
 const server = await createServer({ server: { host: '127.0.0.1', port: 0 }, logLevel: 'error' });
 await server.listen();
+const url = new URL('?lang=en', server.resolvedUrls.local[0]).href;
 const browser = await chromium.launch();
+async function isolatedContext(options) {
+  const context = await browser.newContext({ ...options, serviceWorkers: 'block' });
+  await context.route('**/*', route => ['localhost', '127.0.0.1'].includes(new URL(route.request().url()).hostname) ? route.continue() : route.abort());
+  return context;
+}
 const errors = [];
-const page = await browser.newPage({ viewport: { width: 1440, height: 950 } });
+const context = await isolatedContext({ viewport: { width: 1440, height: 950 } });
+const page = await context.newPage();
 page.on('pageerror', error => errors.push(String(error)));
 const meta = async () => JSON.parse(await page.getByRole('textbox', { name: 'Script JSON' }).inputValue())[0];
 async function drag(locator, dx, dy) {
@@ -23,7 +30,7 @@ async function relativeTop(locator) {
 }
 
 try {
-  await page.goto(server.resolvedUrls.local[0]);
+  await page.goto(url);
   await page.locator('#script-preview').waitFor();
   await page.getByRole('textbox', { name: 'Script JSON' }).fill(JSON.stringify([{ id: '_meta', name: 'Custom Your Script!', author: 'Onion' }, 'noble']));
   await page.getByRole('button', { name: 'GENERATE SCRIPT' }).click();
@@ -178,9 +185,9 @@ try {
   await drag(imageTitle.locator('[data-layout-edge="right"]'), -80, 0);
   assert.ok((await meta()).titleImageSize < 160, 'resizing an image title should change its image size');
 
-  const narrow = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const narrow = await isolatedContext({ viewport: { width: 390, height: 844 } });
   const narrowPage = await narrow.newPage();
-  await narrowPage.goto(server.resolvedUrls.local[0]); await narrowPage.locator('#script-preview').waitFor();
+  await narrowPage.goto(url); await narrowPage.locator('#script-preview').waitFor();
   await narrowPage.getByRole('textbox', { name: 'Script JSON' }).fill(JSON.stringify([{ id: '_meta', name: 'Narrow page' }, 'noble']));
   await narrowPage.getByRole('button', { name: 'GENERATE SCRIPT' }).click();
   const narrowCard = narrowPage.locator('.inline-state-rules'), narrowPaper = narrowPage.locator('#main_script');
@@ -188,7 +195,7 @@ try {
   assert.ok((await narrowCard.boundingBox()).width / (await narrowPaper.boundingBox()).width > 0.85,
     'the default explanation should use the available width on a narrow screen');
   await narrow.close();
-  const oldDefaultContext = await browser.newContext({ viewport: { width: 1440, height: 950 } });
+  const oldDefaultContext = await isolatedContext({ viewport: { width: 1440, height: 950 } });
   const oldDefaultPage = await oldDefaultContext.newPage();
   await oldDefaultPage.addInitScript(() => {
     if (!sessionStorage.getItem('old-default-seeded')) {
@@ -196,11 +203,19 @@ try {
       sessionStorage.setItem('old-default-seeded', 'true');
     }
   });
-  await oldDefaultPage.goto(server.resolvedUrls.local[0]); await oldDefaultPage.locator('#script-preview').waitFor();
+  await oldDefaultPage.goto(url); await oldDefaultPage.locator('#script-preview').waitFor();
   const oldDefaultConfig = await oldDefaultPage.evaluate(() => JSON.parse(localStorage.getItem('botc-ui-config')));
   assert.equal(oldDefaultConfig.titleFontSize.md, '6rem', 'the old default title size should upgrade');
   assert.equal(oldDefaultConfig.titleContentGap, 72);
   await oldDefaultContext.close();
+  const customContext = await isolatedContext({ viewport: { width: 1440, height: 950 } });
+  const customPage = await customContext.newPage();
+  await customPage.addInitScript(() => localStorage.setItem('botc-ui-config', JSON.stringify({ layoutVersion: 1, titleFontSize: { md: '4.5rem' } })));
+  await customPage.goto(url); await customPage.locator('#script-preview').waitFor();
+  const customConfig = await customPage.evaluate(() => JSON.parse(localStorage.getItem('botc-ui-config')));
+  assert.equal(customConfig.titleFontSize.md, '4.5rem', 'an already-versioned custom title size is preserved');
+  assert.equal(customConfig.normalHeaderStyle, 'legacy');
+  await customContext.close();
   assert.deepEqual(errors, []);
   console.log('Default layout and title checks passed.');
 } finally {

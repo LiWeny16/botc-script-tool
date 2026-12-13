@@ -7,14 +7,15 @@ import {
 } from '@mui/icons-material';
 import { observer } from 'mobx-react-lite';
 import type { RichTextDocument } from '../types';
-import type { Language } from '../utils/languages';
+import { isAdditionalLanguage, type Language } from '../utils/languages';
+import { localePacks } from '../utils/i18n/localePacks';
 import { useTranslation } from '../utils/i18n';
 import { uiConfigStore } from '../stores/UIConfigStore';
 import { explanationDocumentFromHtml, explanationDocumentToHtml } from '../utils/explanationRichText';
 import { execEditorCommand } from '../utils/richTextContentEditable';
 import { footerText } from '../utils/footerText';
 
-const labels: Record<Language, Record<string, string>> = {
+const labels: Partial<Record<Language, Record<string, string>>> = {
   en: { title: 'Edit explanation', font: 'Font', size: 'Font size', customSize: 'Custom size', bold: 'Bold', italic: 'Italic', underline: 'Underline', strike: 'Strikethrough',
     left: 'Align left', center: 'Align center', right: 'Align right', justify: 'Justify', bullets: 'Bullet list', numbers: 'Numbered list',
     color: 'Text color', highlight: 'Highlight color', undo: 'Undo', redo: 'Redo', clear: 'Clear formatting', editor: 'Explanation text' },
@@ -35,7 +36,8 @@ const ExplanationEditorDialog = observer(({ value, onClose, onSave }: {
   value: RichTextDocument; onClose: () => void; onSave: (value: RichTextDocument) => void;
 }) => {
   const { language } = useTranslation();
-  const s = footerText(language), l = labels[language] || labels.en;
+  const s = footerText(language);
+  const l: Record<string, string> = isAdditionalLanguage(language) ? localePacks[language].ExplanationEditorDialog : labels[language] || labels.en!;
   const editorRef = useRef<HTMLDivElement>(null);
   const customSizeRef = useRef<HTMLInputElement>(null);
   const selectionRef = useRef<Range | null>(null);

@@ -1,8 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- The production build adds each generated script page. -->
+<!-- The production build adds every guide, example and script page with language alternates. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://botc.letshare.fun/</loc></url>
   <url><loc>https://botc.letshare.fun/zh-cn/</loc></url>
   <url><loc>https://botc.letshare.fun/es/</loc></url>
   <url><loc>https://botc.letshare.fun/scripts/</loc></url>
+  <url><loc>https://botc.letshare.fun/docs/</loc></url>
+  <url><loc>https://botc.letshare.fun/docs/zh-cn/</loc></url>
+  <url><loc>https://botc.letshare.fun/docs/es/</loc></url>
+  <url><loc>https://botc.letshare.fun/examples/</loc></url>
+  <url><loc>https://botc.letshare.fun/examples/zh-cn/</loc></url>
+  <url><loc>https://botc.letshare.fun/examples/es/</loc></url>
 </urlset>

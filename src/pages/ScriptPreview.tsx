@@ -82,7 +82,7 @@ const ScriptPreview = observer(() => {
         try {
           const result = await loadSharedScript(shareId);
           if (!result) {
-            setError('Shared script not found or link expired.');
+            setError(tRef.current('site.sharedScriptMissing'));
             setLoading(false);
             return;
           }
@@ -117,8 +117,10 @@ const ScriptPreview = observer(() => {
             jsonString = decodeURIComponent(jsonParam);
           }
           setOriginalJson(jsonString);
-          setScript(generateScript(jsonString, language));
-          trackPreviewScript({ scriptName: scriptName || 'shared' });
+          const preview = generateScript(jsonString, language);
+          setScript(preview);
+          const catalogTitle = jsonParam.startsWith('/scripts/json/') ? preview.title : undefined;
+          trackPreviewScript({ scriptName: scriptName || catalogTitle || 'shared' });
         } catch (err) {
           setError(`${tRef.current('error.loadFailed')}：${err instanceof Error ? err.message : tRef.current('error.unknownError')}`);
         } finally {
@@ -343,7 +345,7 @@ const ScriptPreview = observer(() => {
                 onClick={handleBack}
                 size="small"
                 sx={{ color: THEME_COLORS.paper.secondary }}
-                aria-label="back"
+                aria-label={t('common.back')}
               >
                 <ArrowBackIcon />
               </IconButton>
@@ -352,7 +354,7 @@ const ScriptPreview = observer(() => {
                 <>
                   <Cloud size={18} strokeWidth={1.8} style={{ color: '#6366f1', flexShrink: 0 }} />
                   <Typography variant="subtitle2" fontWeight={600} noWrap sx={{ maxWidth: 200 }}>
-                    {sharedName || 'Shared Script'}
+                    {sharedName || t('site.sharedScript')}
                   </Typography>
                 </>
               )}
@@ -361,7 +363,7 @@ const ScriptPreview = observer(() => {
                 onClick={handleExportJson}
                 size="small"
                 sx={{ color: THEME_COLORS.good }}
-                aria-label="export-json"
+                aria-label={t('input.exportJson')}
               >
                 <DownloadIcon />
               </IconButton>
@@ -385,7 +387,7 @@ const ScriptPreview = observer(() => {
                     backgroundColor: THEME_COLORS.paper.primary,
                   },
                 }}
-                inputProps={{ 'aria-label': 'toggle-two-page' }}
+                inputProps={{ 'aria-label': t('ui.enableTwoPageMode') }}
               />
               <LanguageSwitcher />
             </Box>

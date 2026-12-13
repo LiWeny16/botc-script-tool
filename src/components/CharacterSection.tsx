@@ -1,6 +1,6 @@
 import { Box, Typography, Divider, Menu, MenuItem, ListItemIcon, ListItemText } from '@mui/material';
 import { observer } from 'mobx-react-lite';
-import { Add as AddIcon, PersonAdd as PersonAddIcon } from '@mui/icons-material';
+import { Add as AddIcon, EditOutlined as EditIcon, PersonAdd as PersonAddIcon } from '@mui/icons-material';
 import { useState, type ReactNode } from 'react';
 import type { Character, Script } from '../types';
 import { TEAM_COLORS } from '../data/characters/characters';
@@ -42,6 +42,7 @@ interface CharacterSectionProps {
   onDeleteCharacter?: (character: Character) => void;
   onReplaceCharacter?: (character: Character, position: { x: number; y: number }) => void;
   onAddCustomCharacter?: (team: string) => void;
+  onEditTeamTitle?: (team: string, title: string, hasCustomTitle: boolean) => void;
   disableDrag?: boolean;
   readOnly?: boolean;
   compact?: boolean;
@@ -54,9 +55,10 @@ interface CharacterColumnProps {
   side: ColumnSide;
   children: ReactNode;
   isEmpty: boolean;
+  rowGap: number;
 }
 
-const CharacterColumn = ({ side, children, isEmpty }: CharacterColumnProps) => {
+const CharacterColumn = ({ side, children, isEmpty, rowGap }: CharacterColumnProps) => {
   return (
     <Box
       data-column-side={side}
@@ -66,7 +68,10 @@ const CharacterColumn = ({ side, children, isEmpty }: CharacterColumnProps) => {
         minHeight: isEmpty ? 44 : 0,
         display: 'flex',
         flexDirection: 'column',
-        gap: 1,
+        // Both columns stretch to the taller content. Each shorter-column
+        // card gets half an equal share above and half below its natural box.
+        justifyContent: 'space-around',
+        rowGap,
         borderRadius: 1,
       }}
     >
@@ -81,11 +86,12 @@ interface ColumnBreakDropZoneProps {
 
 const ColumnBreakDropZone = ({ id }: ColumnBreakDropZoneProps) => {
   const { setNodeRef, isOver } = useDroppable({ id });
+  const { t } = useTranslation();
 
   return (
     <Box
       ref={setNodeRef}
-      aria-label="change column split"
+      aria-label={t('site.changeColumnSplit')}
       sx={{
         flex: '0 0 auto',
         height: 40,
@@ -116,7 +122,7 @@ const pointerFirstCollisionDetection: CollisionDetection = (args) => {
 
 const CharacterSection = observer(({
   team, characters, script, onReorder, onUpdateCharacter, onEditCharacter,
-  onDeleteCharacter, onReplaceCharacter, onAddCustomCharacter,
+  onDeleteCharacter, onReplaceCharacter, onAddCustomCharacter, onEditTeamTitle,
   disableDrag = false, readOnly = false, compact = false, adjustHeaderHeight = false,
 }: CharacterSectionProps) => {
   const COMPACT_SCALE = compact ? 0.47 : 1;
@@ -185,9 +191,19 @@ const CharacterSection = observer(({
     return m[teamKey] || getTeamName(teamKey);
   };
 
+  const teamName = getTranslatedTeamName(team);
+  const isSinglePartTitle = !isStandardTeam || team === 'fabled' || team === 'loric' || team === 'traveler';
+  const defaultTitle = isSinglePartTitle ? teamName : `${teamLabel}·${teamName}`;
+  const storedTitles = script.teamTitles;
+  const ownTitle = storedTitles && Object.prototype.hasOwnProperty.call(storedTitles, team)
+    ? storedTitles[team]
+    : undefined;
+  const customTitle = typeof ownTitle === 'string' && ownTitle.trim() ? ownTitle : undefined;
+  const displayedTitle = customTitle || defaultTitle;
+  const canEditTitle = !readOnly && !compact && Boolean(onEditTeamTitle);
+
   // Use stored leftCount (default ceil-half)
   const rawLeft = script.columnLeftCount?.[team];
-  const hasManualColumnLayout = rawLeft !== undefined;
   const leftCount = rawLeft !== undefined
     ? Math.max(0, Math.min(characters.length, rawLeft))
     : Math.ceil(characters.length / 2);
@@ -196,7 +212,10 @@ const CharacterSection = observer(({
   // passes the top ~20% of the window, and can keep scrolling after the drop.
   // It is disabled below in favour of this bounded, self-terminating controller.
   const dragAutoScroll = useDragAutoScroll();
-  const useNaturalCardHeight = hasManualColumnLayout;
+  // At zero, remove the fixed row gutter from the height calculation.
+  // The shared column height still distributes the available space.
+  const tightRows = uiConfigStore.config.characterCard.cardPaddingY === 0;
+  const rowGap = tightRows ? 0 : 1;
   const leftBreakZoneId = `${team}__left_break_zone`;
   const rightBreakZoneId = `${team}__right_break_zone`;
   const leftCharacters = characters.slice(0, leftCount);
@@ -266,17 +285,54 @@ const CharacterSection = observer(({
   return (
     <Box sx={{ backgroundColor: 'transparent' }} onContextMenu={handleContextMenu}>
       <Box sx={{ display: 'flex', alignItems: 'center' }}>
-        <Typography variant="h5" sx={{
+        <Typography
+          variant="h5"
+          data-team-title={team}
+          role={canEditTitle ? 'button' : undefined}
+          tabIndex={canEditTitle ? 0 : undefined}
+          aria-label={canEditTitle ? `${t('teamTitle.edit')}: ${displayedTitle}` : undefined}
+          title={canEditTitle ? t('teamTitle.edit') : undefined}
+          onClick={canEditTitle ? (event) => {
+            event.stopPropagation();
+            onEditTeamTitle?.(team, displayedTitle, Boolean(customTitle));
+          } : undefined}
+          onMouseDown={canEditTitle ? (event) => event.stopPropagation() : undefined}
+          onTouchStart={canEditTitle ? (event) => event.stopPropagation() : undefined}
+          onKeyDown={canEditTitle ? (event) => {
+            if (event.key !== 'Enter' && event.key !== ' ') return;
+            event.preventDefault();
+            event.stopPropagation();
+            onEditTeamTitle?.(team, displayedTitle, Boolean(customTitle));
+          } : undefined}
+          sx={{
           fontFamily: uiConfigStore.teamDividerFont, fontWeight: 'bold',
           fontSize: isChinese
             ? { xs: `${1 * COMPACT_SCALE}rem`, sm: `${1.1 * COMPACT_SCALE}rem`, md: `${1.4 * COMPACT_SCALE}rem` }
             : { xs: `${1.1 * COMPACT_SCALE}rem`, sm: `${1.2 * COMPACT_SCALE}rem`, md: `${1.6 * COMPACT_SCALE}rem` },
+          minWidth: 0, maxWidth: 'calc(100% - 28px)', overflowWrap: 'anywhere', whiteSpace: 'pre-wrap',
+          ...(canEditTitle && {
+            position: 'relative', cursor: 'pointer', borderRadius: '2px',
+            '&::before': { content: '""', position: 'absolute', inset: '-6px -4px' },
+            '&:hover, &:focus-visible': { outline: '1px dashed #607963', outlineOffset: '3px' },
+            '&:hover .team-title-edit-hint, &:focus-visible .team-title-edit-hint': { opacity: 1 },
+            '@media (hover: none), (pointer: coarse)': { '& .team-title-edit-hint': { opacity: 1 } },
+            '@media print': { outline: 'none !important', '&::before': { display: 'none' } },
+          }),
         }}>
-          {!isStandardTeam || team === 'fabled' || team === 'loric' || team === 'traveler' ? (
-            <span style={{ color: getTeamColor(team, customColor) }}>{getTranslatedTeamName(team)}</span>
+          {customTitle ? (
+            <span style={{ color: isSinglePartTitle ? getTeamColor(team, customColor) : teamLabelColor }}>{customTitle}</span>
+          ) : isSinglePartTitle ? (
+            <span style={{ color: getTeamColor(team, customColor) }}>{teamName}</span>
           ) : (
-            <><span style={{ color: teamLabelColor }}>{teamLabel}</span>·<span style={{ color: TEAM_COLORS[team] }}>{getTranslatedTeamName(team)}</span></>
+            <><span style={{ color: teamLabelColor }}>{teamLabel}</span>·<span style={{ color: TEAM_COLORS[team] }}>{teamName}</span></>
           )}
+          {canEditTitle && <EditIcon className="team-title-edit-hint" aria-hidden="true" sx={{
+            position: 'absolute', right: -10, top: -6, fontSize: 14, color: '#465F4C',
+            backgroundColor: 'rgba(251, 246, 231, 0.97)', borderRadius: '2px',
+            opacity: 0, pointerEvents: 'none', transition: 'opacity 0.15s ease',
+            '@media print': { display: 'none' },
+            '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
+          }} />}
         </Typography>
         {adjustHeaderHeight && !readOnly && !compact
           ? <TitleContentGapHandle />
@@ -310,7 +366,7 @@ const CharacterSection = observer(({
                   </Box>
                 </Box>
               ) : compact ? (
-                <Box sx={{ display: 'grid', gridTemplateColumns: { xs: 'repeat(3, 1fr)', sm: 'repeat(5, 1fr)' }, gap: 0.15, alignItems: 'start' }}>
+                <Box sx={{ display: 'grid', gridTemplateColumns: { xs: 'repeat(3, 1fr)', sm: 'repeat(5, 1fr)' }, columnGap: 0.15, rowGap: tightRows ? 0 : 0.15, alignItems: 'start' }}>
                   {characters.map((c, index) => (
                     <Box key={sortableIds[index]} sx={{ display: 'flex', minWidth: 0 }}>
                       <CharacterCard sortableId={sortableIds[index]} character={c} jinxInfo={script.jinx[c.name]} allCharacters={script.all}
@@ -320,19 +376,19 @@ const CharacterSection = observer(({
                   ))}
                 </Box>
               ) : (
-                <Box sx={{ position: 'relative', display: 'flex', gap: 1, flexDirection: { xs: 'column', sm: 'row' }, overflow: 'visible' }}>
-                  <CharacterColumn side="left" isEmpty={leftCharacters.length === 0}>
+                <Box sx={{ position: 'relative', display: 'flex', columnGap: 1, rowGap, flexDirection: { xs: 'column', sm: 'row' }, overflow: 'visible' }}>
+                  <CharacterColumn side="left" isEmpty={leftCharacters.length === 0} rowGap={rowGap}>
                     {leftCharacters.map((c, index) => (
-                      <Box key={sortableIds[index]} sx={{ flex: useNaturalCardHeight ? '0 0 auto' : 1, width: '100%', minWidth: 0, display: 'flex' }}>
+                      <Box key={sortableIds[index]} sx={{ flex: '0 0 auto', width: '100%', minWidth: 0, display: 'flex' }}>
                         <CharacterCard sortableId={sortableIds[index]} character={c} jinxInfo={script.jinx[c.name]} allCharacters={script.all}
                           allJinx={script.jinx} onUpdate={onUpdateCharacter} onEdit={onEditCharacter}
                           onDelete={onDeleteCharacter} onReplace={onReplaceCharacter} readOnly={readOnly} />
                       </Box>
                     ))}
                   </CharacterColumn>
-                  <CharacterColumn side="right" isEmpty={rightCharacters.length === 0}>
+                  <CharacterColumn side="right" isEmpty={rightCharacters.length === 0} rowGap={rowGap}>
                     {rightCharacters.map((c, index) => (
-                      <Box key={sortableIds[leftCount + index]} sx={{ flex: useNaturalCardHeight ? '0 0 auto' : 1, width: '100%', minWidth: 0, display: 'flex' }}>
+                      <Box key={sortableIds[leftCount + index]} sx={{ flex: '0 0 auto', width: '100%', minWidth: 0, display: 'flex' }}>
                         <CharacterCard sortableId={sortableIds[leftCount + index]} character={c} jinxInfo={script.jinx[c.name]} allCharacters={script.all}
                           allJinx={script.jinx} onUpdate={onUpdateCharacter} onEdit={onEditCharacter}
                           onDelete={onDeleteCharacter} onReplace={onReplaceCharacter} readOnly={readOnly} />
@@ -371,7 +427,7 @@ const CharacterSection = observer(({
       <Menu
         open={contextMenu !== null}
         onClose={handleClose}
-        anchorReference="anchorPosition"
+        anchorReference={contextMenu ? 'anchorPosition' : 'none'}
         anchorPosition={
           contextMenu !== null
             ? { top: contextMenu.mouseY, left: contextMenu.mouseX }

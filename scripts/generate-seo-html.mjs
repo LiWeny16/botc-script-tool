@@ -7,26 +7,19 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
+import { escapeHtml, staticPage, buildGaScript, structuredData, buildHreflangLinks } from './site-page.mjs';
+import { manualPages } from './manual/index.mjs';
+import { manualResources } from './manual/resources.mjs';
 import {
   SITE_URL, DEFAULT_LANGUAGE, LANGUAGES, LANG_TO_BCP47, LANGUAGE_URLS,
-  META, STRUCTURED_DATA, PAGES, OG_IMAGE, OG_IMAGE_WIDTH, OG_IMAGE_HEIGHT,
+  META, STRUCTURED_DATA, PAGES,
 } from '../src/utils/seoConfig.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DOCS_DIR = path.join(ROOT, 'docs');
 const SCRIPTS_OUT_DIR = path.join(DOCS_DIR, 'scripts');
 const MANIFEST_PATH = path.join(SCRIPTS_OUT_DIR, 'json', 'manifest.json');
-const GA_ID = process.env.VITE_GA_MEASUREMENT_ID || 'G-VB8HT63ZX6';
 const DRY_RUN = process.argv.includes('--dry-run') || process.env.DRY_RUN === '1';
-
-function escapeHtml(value) {
-  return String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-}
-
-function jsonForHtml(value) {
-  return JSON.stringify(value, null, 2).replace(/</g, '\\u003c');
-}
 
 function plainText(value) {
   return String(value ?? '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
@@ -63,94 +56,20 @@ function entrySlug(entry) {
   return `${category}-${hash}`;
 }
 
-function entryUrl(entry) {
-  return `${SITE_URL}/scripts/${entrySlug(entry)}.html`;
+function entryPath(entry) {
+  return `/scripts/${entrySlug(entry)}.html`;
 }
 
-function previewUrl(entry) {
-  return `${SITE_URL}/#/repo/preview?json=${encodeURIComponent(assetUrl(entry.jsonUrl))}`;
+function entryUrl(entry) {
+  return SITE_URL + entryPath(entry);
+}
+
+function previewUrl(entry, lang = '') {
+  return `/${lang ? '?lang=' + lang : ''}#/repo/preview?json=${encodeURIComponent(assetUrl(entry.jsonUrl))}`;
 }
 
 function assetUrl(assetPath) {
   return assetPath.split('/').map(encodeURIComponent).join('/');
-}
-
-function buildHreflangLinks() {
-  return [
-    ...LANGUAGES.map((lang) => `  <link rel="alternate" hreflang="${LANG_TO_BCP47[lang]}" href="${LANGUAGE_URLS[lang]}" />`),
-    `  <link rel="alternate" hreflang="x-default" href="${SITE_URL}/" />`,
-  ].join('\n');
-}
-
-function buildGaScript() {
-  return `  <script async src="https://www.googletagmanager.com/gtag/js?id=${escapeHtml(GA_ID)}"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', ${JSON.stringify(GA_ID)}, { page_location: window.location.href, page_title: document.title });
-  </script>`;
-}
-
-function structuredData(data) {
-  return `  <script type="application/ld+json">\n${jsonForHtml(data)}\n  </script>`;
-}
-
-const pageStyle = `
-  :root { color-scheme: light; font-family: "Source Han Serif SC", "Microsoft YaHei", Georgia, serif; }
-  body { margin: 0; background: #f6f1dc; color: #2c2416; line-height: 1.7; }
-  header, main, footer { max-width: 960px; margin: auto; padding: 1rem 1.25rem; }
-  header { border-bottom: 1px solid #c9bda2; }
-  nav { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
-  nav a:first-child { font-weight: bold; }
-  a { color: #075780; text-underline-offset: 0.15em; overflow-wrap: anywhere; }
-  a:focus-visible { outline: 3px solid #607963; outline-offset: 3px; }
-  h1, h2, h3 { line-height: 1.3; }
-  h1 { font-size: clamp(1.7rem, 5vw, 2.5rem); margin: 1rem 0; }
-  section { margin: 2rem 0; }
-  .lead { font-size: 1.1rem; max-width: 75ch; }
-  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.25rem 0; }
-  .button { display: inline-block; background: #075780; color: white; padding: 0.6rem 1rem; border-radius: 6px; text-decoration: none; }
-  .button:hover { background: #064968; }
-  .muted { color: #51483d; }
-  .description { white-space: pre-wrap; overflow-wrap: anywhere; }
-  .roles { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; padding-left: 1.25rem; }
-  .directory li { margin-bottom: 0.75rem; }
-  footer { border-top: 1px solid #c9bda2; font-size: 0.9rem; }
-`;
-
-function staticPage({ lang, title, description, canonical, body, jsonLd, alternates = false }) {
-  return `<!doctype html>
-<html lang="${escapeHtml(lang)}">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>${escapeHtml(title)}</title>
-  <meta name="description" content="${escapeHtml(description)}" />
-  <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="${escapeHtml(canonical)}" />
-${alternates ? buildHreflangLinks() : ''}
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="${escapeHtml(title)}" />
-  <meta property="og:description" content="${escapeHtml(description)}" />
-  <meta property="og:url" content="${escapeHtml(canonical)}" />
-  <meta property="og:image" content="${OG_IMAGE}" />
-  <meta property="og:image:width" content="${OG_IMAGE_WIDTH}" />
-  <meta property="og:image:height" content="${OG_IMAGE_HEIGHT}" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="${escapeHtml(title)}" />
-  <meta name="twitter:description" content="${escapeHtml(description)}" />
-  <meta name="twitter:image" content="${OG_IMAGE}" />
-  <link rel="icon" href="/32x32.ico" />
-  <style>${pageStyle}</style>
-${jsonLd ? structuredData(jsonLd) : ''}
-${buildGaScript()}
-</head>
-<body>
-${body}
-</body>
-</html>
-`;
 }
 
 function stripDynamicTags(html) {
@@ -160,126 +79,7 @@ function stripDynamicTags(html) {
     .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n?/g, '')
     .replace(/<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=[^"]*"><\/script>\n?/g, '')
     .replace(/<script>\s*window\.dataLayer[\s\S]*?gtag\('config',[\s\S]*?<\/script>\n?/g, '')
-    .replace(/<style id="app-startup-styles">[\s\S]*?<\/style>\n?/g, '')
     .replace(/<meta property="og:locale:alternate" content="[^"]*" \/>\n?/g, '');
-}
-
-const startupStyles = `<style id="app-startup-styles">
-    body { margin: 0; }
-    .app-startup {
-      box-sizing: border-box;
-      display: grid;
-      place-items: center;
-      min-height: 100vh;
-      min-height: 100svh;
-      padding: 24px;
-      color: #2c2416;
-      background: radial-gradient(ellipse at top, #fffaf0, #f6f1dc 75%);
-      font: 1rem/1.65 "Source Han Serif", "Source Han Serif SC", "Microsoft YaHei", Georgia, serif;
-    }
-    .app-startup__card {
-      box-sizing: border-box;
-      width: min(100%, 36rem);
-      padding: clamp(24px, 5vw, 48px);
-      border: 1px solid #d9c8a8;
-      border-radius: 8px;
-      background: #fffbf2;
-      box-shadow: 0 16px 40px rgba(67, 49, 25, 0.09), 0 2px 8px rgba(67, 49, 25, 0.05);
-      text-align: center;
-    }
-    .app-startup__icon {
-      display: block;
-      margin: 0 auto 16px;
-    }
-    .app-startup h1 {
-      margin: 0;
-      font-size: clamp(1.65rem, 5vw, 2.5rem);
-      line-height: 1.2;
-      text-wrap: balance;
-    }
-    .app-startup__description {
-      margin: 16px 0 0;
-      color: #3d3226;
-      text-wrap: pretty;
-    }
-    .app-startup__status {
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      margin: 24px 0 0;
-      font-size: 0.9rem;
-      color: #465f4c;
-    }
-    .app-startup__status:not([hidden]) { display: flex; }
-    .app-startup__spinner {
-      box-sizing: border-box;
-      flex: none;
-      width: 16px;
-      height: 16px;
-      border: 2px solid #ddcfb3;
-      border-right-color: #816539;
-      border-radius: 50%;
-      animation: app-startup-spin 0.9s linear infinite;
-    }
-    .app-startup__links {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 0 16px;
-      margin-top: 16px;
-      padding-top: 8px;
-      border-top: 1px solid #e7dac2;
-    }
-    .app-startup__links a {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      padding-inline: 4px;
-      color: #075780;
-      text-underline-offset: 0.2em;
-    }
-    .app-startup__links a:focus-visible {
-      outline: 2px solid #607963;
-      outline-offset: 2px;
-      border-radius: 4px;
-    }
-    @keyframes app-startup-spin { to { transform: rotate(1turn); } }
-    @media (prefers-reduced-motion: reduce) {
-      .app-startup__spinner { animation: none; }
-    }
-  </style>`;
-
-function rootFallback() {
-  const m = META[DEFAULT_LANGUAGE];
-  return `<div id="root">
-    <main class="app-startup">
-      <div class="app-startup__card">
-        <img class="app-startup__icon" src="/32x32.ico" width="32" height="32" alt="" />
-        <h1>${escapeHtml(m.appTitle)}</h1>
-        <p class="app-startup__description">${escapeHtml(m.description)}</p>
-        <p id="app-startup-status" class="app-startup__status" role="status" hidden>
-          <span class="app-startup__spinner" aria-hidden="true"></span>
-          <span>Loading the editor…</span>
-        </p>
-        <noscript><p class="app-startup__status">Enable JavaScript to use the editor.</p></noscript>
-        <nav class="app-startup__links" aria-label="Resources">
-          <a href="/scripts/">Script directory</a>
-          <a href="/zh-cn/" lang="zh-CN">中文</a>
-          <a href="/es/" lang="es">Español</a>
-        </nav>
-      </div>
-    </main>
-    <script id="app-startup-script">
-      {
-        const status = document.getElementById('app-startup-status');
-        status.hidden = false;
-        const entry = document.querySelector('script[type="module"][src]');
-        entry?.addEventListener('error', () => {
-          status.textContent = 'The editor could not load. Refresh the page to try again.';
-        }, { once: true });
-      }
-    </script>
-  </div>`;
 }
 
 function generateRootHtml(sourceHtml) {
@@ -300,19 +100,16 @@ function generateRootHtml(sourceHtml) {
     [/<meta name="twitter:image:alt" content="[^"]*"/, `<meta name="twitter:image:alt" content="${escapeHtml(m.ogImageAlt)}"`],
   ];
   for (const [pattern, replacement] of replacements) html = html.replace(pattern, () => replacement);
-  const root = /<div id="root">(?:\s*<main\b[\s\S]*?<\/main>\s*(?:<script id="app-startup-script">[\s\S]*?<\/script>\s*)?)?<\/div>/;
-  html = html.replace(root, () => rootFallback());
   return html.replace('</head>', `${buildHreflangLinks()}
   <link rel="canonical" href="${SITE_URL}/" />
-${startupStyles}
 ${structuredData(STRUCTURED_DATA[DEFAULT_LANGUAGE])}
 ${buildGaScript()}
 </head>`);
 }
 
 const localeCopy = {
-  cn: { open: '打开剧本工具', directory: '浏览剧本目录', features: '主要功能', how: '如何使用', faq: '常见问题', switcher: '语言' },
-  es: { open: 'Abrir la herramienta', directory: 'Ver el directorio de guiones', features: 'Funciones', how: 'Cómo empezar', faq: 'Preguntas frecuentes', switcher: 'Idiomas' },
+  cn: { choose: '如何选择剧本工具', sample: '下载 JSON 与打印样张', guide: '/docs/zh-cn/', examples: '/examples/zh-cn/', open: '打开剧本工具', directory: '浏览剧本目录', features: '主要功能', how: '如何使用', faq: '常见问题', switcher: '语言' },
+  es: { choose: 'Elegir un editor', sample: 'Ver el JSON y las hojas impresas', guide: '/docs/es/', examples: '/examples/es/', open: 'Abrir la herramienta', directory: 'Ver el directorio de guiones', features: 'Funciones', how: 'Cómo empezar', faq: 'Preguntas frecuentes', switcher: 'Idiomas' },
 };
 
 function generateLanguagePage(lang) {
@@ -320,18 +117,20 @@ function generateLanguagePage(lang) {
   const c = localeCopy[lang];
   const body = `<header><nav aria-label="${c.switcher}">
   <a href="/">BOTC Script Tool</a><a href="/scripts/">${c.directory}</a>
+  ${lang === 'cn' ? '<a href="/docs/zh-cn/">使用文档</a>' : '<a href="/docs/es/">Guías</a>'}
   <a href="/zh-cn/" lang="zh-CN">中文</a><a href="/" lang="en">English</a><a href="/es/" lang="es">Español</a>
 </nav></header>
 <main>
   <h1>${escapeHtml(m.appTitle)}</h1>
   <p class="lead">${escapeHtml(m.description)}</p>
   <div class="actions"><a class="button" href="/?lang=${lang}">${c.open}</a><a href="/scripts/">${c.directory}</a></div>
+  <p><a href="${c.guide}choose-a-tool/">${c.choose}</a> · <a href="${c.examples}">${c.sample}</a></p>
   <section><h2>${c.features}</h2><ul>${m.featureList.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul></section>
   <section><h2>${c.how}</h2><ol>${m.howToSteps.map((step) => `<li><strong>${escapeHtml(step.name)}</strong> — ${escapeHtml(step.text)}</li>`).join('')}</ol></section>
   <section><h2>${c.faq}</h2>${m.faq.map((item) => `<h3>${escapeHtml(item.question)}</h3><p>${escapeHtml(item.answer)}</p>`).join('')}</section>
 </main><footer><a href="https://github.com/LiWeny16/botc-script-tool">GitHub</a></footer>`;
   return staticPage({ lang: LANG_TO_BCP47[lang], title: m.title, description: m.description,
-    canonical: LANGUAGE_URLS[lang], body, jsonLd: STRUCTURED_DATA[lang], alternates: true });
+    canonical: LANGUAGE_URLS[lang], body, jsonLd: STRUCTURED_DATA[lang], alternates: LANGUAGE_URLS });
 }
 
 function normalizeId(id) {
@@ -374,13 +173,13 @@ const TEAM_LABELS = {
   traveler: '旅行者 / Travelers', fabled: '传奇角色 / Fabled', loric: '神话角色 / Loric',
 };
 
-function readScriptRoles(entry, characterNames) {
+function readScriptContent(entry, characterNames) {
   const file = path.resolve(DOCS_DIR, `.${entry.jsonUrl}`);
   const allowedRoot = path.resolve(SCRIPTS_OUT_DIR, 'json') + path.sep;
   if (!file.startsWith(allowedRoot)) throw new Error(`Invalid script path: ${entry.jsonUrl}`);
   const data = JSON.parse(fs.readFileSync(file, 'utf8'));
-  if (!Array.isArray(data)) return [];
-  return data.flatMap((item) => {
+  if (!Array.isArray(data)) return { roles: [], jinxes: [] };
+  const roles = data.flatMap((item) => {
     if (typeof item !== 'string' && (!item || typeof item !== 'object' || item.id === '_meta')) return [];
     const id = typeof item === 'string' ? item : item.id;
     const known = characterNames.get(normalizeId(id)) || {};
@@ -388,8 +187,26 @@ function readScriptRoles(entry, characterNames) {
     if (!TEAM_LABELS[team]) return [];
     const name = (typeof item === 'object' && typeof item.name === 'string' && item.name) || known.cn || known.en || id;
     const englishName = known.en && known.en !== name ? known.en : '';
-    return [{ team, name, englishName }];
+    return [{ id, team, name, englishName }];
   });
+  // Only include interactions supplied with this script. They can differ from official rules.
+  const names = new Map(roles.map(role => [role.id, role.name]));
+  const nameOf = id => names.get(id) || characterNames.get(normalizeId(id))?.cn || id;
+  const jinxes = [];
+  for (const item of data) {
+    if (!item || typeof item !== 'object') continue;
+    if (String(item.team).toLowerCase() === 'a jinxed' && item.name && item.ability) {
+      jinxes.push([item.name, plainText(item.ability)]);
+    }
+    if (Array.isArray(item.jinxes)) {
+      for (const jinx of item.jinxes) {
+        if (item.id && jinx?.id && jinx.reason) {
+          jinxes.push([`${nameOf(item.id)} & ${nameOf(jinx.id)}`, plainText(jinx.reason)]);
+        }
+      }
+    }
+  }
+  return { roles, jinxes };
 }
 
 const CATEGORY_LABELS = { official: '官方剧本', official_mix: '官方角色混编', custom: '自定义剧本' };
@@ -400,29 +217,45 @@ function generateScriptPage(entry, characterNames) {
   const author = entry.author || '未知';
   const category = CATEGORY_LABELS[entry.category] || '剧本';
   const canonical = entryUrl(entry);
-  const title = `${name}${englishName ? `（${englishName}）` : ''} — 血染钟楼剧本`;
-  const description = summary(entry.description || `${name}${englishName ? `（${englishName}）` : ''}，${category}，作者：${author}。查看角色、预览剧本、下载 JSON 或打印为 PDF。`);
-  const roles = readScriptRoles(entry, characterNames);
+  const title = `${name}${englishName ? `（${englishName}）` : ''} — 血染钟楼剧本${englishName ? ' · BOTC JSON & PDF' : ''}`;
+  const { roles, jinxes } = readScriptContent(entry, characterNames);
+  const counts = Object.entries(TEAM_LABELS).map(([team, label]) => {
+    const [cn, en] = label.split(' / ');
+    return { cn, en, count: roles.filter(role => role.team === team).length };
+  }).filter(item => item.count);
+  const teams = counts.map(item => `${item.cn} ${item.count}`).join('、');
+  const overview = `${name}的角色构成（${teams}）${jinxes.length ? `，剧本另附 ${jinxes.length} 条相克说明` : ''}。`;
+  const summaryEn = englishName ? `${englishName} · ${counts.map(item => item.en + ' ' + item.count).join(' · ')}` : '';
+  const description = summary(`${overview} ${summaryEn ? summaryEn + '. Download JSON or print to PDF.' : entry.description || '查看角色、预览剧本、下载 JSON 或打印为 PDF。'}`);
   const grouped = Object.entries(TEAM_LABELS).map(([team, label]) => {
     const members = roles.filter((role) => role.team === team);
     if (!members.length) return '';
     return `<h3>${label}</h3><ul class="roles">${members.map((role) => `<li>${escapeHtml(role.name)}${role.englishName ? ` <span class="muted">(${escapeHtml(role.englishName)})</span>` : ''}</li>`).join('')}</ul>`;
   }).join('');
-  const body = `<header><nav aria-label="导航"><a href="/">BOTC 剧本工具</a><a href="/scripts/">剧本目录</a><a href="/zh-cn/">使用说明</a></nav></header>
+  const body = `<header><nav aria-label="导航"><a href="/">BOTC 剧本工具</a><a href="/scripts/">剧本目录</a><a href="/docs/zh-cn/">使用文档</a></nav></header>
 <main>
   <p><a href="/scripts/">剧本目录</a> / ${escapeHtml(category)}</p>
   <h1>${escapeHtml(name)}${englishName ? ` <span class="muted">（${escapeHtml(englishName)}）</span>` : ''}</h1>
   <p class="muted">${escapeHtml(category)} · 作者：${escapeHtml(author)}</p>
+  <p>${escapeHtml(overview)}</p>
   ${entry.description ? `<section><h2>剧本介绍</h2><p class="description">${escapeHtml(entry.description)}</p></section>` : ''}
-  <div class="actions"><a class="button" href="${escapeHtml(previewUrl(entry))}">预览和打印剧本</a><a href="${escapeHtml(assetUrl(entry.jsonUrl))}">查看剧本 JSON</a></div>
+  <div class="actions"><a class="button" href="${escapeHtml(previewUrl(entry))}">预览和打印剧本</a><a href="${escapeHtml(assetUrl(entry.jsonUrl))}" download>下载剧本 JSON</a></div>
+  ${summaryEn ? `<section lang="en"><h2>${escapeHtml(englishName)} script for Blood on the Clocktower</h2>
+    <p>${escapeHtml(summaryEn)}. ${entry.category === 'custom' ? 'Custom character text stays in its original language.' : ''}</p>
+    <p><a href="${escapeHtml(previewUrl(entry, 'en'))}">Preview and print in English</a> · <a href="${escapeHtml(assetUrl(entry.jsonUrl))}" download>Download JSON</a> · <a href="/docs/print-pdf/">Save an A4 PDF</a></p>
+  </section>` : ''}
   ${grouped ? `<section><h2>角色列表</h2>${grouped}</section>` : ''}
-  <p>在剧本工具中可以预览版面、导出图片，或通过浏览器打印和保存 PDF。</p>
+  ${jinxes.length ? `<section><h2>剧本附带的相克说明</h2><p>以下内容来自这份剧本的 JSON，仅适用于此版本。</p>
+    <dl>${jinxes.map(([pair, rule]) => `<dt><strong>${escapeHtml(pair)}</strong></dt><dd>${escapeHtml(rule)}</dd>`).join('')}</dl></section>` : ''}
+  <p>想改编这份剧本？先<a href="/docs/zh-cn/repository/">导入仓库剧本</a>，再<a href="/docs/zh-cn/custom-jinx/">编写相克</a>或<a href="/docs/zh-cn/print-pdf/">打印和保存 PDF</a>。</p>
 </main><footer><a href="/scripts/">返回剧本目录</a> · <a href="/">打开剧本工具</a></footer>`;
   const jsonLd = {
     '@context': 'https://schema.org', '@type': 'CreativeWork', name,
     ...(englishName ? { alternateName: englishName } : {}),
     description, url: canonical,
-    inLanguage: 'zh-CN', isAccessibleForFree: true,
+    inLanguage: englishName ? ['zh-CN', 'en'] : 'zh-CN', isAccessibleForFree: true,
+    encoding: { '@type': 'MediaObject', contentUrl: SITE_URL + assetUrl(entry.jsonUrl), encodingFormat: 'application/json' },
+    isPartOf: { '@type': 'CollectionPage', url: SITE_URL + '/scripts/' },
   };
   return staticPage({ lang: 'zh-CN', title, description, canonical, body, jsonLd });
 }
@@ -432,18 +265,24 @@ function generateDirectory(entries) {
     const items = entries.filter((entry) => entry.category === category);
     if (!items.length) return '';
     return `<section><h2>${label}</h2><ul class="directory">${items.map((entry) =>
-      `<li><a href="${escapeHtml(entryUrl(entry))}">${escapeHtml(entry.name)}${entry.nameEn ? `（${escapeHtml(entry.nameEn)}）` : ''}</a> — ${escapeHtml(entry.author || '未知')}${entry.description ? `<br><span class="muted">${escapeHtml(summary(entry.description, 100))}</span>` : ''}</li>`
+      `<li><a href="${escapeHtml(entryPath(entry))}">${escapeHtml(entry.name)}${entry.nameEn ? `（${escapeHtml(entry.nameEn)}）` : ''}</a> — ${escapeHtml(entry.author || '未知')}${entry.description ? `<br><span class="muted">${escapeHtml(summary(entry.description, 100))}</span>` : ''}</li>`
     ).join('')}</ul></section>`;
   }).join('');
-  const title = '血染钟楼剧本目录 — 官方与自定义剧本';
-  const description = '浏览血染钟楼官方、官方角色混编和自定义剧本，查看角色列表，并预览或下载剧本 JSON。';
-  const body = `<header><nav aria-label="导航"><a href="/">BOTC 剧本工具</a><a href="/zh-cn/">使用说明</a><a href="/es/" lang="es">Español</a></nav></header>
-<main><h1>血染钟楼剧本目录</h1><p class="lead">${description}</p>
-<p><a href="/#/repo">打开交互式剧本仓库</a> · <a href="/">制作自己的剧本</a></p>${groups}</main>
+  const title = '血染钟楼剧本目录 · Blood on the Clocktower Scripts';
+  const description = '浏览血染钟楼官方、官方角色混编和自定义剧本，查看角色列表，并预览或下载剧本 JSON。 Browse BOTC scripts, download JSON or print an A4 player sheet.';
+  const english = entries.filter(entry => entry.category === 'official' && entry.nameEn)
+    .map(entry => `<a href="${entryPath(entry)}">${escapeHtml(entry.nameEn)}</a>`).join(' · ');
+  const body = `<header><nav aria-label="导航"><a href="/">BOTC 剧本工具</a><a href="/docs/zh-cn/">使用文档</a><a href="/zh-cn/">工具介绍</a><a href="/es/" lang="es">Español</a></nav></header>
+<main><h1>血染钟楼剧本目录</h1><p class="lead">选择剧本，核对角色构成和相克，下载 JSON 或打印玩家页。</p>
+<p><a href="/#/repo">打开交互式剧本仓库</a> · <a href="/">制作自己的剧本</a></p>
+<section lang="en"><h2>Blood on the Clocktower scripts</h2>
+<p>Open a character list, download its JSON or print an A4 sheet. For a custom layout, <a href="/docs/import-json/">import the file</a> and <a href="/docs/print-pdf/">save a PDF</a>.</p>
+<p>${english}</p></section>${groups}
+<p><a href="/scripts/json/manifest.json">剧本索引 · Script index (JSON)</a></p></main>
 <footer><a href="/">打开剧本工具</a></footer>`;
   const jsonLd = {
     '@context': 'https://schema.org', '@type': 'CollectionPage', name: title,
-    description, url: `${SITE_URL}/scripts/`, inLanguage: 'zh-CN',
+    description, url: `${SITE_URL}/scripts/`, inLanguage: ['zh-CN', 'en'],
     mainEntity: { '@type': 'ItemList', itemListElement: entries.map((entry, index) => ({
       '@type': 'ListItem', position: index + 1, name: entry.name, url: entryUrl(entry),
     })) },
@@ -451,13 +290,14 @@ function generateDirectory(entries) {
   return staticPage({ lang: 'zh-CN', title, description, canonical: `${SITE_URL}/scripts/`, body, jsonLd });
 }
 
-function generateSitemapXml(entries) {
+function generateSitemapXml(entries, guides) {
   const localePaths = new Set(['/', '/zh-cn/', '/es/']);
-  const urls = PAGES.map(({ path: pagePath }) => {
+  const urls = [...PAGES, ...guides].map(({ path: pagePath, alternates: variants }) => {
     const loc = `${SITE_URL}${pagePath}`;
-    const alternates = localePaths.has(pagePath)
-      ? [...LANGUAGES.map((lang) => `    <xhtml:link rel="alternate" hreflang="${LANG_TO_BCP47[lang]}" href="${LANGUAGE_URLS[lang]}"/>`),
-        `    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}/"/>`].join('\n')
+    const targets = localePaths.has(pagePath) ? LANGUAGE_URLS : variants;
+    const alternates = targets
+      ? [...LANGUAGES.map((lang) => `    <xhtml:link rel="alternate" hreflang="${LANG_TO_BCP47[lang]}" href="${targets[lang]}"/>`),
+        `    <xhtml:link rel="alternate" hreflang="x-default" href="${targets.en}"/>`].join('\n')
       : '';
     return `  <url>\n    <loc>${loc}</loc>\n${alternates ? `${alternates}\n` : ''}  </url>`;
   });
@@ -465,58 +305,11 @@ function generateSitemapXml(entries) {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`;
 }
 
-function generateRobotsTxt() {
-  return `User-agent: *
-Allow: /
-
-# Search and AI crawlers are welcome.
-User-agent: OAI-SearchBot
-Allow: /
-
-User-agent: ChatGPT-User
-Allow: /
-
-User-agent: GPTBot
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: anthropic-ai
-Allow: /
-
-Sitemap: ${SITE_URL}/sitemap.xml
-`;
-}
-
-function generateLlmsTxt(entries, full = false) {
+function directoryText(entries) {
   const listing = entries.map((entry) =>
-    `- [${entry.name}](${entryUrl(entry)})${entry.nameEn ? ` (${entry.nameEn})` : ''} — ${entry.author || 'Community'}${entry.description ? `: ${summary(entry.description, full ? 500 : 120)}` : ''}`
+    `- [${entry.name}](${entryUrl(entry)})${entry.nameEn ? ` (${entry.nameEn})` : ''} — ${entry.author || 'Community'}${entry.description ? `: ${summary(entry.description, 120)}` : ''}`
   ).join('\n');
-  const faq = full ? `\n## Frequently asked questions\n\n${META.en.faq.map((item) => `### ${item.question}\n\n${item.answer}`).join('\n\n')}\n` : '';
-  return `# Blood on the Clocktower Script Tool
-
-> A free browser-based editor for creating, formatting and printing Blood on the Clocktower scripts.
-
-- [Open the editor](${SITE_URL}/)
-- [中文使用说明](${LANGUAGE_URLS.cn})
-- [Guía en español](${LANGUAGE_URLS.es})
-- [Script directory](${SITE_URL}/scripts/)
-- [Source code](https://github.com/LiWeny16/botc-script-tool)
-
-## Features
-
-${META.en.featureList.map((item) => `- ${item}`).join('\n')}
-
-The core editor can be used without an account. Optional cloud features require sign-in.
-${faq}
-## Script directory
-
-${listing}
-`;
+  return `\n## Script directory\n\n${listing}\n`;
 }
 
 function main() {
@@ -531,12 +324,14 @@ function main() {
   writeFile(path.join(DOCS_DIR, 'es', 'index.html'), generateLanguagePage('es'));
   writeFile(path.join(SCRIPTS_OUT_DIR, 'index.html'), generateDirectory(entries));
   for (const entry of entries) writeFile(path.join(SCRIPTS_OUT_DIR, `${entrySlug(entry)}.html`), generateScriptPage(entry, characterNames));
-  writeFile(path.join(DOCS_DIR, 'sitemap.xml'), generateSitemapXml(entries));
-  writeFile(path.join(DOCS_DIR, 'robots.txt'), generateRobotsTxt());
-  writeFile(path.join(DOCS_DIR, 'llms.txt'), generateLlmsTxt(entries));
-  writeFile(path.join(DOCS_DIR, 'llms-full.txt'), generateLlmsTxt(entries, true));
+  const guides = manualPages();
+  for (const guide of guides) writeFile(path.join(DOCS_DIR, guide.path, 'index.html'), guide.html);
+  writeFile(path.join(DOCS_DIR, 'sitemap.xml'), generateSitemapXml(entries, guides));
+  for (const [pathname, text] of manualResources(guides, directoryText(entries))) {
+    writeFile(path.join(DOCS_DIR, pathname), text);
+  }
   writeFile(path.join(DOCS_DIR, '.nojekyll'), '');
-  console.log(`[generate-seo-html] Generated ${entries.length} script pages, directory, localized pages and sitemap.`);
+  console.log(`[generate-seo-html] Generated ${guides.length} HTML/Markdown guides, ${entries.length} script pages, directory, localized pages and sitemap.`);
 }
 
 main();

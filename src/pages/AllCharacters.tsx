@@ -16,7 +16,7 @@ import {
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import PrintIcon from '@mui/icons-material/Print';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
+import DocsButton from '../components/DocsButton';
 import { observer } from 'mobx-react-lite';
 import { buildAllCharactersScript } from '../utils/allCharactersScript';
 import ScriptRenderer from '../components/ScriptRenderer';
@@ -127,9 +127,11 @@ const AllCharacters = observer(() => {
             display: 'flex',
             justifyContent: 'center',
             alignItems: 'center',
+            flexWrap: 'wrap',
             backgroundColor: 'rgba(254, 250, 240, 0.95)',
             borderBottom: '1px solid rgba(0, 0, 0, 0.1)',
             py: 1,
+            px: 1,
             gap: 1.5,
           }}
         >
@@ -137,7 +139,7 @@ const AllCharacters = observer(() => {
             onClick={() => navigate('/')}
             size="small"
             sx={{ color: THEME_COLORS.paper.secondary }}
-            aria-label="back"
+            aria-label={t('common.back')}
           >
             <ArrowBackIcon />
           </IconButton>
@@ -156,27 +158,12 @@ const AllCharacters = observer(() => {
             onClick={() => window.print()}
             size="small"
             sx={{ color: THEME_COLORS.paper.primary }}
-            aria-label="print"
+            aria-label={t('dialog.printConfirm')}
           >
             <PrintIcon />
           </IconButton>
           <LanguageSwitcher />
-          <Button
-            variant="outlined"
-            size="small"
-            startIcon={<AutoAwesomeIcon />}
-            onClick={() => navigate('/image-gen')}
-            sx={{
-              borderColor: '#9c27b0',
-              color: '#9c27b0',
-              '&:hover': {
-                borderColor: '#7b1fa2',
-                backgroundColor: 'rgba(156, 39, 176, 0.08)',
-              },
-            }}
-          >
-            {t('imageGen.nav.imageGen')}
-          </Button>
+          <DocsButton compact />
         </Box>
 
         {/* Summary list */}

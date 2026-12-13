@@ -1,5 +1,5 @@
-import { makeAutoObservable } from 'mobx';
-import { DEFAULT_LANGUAGE, isSupportedLanguage, normalizeLanguage, SUPPORTED_LANGUAGES, type Language } from '../utils/languages';
+import { makeAutoObservable, runInAction, when } from 'mobx';
+import { DEFAULT_LANGUAGE, isAdditionalLanguage, isSupportedLanguage, type Language } from '../utils/languages';
 import type { JinxVersion, JinxVersionMap } from '../data';
 import { toZhCanonicalCharacterId } from '../data/utils/characterIdMapping';
 
@@ -20,18 +20,21 @@ const DEFAULT_CONFIG: AppConfig = {
 const STORAGE_KEY = 'botc-app-config';
 
 class ConfigStore {
-  config: AppConfig = DEFAULT_CONFIG;
+  config: AppConfig = { ...DEFAULT_CONFIG };
+  languageLoading: Language | null = null;
+  languageError: Language | null = null;
+  private languageRequestId = 0;
 
   constructor() {
     makeAutoObservable(this);
     if (typeof window !== 'undefined' && window.location.pathname.endsWith('/export-render.html')) return;
-    this.loadConfig();
-    this.detectLanguageFromUrl();
-    this.setupUrlListener(); // Listen for URL changes
+    const savedLanguage = this.loadConfig();
+    this.detectLanguageFromUrl(savedLanguage ?? this.detectBrowserLanguage());
+    this.setupUrlListener();
   }
 
   // Load config from localStorage
-  loadConfig() {
+  loadConfig(): Language | null {
     try {
       const savedConfig = localStorage.getItem(STORAGE_KEY);
       if (savedConfig) {
@@ -39,12 +42,15 @@ class ConfigStore {
         this.config = {
           ...DEFAULT_CONFIG,
           ...parsed,
-          language: normalizeLanguage(parsed.language),
+          // A new language is committed only after its translations and game data have loaded.
+          language: DEFAULT_LANGUAGE,
         };
+        return isSupportedLanguage(parsed.language) ? parsed.language : null;
       }
     } catch (error) {
       console.error('Failed to load config from localStorage:', error);
     }
+    return null;
   }
 
   // Save config to localStorage
@@ -61,70 +67,41 @@ class ConfigStore {
     window.addEventListener('hashchange', () => {
       this.detectLanguageFromUrl();
     });
+    window.addEventListener('popstate', () => {
+      this.detectLanguageFromUrl();
+    });
   }
 
   // Detect browser language and match to supported language
   detectBrowserLanguage(): Language {
     const browserLang = (navigator.language || (navigator as any).userLanguage || '').toLowerCase();
-    // Exact match (e.g. en-US → en, zh-CN → zh-CN)
-    for (const lang of SUPPORTED_LANGUAGES) {
-      if (browserLang === lang.toLowerCase()) return lang;
-    }
-    // Prefix match (e.g. fr → no match, zh → zh-CN)
-    for (const lang of SUPPORTED_LANGUAGES) {
-      if (browserLang.startsWith(lang.split('-')[0])) return lang;
-    }
-    return DEFAULT_LANGUAGE;
+    const primary = browserLang.split(/[-_]/)[0];
+    if (primary === 'zh') return 'cn';
+    return isSupportedLanguage(primary) ? primary : DEFAULT_LANGUAGE;
   }
 
   // Detect and set language from URL
-  detectLanguageFromUrl() {
-    // 1. Clean ?lang= param before hash (move inside hash)
-    if (window.location.search) {
-      const searchParams = new URLSearchParams(window.location.search);
-      const searchLang = searchParams.get('lang');
-      const newUrl = window.location.pathname + window.location.hash;
-      window.history.replaceState({}, '', newUrl);
-
-      if (isSupportedLanguage(searchLang)) {
-        this.config.language = searchLang;
-        this.saveConfig();
-        this.updateUrlLanguage(searchLang);
-        return;
-      }
+  detectLanguageFromUrl(fallback: Language = this.config.language) {
+    const searchParams = new URLSearchParams(window.location.search);
+    const searchLang = searchParams.get('lang');
+    if (searchParams.has('lang')) {
+      searchParams.delete('lang');
+      const search = searchParams.toString();
+      window.history.replaceState({}, '', window.location.pathname + (search ? `?${search}` : '') + window.location.hash);
     }
 
-    // 2. Check ?lang= param inside hash
     const hash = window.location.hash;
     const questionMarkIndex = hash.indexOf('?');
-
-    if (questionMarkIndex !== -1) {
-      const params = new URLSearchParams(hash.substring(questionMarkIndex + 1));
-      const hashLang = params.get('lang');
-
-      if (isSupportedLanguage(hashLang)) {
-        if (this.config.language !== hashLang) {
-          this.config.language = hashLang;
-          this.saveConfig();
-        }
-        return;
-      }
-    }
-
-    // 3. First visit (no localStorage, no ?lang=): detect browser language
-    const browserLang = this.detectBrowserLanguage();
-    if (this.config.language !== browserLang) {
-      this.config.language = browserLang;
-      this.saveConfig();
-    }
-    this.updateUrlLanguage(browserLang);
+    const hashLang = questionMarkIndex === -1 ? null : new URLSearchParams(hash.substring(questionMarkIndex + 1)).get('lang');
+    const language = isSupportedLanguage(searchLang) ? searchLang : isSupportedLanguage(hashLang) ? hashLang : fallback;
+    this.setLanguage(language);
   }
 
   // Update language param in URL
   updateUrlLanguage(lang: Language) {
     const hash = window.location.hash;
     const questionMarkIndex = hash.indexOf('?');
-    let hashPath = hash;
+    let hashPath = hash || '#/';
     let params = new URLSearchParams();
 
     if (questionMarkIndex !== -1) {
@@ -133,15 +110,54 @@ class ConfigStore {
     }
 
     params.set('lang', lang);
+    if (hashPath === '#') hashPath = '#/';
     const newHash = `${hashPath}?${params.toString()}`;
-    window.history.replaceState({}, '', newHash);
+    window.history.replaceState({}, '', window.location.pathname + window.location.search + newHash);
   }
 
   // Set language
   setLanguage(language: Language) {
-    this.config.language = language;
-    this.saveConfig();
-    this.updateUrlLanguage(language);
+    const requestId = ++this.languageRequestId;
+    this.languageError = null;
+    const commit = () => {
+      this.config.language = language;
+      this.languageLoading = null;
+      this.saveConfig();
+      this.updateUrlLanguage(language);
+    };
+
+    if (!isAdditionalLanguage(language)) {
+      commit();
+      return;
+    }
+
+    this.languageLoading = language;
+    void Promise.all([
+      import('../data/gameLocale').then(({ preloadGameLocale }) => preloadGameLocale(language)),
+      import('../utils/i18n/index').then(({ preloadUiLocale }) => preloadUiLocale(language)),
+    ])
+      .then(() => {
+        if (requestId !== this.languageRequestId) return;
+        runInAction(commit);
+      })
+      .catch((error: unknown) => {
+        if (requestId !== this.languageRequestId) return;
+        console.error('Failed to load language data:', error);
+        runInAction(() => {
+          this.languageLoading = null;
+          this.languageError = language;
+          this.saveConfig();
+          this.updateUrlLanguage(this.config.language);
+        });
+      });
+  }
+
+  whenLanguageReady(): Promise<void> {
+    return when(() => this.languageLoading === null);
+  }
+
+  clearLanguageError() {
+    this.languageError = null;
   }
 
   // Set official ID parse mode
@@ -177,6 +193,9 @@ class ConfigStore {
 
   // Reset to default settings
   resetToDefault() {
+    ++this.languageRequestId;
+    this.languageLoading = null;
+    this.languageError = null;
     this.config = { ...DEFAULT_CONFIG };
     // Remove config from localStorage instead of saving defaults
     try {

@@ -31,6 +31,7 @@ import {
 } from '../utils/imageGenDb';
 import { imageGenHistory } from './imageGenHistory';
 import { WORKFLOW_TEMPLATES } from '../data/imageGenWorkflows';
+import { siteText } from '../utils/siteText';
 
 const API_KEY_STORAGE = 'botc-imagegen-api-key';
 const PROXY_URL_STORAGE = 'botc-imagegen-proxy-url';
@@ -627,7 +628,7 @@ class ImageGenStore {
 
   async generateOutputNode(outputId: string): Promise<void> {
     if (!this.hasApiKey) {
-      this.setError('API key missing');
+      this.setError(siteText('imageKeyMissing'));
       return;
     }
     const output = this.nodeById(outputId);
@@ -635,7 +636,7 @@ class ImageGenStore {
 
     const { refs, userText, teamColor } = this.gatherOutputInputs(outputId);
     if (!userText && refs.length === 0) {
-      this.setError('Connect a prompt or reference node first');
+      this.setError(siteText('imageConnectFirst'));
       return;
     }
 
@@ -691,7 +692,7 @@ class ImageGenStore {
         ? `data:image/png;base64,${item.b64_json}`
         : item?.url;
 
-      if (!dataUrl) throw new Error('No images in API response');
+      if (!dataUrl) throw new Error(siteText('imageNoImages'));
 
       authStore.invalidateApiQuota(); // free tier quota may have been consumed
       runInAction(() => {

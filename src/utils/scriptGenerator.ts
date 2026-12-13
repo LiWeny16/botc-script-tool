@@ -14,6 +14,7 @@ import {
   getAllCharacterDictionaries,
   getCharacterDictionary,
   getCharacterInDictionary,
+  findIdInDictionary,
   hasJinx,
   getJinx,
 } from '../data';
@@ -22,7 +23,10 @@ import { hasCharacterId } from '../data/utils/characterIdentity';
 import { isSameCharacter, normalizeCharacterId } from '../data/utils/characterIdMapping';
 import { configStore } from '../stores/ConfigStore';
 import type { Language } from './languages';
-import { safeJsonParse } from './jsonSafety';
+import { normalizeTeamTitles, safeJsonParse } from './jsonSafety';
+import { siteText } from './siteText';
+import { applyJinxBackgrounds } from './jinxBackgrounds';
+import { iconOrnamentForId, normalizeIconOrnament, normalizeIconOrnaments } from './iconOrnament';
 
 /**
  * Normalize an image field from JSON to a single URL string.
@@ -47,33 +51,21 @@ function normalizeImageUrl(image: unknown): string | undefined {
  * @param name Character name (Chinese or English)
  * @param charactersDict Character dictionary
  * @param language Current language
- * @param skipCrossLanguageSearch Whether to skip cross-language search (prevents infinite recursion)
  * @returns Found character ID, or null if not found
  */
 function findCharacterIdByName(
   name: string,
   charactersDict: Record<string, Character>,
   language: Language = 'cn',
-  skipCrossLanguageSearch: boolean = false
 ): string | null {
-  // 1. First search by Name in current language dictionary (core scenario)
-  for (const [id, character] of Object.entries(charactersDict)) {
-    if (character.name === name) {
-      return id;
-    }
-  }
-
-  // 2. Cross-language reverse lookup (symmetric core) - only on first call to prevent infinite recursion
-  if (!skipCrossLanguageSearch) {
-    for (const [sourceLanguage, sourceDict] of getAllCharacterDictionaries()) {
-      if (sourceLanguage === language) continue;
-
-      const sourceId = findCharacterIdByName(name, sourceDict, sourceLanguage, true);
-      if (!sourceId) continue;
-
-      const foundChar = getCharacterInDictionary(charactersDict, sourceId);
-      if (foundChar) return foundChar.id;
-    }
+  const localId = findIdInDictionary(charactersDict, name);
+  if (localId) return localId;
+  for (const [sourceLanguage, sourceDict] of getAllCharacterDictionaries()) {
+    if (sourceLanguage === language) continue;
+    const sourceId = findIdInDictionary(sourceDict, name);
+    if (!sourceId) continue;
+    const foundChar = getCharacterInDictionary(charactersDict, sourceId);
+    if (foundChar) return foundChar.id;
   }
 
   return null;
@@ -229,7 +221,7 @@ export function generateScript(jsonString: string, language: Language = 'cn'): S
 
   const json = parsed.value;
   if (!Array.isArray(json)) {
-    throw new Error('JSON top-level must be an array');
+    throw new Error(siteText('jsonTopArray', {}, language));
   }
 
   // Select character dictionary based on language
@@ -242,6 +234,7 @@ export function generateScript(jsonString: string, language: Language = 'cn'): S
   const metaItem = Array.isArray(json)
     ? json.find((it: any) => it && it.id === '_meta')
     : undefined;
+  const iconOrnaments = normalizeIconOrnaments(metaItem?.icon_ornaments);
   const metaFirstnightIcons: unknown[] = Array.isArray(metaItem?.firstnight_icons)
     ? metaItem.firstnight_icons
     : [];
@@ -250,12 +243,12 @@ export function generateScript(jsonString: string, language: Language = 'cn'): S
     : [];
 
   const script: Script = {
-    title: 'Custom Script',
+    title: siteText('defaultScriptTitle', {}, language),
     titleImage: undefined,
     author: '',
     authorImage: undefined,
     playerCount: undefined,
-    characters: {
+    characters: Object.assign(Object.create(null), {
       townsfolk: [],
       outsider: [],
       minion: [],
@@ -263,7 +256,7 @@ export function generateScript(jsonString: string, language: Language = 'cn'): S
       fabled: [],
       traveler: [],
       loric: [],
-    },
+    }),
     firstnight: NIGHT_ICON_IMAGES.map((image, i) => ({
       image,
       index: typeof metaFirstnightIcons[i] === 'number' ? (metaFirstnightIcons[i] as number) : DEFAULT_FIRSTNIGHT_ICON_INDEXES[i],
@@ -306,7 +299,8 @@ export function generateScript(jsonString: string, language: Language = 'cn'): S
 
     // Process metadata
     if (item.id === '_meta') {
-      script.title = item.name || 'Custom Script';
+      script.teamTitles = normalizeTeamTitles(Object.hasOwn(item, 'team_titles') ? item.team_titles : undefined);
+      script.title = item.name || siteText('defaultScriptTitle', {}, language);
       script.titleEn = item.titleEn || item.title_en || item.nameEn || item.name_en;  // Parse English title (supports multiple field names)
       script.titleImage = item.titleImage || item.logo;  // Support titleImage or logo field
       script.titleImageSize = item.titleImageSize;  // Parse first page title image size
@@ -526,6 +520,11 @@ export function generateScript(jsonString: string, language: Language = 'cn'): S
         }
       }
 
+      // Appearance settings are independent of official-ID parsing mode.
+      const ornament = iconOrnamentForId(iconOrnaments, item.id) ?? normalizeIconOrnament(item.iconOrnament);
+      if (ornament !== undefined) finalCharacter.iconOrnament = ornament;
+      else delete finalCharacter.iconOrnament;
+
       // Save official ID to finalCharacter
       if (officialId) {
         (finalCharacter as any)._officialId = officialId;
@@ -539,6 +538,7 @@ export function generateScript(jsonString: string, language: Language = 'cn'): S
         name: finalCharacter.name,
         ability: finalCharacter.ability,
         image: finalCharacter.image,
+        iconOrnament: finalCharacter.iconOrnament,
         id: finalCharacter.id,
         team: finalCharacter.team,
         teamColor: finalCharacter.teamColor,  // Save custom color
@@ -729,6 +729,10 @@ export function generateScript(jsonString: string, language: Language = 'cn'): S
       }
     }
   }
+
+  // Colors are independent of rule text/source and are applied only after all
+  // official and custom relationships have been assembled.
+  applyJinxBackgrounds(script, metaItem?.jinx_backgrounds);
 
   // Sort by night order
   script.firstnight.sort((a, b) => a.index - b.index);

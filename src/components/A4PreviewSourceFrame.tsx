@@ -6,11 +6,13 @@ import { A4_LIVE_FRAME_CSS } from '../utils/a4Layout';
 import { scriptStore } from '../stores/ScriptStore';
 import { uiConfigStore } from '../stores/UIConfigStore';
 import { configStore } from '../stores/ConfigStore';
+import { useTranslation } from '../utils/i18n';
 
 /** A fallback live source for read-only pages without an editor thumbnail. */
 export default function A4PreviewSourceFrame({ script, viewport, onFrame }: {
   script?: Script; viewport: A4Viewport; onFrame: (frame: HTMLIFrameElement | null) => void;
 }) {
+  const { t } = useTranslation();
   const [frame, setFrame] = useState<HTMLIFrameElement | null>(null);
   const ref = useCallback((node: HTMLIFrameElement | null) => { setFrame(node); onFrame(node); }, [onFrame]);
   useLayoutEffect(() => {
@@ -44,6 +46,6 @@ export default function A4PreviewSourceFrame({ script, viewport, onFrame }: {
     frame.src = new URL(`${import.meta.env.BASE_URL}export-render.html`, location.origin).href;
     return () => { stop(); window.clearTimeout(timer); window.removeEventListener('message', receive); };
   }, [frame, script]);
-  return <iframe ref={ref} title="A4 render layout" aria-hidden="true" sandbox="allow-scripts allow-same-origin" tabIndex={-1}
+  return <iframe ref={ref} title={t('site.preview.renderLayout')} aria-hidden="true" sandbox="allow-scripts allow-same-origin" tabIndex={-1}
     style={{ position: 'fixed', left: -20000, top: 0, width: viewport.width, height: viewport.height, border: 0, pointerEvents: 'none' }} />;
 }

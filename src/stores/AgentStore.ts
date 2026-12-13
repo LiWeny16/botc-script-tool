@@ -2,10 +2,9 @@ import { makeAutoObservable, runInAction, observable } from 'mobx';
 import type { ModelMessage } from 'ai';
 import {
   getActiveApiConfig, saveActiveApiConfig, saveSelectedProvider, getSelectedProvider,
-  migrateLegacyConfig, type AgentApiConfig,
+  migrateLegacyConfig, modelSupportsVision, requestError, type AgentApiConfig,
 } from '../utils/agentApiConfig';
-import { runAgentLoopStream } from '../utils/agentLoop';
-import { alertError, alertWarning } from '../utils/alert';
+import type { Evidence } from '../utils/agentKnowledge';
 import { translations, type TranslationKey } from '../utils/i18n';
 import { configStore } from './ConfigStore';
 
@@ -20,286 +19,227 @@ export interface AgentMessage {
   id: string;
   role: 'user' | 'assistant';
   content: string;
-  image?: string;  // data URL attached to a user message (vision models)
+  images?: string[];
+  hadImages?: boolean;
+  imageEndpoint?: string;
+  sources?: Evidence[];
+  summary?: string;
   toolCalls?: AgentToolCall[];
   streaming?: boolean;
   isError?: boolean;
+  editing?: boolean;
   timestamp: number;
 }
 
-export type AgentStatus = 'idle' | 'thinking' | 'error';
-
 const HISTORY_KEY = 'botc-agent-history';
 const MAX_HISTORY = 50;
-
 let msgSeq = 0;
-function nextMsgId() { return `msg_${Date.now()}_${++msgSeq}`; }
+function nextMsgId() { return 'msg_' + Date.now() + '_' + ++msgSeq; }
 
 class AgentStore {
   messages: AgentMessage[] = [];
-  status: AgentStatus = 'idle';
-  error: string | null = null;
+  approvals: { id: string; name: string; args: unknown; decide: (yes: boolean) => void }[] = [];
+  status: 'idle' | 'thinking' | 'error' = 'idle';
   dialogOpen = false;
+  editing = false;
   apiConfig: AgentApiConfig;
   selectedProvider: string;
-
-  private abortController: AbortController | null = null;
+  private controller: AbortController | null = null;
 
   constructor() {
     migrateLegacyConfig();
     this.selectedProvider = getSelectedProvider();
     this.apiConfig = getActiveApiConfig();
-    makeAutoObservable(this);
+    makeAutoObservable(this, { messages: observable.shallow, approvals: observable.shallow });
     this.loadHistory();
   }
 
   get isConfigured() {
-    return !!this.apiConfig.apiKey.trim();
+    const { apiKey, model, baseURL } = this.apiConfig;
+    return !!(apiKey.trim() && model.trim() && baseURL.trim());
   }
 
-  setProvider(providerId: string) {
-    this.selectedProvider = providerId;
-    saveSelectedProvider(providerId);
+  setProvider(id: string) {
+    this.selectedProvider = id;
+    saveSelectedProvider(id);
     this.apiConfig = getActiveApiConfig();
   }
-
-  refreshApiConfig() {
-    this.apiConfig = getActiveApiConfig();
-  }
-
-  clearError() {
-    this.error = null;
-  }
-
-  private t(key: TranslationKey): string {
-    return translations[configStore.language]?.[key] ?? translations.en[key] ?? key;
-  }
-
-  /** Build ModelMessage[] for the LLM from display messages */
-  get lastMessages(): ModelMessage[] {
-    const modelMessages: ModelMessage[] = [];
-    for (const msg of this.messages) {
-      // Skip streaming messages — they're incomplete
-      if (msg.streaming) continue;
-      if (msg.role === 'user') {
-        // Image messages send content parts (text + image) so vision models can read the picture
-        if (msg.image) {
-          modelMessages.push({
-            role: 'user',
-            content: [
-              { type: 'text', text: msg.content },
-              { type: 'image', image: msg.image },
-            ],
-          });
-        } else {
-          modelMessages.push({ role: 'user', content: msg.content });
-        }
-      } else if (msg.role === 'assistant') {
-        // Only include text content when rebuilding history for the next API call.
-        // Tool call/result pairs are not sent back — they're internal implementation
-        // details that cause schema validation errors when reconstructed from history.
-        // The assistant's text response is sufficient to maintain conversation context.
-        if (msg.content) {
-          modelMessages.push({ role: 'assistant', content: msg.content });
-        }
-      }
-    }
-    return modelMessages;
-  }
-
-  setDialogOpen(open: boolean) { this.dialogOpen = open; }
-  toggleDialog() { this.dialogOpen = !this.dialogOpen; }
 
   updateApiConfig(config: Partial<AgentApiConfig>) {
     this.apiConfig = { ...this.apiConfig, ...config };
     saveActiveApiConfig(config);
   }
 
-  addMessage(msg: Omit<AgentMessage, 'id' | 'timestamp'>) {
-    const fullMsg: AgentMessage = observable({ ...msg, id: nextMsgId(), timestamp: Date.now() });
-    this.messages.push(fullMsg);
-    if (this.messages.length > MAX_HISTORY) {
-      this.messages = this.messages.slice(-MAX_HISTORY);
-    }
-    this.persistHistory();
-    return fullMsg;
+  setEditing(editing: boolean) { this.editing = editing; }
+  setDialogOpen(open: boolean) { this.dialogOpen = open; }
+  toggleDialog() { this.dialogOpen = !this.dialogOpen; }
+
+  private t(key: TranslationKey) {
+    return translations[configStore.language]?.[key] ?? translations.en[key] ?? key;
   }
 
-  /** Update the last message in-place (used for streaming) */
-  private updateLastMessage(updates: Partial<AgentMessage>) {
-    if (this.messages.length === 0) return;
-    const last = this.messages[this.messages.length - 1];
-    Object.assign(last, updates);
+  get lastMessages(): ModelMessage[] {
+    const messages: ModelMessage[] = [];
+    const vision = modelSupportsVision(this.apiConfig.model);
+    // Keep at most one batch of pictures. Never replay it to another provider.
+    const latestImage = this.messages.slice().reverse().find(m => m.hadImages);
+    const history = this.messages.slice(-20);
+    for (const [index, m] of history.entries()) {
+      if (m.streaming || m.isError) continue;
+      if (m.role === 'user' && history[index + 1]?.isError) continue;
+      if (m.role === 'assistant') {
+        if (messages.length && m.content) messages.push({ role: 'assistant', content: m.content });
+      } else if (m === latestImage && m.images?.length && vision && m.imageEndpoint === this.apiConfig.baseURL) {
+        messages.push({ role: 'user', content: [
+          { type: 'text', text: m.content || this.t('agent.describeImage') },
+          ...m.images.map(image => ({ type: 'image' as const, image })),
+        ] });
+      } else if (m.content || m.hadImages) {
+        messages.push({ role: 'user', content: m.content + (m.hadImages ? ' [Previous image unavailable]' : '') });
+      }
+    }
+    return messages;
+  }
+
+  switchBranch(messages: readonly AgentMessage[]) {
+    if (this.status === 'thinking') return;
+    this.messages = messages.slice(-MAX_HISTORY);
+    this.status = this.messages.at(-1)?.isError ? 'error' : 'idle';
+    this.persistHistory();
+  }
+
+  decide(id: string, allow: boolean) {
+    const pending = this.approvals.find(item => item.id === id);
+    this.approvals = this.approvals.filter(item => item.id !== id);
+    pending?.decide(allow);
+  }
+
+  private dismissApprovals() {
+    for (const approval of this.approvals) approval.decide(false);
+    this.approvals = [];
   }
 
   clearHistory() {
+    this.cancelGeneration();
     this.messages = [];
     this.status = 'idle';
-    this.error = null;
-    try { localStorage.removeItem(HISTORY_KEY); } catch { /* ignore */ }
+    try { localStorage.removeItem(HISTORY_KEY); } catch { /* private mode */ }
+  }
+
+  // assistant-ui caches converted messages by identity. Only replace the active row.
+  private patchLast(change: Partial<AgentMessage>) {
+    const index = this.messages.length - 1;
+    this.messages[index] = { ...this.messages[index], ...change };
   }
 
   cancelGeneration() {
-    this.abortController?.abort();
-    runInAction(() => {
-      const last = this.messages[this.messages.length - 1];
-      if (last?.streaming) {
-        last.streaming = false;
-        if (!last.content && !last.toolCalls?.length) {
-          last.content = this.t('agent.stoppedHint');
-          last.isError = true;
-        }
-      }
+    this.controller?.abort();
+    this.dismissApprovals();
+    this.controller = null;
+    const last = this.messages.at(-1);
+    if (last?.streaming) {
+      this.patchLast({ streaming: false, content: (last.content + '\n' + this.t('agent.stoppedHint')).trim(), isError: true });
       this.status = 'idle';
       this.persistHistory();
-    });
+    }
   }
 
-  async sendMessage(text: string, image?: string): Promise<boolean> {
-    const trimmed = text.trim();
-    if (!trimmed && !image) return false;
+  get canRetry() {
+    const user = this.messages.at(-2);
+    return this.isConfigured && this.status !== 'thinking' && !this.editing && !this.messages.at(-1)?.editing
+      && user?.role === 'user' && (!user.hadImages || (!!user.images?.length && modelSupportsVision(this.apiConfig.model)
+        && user.imageEndpoint === this.apiConfig.baseURL));
+  }
 
-    if (!this.apiConfig.apiKey.trim()) {
-      const hint = this.t('agent.apiKeyRequiredHint');
-      runInAction(() => { this.error = hint; });
-      alertWarning(hint, 3500);
-      return false;
-    }
+  async retry(parentId: string | null) {
+    if (!this.canRetry || this.messages.at(-2)?.id !== parentId) return;
+    this.messages.pop();
+    await this.generate();
+  }
 
-    this.addMessage({ role: 'user', content: trimmed, image });
-
-    this.abortController?.abort();
-    this.abortController = new AbortController();
-    const signal = this.abortController.signal;
-
-    // Create placeholder streaming message
-    const streamingMsg = this.addMessage({ role: 'assistant', content: '', streaming: true });
-
-    runInAction(() => {
-      this.status = 'thinking';
-      this.error = null;
+  async sendMessage(text: string, images: string[]) {
+    if (this.status === 'thinking' || !this.isConfigured || (!text.trim() && !images.length)) return;
+    if (images.length && !modelSupportsVision(this.apiConfig.model)) return;
+    this.messages.push({
+      id: nextMsgId(), timestamp: Date.now(), role: 'user', content: text.trim(),
+      ...(images.length ? { images, hadImages: true, imageEndpoint: this.apiConfig.baseURL } : {}),
     });
+    await this.generate();
+  }
+
+  private async generate() {
+    const { editing, lastMessages, apiConfig } = this;
+    this.controller = new AbortController();
+    const { signal } = this.controller;
+    this.status = 'thinking';
+    this.messages.push({
+      role: 'assistant', content: '', streaming: true, editing, id: nextMsgId(), timestamp: Date.now(),
+    });
+    this.messages = this.messages.slice(-MAX_HISTORY);
+    const update = (fn: (msg: AgentMessage) => Partial<AgentMessage>) => {
+      if (signal.aborted) return;
+      runInAction(() => this.patchLast(fn(this.messages.at(-1)!)));
+    };
 
     try {
-      const storedTemp = parseFloat(localStorage.getItem('botc-agent-temperature') || '0.7');
-      const storedMax = parseInt(localStorage.getItem('botc-agent-max-tokens') || '4096', 10);
+      const { runAgentLoopStream } = await import('../utils/agentLoop');
+      signal.throwIfAborted();
       const result = await runAgentLoopStream({
-        apiConfig: this.apiConfig,
-        messages: this.lastMessages,
-        signal,
-        temperature: isNaN(storedTemp) ? 0.7 : storedTemp,
-        maxTokens: isNaN(storedMax) ? 4096 : storedMax,
-        onTextDelta: (delta: string) => {
-          if (signal.aborted) return;
-          runInAction(() => {
-            streamingMsg.content += delta;
-          });
-        },
-        onToolCallStart: (toolCallId: string, toolName: string, input: unknown) => {
-          if (signal.aborted) return;
-          runInAction(() => {
-            if (!streamingMsg.toolCalls) streamingMsg.toolCalls = [];
-            streamingMsg.toolCalls.push({
-              toolCallId,
-              toolName,
-              toolInput: input,
-              toolResult: null,
-            });
-          });
-        },
-        onToolCallResult: (toolCallId: string, result: unknown) => {
-          if (signal.aborted) return;
-          runInAction(() => {
-            const tc = streamingMsg.toolCalls?.find(t => t.toolCallId === toolCallId);
-            if (tc) tc.toolResult = result;
-          });
-        },
-      });
-
-      if (signal.aborted) return false;
-
-      runInAction(() => {
-        streamingMsg.streaming = false;
-        if (
-          !streamingMsg.content.trim()
-          && (!streamingMsg.toolCalls || streamingMsg.toolCalls.length === 0)
-        ) {
-          const emptyHint = this.t('agent.errorEmptyResponse');
-          streamingMsg.content = emptyHint;
-          streamingMsg.isError = true;
-          this.error = emptyHint;
-          this.status = 'error';
-          alertWarning(emptyHint, 4000);
-        } else {
-          this.status = 'idle';
-          this.error = null;
-        }
-        this.persistHistory();
-      });
-      return true;
-    } catch (e: unknown) {
-      if (signal.aborted) return false;
-      const msg = e instanceof Error ? e.message : String(e);
-      runInAction(() => {
-        streamingMsg.streaming = false;
-        streamingMsg.content = streamingMsg.content.trim()
-          ? streamingMsg.content
-          : `${this.t('agent.errorRequestFailed')}${msg}`;
-        streamingMsg.isError = true;
-        this.error = msg;
-        this.status = 'error';
-        this.persistHistory();
-      });
-      alertError(msg, 4500);
-      return false;
-    } finally {
-      runInAction(() => {
-        if (streamingMsg.streaming) {
-          streamingMsg.streaming = false;
-          if (!streamingMsg.content.trim() && (!streamingMsg.toolCalls?.length)) {
-            streamingMsg.content = this.t('agent.errorRequestIncomplete');
-            streamingMsg.isError = true;
-            this.status = 'error';
-          } else if (this.status === 'thinking') {
-            this.status = 'idle';
+        apiConfig, editing, messages: lastMessages, signal,
+        onApproval: (id, name, args) => new Promise<boolean>(decide => {
+          if (signal.aborted) return decide(false);
+          runInAction(() => this.approvals.push({ id, name, args, decide }));
+        }),
+        onSummary: delta => update(m => ({ summary: (m.summary ?? '') + delta })),
+        onTextDelta: delta => update(m => ({ content: m.content + delta })),
+        onSources: hits => update(m => {
+          const sources = [...(m.sources ?? [])];
+          for (const hit of hits) {
+            if (!sources.some(s => s.url === hit.url && s.snippet === hit.snippet)) sources.push(hit);
           }
-          this.persistHistory();
-        }
+          return { sources };
+        }),
+        onToolCallStart: (toolCallId, toolName, toolInput) => update(m => ({
+          toolCalls: [...(m.toolCalls ?? []), { toolCallId, toolName, toolInput, toolResult: null }],
+        })),
+        onToolCallResult: (id, toolResult) => update(m => ({
+          toolCalls: m.toolCalls?.map(tc => tc.toolCallId === id ? { ...tc, toolResult } : tc),
+        })),
+      });
+      if (result.missingEvidence) update(() => ({ content: this.t('agent.noEvidence'), isError: true }));
+      else if (result.incomplete) update(m => ({ content: m.content + '\n' + this.t('agent.errorRequestIncomplete'), isError: true }));
+      else if (!this.messages.at(-1)?.content.trim()) update(() => ({ content: this.t('agent.errorEmptyResponse'), isError: true }));
+    } catch (error) {
+      if (signal.aborted) return;
+      const safe = requestError(error, apiConfig.apiKey);
+      update(m => ({ content: (m.content + '\n' + this.t('agent.errorRequestFailed') + safe).trim(), isError: true }));
+    } finally {
+      if (!signal.aborted) runInAction(() => {
+        this.dismissApprovals();
+        this.controller = null;
+        this.patchLast({ streaming: false });
+        this.status = this.messages.at(-1)?.isError ? 'error' : 'idle';
+        this.persistHistory();
       });
     }
   }
 
   private persistHistory() {
     try {
-      const slim = this.messages
-        .filter(m => !m.streaming)
-        .slice(-MAX_HISTORY)
-        .map(m => ({
-          role: m.role,
-          content: m.content,
-          // Images are base64 data URLs — too large for localStorage, dropped on reload
-          toolCalls: m.toolCalls,
-          timestamp: m.timestamp,
-        }));
+      // Keep text and citations. Never persist screenshots, endpoint details, or large tool payloads.
+      const slim = this.messages.map(({ role, content, timestamp, isError, editing, hadImages, sources }) =>
+        ({ role, content, timestamp, isError, editing, hadImages, sources: sources?.slice(0, 12) }));
       localStorage.setItem(HISTORY_KEY, JSON.stringify(slim));
-    } catch { /* quota */ }
+    } catch { /* storage limit */ }
   }
 
   private loadHistory() {
     try {
-      const raw = localStorage.getItem(HISTORY_KEY);
-      if (raw) {
-        const arr = JSON.parse(raw);
-        this.messages = arr.map((m: Record<string, unknown>) => observable({
-          id: nextMsgId(),
-          role: m.role as AgentMessage['role'],
-          content: m.content as string,
-          toolCalls: m.toolCalls as AgentToolCall[] | undefined,
-          streaming: false,
-          timestamp: m.timestamp as number,
-        }));
-      }
-    } catch { /* ignore */ }
+      const arr: AgentMessage[] = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+      this.messages = arr.slice(-MAX_HISTORY).filter(m => typeof m.content === 'string').map(m => ({
+        ...m, id: nextMsgId(), streaming: false, images: undefined,
+      }));
+    } catch { /* invalid history */ }
   }
 }
 

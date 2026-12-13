@@ -1,3 +1,5 @@
+import { siteText } from './siteText';
+
 export const MODELS = {
   SEEDREAM_5_0: 'doubao-seedream-5-0-260128',
   SEEDREAM_4_5: 'doubao-seedream-4-5-251128',
@@ -60,8 +62,8 @@ export async function generateImage(
   });
 
   if (!response.ok) {
-    const errorBody = await response.text().catch(() => 'Unknown error');
-    throw new Error(`API error ${response.status}: ${errorBody}`);
+    const errorBody = await response.text().catch(() => siteText('unknownError'));
+    throw new Error(siteText('imageApiError', { status: response.status, message: errorBody }));
   }
 
   return response.json();

@@ -1,5 +1,5 @@
 import type { FooterComponent, I18nText, RichTextDocument, RichTextNode, RichTextStyle, RichTextTag, Script, SpecialRule } from '../types';
-import type { Language } from './languages';
+import { SUPPORTED_LANGUAGES, type Language } from './languages';
 import { normalizeColor } from './richTextSanitizer';
 import { OFFICIAL_STATE_COPY } from './officialStateCopy';
 
@@ -63,7 +63,8 @@ export function buildExplanationDocument(rules: SpecialRule[], lists: FooterComp
   for (const rule of rules) {
     const title = legacyText(localized(rule.title, language));
     const content = legacyText(localized(rule.content, language));
-    if (title) nodes.push(element('h3', [text(title)], { color: /madness|疯狂|locura|wahnsinn/i.test(title) ? '#715277' : '#7e2927' }));
+    const isMadness = Object.values(OFFICIAL_STATE_COPY.madness.title).includes(title) || /madness|疯狂|locura|wahnsinn/i.test(title);
+    if (title) nodes.push(element('h3', [text(title)], { color: isMadness ? '#715277' : '#7e2927' }));
     if (content) nodes.push(element('p', [text(content)]));
     for (const item of rule.rules || []) {
       const label = legacyText(localized(item.title, language));
@@ -130,7 +131,7 @@ export function defaultExplanationDocuments(): Record<Language, RichTextDocument
     { id: 'default-state', title: OFFICIAL_STATE_COPY.poisonedDrunk.title, content: OFFICIAL_STATE_COPY.poisonedDrunk.content },
     { id: 'default-madness', title: OFFICIAL_STATE_COPY.madness.title, content: OFFICIAL_STATE_COPY.madness.content },
   ];
-  return Object.fromEntries((['cn', 'en', 'es', 'de'] as const).map(language => [language, buildExplanationDocument(rules, [], language)])) as Record<Language, RichTextDocument>;
+  return Object.fromEntries(SUPPORTED_LANGUAGES.map(language => [language, buildExplanationDocument(rules, [], language)])) as Record<Language, RichTextDocument>;
 }
 
 /** Convert editor or clipboard HTML to a safe structured document. */

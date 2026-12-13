@@ -11,7 +11,8 @@ import { uiConfigStore } from '../stores/UIConfigStore';
 import type { UIConfig } from '../stores/UIConfigStore';
 import type { Script } from '../types';
 import { a4PageFits, a4PageRoots, a4Viewport, A4_LIVE_FRAME_CSS, A4_OUTPUT_HEIGHT, A4_OUTPUT_WIDTH, normalizeA4Scale } from '../utils/a4Layout';
-import type { Language } from '../utils/languages';
+import { isAdditionalLanguage, type Language } from '../utils/languages';
+import { localePacks } from '../utils/i18n/localePacks';
 import A4ScaleControl from './A4ScaleControl';
 import ImageExportDialog from './AppSub/ImageExportDialog';
 
@@ -24,13 +25,13 @@ const COPY = {
     hint: 'El marco muestra una página A4 a la escala elegida. Selecciona una página; si se desborda, reduce la escala, ajusta el contenido o activa el modo de dos páginas.' },
   de: { title: 'A4-Layoutvorschau', checking: 'Seiten werden geprüft…', fit: 'Passt auf A4', overflow: 'Überschreitet A4; vor dem Export anpassen', page: 'Seite ', pageEnd: '', openPreview: 'A4-Vorschau vergrößern', previewTip: 'Doppelklick zum Vergrößern',
     hint: 'Der Rahmen zeigt eine A4-Seite in der gewählten Skalierung. Wähle eine Seite; bei Überlauf Skalierung oder Inhalt anpassen oder den Zwei-Seiten-Modus aktivieren.' },
-} satisfies Record<Language, Record<string, string>>;
+} satisfies Partial<Record<Language, Record<string, string>>>;
 
 const PREVIEW_WIDTH = 156;
 const PREVIEW_HEIGHT = PREVIEW_WIDTH * A4_OUTPUT_HEIGHT / A4_OUTPUT_WIDTH;
 
 const A4LayoutGuide = observer(function A4LayoutGuide({ language, previewFrameRef }: { language: Language; previewFrameRef?: RefObject<HTMLIFrameElement | null> }) {
-  const copy = COPY[language];
+  const copy = isAdditionalLanguage(language) ? localePacks[language].A4LayoutGuide : COPY[language];
   const scale = normalizeA4Scale(uiConfigStore.config.a4ExportScale);
   const viewport = a4Viewport(scale);
   const ownFrameRef = useRef<HTMLIFrameElement>(null);

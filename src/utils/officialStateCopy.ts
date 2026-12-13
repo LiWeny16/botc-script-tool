@@ -1,8 +1,13 @@
 import type { I18nText } from '../types';
+import { ADDITIONAL_LANGUAGES, SUPPORTED_LANGUAGES, type AdditionalLanguage, type Language } from './languages';
+import { localePacks } from './i18n/localePacks';
 
 // Default state copy follows the official States reference: https://wiki.bloodontheclocktower.com/States
 const LANGUAGES = ['cn', 'en', 'es', 'de'] as const;
-type Language = typeof LANGUAGES[number];
+type LegacyLanguage = typeof LANGUAGES[number];
+
+const additionalStateCopy = (section: 'TITLES' | 'CONTENT', kind: 'madness' | 'poisonedDrunk') =>
+  Object.fromEntries(ADDITIONAL_LANGUAGES.map(language => [language, localePacks[language].officialStateCopy[section][kind]])) as Record<AdditionalLanguage, string>;
 
 const TITLES = {
   madness: {
@@ -10,12 +15,14 @@ const TITLES = {
     en: 'Madness',
     es: 'Locura',
     de: 'Wahnsinn',
+    ...additionalStateCopy('TITLES', 'madness'),
   },
   poisonedDrunk: {
     cn: '中毒／醉酒',
     en: 'Poisoned / Drunk',
     es: 'Envenenado / Ebrio',
     de: 'Vergiftet / Betrunken',
+    ...additionalStateCopy('TITLES', 'poisonedDrunk'),
   },
 } satisfies Record<string, Record<Language, string>>;
 
@@ -25,12 +32,14 @@ const CONTENT = {
     en: 'Madness means a player is sincerely trying to convince the group that something is true. The Storyteller judges whether their effort is genuine and applies any reward or penalty described by the character ability. Openly admitting or clearly signalling madness can count as not being mad.',
     es: 'Estar loco significa que un jugador intenta sinceramente convencer al grupo de que algo es cierto. El narrador juzga si su esfuerzo es genuino y aplica la recompensa o el castigo indicados por la habilidad del personaje. Admitir abiertamente o señalar claramente la locura puede contar como no estar loco.',
     de: 'Wahnsinn bedeutet, dass ein Spieler aufrichtig versucht, die Gruppe davon zu überzeugen, dass etwas wahr ist. Die Spielleitung beurteilt, ob die Bemühung echt ist, und wendet die in der Charakterfähigkeit genannte Belohnung oder Strafe an. Wahnsinn offen zuzugeben oder deutlich darauf hinzuweisen, kann als nicht wahnsinnig gelten.',
+    ...additionalStateCopy('CONTENT', 'madness'),
   },
   poisonedDrunk: {
     cn: '中毒或醉酒的玩家没有能力，但仍会照常行动。说书人会假装其能力有效，并可在其获得信息时给出错误信息；玩家不会得知自己中毒或醉酒。',
     en: 'Drunk or poisoned players have no ability, but still act as if they do. The Storyteller pretends their ability works and may give them false information. They are not told they are drunk or poisoned.',
     es: 'Los jugadores ebrios o envenenados no tienen habilidad, pero actúan como si la tuvieran. El narrador finge que su habilidad funciona y puede darles información falsa. No se les dice que están ebrios o envenenados.',
     de: 'Vergiftete oder betrunkene Spieler haben keine Fähigkeit, handeln aber so, als hätten sie eine. Die Spielleitung tut so, als würde ihre Fähigkeit funktionieren, und kann ihnen falsche Informationen geben. Ihnen wird nicht gesagt, dass sie vergiftet oder betrunken sind.',
+    ...additionalStateCopy('CONTENT', 'poisonedDrunk'),
   },
 } satisfies Record<string, Record<Language, string>>;
 
@@ -66,7 +75,7 @@ const LEGACY_CONTENT = {
       'Vergiftete oder betrunkene Spieler haben keine Fähigkeit. Die Spielleitung handelt, als hätten sie eine, kann aber falsche Informationen geben.',
     ],
   },
-} satisfies Record<string, Record<Language, string[]>>;
+} satisfies Record<string, Record<LegacyLanguage, string[]>>;
 
 export const OFFICIAL_STATE_COPY = {
   madness: {
@@ -83,7 +92,7 @@ function stateKind(stateName: unknown) {
   const values = typeof stateName === 'string'
     ? [stateName]
     : stateName && typeof stateName === 'object'
-      ? LANGUAGES.map((language) => (stateName as Partial<Record<Language, unknown>>)[language])
+      ? SUPPORTED_LANGUAGES.map((language) => (stateName as Partial<Record<Language, unknown>>)[language])
       : [];
   if (values.some((value) => typeof value === 'string' && Object.values(TITLES.madness).includes(value as never))) return 'madness';
   if (values.some((value) => typeof value === 'string' && Object.values(TITLES.poisonedDrunk).includes(value as never))) return 'poisonedDrunk';

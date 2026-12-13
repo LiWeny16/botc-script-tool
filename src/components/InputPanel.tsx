@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import { forwardRef, memo, useState, useEffect, useImperativeHandle, useRef, useCallback, useMemo, type Dispatch, type SetStateAction } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Box,
@@ -17,7 +17,7 @@ import {
 import { Cloud } from 'lucide-react';
 import SettingsIcon from '@mui/icons-material/Settings';
 import InfoIcon from '@mui/icons-material/Info';
-import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
+import DocsButton from './DocsButton';
 import {
   Upload,
   Download,
@@ -66,15 +66,38 @@ interface InputPanelProps {
   jsonParseError?: string; // 新增：JSON 解析错误信息
 }
 
-const InputPanel = observer(({ onGenerate, onExportPDF, onExportImage, onExportJson, onShare, onClear, onOpenUISettings, onAddCustomRule, onOpenAboutDialog, onJsonChange, hasScript, currentJson, jsonParseError }: InputPanelProps) => {
-  const navigate = useNavigate();
+interface JsonInputAreaHandle {
+  getValue: () => string;
+  setValue: (value: string) => void;
+}
+
+interface JsonInputAreaProps {
+  textareaHeight: number;
+  isResizing: boolean;
+  onResizeStart: (event: React.MouseEvent) => void;
+  error: string;
+  jsonParseError?: string;
+  setError: Dispatch<SetStateAction<string>>;
+}
+
+// Keep edits local so typing does not rebuild the surrounding controls and dialogs.
+const JsonInputArea = memo(forwardRef<JsonInputAreaHandle, JsonInputAreaProps>(function JsonInputArea(
+  { textareaHeight, isResizing, onResizeStart: handleResizeStart, error, jsonParseError, setError }, ref,
+) {
   const { t } = useTranslation();
   const [jsonInput, setJsonInput] = useState('');
+  const valueRef = useRef(jsonInput);
+  const handleJsonInputChange = useCallback((value: string) => {
+    valueRef.current = value;
+    setJsonInput(value);
+  }, []);
 
-  /**
-   * Identity problems in the JSON currently being edited (duplicated / missing ids).
-   * Generation silently drops duplicates, so the warning must show up before that.
-   */
+  useImperativeHandle(ref, () => ({
+    getValue: () => valueRef.current,
+    setValue: handleJsonInputChange,
+  }), [handleJsonInputChange]);
+
+  // Generation drops duplicate IDs, so keep this warning in sync with the buffer.
   const idIssues = useMemo(() => {
     if (!jsonInput.trim()) return null;
     try {
@@ -86,6 +109,95 @@ const InputPanel = observer(({ onGenerate, onExportPDF, onExportImage, onExportJ
       return null;
     }
   }, [jsonInput]);
+
+  return (
+    <>
+      <Box sx={{ position: 'relative' }}>
+        <Typography sx={{ fontSize: 12.5, fontWeight: 700, color: 'rgba(16,24,40,0.6)', mb: 0.75 }}>
+          {t('input.jsonLabel')}
+        </Typography>
+        <JsonEditor
+          value={jsonInput}
+          onChange={handleJsonInputChange}
+          ariaLabel={t('input.jsonLabel')}
+          placeholder={t('input.jsonPlaceholder')}
+          minHeight={textareaHeight}
+          maxHeight={textareaHeight}
+        />
+        {/* 拖动手柄 */}
+        <Box
+          onMouseDown={handleResizeStart}
+          sx={{
+            position: 'absolute',
+            bottom: 0,
+            left: 0,
+            right: 0,
+            height: '12px',
+            cursor: 'ns-resize',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            backgroundColor: isResizing ? 'rgba(25, 118, 210, 0.1)' : 'transparent',
+            transition: 'background-color 0.2s',
+            '&:hover': {
+              backgroundColor: 'rgba(25, 118, 210, 0.08)',
+            },
+            '&::before': {
+              content: '""',
+              width: '40px',
+              height: '4px',
+              borderRadius: '2px',
+              backgroundColor: isResizing ? '#1976d2' : '#bdbdbd',
+              transition: 'background-color 0.2s',
+            },
+            '&:hover::before': {
+              backgroundColor: '#1976d2',
+            },
+          }}
+        />
+      </Box>
+
+      {/* 错误提示 */}
+      {(error || jsonParseError) && (
+        <Alert severity="error" onClose={() => setError('')}>
+          {error || jsonParseError}
+        </Alert>
+      )}
+
+      {/* 角色 id 身份问题提醒（重复 / 缺失） */}
+      {idIssues && (idIssues.duplicates.length > 0 || idIssues.missing.length > 0) && (
+        <Alert severity="warning">
+          <Typography sx={{ fontWeight: 700, fontSize: 13.5 }}>{t('jsonIssueTitle')}</Typography>
+          {idIssues.duplicates.length > 0 && (
+            <Box sx={{ mt: 0.5 }}>
+              <Typography sx={{ fontSize: 12.5 }}>
+                {t('jsonIssueDuplicate').replace('{ids}', idIssues.duplicates.map((d: { id: string }) => `"${d.id}"`).join('、'))}
+              </Typography>
+              <Typography sx={{ fontSize: 12, color: 'text.secondary' }}>{t('jsonIssueDuplicateHint')}</Typography>
+            </Box>
+          )}
+          {idIssues.missing.length > 0 && (
+            <Box sx={{ mt: 0.5 }}>
+              <Typography sx={{ fontSize: 12.5 }}>
+                {t('jsonIssueMissing').replace(
+                  '{names}',
+                  idIssues.missing.slice(0, 6).map((m: { name: string }) => m.name).join('、') +
+                    (idIssues.missing.length > 6 ? ` 等 ${idIssues.missing.length} 个` : ''),
+                )}
+              </Typography>
+              <Typography sx={{ fontSize: 12, color: 'text.secondary' }}>{t('jsonIssueMissingHint')}</Typography>
+            </Box>
+          )}
+        </Alert>
+      )}
+    </>
+  );
+}));
+
+const InputPanel = observer(({ onGenerate, onExportPDF, onExportImage, onExportJson, onShare, onClear, onOpenUISettings, onAddCustomRule, onOpenAboutDialog, onJsonChange, hasScript, currentJson, jsonParseError }: InputPanelProps) => {
+  const navigate = useNavigate();
+  const { t } = useTranslation();
+  const jsonInputRef = useRef<JsonInputAreaHandle>(null);
   const [titleInput, setTitleInput] = useState('');
   const [authorInput, setAuthorInput] = useState('');
   const [error, setError] = useState('');
@@ -139,9 +251,9 @@ const InputPanel = observer(({ onGenerate, onExportPDF, onExportImage, onExportJ
 
   // 同步currentJson到jsonInput（只在外部更新时）
   useEffect(() => {
-    if (currentJson && currentJson !== jsonInput) {
+    if (currentJson && currentJson !== jsonInputRef.current?.getValue()) {
       isUpdatingFromPropRef.current = true;
-      setJsonInput(currentJson);
+      jsonInputRef.current?.setValue(currentJson);
       // 短暂延迟后重置标记，避免影响后续用户输入
       setTimeout(() => {
         isUpdatingFromPropRef.current = false;
@@ -171,8 +283,9 @@ const InputPanel = observer(({ onGenerate, onExportPDF, onExportImage, onExportJ
     }
 
     try {
+      const content = jsonInputRef.current?.getValue() ?? '';
       const writable = await syncFileHandle.createWritable();
-      await writable.write(jsonInput);
+      await writable.write(content);
       await writable.close();
       alertSuccess(t('fileSync.saved'), 1500);
       console.log('Saved to local file:', syncFileName);
@@ -180,7 +293,7 @@ const InputPanel = observer(({ onGenerate, onExportPDF, onExportImage, onExportJ
       console.error('Failed to save to local file:', error);
       alertWarning('保存到本地文件失败', 2000);
     }
-  }, [syncFileHandle, fileSyncEnabled, jsonInput, syncFileName, t]);
+  }, [syncFileHandle, fileSyncEnabled, syncFileName, t]);
 
   // 文件同步：检测文件变化
   const checkFileChanges = useCallback(async () => {
@@ -197,9 +310,9 @@ const InputPanel = observer(({ onGenerate, onExportPDF, onExportImage, onExportJ
         const content = await file.text();
 
         // 只有当内容真的不同时才更新
-        if (content !== jsonInput) {
+        if (content !== jsonInputRef.current?.getValue()) {
           isUpdatingFromPropRef.current = true;
-          setJsonInput(content);
+          jsonInputRef.current?.setValue(content);
 
           // 通知父组件
           if (onJsonChange) {
@@ -219,7 +332,7 @@ const InputPanel = observer(({ onGenerate, onExportPDF, onExportImage, onExportJ
     } catch (error) {
       console.error('Failed to detect file changes:', error);
     }
-  }, [syncFileHandle, fileSyncEnabled, jsonInput, onJsonChange, t]);
+  }, [syncFileHandle, fileSyncEnabled, onJsonChange, t]);
 
   // 启动文件同步轮询
   useEffect(() => {
@@ -262,7 +375,7 @@ const InputPanel = observer(({ onGenerate, onExportPDF, onExportImage, onExportJ
 
   // 当 jsonInput 变化时只更新本地状态，不触发自动解析
   const handleJsonInputChange = (value: string) => {
-    setJsonInput(value);
+    jsonInputRef.current?.setValue(value);
     // 移除自动解析，只在点击生成剧本时才解析
   };
 
@@ -328,6 +441,7 @@ const InputPanel = observer(({ onGenerate, onExportPDF, onExportImage, onExportJ
   };
 
   const handleGenerate = () => {
+    const jsonInput = jsonInputRef.current?.getValue() ?? '';
     try {
       setError('');
       if (!jsonInput.trim()) {
@@ -378,7 +492,7 @@ const InputPanel = observer(({ onGenerate, onExportPDF, onExportImage, onExportJ
       });
 
       // 4. 清空输入框
-      setJsonInput('');
+      jsonInputRef.current?.setValue('');
       setTitleInput('');
       setAuthorInput('');
       setError('');
@@ -503,12 +617,12 @@ const InputPanel = observer(({ onGenerate, onExportPDF, onExportImage, onExportJ
   };
 
   // 拖动调整大小的处理函数
-  const handleResizeStart = (e: React.MouseEvent) => {
+  const handleResizeStart = useCallback((e: React.MouseEvent) => {
     e.preventDefault();
     setIsResizing(true);
     resizeStartY.current = e.clientY;
     resizeStartHeight.current = textareaHeight;
-  };
+  }, [textareaHeight]);
 
   useEffect(() => {
     if (!isResizing) return;
@@ -655,24 +769,7 @@ const InputPanel = observer(({ onGenerate, onExportPDF, onExportImage, onExportJ
           >
             {t('repo.aboutAndThanks')}
           </Button>
-          <Button
-            variant="outlined"
-            startIcon={<AutoAwesomeIcon />}
-            onClick={() => navigate('/image-gen')}
-            sx={{
-              width: { xs: '100%', sm: 'auto' },
-              boxSizing: 'border-box',
-              whiteSpace: { xs: 'normal', sm: 'nowrap' },
-              borderColor: '#9c27b0',
-              color: '#9c27b0',
-              '&:hover': {
-                borderColor: '#7b1fa2',
-                backgroundColor: 'rgba(156, 39, 176, 0.08)',
-              },
-            }}
-          >
-            {t('imageGen.nav.imageGen')}
-          </Button>
+          <DocsButton />
           <Button
             variant="outlined"
             startIcon={<LibraryBooks />}
@@ -706,84 +803,15 @@ const InputPanel = observer(({ onGenerate, onExportPDF, onExportImage, onExportJ
         )}
 
         {/* JSON 输入框 */}
-        <Box sx={{ position: 'relative' }}>
-          <Typography sx={{ fontSize: 12.5, fontWeight: 700, color: 'rgba(16,24,40,0.6)', mb: 0.75 }}>
-            {t('input.jsonLabel')}
-          </Typography>
-          <JsonEditor
-            value={jsonInput}
-            onChange={handleJsonInputChange}
-            ariaLabel={t('input.jsonLabel')}
-            placeholder={t('input.jsonPlaceholder')}
-            minHeight={textareaHeight}
-            maxHeight={textareaHeight}
-          />
-          {/* 拖动手柄 */}
-          <Box
-            onMouseDown={handleResizeStart}
-            sx={{
-              position: 'absolute',
-              bottom: 0,
-              left: 0,
-              right: 0,
-              height: '12px',
-              cursor: 'ns-resize',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              backgroundColor: isResizing ? 'rgba(25, 118, 210, 0.1)' : 'transparent',
-              transition: 'background-color 0.2s',
-              '&:hover': {
-                backgroundColor: 'rgba(25, 118, 210, 0.08)',
-              },
-              '&::before': {
-                content: '""',
-                width: '40px',
-                height: '4px',
-                borderRadius: '2px',
-                backgroundColor: isResizing ? '#1976d2' : '#bdbdbd',
-                transition: 'background-color 0.2s',
-              },
-              '&:hover::before': {
-                backgroundColor: '#1976d2',
-              },
-            }}
-          />
-        </Box>
-
-        {/* 错误提示 */}
-        {(error || jsonParseError) && (
-          <Alert severity="error" onClose={() => setError('')}>
-            {error || jsonParseError}
-          </Alert>
-        )}
-
-        {/* 角色 id 身份问题提醒（重复 / 缺失） */}
-        {idIssues && (idIssues.duplicates.length > 0 || idIssues.missing.length > 0) && (
-          <Alert severity="warning">
-            <Typography sx={{ fontWeight: 700, fontSize: 13.5 }}>{t('jsonIssueTitle')}</Typography>
-            {idIssues.duplicates.length > 0 && (
-              <Box sx={{ mt: 0.5 }}>
-                <Typography sx={{ fontSize: 12.5 }}>
-                  {t('jsonIssueDuplicate').replace('{ids}', idIssues.duplicates.map((d: { id: string }) => `"${d.id}"`).join('、'))}
-                </Typography>
-                <Typography sx={{ fontSize: 12, color: 'text.secondary' }}>{t('jsonIssueDuplicateHint')}</Typography>
-              </Box>
-            )}
-            {idIssues.missing.length > 0 && (
-              <Box sx={{ mt: 0.5 }}>
-                <Typography sx={{ fontSize: 12.5 }}>
-                  {t('jsonIssueMissing').replace(
-                    '{names}',
-                    idIssues.missing.slice(0, 6).map((m: { name: string }) => m.name).join('、') +
-                      (idIssues.missing.length > 6 ? ` 等 ${idIssues.missing.length} 个` : ''),
-                  )}
-                </Typography>
-                <Typography sx={{ fontSize: 12, color: 'text.secondary' }}>{t('jsonIssueMissingHint')}</Typography>
-              </Box>
-            )}
-          </Alert>
-        )}
+        <JsonInputArea
+          ref={jsonInputRef}
+          textareaHeight={textareaHeight}
+          isResizing={isResizing}
+          onResizeStart={handleResizeStart}
+          error={error}
+          jsonParseError={jsonParseError}
+          setError={setError}
+        />
 
         {/* 第一行：生成剧本、上传JSON、导出JSON、分享剧本、导出PDF */}
         <Box

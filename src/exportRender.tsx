@@ -9,6 +9,7 @@ import { configStore } from './stores/ConfigStore';
 import { scriptStore } from './stores/ScriptStore';
 import { uiConfigStore } from './stores/UIConfigStore';
 import { I18nProvider } from './utils/i18n';
+import { DEFAULT_LANGUAGE, isAdditionalLanguage } from './utils/languages';
 import { appTheme } from './theme/appTheme';
 import ScriptRenderer from './components/ScriptRenderer';
 import './index.css';
@@ -20,20 +21,40 @@ function nextFrame() { return new Promise<void>(resolve => requestAnimationFrame
 export function ExportRenderHost() {
   const [render, setRender] = useState<{ script: Script; requestId?: number } | null>(null);
   useEffect(() => {
+    let active = true;
+    let latest = 0;
     const receive = (event: MessageEvent<{ type: string; snapshot?: ExportSnapshot; requestId?: number }>) => {
       if (event.source !== window.parent || event.origin !== location.origin || event.data?.type !== 'botc-export-snapshot' || !event.data.snapshot) return;
       const snapshot = event.data.snapshot;
-      runInAction(() => {
-        uiConfigStore.config = snapshot.uiConfig;
-        configStore.config = snapshot.appConfig;
-        scriptStore.script = snapshot.script;
-      });
-      uiConfigStore.loadCustomFonts();
-      setRender({ script: snapshot.script, requestId: event.data.requestId });
+      const request = ++latest;
+      const requestId = event.data.requestId;
+      const apply = (fallback = false) => {
+        if (!active || request !== latest) return;
+        runInAction(() => {
+          uiConfigStore.config = snapshot.uiConfig;
+          configStore.config = fallback ? { ...snapshot.appConfig, language: DEFAULT_LANGUAGE } : snapshot.appConfig;
+          scriptStore.script = snapshot.script;
+        });
+        uiConfigStore.loadCustomFonts();
+        setRender({ script: snapshot.script, requestId });
+      };
+      if (!isAdditionalLanguage(snapshot.appConfig.language)) {
+        apply();
+      } else {
+        void Promise.all([
+          import('./data/gameLocale').then(({ preloadGameLocale }) => preloadGameLocale(snapshot.appConfig.language)),
+          import('./utils/i18n/index').then(({ preloadUiLocale }) => preloadUiLocale(snapshot.appConfig.language)),
+        ])
+          .then(() => apply())
+          .catch(error => {
+            console.error('Failed to load export language data:', error);
+            apply(true);
+          });
+      }
     };
     window.addEventListener('message', receive);
     window.parent.postMessage({ type: 'botc-export-ready' }, location.origin);
-    return () => window.removeEventListener('message', receive);
+    return () => { active = false; window.removeEventListener('message', receive); };
   }, []);
 
   useEffect(() => {

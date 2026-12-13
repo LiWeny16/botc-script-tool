@@ -23,6 +23,13 @@ Motion is restrained. High-frequency interactions use short opacity or backgroun
 - **Secondary parchment ink** (`#3D3226`): Dense script metadata and secondary labels.
 - **Layout control paper** (`rgba(251, 246, 231, 0.97)`): Move, resize, and menu controls.
 
+### Christmas Paper and Trim
+
+- **Warm greige paper** (`#E6DDD0`) for the central reading surface. The original blue-gray snow and frosted spruce backdrop fades into the solid reading color at each side.
+- **Deep fir print** (`#183B32` reference tone) for the night-order rails and the ink texture inside script titles.
+- **Mulled-wine ribbon** (`#692D3B`) and **antique gilt** (`#BF9B60`) form the thin boundary between each rail and the ivory paper. Use two pixels of wine ink and one pixel of gilt facing the paper.
+- **Cranberry ink** (`#762D37`) emphasizes the special-rule title. Keep the body text dark and use the standard team colors for characters.
+
 ### Interaction and Semantics
 
 - **Townsfolk blue** (`#0078BA`): Good-team identity, primary links, and neutral primary actions.
@@ -52,6 +59,13 @@ Color must never be the only state signal. Hover, focus, disabled, selection, an
 
 ## 4. Component Styling
 
+### Editor startup
+
+- Keep the clock tower, moon, and village together as one inline illustration on warm paper. Use fir ink (`#183B32`) for the skyline and title, and antique gold (`#AC813D`) for the clock and sky details.
+- Center the artwork above the game name, localized editor title and status. Keep the directory and language links at the foot of the page, with a 44px touch target.
+- The clock hand and thin loading line move while the application loads. Stop both on an error or when reduced motion is preferred. Loading must never wait for the animation, a network image, or a web font.
+- Anchor the illustration to the viewport so the editor scrollbar never shifts it. When the first route is ready, fade out in place over 260ms and release pointer and keyboard input immediately. Skip the fade for reduced motion.
+
 ### Buttons
 
 - Visible icon controls use the existing MUI icon set or Lucide icons; do not mix custom outline icons on the same surface.
@@ -70,11 +84,18 @@ Color must never be the only state signal. Hover, focus, disabled, selection, an
 - The top add menu includes the special-rule action and restores any hidden designer or author avatar. Avatar visibility is a browser setting and does not change script metadata.
 - Page-one and page-two bottom add buttons use the same right axis and size.
 - The `Author: ...` line is a separate move-only layout target and never moves the author avatar.
-- With no special rule, place the author line against the right edge above the first divider. With a special rule, center it under the title on the left. An explicitly selected alignment takes precedence.
+- With no special rule on desktop, center the author line just above the first divider. An explicit left or right alignment stays above the divider title without overlapping it. With a special rule, center the line under the title on the left; retain the existing mobile default. An explicitly selected alignment and saved custom layout take precedence.
 - Show a supplied author avatar automatically; keep an empty upload placeholder hidden until restored from the header add menu. Preserve existing visibility choices.
-- On desktop the main title is vertically centered beside the credit avatars. Its resize frame changes the text font size (or the image size for an image title); the title editor controls the flourish-to-title size ratio.
+- On desktop, use the normal header reference proportions: at a 1202px-wide paper, the title is 78px, the designer avatar is approximately 64px wide at (81px, 68px) from the paper's upper-left, and the author and first divider centers are approximately 191px and 208px down. Scale the flourish with the title and keep both clear of the corner artwork. Its resize frame changes the text font size (or the image size for an image title); the title editor controls the flourish-to-title size ratio.
 - The first-night and other-night side titles drag their own columns vertically and open independent title editors on double-click. Character icons retain their separate reorder gesture.
 - When a special-rule parchment is present, the title defaults to `78%` of its grid column so long titles wrap before touching the rule panel.
+
+### Christmas Script Artwork
+
+- Layer the original evergreen, red ribbon, and brass bell ornaments at the four corners. The upper garlands taper inward. Give the title, special-rule card, designer credit and night-order headings room below the branches.
+- Set a pale engraved snowflake and fir flourish behind the title, on the same layer as the standard title ornament. The script's title-art toggle and scale controls also apply to the Christmas flourish.
+- Draw the snowy village with glowing windows as a separate transparent footer on the character and night-order sheets. Show user-supplied tower overlays while this preset is selected.
+- Draw the three-pixel trim inside each night-order rail so it preserves the layout width. The same paper, ornament layers and rail detail appear in the editor, A4 preview and exports.
 
 ### First-Night Legend Ornament
 
@@ -87,7 +108,7 @@ Color must never be the only state signal. Hover, focus, disabled, selection, an
 - Poisoned/drunk and madness explanations are paragraphs of one editable rich-text component per page. Old list text joins the same component while its original data remains available for compatibility.
 - Explanation blocks default to `60%` width on desktop and `90%` on narrow screens, can resize to the paper width, and open the rich-text editor on double-click. Newly generated scripts start with one explanation and cloud, both removable and restorable.
 - The gray filigree uses `public/imgs/images/background/back_tower2.webp` and remains optional; the restored golden town is a default `public/imgs/images/background/back_town.webp` layer. The previous PNG URLs remain available for saved layouts.
-- The default credit avatars sit slightly lower to clear the upper leaves. The left tower defaults to 80% size and the town silhouette to 45% opacity; preserve deliberately customized settings when updating these defaults.
+- Position the default credit avatars clear of the upper leaves while preserving saved custom positions and sizes. The left tower defaults to 80% size and the town silhouette to 45% opacity; preserve deliberately customized settings when updating these defaults.
 
 ### Layout Frame
 
@@ -135,6 +156,7 @@ All MUI dialogs inherit the shared theme from `src/theme/dialogTheme.ts`.
 - Use the same layout and overflow check for preview, PNG export, and print. Stop and explain when content exceeds A4; do not silently shrink or crop it.
 - In the A4 layout, reserve only the space needed by bottom-anchored components. Editor-only breathing room must not stretch the page or count as overflow.
 - Default character cards use compact vertical padding so the complete example, explanation and cloud fit at the default 54% A4 scale without shrinking text.
+- On a two-column sheet the taller stack sets the section height, including wrapped text, jinxes, icons and the chosen vertical padding. Divide the remaining height of the shorter stack equally among its cards, half above and half below each. At zero padding remove the fixed row gap, preserving both column balance and the horizontal gutter. Stacked mobile cards keep their natural heights.
 - Print the prepared A4 pages through the browser's system dialog, so users can choose a printer or save as PDF. Keep the printing surface lightweight and exclude editor controls.
 - Missing images and blocked print windows require a visible recovery action. Preserve the existing image replacement and proxy behavior.
 

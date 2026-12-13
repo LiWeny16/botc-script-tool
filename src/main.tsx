@@ -2,20 +2,48 @@
  * BOTC Script Tool — Free Blood on the Clocktower layout beautifier & custom script generator.
  * AGPL-3.0 | github.com/LiWeny16/botc-script-tool | botc.letshare.fun
  */
-import { StrictMode } from 'react'
+import { lazy, StrictMode, Suspense, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import { HashRouter, Routes, Route } from 'react-router-dom'
 import './index.css'
 import './print.css'
 import App from './App.tsx'
-import ScriptRepository from './pages/ScriptRepository.tsx'
-import ScriptPreview from './pages/ScriptPreview.tsx'
-import Changelog from './pages/Changelog.tsx'
-import AllCharacters from './pages/AllCharacters.tsx'
-import ImageGen from './pages/ImageGen.tsx'
-import { I18nProvider } from './utils/i18n.tsx'
+import { I18nProvider, useTranslation } from './utils/i18n.tsx'
 import { registerArtCache } from './utils/registerArtCache.ts'
 import { initWebVitals } from './utils/analytics.ts'
+import { configStore } from './stores/ConfigStore.ts'
+import { siteText } from './utils/siteText.ts'
+
+const ScriptRepository = lazy(() => import('./pages/ScriptRepository.tsx'))
+const ScriptPreview = lazy(() => import('./pages/ScriptPreview.tsx'))
+const Changelog = lazy(() => import('./pages/Changelog.tsx'))
+const AllCharacters = lazy(() => import('./pages/AllCharacters.tsx'))
+const ImageGen = lazy(() => import('./pages/ImageGen.tsx'))
+
+function RouteLoading() {
+  const { t } = useTranslation()
+  return <div role="status" className="route-loading">{t('common.loading')}</div>
+}
+
+// Inside Suspense so a direct link keeps the same startup screen until the
+// requested route has committed. Only opacity changes, never the viewport.
+function DismissStartup() {
+  useEffect(() => {
+    const screen = document.querySelector<HTMLElement>('.app-startup')
+    if (!screen || screen.inert) return
+    screen.inert = true
+    if (!screen.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      screen.remove()
+      return
+    }
+    const exit = screen.animate(
+      [{ opacity: 1 }, { opacity: 0 }],
+      { duration: 260, easing: 'cubic-bezier(.4, 0, .2, 1)', fill: 'forwards' },
+    )
+    exit.onfinish = exit.oncancel = () => screen.remove()
+  }, [])
+  return null
+}
 
 registerArtCache()
 initWebVitals()
@@ -53,13 +81,14 @@ function showCrashRecovery(message: string) {
 
   const overlay = document.createElement('div');
   overlay.id = 'crash-recovery-overlay';
+  const escape = (value: string) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
   overlay.innerHTML = `
-    <h2>Application Error</h2>
-    <p>An unexpected error occurred. Your data may be recoverable.</p>
-    <pre>${message.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre>
+    <h2>${escape(siteText('applicationError'))}</h2>
+    <p>${escape(siteText('crashRecoverable'))}</p>
+    <pre>${escape(message)}</pre>
     <div>
-      <button id="crash-reload">Reload Page</button>
-      <button id="crash-reset" class="secondary">Reset All Data &amp; Reload</button>
+      <button id="crash-reload">${escape(siteText('reloadPage'))}</button>
+      <button id="crash-reset" class="secondary">${escape(siteText('resetAndReload'))}</button>
     </div>
   `;
   document.body.appendChild(overlay);
@@ -76,35 +105,43 @@ window.addEventListener('error', (event) => {
   if (event.error && !event.defaultPrevented) {
     console.error('[Global] Unhandled error:', event.error);
     // React ErrorBoundary sets event.defaultPrevented — if not set, React didn't catch it
-    const msg = event.error?.message || event.error?.toString() || event.message || 'Unknown error';
-    showCrashRecovery(`Unhandled Error: ${msg}`);
+    const msg = event.error?.message || event.error?.toString() || event.message || siteText('unknownError');
+    showCrashRecovery(siteText('unhandledError', { message: msg }));
   }
 });
 
 window.addEventListener('unhandledrejection', (event) => {
   console.error('[Global] Unhandled rejection:', event.reason);
-  const msg = event.reason?.message || event.reason?.toString() || 'Unknown rejection';
-  showCrashRecovery(`Unhandled Promise Rejection: ${msg}`);
+  const msg = event.reason?.message || event.reason?.toString() || siteText('unknownRejection');
+  showCrashRecovery(siteText('unhandledRejection', { message: msg }));
 });
 
 // ── React mount ──────────────────────────────────────────────────────────
 
-createRoot(document.getElementById('root')!).render(
+const mount = () => createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <I18nProvider>
       <HashRouter>
-        <Routes>
-          <Route path="/" element={<App />} />
-          <Route path="/repo" element={<ScriptRepository />} />
-          <Route path="/repo/preview" element={<ScriptPreview />} />
-          <Route path="/repo/:scriptName" element={<ScriptPreview />} />
-          <Route path="/changelog" element={<Changelog />} />
-          <Route path="/all-characters" element={<AllCharacters />} />
-          <Route path="/image-gen" element={<ImageGen />} />
-          <Route path="/shared/:shareId" element={<ScriptPreview />} />
-        </Routes>
+        <Suspense fallback={<RouteLoading />}>
+          <DismissStartup />
+          <Routes>
+            <Route path="/" element={<App />} />
+            <Route path="/repo" element={<ScriptRepository />} />
+            <Route path="/repo/preview" element={<ScriptPreview />} />
+            <Route path="/repo/:scriptName" element={<ScriptPreview />} />
+            <Route path="/changelog" element={<Changelog />} />
+            <Route path="/all-characters" element={<AllCharacters />} />
+            <Route path="/image-gen" element={<ImageGen />} />
+            <Route path="/shared/:shareId" element={<ScriptPreview />} />
+          </Routes>
+        </Suspense>
       </HashRouter>
     </I18nProvider>
   </StrictMode>,
 )
+
+// The initial script must not render against an unloaded game dictionary.
+if (configStore.languageLoading) {
+  void configStore.whenLanguageReady().then(mount)
+} else mount()
 

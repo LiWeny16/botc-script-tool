@@ -30,11 +30,15 @@ export function normalizeHeaderAdjustment(value?: Partial<HeaderLayoutAdjustment
   };
 }
 
-export function defaultHeaderAdjustment(target: HeaderLayoutTarget): HeaderLayoutAdjustment {
+export function defaultHeaderAdjustment(target: HeaderLayoutTarget, referenceHeader = true): HeaderLayoutAdjustment {
+  if (referenceHeader) {
+    if (target === 'title') return normalizeHeaderAdjustment({ y: 30 });
+    if (target === 'design' || target === 'author') return normalizeHeaderAdjustment({ x: 15, y: 35, scale: 0.92 });
+  }
   return normalizeHeaderAdjustment({ y: target === 'design' || target === 'author' ? 24 : 0 });
 }
 
-export function normalizeHeaderLayout(value?: Partial<HeaderLayout>): HeaderLayout {
+export function normalizeHeaderLayout(value?: Partial<HeaderLayout>, referenceHeader = true): HeaderLayout {
   return Object.fromEntries(HEADER_LAYOUT_TARGETS.map((target) => [target,
-    normalizeHeaderAdjustment({ ...defaultHeaderAdjustment(target), ...value?.[target] })])) as HeaderLayout;
+    normalizeHeaderAdjustment({ ...defaultHeaderAdjustment(target, referenceHeader), ...value?.[target] })])) as HeaderLayout;
 }

@@ -1,5 +1,10 @@
 import { supabase } from '../lib/supabase';
 
+export function requestError(error: unknown, key: string) {
+  const message = error instanceof Error ? error.message : String(error);
+  return (key ? message.replaceAll(key, '•••') : message).replace(/(?:sk-|AIza|AQ\.)[\w.-]+/g, '•••').slice(0, 320);
+}
+
 export interface AgentApiConfig {
   format: 'openai' | 'anthropic';
   apiKey: string;
@@ -25,7 +30,7 @@ export const PROVIDER_PRESETS: ProviderPreset[] = [
     icon: '/imgs/icons/brands/deepseek-color.svg',
     format: 'openai',
     baseURL: 'https://api.deepseek.com',
-    models: ['deepseek-v4-pro', 'deepseek-v4-flash', 'deepseek-v4-flash-vision-exp'],
+    models: ['deepseek-flash', 'deepseek-v4-pro'],
   },
   {
     id: 'openai',
@@ -33,50 +38,63 @@ export const PROVIDER_PRESETS: ProviderPreset[] = [
     icon: '/imgs/icons/brands/chatgpt-color.svg',
     format: 'openai',
     baseURL: 'https://api.openai.com/v1',
-    models: ['gpt-5.5', 'gpt-5.5-pro', 'gpt-4.1', 'gpt-4.1-mini', 'gpt-4.1-nano', 'gpt-4o', 'o4-mini', 'o3'],
+    models: ['gpt-6.1-terra', 'gpt-6-luna', 'gpt-6.2-sol', 'gpt-6.3-astra', 'gpt-5.5', 'gpt-5.4-mini'],
   },
   {
     id: 'anthropic',
-    name: 'Anthropic',
+    name: 'Claude',
     icon: '/imgs/icons/brands/anthropic-color.svg',
     format: 'anthropic',
     baseURL: 'https://api.anthropic.com/v1',
-    models: ['claude-opus-4-8', 'claude-opus-4-7', 'claude-opus-4-6', 'claude-sonnet-4-6', 'claude-sonnet-4-5', 'claude-haiku-4-5'],
+    models: ['claude-sonnet-5-5', 'claude-haiku-5-5', 'claude-opus-5-5', 'claude-fable-5-2', 'claude-sonnet-4-6'],
   },
   {
     id: 'gemini',
     name: 'Google Gemini',
     icon: '/imgs/icons/brands/gemini-color.svg',
     format: 'openai',
-    baseURL: 'https://generativelanguage.googleapis.com/v1beta/openai',
-    models: ['gemini-3.5-flash', 'gemini-3.1-pro-preview', 'gemini-3-flash', 'gemini-2.5-pro', 'gemini-2.5-flash', 'gemini-2.5-flash-lite'],
+    baseURL: 'https://generativelanguage.googleapis.com/v1beta',
+    models: ['gemini-4-hydrogen', 'gemini-4-neon', 'gemini-4-carbon', 'gemini-3.8-flash', 'gemini-3.5-flash-lite'],
   },
 ];
 
 // ── Vision Support ──
 
-/** Models that accept image inputs (per provider docs) */
-const VISION_MODEL_IDS = new Set([
-  'deepseek-v4-flash-vision-exp',
-  'gpt-5.5', 'gpt-5.5-pro', 'gpt-4.1', 'gpt-4.1-mini', 'gpt-4.1-nano', 'gpt-4o', 'o4-mini', 'o3',
-  'claude-opus-4-8', 'claude-opus-4-7', 'claude-opus-4-6', 'claude-sonnet-4-6', 'claude-sonnet-4-5', 'claude-haiku-4-5',
-  'gemini-3.5-flash', 'gemini-3.1-pro-preview', 'gemini-3-flash', 'gemini-2.5-pro', 'gemini-2.5-flash', 'gemini-2.5-flash-lite',
-]);
+// Official API hosts choose the native transport. Other gateways keep their configured protocol.
+export function apiProtocol(config: AgentApiConfig) {
+  const host = new URL(config.baseURL).hostname;
+  if (host === 'api.deepseek.com') return 'deepseek';
+  if (host === 'generativelanguage.googleapis.com') return 'gemini';
+  if (host === 'api.anthropic.com') return 'anthropic';
+  if (host === 'api.openai.com') return 'responses';
+  return config.format === 'anthropic' ? 'anthropic' : 'chat';
+}
 
 export function modelSupportsVision(model: string): boolean {
-  return VISION_MODEL_IDS.has(model.trim()) || /vision|vision-exp/i.test(model);
+  return /^(deepseek-(v4-flash(-vision-exp)?|flash)|gpt-[456]|o[34]|claude-|gemini-)|vision/i.test(model.trim());
+}
+
+export const DEFAULT_MAX_TOKENS = 8192;
+export const DEFAULT_TEMPERATURE = 0.2;
+
+export function readGenerationSettings() {
+  const read = (key: string, fallback: number, min: number, max: number) => {
+    try {
+      const value = Number(localStorage.getItem(key) ?? fallback);
+      return Number.isFinite(value) && value >= min && value <= max ? value : fallback;
+    } catch { return fallback; }
+  };
+  return {
+    temperature: read('botc-agent-temperature', DEFAULT_TEMPERATURE, 0, 2),
+    maxTokens: Math.round(read('botc-agent-max-tokens', DEFAULT_MAX_TOKENS, 512, 16384)),
+  };
 }
 
 // ── Per-Provider Storage ──
 
 const PROVIDER_KEY_PREFIX = 'botc-agent-provider-';
 
-export interface ProviderConfig {
-  apiKey: string;
-  model: string;
-  baseURL: string;
-  format: AgentApiConfig['format'];
-}
+export type ProviderConfig = AgentApiConfig;
 
 function providerDefaults(id: string): ProviderConfig {
   const preset = PROVIDER_PRESETS.find(p => p.id === id);
@@ -91,15 +109,28 @@ function providerDefaults(id: string): ProviderConfig {
 export function getProviderConfig(providerId: string): ProviderConfig {
   try {
     const raw = localStorage.getItem(PROVIDER_KEY_PREFIX + providerId);
-    if (raw) return { ...providerDefaults(providerId), ...JSON.parse(raw) };
+    if (raw) {
+      const defaults = providerDefaults(providerId);
+      const cfg: ProviderConfig = { ...defaults, ...JSON.parse(raw) };
+      cfg.apiKey = cfg.apiKey.trim();
+      cfg.baseURL = cfg.baseURL.trim().replace(/\/+$/, '') || defaults.baseURL;
+      cfg.model = cfg.model.trim() || defaults.model;
+      if (providerId === 'gemini' && cfg.baseURL === defaults.baseURL + '/openai') cfg.baseURL = defaults.baseURL;
+      if (cfg.baseURL === defaults.baseURL) {
+        if (providerId === 'deepseek' && /^deepseek-v4-flash(-vision-exp)?$/.test(cfg.model)) cfg.model = 'deepseek-flash';
+        if (providerId === 'gemini' && /^gemini-(2\.5-|3\.1-pro-preview|3-flash$|4-argon$)/.test(cfg.model)) cfg.model = defaults.model;
+        if (providerId === 'gemini' && cfg.model === 'gemini-3.5-flash') cfg.model = 'gemini-3.6-flash';
+      }
+      return cfg;
+    }
   } catch { /* */ }
   return providerDefaults(providerId);
 }
 
-export function saveProviderConfig(providerId: string, config: Partial<ProviderConfig>): void {
+export function saveProviderConfig(providerId: string, config: Partial<ProviderConfig>): boolean {
   const current = getProviderConfig(providerId);
   const merged = { ...current, ...config };
-  try { localStorage.setItem(PROVIDER_KEY_PREFIX + providerId, JSON.stringify(merged)); } catch { /* */ }
+  try { localStorage.setItem(PROVIDER_KEY_PREFIX + providerId, JSON.stringify(merged)); return true; } catch { return false; }
 }
 
 // ── Selected Provider ──
@@ -107,7 +138,7 @@ export function saveProviderConfig(providerId: string, config: Partial<ProviderC
 const SELECTED_PROVIDER_KEY = 'botc-agent-selected-provider';
 
 export function getSelectedProvider(): string {
-  return localStorage.getItem(SELECTED_PROVIDER_KEY) || 'deepseek';
+  try { return localStorage.getItem(SELECTED_PROVIDER_KEY) || 'deepseek'; } catch { return 'deepseek'; }
 }
 
 export function saveSelectedProvider(providerId: string): void {
@@ -117,14 +148,7 @@ export function saveSelectedProvider(providerId: string): void {
 // ── Active Config (combines provider + selection) ──
 
 export function getActiveApiConfig(): AgentApiConfig {
-  const providerId = getSelectedProvider();
-  const pc = getProviderConfig(providerId);
-  return {
-    format: pc.format,
-    apiKey: pc.apiKey,
-    baseURL: pc.baseURL,
-    model: pc.model,
-  };
+  return getProviderConfig(getSelectedProvider());
 }
 
 export function saveActiveApiConfig(config: Partial<AgentApiConfig>): void {
@@ -141,17 +165,26 @@ export function migrateLegacyConfig(): void {
     const raw = localStorage.getItem(LEGACY_KEY);
     if (!raw) return;
     const legacy = JSON.parse(raw) as AgentApiConfig;
-    // Only migrate if the current provider has no key set
-    const current = getProviderConfig('deepseek');
-    if (!current.apiKey && legacy.apiKey) {
-      saveProviderConfig('deepseek', {
-        apiKey: legacy.apiKey,
-        model: legacy.model || 'deepseek-v4-pro',
-        baseURL: legacy.baseURL || 'https://api.deepseek.com',
-        format: legacy.format || 'openai',
-      });
+    if (!legacy.apiKey || localStorage.getItem('botc-agent-migrated')) return;
+    const byModel = (model: string) => {
+      if (/^claude-/.test(model)) return 'anthropic';
+      if (/^gemini-/.test(model)) return 'gemini';
+      if (/^(gpt-|o\d)/.test(model)) return 'openai';
+      return 'deepseek';
+    };
+    const preset = PROVIDER_PRESETS.find(p => legacy.baseURL
+      ? new URL(legacy.baseURL).hostname === new URL(p.baseURL).hostname
+      : p.id === byModel(legacy.model));
+    const id = preset?.id ?? (legacy.baseURL ? 'custom' : 'deepseek');
+    if (!getProviderConfig(id).apiKey) {
+      if (!saveProviderConfig(id, {
+        apiKey: legacy.apiKey, model: legacy.model || preset?.models[0] || '',
+        baseURL: legacy.baseURL || preset?.baseURL || '',
+        format: preset?.format || legacy.format || 'openai',
+      })) return;
+      if (!localStorage.getItem(SELECTED_PROVIDER_KEY)) saveSelectedProvider(id);
     }
-    // Don't delete legacy key — keep as backup
+    localStorage.setItem('botc-agent-migrated', '1');
   } catch { /* */ }
 }
 

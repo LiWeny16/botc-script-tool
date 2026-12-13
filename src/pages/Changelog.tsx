@@ -78,11 +78,11 @@ const catColor: Record<string, string> = {
   fix: '#e65100',
 };
 
-const catLabel: Record<string, string> = {
-  feature: 'Feature',
-  improvement: 'Improvement',
-  fix: 'Bug Fix',
-};
+const catLabel = {
+  feature: 'site.changelogFeature',
+  improvement: 'site.changelogImprovement',
+  fix: 'site.changelogFix',
+} as const;
 
 const Changelog = () => {
   const { t } = useTranslation();
@@ -132,7 +132,7 @@ const Changelog = () => {
                   {t(entry.titleKey)}
                 </Typography>
                 <Chip
-                  label={catLabel[entry.category]}
+                  label={t(catLabel[entry.category])}
                   size="small"
                   sx={{ fontSize: '0.7rem', fontWeight: 600, height: 22, bgcolor: catColor[entry.category], color: '#fff' }}
                 />

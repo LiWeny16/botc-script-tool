@@ -23,6 +23,7 @@ import {
   Select,
   MenuItem,
   InputAdornment,
+  useMediaQuery,
 } from '@mui/material';
 import {
   Close as CloseIcon,
@@ -34,8 +35,14 @@ import {
   FontDownload as FontDownloadIcon,
   Add as AddIcon,
 } from '@mui/icons-material';
-import { MAX_TITLE_CONTENT_GAP, MIN_TITLE_CONTENT_GAP, uiConfigStore } from '../stores/UIConfigStore';
+import { MAX_TITLE_CONTENT_GAP, MIN_TITLE_CONTENT_GAP, configuredReferenceHeaderGap, referenceHeaderGap, uiConfigStore } from '../stores/UIConfigStore';
+import { scriptStore } from '../stores/ScriptStore';
+import { appTheme } from '../theme/appTheme';
 import { useTranslation } from '../utils/i18n';
+import { isAdditionalLanguage } from '../utils/languages';
+import { localePacks } from '../utils/i18n/localePacks';
+import { legacyPacks } from '../utils/i18n/legacyPacks';
+import { isScriptThemeId, SCRIPT_THEME_IDS, SCRIPT_THEME_LABELS } from '../theme/scriptThemes';
 import FontUploader from './FontUploader';
 
 interface UISettingsDrawerProps {
@@ -52,7 +59,16 @@ interface SettingCategory {
 }
 
 const UISettingsDrawer = observer(({ open, onClose, onOpenTowerImageDialog }: UISettingsDrawerProps) => {
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
+  const isMobile = useMediaQuery(appTheme.breakpoints.down('md'));
+  const referenceHeader = !isMobile && !scriptStore.script?.specialRules?.length && uiConfigStore.config.normalHeaderStyle === 'reference';
+  const titleContentGap = referenceHeader ? referenceHeaderGap(uiConfigStore.config.titleContentGap) : Math.round(uiConfigStore.config.titleContentGap);
+  const setTitleContentGap = (value: number, persist: boolean) => uiConfigStore.setTitleContentGap(referenceHeader ? configuredReferenceHeaderGap(value) : value, { persist });
+  const towerCopy = isAdditionalLanguage(language)
+    ? localePacks[language].editor
+    : language === 'de' || language === 'es'
+      ? { tower: legacyPacks[language].editor.tower || 'Tower Images', towerManager: legacyPacks[language].editor.towerManager || 'Manage Tower Images' }
+    : { tower: 'Tower Images', towerManager: 'Manage Tower Images' };
   const [isPinned, setIsPinned] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [fontUploaderOpen, setFontUploaderOpen] = useState(false);
@@ -61,7 +77,7 @@ const UISettingsDrawer = observer(({ open, onClose, onOpenTowerImageDialog }: UI
   const categories: SettingCategory[] = [
     {
       id: 'towerImages',
-      title: 'Tower Images',
+      title: towerCopy.tower,
       keywords: [
         'tower', 'image', 'background', 'decoration', 'upload', 'opacity', 'scale', 'position',
       ],
@@ -71,7 +87,8 @@ const UISettingsDrawer = observer(({ open, onClose, onOpenTowerImageDialog }: UI
       title: t('ui.category.backgroundSettings'),
       keywords: [
         '背景', '图片', '上传', '自定义', '夜晚', '顺序', '中间', '区域',
-        'background', 'image', 'upload', 'custom', 'night', 'order', 'main', 'area'
+        'background', 'image', 'upload', 'custom', 'night', 'order', 'main', 'area',
+        t('ui.theme'), ...SCRIPT_THEME_IDS.map(id => t(SCRIPT_THEME_LABELS[id])),
       ],
     },
     {
@@ -279,10 +296,13 @@ const UISettingsDrawer = observer(({ open, onClose, onOpenTowerImageDialog }: UI
                     <RadioGroup
                       row
                       value={uiConfigStore.config.theme}
-                      onChange={(e) => uiConfigStore.updateConfig({ theme: e.target.value as 'none' | 'sakura' })}
+                      onChange={(_, value) => {
+                        if (isScriptThemeId(value)) uiConfigStore.updateConfig({ theme: value });
+                      }}
                     >
-                      <FormControlLabel value="none" control={<Radio size="small" />} label={t('ui.themeNone')} />
-                      <FormControlLabel value="sakura" control={<Radio size="small" />} label={t('ui.themeSakura')} />
+                      {SCRIPT_THEME_IDS.map(id => (
+                        <FormControlLabel key={id} value={id} control={<Radio size="small" />} label={t(SCRIPT_THEME_LABELS[id])} />
+                      ))}
                     </RadioGroup>
                   </FormControl>
 
@@ -555,7 +575,7 @@ const UISettingsDrawer = observer(({ open, onClose, onOpenTowerImageDialog }: UI
             <Accordion defaultExpanded={false}>
               <AccordionSummary expandIcon={<ExpandMoreIcon />}>
                 <Typography variant="subtitle1" sx={{ fontWeight: 'medium' }}>
-                  Tower Images
+                  {towerCopy.tower}
                 </Typography>
               </AccordionSummary>
               <AccordionDetails>
@@ -565,7 +585,7 @@ const UISettingsDrawer = observer(({ open, onClose, onOpenTowerImageDialog }: UI
                   startIcon={<AddIcon />}
                   onClick={onOpenTowerImageDialog}
                 >
-                  Manage Tower Images
+                  {towerCopy.towerManager}
                 </Button>
               </AccordionDetails>
             </Accordion>
@@ -650,12 +670,12 @@ const UISettingsDrawer = observer(({ open, onClose, onOpenTowerImageDialog }: UI
                   {/* 标题与角色列表间距 */}
                   <Box>
                     <Typography variant="caption" gutterBottom>
-                      {t('ui.titleContentGap')}: {uiConfigStore.config.titleContentGap}px
+                      {t('ui.titleContentGap')}: {titleContentGap}px
                     </Typography>
                     <Slider
-                      value={uiConfigStore.config.titleContentGap}
-                      onChange={(_, value) => uiConfigStore.setTitleContentGap(value as number, { persist: false })}
-                      onChangeCommitted={(_, value) => uiConfigStore.setTitleContentGap(value as number)}
+                      value={titleContentGap}
+                      onChange={(_, value) => setTitleContentGap(value as number, false)}
+                      onChangeCommitted={(_, value) => setTitleContentGap(value as number, true)}
                       min={MIN_TITLE_CONTENT_GAP}
                       max={MAX_TITLE_CONTENT_GAP}
                       valueLabelDisplay="auto"
@@ -732,11 +752,12 @@ const UISettingsDrawer = observer(({ open, onClose, onOpenTowerImageDialog }: UI
                       {t('ui.cardPaddingY')}: {uiConfigStore.config.characterCard.cardPaddingY}
                     </Typography>
                     <Slider
+                      aria-label={t('ui.cardPaddingY')}
                       value={uiConfigStore.config.characterCard.cardPaddingY}
                       onChange={(_, value) => uiConfigStore.updateCharacterCardConfig({ cardPaddingY: value as number })}
                       min={0}
                       max={5}
-                      step={0.5}
+                      step={0.1}
                       valueLabelDisplay="auto"
                     />
                   </Box>
@@ -803,7 +824,7 @@ const UISettingsDrawer = observer(({ open, onClose, onOpenTowerImageDialog }: UI
                 <Stack spacing={2}>
                   <Box>
                     <Typography variant="caption" gutterBottom>
-                      Icon Size: {uiConfigStore.config.storytellerNightSheet.iconSize}
+                      {t('site.settings.iconSize')} {uiConfigStore.config.storytellerNightSheet.iconSize}
                     </Typography>
                     <Slider
                       value={uiConfigStore.config.storytellerNightSheet.iconSize}
@@ -817,7 +838,7 @@ const UISettingsDrawer = observer(({ open, onClose, onOpenTowerImageDialog }: UI
 
                   <Box>
                     <Typography variant="caption" gutterBottom>
-                      Text Size: {uiConfigStore.config.storytellerNightSheet.textSize}
+                      {t('site.settings.textSize')} {uiConfigStore.config.storytellerNightSheet.textSize}
                     </Typography>
                     <Slider
                       value={uiConfigStore.config.storytellerNightSheet.textSize}
@@ -831,7 +852,7 @@ const UISettingsDrawer = observer(({ open, onClose, onOpenTowerImageDialog }: UI
 
                   <Box>
                     <Typography variant="caption" gutterBottom>
-                      Title Spacing: {uiConfigStore.config.storytellerNightSheet.titleContentSpacing}px
+                      {t('site.settings.titleSpacing')} {uiConfigStore.config.storytellerNightSheet.titleContentSpacing}px
                     </Typography>
                     <Slider
                       value={uiConfigStore.config.storytellerNightSheet.titleContentSpacing}

@@ -1,399 +1,166 @@
 import { useState } from 'react';
-import { Box, Typography, IconButton, Collapse, alpha, Button } from '@mui/material';
-import ContentCopyIcon from '@mui/icons-material/ContentCopy';
-import CheckIcon from '@mui/icons-material/Check';
-import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
-import CodeIcon from '@mui/icons-material/Code';
-import DownloadIcon from '@mui/icons-material/Download';
-import ErrorOutlineIcon from '@mui/icons-material/ErrorOutline';
-import { motion } from 'framer-motion';
+import { ActionBarPrimitive, BranchPickerPrimitive, MessagePrimitive, useAuiState } from '@assistant-ui/react';
 import { observer } from 'mobx-react-lite';
-import { useTranslation } from '../../utils/i18n';
+import { BookOpen, Check, Copy, Download, ExternalLink, RefreshCcw, ChevronLeft, ChevronRight, Volume2, VolumeX, X } from 'lucide-react';
+import { Dialog, IconButton, Tooltip } from '@mui/material';
 import MarkdownIt from 'markdown-it';
-import type { AgentMessage, AgentToolCall } from '../../stores/AgentStore';
-import { agentAccent, agentAccentDark, agentBgElevated } from './agentStyles';
+import { agentStore, type AgentToolCall } from '../../stores/AgentStore';
+import { isWikiSource } from '../../utils/agentKnowledge';
+import { getCharacterDictionary, getCharacterInDictionary } from '../../data/canonicalCharacters';
+import { useTranslation, type TranslationKey } from '../../utils/i18n';
+import { siteText, type SiteTextKey } from '../../utils/siteText';
 
-const md = new MarkdownIt({ breaks: true, html: false, linkify: false });
+// Only the retrieval layer supplies links. Do not embed model-generated remote images.
+const md = new MarkdownIt({ breaks: true, html: false, linkify: false }).disable(['image', 'link', 'autolink']);
 
-interface AgentBubbleProps {
-  message: AgentMessage;
+function Markdown({ text }: { text: string }) {
+  return <div className="st-markdown" dangerouslySetInnerHTML={{ __html: md.render(text) }} />;
 }
 
-const bubbleAnim = {
-  initial: { opacity: 0, y: 8, scale: 0.96 },
-  animate: { opacity: 1, y: 0, scale: 1 },
-  transition: { duration: 0.2, ease: 'easeOut' as const },
+function ImagePart({ image }: { image: string }) {
+  const [open, setOpen] = useState(false);
+  const { t } = useTranslation();
+  return <>
+    <button className="st-picture" onClick={() => setOpen(true)}><img src={image} alt={t('agent.expand')} /></button>
+    <Dialog className="st-dialog" open={open} maxWidth="lg" onClose={() => setOpen(false)}>
+      <IconButton aria-label={t('common.close')} sx={{ position: 'absolute', right: 4, top: 4, bgcolor: 'white' }}
+        onClick={() => setOpen(false)}><X /></IconButton>
+      <img src={image} alt={t('agent.attachImage')} style={{ objectFit: 'contain', maxHeight: '90dvh' }} />
+    </Dialog>
+  </>;
+}
+
+const actionLabels: Record<string, TranslationKey> = {
+  replace_character: 'agent.replace', update_title_info: 'agent.titleAction', set_ui_config: 'agent.layoutAction',
+  set_theme: 'ui.theme', get_ui_config: 'ui.settings', search_knowledge: 'agent.sources',
+  reset_ui_config: 'ui.resetUISettings', export_json: 'agent.download', get_script_summary: 'agent.e1Short',
 };
+const additionalActionLabels: Record<string, SiteTextKey> = {
+  search_characters: 'toolSearchCharacters', get_editor_guide: 'toolEditorGuide', get_layout: 'toolGetLayout',
+  get_config: 'toolGetConfig', get_night_order: 'toolGetNightOrder', list_jinx: 'toolListJinx',
+  add_character: 'toolAddCharacter', remove_character: 'toolRemoveCharacter', update_character: 'toolUpdateCharacter',
+  get_script_json: 'toolGetScriptJson', set_header_layout: 'toolHeaderLayout', update_tower: 'toolUpdateTower',
+  set_config: 'toolSetConfig', update_night_order: 'toolUpdateNightOrder', add_custom_jinx: 'toolAddJinx',
+  remove_custom_jinx: 'toolRemoveJinx', update_jinx: 'toolUpdateJinx', add_special_rule: 'toolAddRule',
+  edit_special_rule: 'toolEditRule', remove_special_rule: 'toolRemoveRule', manage_second_page: 'toolManageSecondPage',
+  reorder_characters: 'toolReorderCharacters', import_json: 'toolImportJson',
+};
+const actionLabel = (name: string, t: (key: TranslationKey) => string) =>
+  actionLabels[name] ? t(actionLabels[name]) : additionalActionLabels[name] ? siteText(additionalActionLabels[name]) : name.replaceAll('_', ' ');
 
-// ── Rich tool-result action components ──
-
-/** Download + Copy buttons for JSON export tools */
-function ExportActions({ json, showDownload }: { json: string; showDownload: boolean }) {
-  const [copied, setCopied] = useState(false);
-
-  const handleCopy = () => {
-    navigator.clipboard.writeText(json).then(() => {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    }).catch(() => {});
+function ChangePreview({ name, args }: { name: string; args: unknown }) {
+  const { t, language } = useTranslation();
+  const fields: Record<string, TranslationKey> = {
+    enableTwoPageMode: 'ui.enableTwoPageMode', enableStorytellerNightOrderSheet: 'ui.enableStorytellerNightOrderSheet',
+    theme: 'ui.theme', title: 'input.titleLabel', author: 'input.authorLabel', old_id: 'agent.replace',
   };
+  const localizedFields: Record<string, TranslationKey> = {
+    character_id: 'characterName', name: 'characterName', team: 'team', ability: 'ability', image: 'imageUrl',
+    firstNight: 'firstNight', otherNight: 'otherNight', firstNightReminder: 'firstNightReminder',
+    otherNightReminder: 'otherNightReminder', reason: 'customJinx.description',
+  };
+  const values: Record<string, TranslationKey> = { sakura: 'ui.themeSakura', none: 'ui.themeNone', christmas: 'ui.themeChristmas' };
+  const payload = args && typeof args === 'object' ? args : {};
+  const patch = name === 'set_ui_config' && 'updates' in payload ? payload.updates : payload;
+  const entries = Object.entries(patch ?? {});
+  const format = (key: string, value: unknown) => {
+    if (typeof value === 'boolean') return t(value ? 'agent.on' : 'agent.off');
+    if (key === 'theme' && typeof value === 'string' && Object.hasOwn(values, value)) return t(values[value]);
+    if (key === 'team' && language !== 'cn' && language !== 'en' && typeof value === 'string'
+      && ['townsfolk', 'outsider', 'minion', 'demon', 'traveler', 'fabled', 'loric'].includes(value)) return t(value as TranslationKey);
+    if (key === 'a4ExportScale') return value + '%';
+    if (key === 'character_id' && typeof value === 'string') {
+      return getCharacterInDictionary(getCharacterDictionary(language), value)?.name ?? value;
+    }
+    return typeof value === 'string' ? value : JSON.stringify(value);
+  };
+  const replace = name === 'replace_character' && 'old_id' in payload && 'new_id' in payload;
+  return <>
+    <strong>{actionLabel(name, t)}</strong>
+    {name === 'reset_ui_config' && <p role="alert">{t('agent.resetWarning')}</p>}
+    {name === 'import_json' && <p role="alert">{t('agent.importWarning')}</p>}
+    {replace ? <p>{format('character_id', payload.old_id)} → {format('character_id', payload.new_id)}</p>
+      : <div className="st-change">{entries.map(([key,value]) => <div key={key}>
+        <span>{key === 'a4ExportScale' ? 'A4' : Object.hasOwn(fields, key) ? t(fields[key])
+          : language !== 'cn' && language !== 'en' && Object.hasOwn(localizedFields, key) ? t(localizedFields[key]) : key}</span>
+        <b>{format(key,value)}</b>
+      </div>)}</div>}
+    <details><summary>{t('agent.details')}</summary><pre>{name}{'\n'}{JSON.stringify(args, null, 2)}</pre></details>
+  </>;
+}
 
-  const handleDownload = () => {
-    let formatted: string;
-    try { formatted = JSON.stringify(JSON.parse(json), null, 2); } catch { formatted = json; }
-    const blob = new Blob([formatted], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
+function ToolCall({ call }: { call: AgentToolCall }) {
+  const { t } = useTranslation();
+  const { toolName, toolInput, toolResult } = call;
+  const data = toolResult && typeof toolResult === 'object' ? toolResult : null;
+  const json = data && 'json' in data && typeof data.json === 'string' ? data.json : '';
+  const download = () => {
     const a = document.createElement('a');
-    a.href = url;
+    a.href = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
     a.download = 'script.json';
     a.click();
-    URL.revokeObjectURL(url);
+    URL.revokeObjectURL(a.href);
   };
-
-  return (
-    <Box sx={{ display: 'flex', gap: 0.75, mt: 1 }}>
-      {showDownload && (
-        <Button
-          size="small"
-          variant="contained"
-          startIcon={<DownloadIcon sx={{ fontSize: 14 }} />}
-          onClick={handleDownload}
-          sx={{
-            fontSize: '0.7rem',
-            py: 0.3,
-            px: 1.2,
-            borderRadius: 1.5,
-            bgcolor: agentAccent,
-            textTransform: 'none',
-            '&:hover': { bgcolor: agentAccentDark },
-          }}
-        >
-          Download JSON
-        </Button>
-      )}
-      <Button
-        size="small"
-        variant="outlined"
-        startIcon={copied ? <CheckIcon sx={{ fontSize: 14 }} /> : <ContentCopyIcon sx={{ fontSize: 14 }} />}
-        onClick={handleCopy}
-        sx={{
-          fontSize: '0.7rem',
-          py: 0.3,
-          px: 1.2,
-          borderRadius: 1.5,
-          borderColor: alpha(agentAccent, 0.3),
-          color: agentAccent,
-          textTransform: 'none',
-          '&:hover': { borderColor: agentAccent, bgcolor: alpha(agentAccent, 0.05) },
-        }}
-      >
-        {copied ? 'Copied' : 'Copy JSON'}
-      </Button>
-    </Box>
-  );
+  return <details className="st-tool">
+    <summary>{actionLabel(toolName, t)} {data && 'error' in data ? '!' : toolResult == null ? '…' : '✓'}</summary>
+    <pre>{JSON.stringify({ input: toolInput, output: toolResult }, null, 2)}</pre>
+    {json && <div className="st-actions">
+      <button onClick={download}><Download size={14} />{t('agent.download')}</button>
+      <button onClick={() => navigator.clipboard.writeText(json)}><Copy size={14} />{t('agent.copy')}</button>
+    </div>}
+  </details>;
 }
 
-/** Red-styled error card for failed tool calls */
-function ErrorCard({ error }: { error: string }) {
-  return (
-    <Box
-      sx={{
-        mt: 1,
-        px: 1.2,
-        py: 0.7,
-        borderRadius: 1.5,
-        bgcolor: alpha('#d32f2f', 0.06),
-        border: `1px solid ${alpha('#d32f2f', 0.2)}`,
-        display: 'flex',
-        alignItems: 'flex-start',
-        gap: 0.6,
-      }}
-    >
-      <ErrorOutlineIcon sx={{ fontSize: 14, color: '#c62828', mt: 0.1, flexShrink: 0 }} />
-      <Typography variant="caption" sx={{ fontSize: '0.7rem', color: '#c62828', lineHeight: 1.4 }}>
-        {error.length > 300 ? error.slice(0, 300) + '...' : error}
-      </Typography>
-    </Box>
-  );
-}
-
-/** Switches on toolName to render contextual actions */
-function ToolResultActions({ tc }: { tc: AgentToolCall }) {
-  const result = tc.toolResult;
-  if (!result || typeof result !== 'object') return null;
-
-  // Error state — replace the OUTPUT section with a styled error card
-  if ('error' in result) {
-    return <ErrorCard error={String(result.error)} />;
-  }
-
-  // export_json / get_script_json → download + copy buttons
-  if ((tc.toolName === 'export_json' || tc.toolName === 'get_script_json') && 'json' in result) {
-    return <ExportActions json={String(result.json)} showDownload={tc.toolName === 'export_json'} />;
-  }
-
-  return null;
-}
-
-function ToolCallPanel({ tc }: { tc: AgentToolCall }) {
-  const [expanded, setExpanded] = useState(false);
-  const inputStr = typeof tc.toolInput === 'string' ? tc.toolInput : JSON.stringify(tc.toolInput, null, 2);
-  const hasError = tc.toolResult && typeof tc.toolResult === 'object' && 'error' in tc.toolResult;
-  const resultStr = tc.toolResult != null
-    ? (typeof tc.toolResult === 'string' ? tc.toolResult : JSON.stringify(tc.toolResult, null, 2))
-    : '...';
-  const actions = <ToolResultActions tc={tc} />;
-
-  return (
-    <Box sx={{ mb: 0.75 }}>
-      <Box
-        onClick={() => setExpanded(!expanded)}
-        sx={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: 0.6,
-          px: 1.2,
-          py: 0.4,
-          borderRadius: 2,
-          bgcolor: hasError ? alpha('#d32f2f', 0.08) : alpha(agentAccent, 0.07),
-          border: `1px solid ${hasError ? alpha('#d32f2f', 0.25) : alpha(agentAccent, 0.15)}`,
-          cursor: 'pointer',
-          userSelect: 'none',
-          '&:hover': { bgcolor: hasError ? alpha('#d32f2f', 0.14) : alpha(agentAccent, 0.12) },
-          transition: 'background 0.15s',
-        }}
-      >
-        <CodeIcon sx={{ fontSize: 13, color: hasError ? '#c62828' : agentAccent }} />
-        <Typography
-          variant="caption"
-          sx={{ fontSize: '0.72rem', fontWeight: 600, color: hasError ? '#c62828' : agentAccent }}
-        >
-          {tc.toolName}
-        </Typography>
-        <KeyboardArrowDownIcon
-          sx={{
-            fontSize: 14,
-            color: hasError ? alpha('#c62828', 0.6) : alpha(agentAccent, 0.6),
-            transform: expanded ? 'rotate(180deg)' : 'rotate(0deg)',
-            transition: 'transform 0.2s',
-          }}
-        />
-      </Box>
-      <Collapse in={expanded}>
-        <Box
-          sx={{
-            mt: 0.5,
-            px: 1.2,
-            py: 0.8,
-            borderRadius: 1.5,
-            bgcolor: alpha('#000', 0.03),
-            border: `1px solid ${alpha('#000', 0.06)}`,
-            maxHeight: 300,
-            overflow: 'auto',
-          }}
-        >
-          <Typography variant="caption" sx={{ fontSize: '0.65rem', color: alpha('#000', 0.45), fontWeight: 600 }}>
-            INPUT
-          </Typography>
-          <Typography
-            component="pre"
-            sx={{
-              fontSize: '0.7rem',
-              m: 0,
-              mt: 0.2,
-              mb: 1,
-              whiteSpace: 'pre-wrap',
-              wordBreak: 'break-all',
-              fontFamily: 'monospace',
-            }}
-          >
-            {inputStr.length > 500 ? inputStr.slice(0, 500) + '...' : inputStr}
-          </Typography>
-
-          {/* Error tools: hide raw JSON, show styled error card instead */}
-          {hasError ? (
-            actions
-          ) : (
-            <>
-              <Typography variant="caption" sx={{ fontSize: '0.65rem', color: alpha('#000', 0.45), fontWeight: 600 }}>
-                OUTPUT
-              </Typography>
-              <Typography
-                component="pre"
-                sx={{
-                  fontSize: '0.7rem',
-                  m: 0,
-                  mt: 0.2,
-                  whiteSpace: 'pre-wrap',
-                  wordBreak: 'break-all',
-                  fontFamily: 'monospace',
-                  color: tc.toolResult == null ? alpha('#000', 0.3) : 'inherit',
-                }}
-              >
-                {resultStr.length > 800 ? resultStr.slice(0, 800) + '...' : resultStr}
-              </Typography>
-            </>
-          )}
-
-          {/* Action buttons (download/copy for export, etc.) */}
-          {!hasError && actions}
-        </Box>
-      </Collapse>
-    </Box>
-  );
-}
-
-const AgentBubble = observer(({ message }: AgentBubbleProps) => {
+const AgentBubble = observer(() => {
   const { t } = useTranslation();
-  const [copied, setCopied] = useState(false);
-  const isUser = message.role === 'user';
-  const isStreaming = message.streaming;
-  const isError = message.isError === true;
-  const hasToolCalls = !isUser && !!message.toolCalls?.length;
-  const showBubble = isUser || !!message.content || isStreaming || hasToolCalls;
-
-  const renderedHtml = (() => {
-    if (isUser || !message.content) return null;
-    return md.render(message.content);
-  })();
-
-  const handleCopy = () => {
-    navigator.clipboard.writeText(message.content).then(() => {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    }).catch(() => {});
-  };
-
+  const id = useAuiState(s => s.message.id);
+  const speaking = useAuiState(s => !!s.message.speech);
+  const copied = useAuiState(s => s.message.isCopied);
+  const last = useAuiState(s => s.message.isLast);
+  const msg = agentStore.messages.find(m => m.id === id);
+  if (!msg) return null;
+  if (msg.role === 'user') return (
+    <MessagePrimitive.Root className="st-user">
+      {msg.hadImages && !msg.images?.length && <small>{t('agent.imageExpired')}</small>}
+      <MessagePrimitive.Parts components={{ Image: ImagePart }} />
+    </MessagePrimitive.Root>
+  );
+  const sources = msg.sources?.filter(isWikiSource) ?? [];
   return (
-    <Box
-      component={motion.div}
-      {...bubbleAnim}
-      sx={{
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: isUser ? 'flex-end' : 'flex-start',
-        mb: 1.5,
-        px: 0.5,
-      }}
-    >
-      {/* Inline tool call panels (assistant messages only) */}
-      {!isUser && message.toolCalls && message.toolCalls.length > 0 && (
-        <Box sx={{ mb: 0.5, display: 'flex', flexDirection: 'column', gap: 0.25 }}>
-          {message.toolCalls.map(tc => (
-            <ToolCallPanel key={tc.toolCallId} tc={tc} />
-          ))}
-        </Box>
-      )}
-
-      {/* Bubble */}
-      {showBubble && (
-        <Box
-          sx={{
-            maxWidth: '90%',
-            px: 1.8,
-            py: 1.2,
-            borderRadius: isUser ? '12px 12px 4px 12px' : '12px 12px 12px 4px',
-            bgcolor: isUser
-              ? agentAccentDark
-              : isError
-                ? '#ffebee'
-                : agentBgElevated,
-            color: isUser ? '#fff' : isError ? '#c62828' : '#1a1a1a',
-            border: isUser ? 'none' : `1px solid ${alpha('#000', 0.06)}`,
-            boxShadow: isUser
-              ? `0 2px 8px ${alpha(agentAccentDark, 0.3)}`
-              : '0 1px 6px rgba(0,0,0,0.04)',
-            wordBreak: 'break-word',
-          }}
-        >
-          {isUser ? (
-            <>
-              {message.image && (
-                <Box
-                  component="img"
-                  src={message.image}
-                  alt={t('agent.attachImage')}
-                  sx={{
-                    display: 'block',
-                    maxWidth: '100%',
-                    maxHeight: 180,
-                    borderRadius: 1.5,
-                    border: '1px solid rgba(255,255,255,0.28)',
-                    mb: message.content ? 1 : 0,
-                    objectFit: 'cover',
-                  }}
-                />
-              )}
-              {message.content && (
-                <Typography variant="body2" sx={{ fontSize: '0.85rem', lineHeight: 1.55, whiteSpace: 'pre-wrap' }}>
-                  {message.content}
-                </Typography>
-              )}
-            </>
-          ) : message.content ? (
-            <Box
-              className="agent-markdown"
-              dangerouslySetInnerHTML={{ __html: renderedHtml || '' }}
-              sx={{
-                fontSize: '0.85rem',
-                lineHeight: 1.6,
-                '& p': { m: 0, '& + p': { mt: 0.5 } },
-                '& h1,h2,h3': { fontSize: '0.95rem', fontWeight: 700, mt: 0.8, mb: 0.3 },
-                '& ul,ol': { m: 0, pl: 2.5, '& li': { mb: 0.15 } },
-                '& code': { fontSize: '0.78rem', px: 0.4, py: 0.15, borderRadius: 0.5, bgcolor: alpha('#000', 0.06) },
-                '& pre': { fontSize: '0.78rem', p: 1, borderRadius: 1, bgcolor: alpha('#000', 0.04), overflow: 'auto', maxHeight: 200 },
-                '& blockquote': { m: 0, pl: 1, borderLeft: `3px solid ${alpha(agentAccent, 0.3)}`, color: alpha('#000', 0.65) },
-                '& table': { fontSize: '0.78rem', borderCollapse: 'collapse', '& th,td': { px: 1, py: 0.4, border: `1px solid ${alpha('#000', 0.1)}` } },
-                '& a': { color: agentAccent },
-              }}
-            />
-          ) : isStreaming ? (
-            <Typography variant="body2" sx={{ fontSize: '0.85rem', color: alpha('#000', 0.45), fontStyle: 'italic' }}>
-              {t('agent.streamingHint')}
-            </Typography>
-          ) : null}
-
-          {/* Streaming cursor */}
-          {isStreaming && message.content && (
-            <Box
-              component="span"
-              sx={{
-                display: 'inline-block',
-                width: 8,
-                height: 16,
-                bgcolor: agentAccent,
-                ml: 0.25,
-                verticalAlign: 'text-bottom',
-                animation: 'blink 0.9s infinite',
-                '@keyframes blink': {
-                  '0%, 50%': { opacity: 1 },
-                  '51%, 100%': { opacity: 0.3 },
-                },
-              }}
-            />
-          )}
-        </Box>
-      )}
-
-      {/* Copy button (assistant, non-streaming, non-empty) */}
-      {!isUser && !isStreaming && message.content && (
-        <IconButton
-          size="small"
-          onClick={handleCopy}
-          sx={{
-            mt: 0.3,
-            ml: 0.5,
-            p: 0.3,
-            color: copied ? '#4caf50' : alpha('#000', 0.25),
-            '&:hover': { color: alpha('#000', 0.5), bgcolor: 'transparent' },
-            transition: 'color 0.2s',
-          }}
-        >
-          {copied ? <CheckIcon sx={{ fontSize: 14 }} /> : <ContentCopyIcon sx={{ fontSize: 14 }} />}
-        </IconButton>
-      )}
-    </Box>
+    <MessagePrimitive.Root className="st-reply" data-error={!!msg.isError}>
+      {msg.summary && <details className="st-tool"><summary>{t('agent.summary')}</summary><Markdown text={msg.summary} /></details>}
+      {msg.toolCalls?.filter(tc => !agentStore.approvals.some(a => a.id === tc.toolCallId)).map(tc => <ToolCall key={tc.toolCallId} call={tc} />)}
+      {msg.streaming && agentStore.approvals.map(item => <section className="st-approval" aria-label={t('agent.approveTitle')} key={item.id}>
+        <ChangePreview name={item.name} args={item.args} />
+        <div className="st-actions">
+          <button onClick={() => agentStore.decide(item.id, false)}>{t('agent.reject')}</button>
+          <button onClick={() => agentStore.decide(item.id, true)}>{t('agent.approve')}</button>
+        </div>
+      </section>)}
+      <MessagePrimitive.Parts components={{ Text: Markdown }} />
+      {msg.streaming && <div role="status" className="st-running">{agentStore.approvals.length ? t('agent.awaiting') : t('agent.streamingHint')}</div>}
+      {sources.length > 0 && <details className="st-sources">
+        <summary><BookOpen size={14} /> {t('agent.sources')} · {sources.length}</summary>
+        {sources.map((s, i) => <div key={i}>
+          <a href={s.url} target="_blank" rel="noopener noreferrer">{s.title} {s.section} <ExternalLink size={12} /></a>
+          <p>{s.snippet}</p>
+        </div>)}
+      </details>}
+      {!msg.streaming && <ActionBarPrimitive.Root className="st-actions">
+        <Tooltip title={t('agent.copy')}><ActionBarPrimitive.Copy aria-label={t('agent.copy')}>
+          {copied ? <Check size={15} /> : <Copy size={15} />}
+        </ActionBarPrimitive.Copy></Tooltip>
+        {'speechSynthesis' in window && (speaking ?
+          <ActionBarPrimitive.StopSpeaking aria-label={t('agent.stopSpeak')}><VolumeX size={16} /></ActionBarPrimitive.StopSpeaking> :
+          <Tooltip title={t('agent.speak')}><ActionBarPrimitive.Speak aria-label={t('agent.speak')}><Volume2 size={16} /></ActionBarPrimitive.Speak></Tooltip>)}
+        {last && agentStore.canRetry && <Tooltip title={t('agent.retry')}><ActionBarPrimitive.Reload aria-label={t('agent.retry')}><RefreshCcw size={15} /></ActionBarPrimitive.Reload></Tooltip>}
+        {agentStore.status !== 'thinking' && <BranchPickerPrimitive.Root hideWhenSingleBranch className="st-branches">
+          <BranchPickerPrimitive.Previous aria-label={t('agent.previous')}><ChevronLeft size={16} /></BranchPickerPrimitive.Previous>
+          <BranchPickerPrimitive.Number /> / <BranchPickerPrimitive.Count />
+          <BranchPickerPrimitive.Next aria-label={t('agent.next')}><ChevronRight size={16} /></BranchPickerPrimitive.Next>
+        </BranchPickerPrimitive.Root>}
+      </ActionBarPrimitive.Root>}
+    </MessagePrimitive.Root>
   );
 });
-
 export default AgentBubble;

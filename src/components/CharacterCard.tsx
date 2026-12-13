@@ -9,6 +9,8 @@ import { THEME_COLORS, getTeamColor } from '../theme/colors';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import CharacterImage from './CharacterImage';
+import { IconOrnament } from './IconOrnament';
+import { InlineJinxRule } from './InlineJinxRule';
 import { useTranslation } from '../utils/i18n';
 import { uiConfigStore } from '../stores/UIConfigStore';
 import { configStore } from '../stores/ConfigStore';
@@ -75,7 +77,8 @@ const CharacterCard = observer(({ character, sortableId, jinxInfo, allCharacters
         color: '#ac9d89',
         fontSize: '0.72em',
         marginLeft: '0.45em',
-        whiteSpace: 'nowrap',
+        whiteSpace: compact ? 'inherit' : 'nowrap',
+        overflowWrap: compact ? 'anywhere' : 'normal',
         position: 'relative',
         top: '-0.08em',
       }}
@@ -135,21 +138,12 @@ const CharacterCard = observer(({ character, sortableId, jinxInfo, allCharacters
     // Jinx rule config - more compact on mobile
     jinx: {
       gap: (isMobile ? config.jinxGap * 0.6 : config.jinxGap) * COMPACT_SCALE,
-      padding: (isMobile ? config.jinxPadding * 0.6 : config.jinxPadding) * COMPACT_SCALE,
-      backgroundColor: uiConfigStore.config.theme === 'sakura' ? 'rgba(255, 218, 224, 0.5)' : '#EDE4D5',
-      borderRadius: config.jinxBorderRadius,
       iconGap: (isMobile ? config.jinxIconGap * 0.6 : config.jinxIconGap) * COMPACT_SCALE,
       // Jinx rule character icons - smaller on mobile
       icon: {
         width: (isMobile ? config.jinxIconWidthMd * 0.65 : config.jinxIconWidthMd) * COMPACT_SCALE,
         height: (isMobile ? config.jinxIconHeightMd * 0.65 : config.jinxIconHeightMd) * COMPACT_SCALE,
         borderRadius: config.jinxIconBorderRadius,
-      },
-      // Jinx rule text - smaller font on mobile
-      text: {
-        fontSize: isMobile ? '0.75rem' : `calc(${config.jinxTextFontSizeMd} * ${COMPACT_SCALE})`,
-        lineHeight: config.jinxTextLineHeight,
-        fontStyle: 'italic',
       },
     },
   };
@@ -336,6 +330,7 @@ const CharacterCard = observer(({ character, sortableId, jinxInfo, allCharacters
             }}
           >
             <IconButton
+              aria-label={t('editCharacter')}
               onClick={(e) => {
                 e.stopPropagation();
                 if (onEdit) {
@@ -355,6 +350,7 @@ const CharacterCard = observer(({ character, sortableId, jinxInfo, allCharacters
               <EditIcon sx={{ fontSize: isMobile ? 16 : 20 }} />
             </IconButton>
             <IconButton
+              aria-label={t('character.delete')}
               onClick={(e) => {
                 e.stopPropagation();
                 if (onDelete) {
@@ -417,7 +413,7 @@ transition: 'background-color 0.2s, box-shadow 0.2s',
             alignItems: 'center',
             zIndex: 10,
           }}>
-            {/* Character avatar — 奥德赛花纹（太一角色专用，位于头像正下方） */}
+            {/* Character avatar and optional ornament */}
             <Box
               sx={{
                 position: 'relative',
@@ -426,26 +422,8 @@ transition: 'background-color 0.2s, box-shadow 0.2s',
                 flexShrink: 0,
               }}
             >
-              {character.author === '太一' && (
-                <Box
-                  component="img"
-                  src="/imgs/ornaments/奥德赛花纹.png"
-                  alt=""
-                  draggable={false}
-                  sx={{
-                    position: 'absolute',
-                    left: '50%',
-                    top: '50%',
-                    width: Math.max(CONFIG.avatar.width, CONFIG.avatar.height) * 1.1,
-                    height: Math.max(CONFIG.avatar.width, CONFIG.avatar.height) * 1.1,
-                    transform: 'translate(-50%, -50%)',
-                    zIndex: 0,
-                    pointerEvents: 'none',
-                    userSelect: 'none',
-                    objectFit: 'contain',
-                  }}
-                />
-              )}
+              <IconOrnament value={character.iconOrnament} author={character.author}
+                width={CONFIG.avatar.width} height={CONFIG.avatar.height} />
               <CharacterImage
                 src={character.image}
                 alt={character.name}
@@ -478,7 +456,10 @@ transition: 'background-color 0.2s, box-shadow 0.2s',
                       color: nameColor,
                       lineHeight: CONFIG.name.lineHeight,
                       fontFamily: uiConfigStore.characterNameFont,
-                      whiteSpace: 'nowrap',
+                      whiteSpace: isMobile ? 'normal' : 'nowrap',
+                      overflowWrap: 'anywhere',
+                      minWidth: 0,
+                      '@media print': { whiteSpace: 'nowrap' },
                     }}
                   >
                     {character.name}
@@ -492,7 +473,7 @@ transition: 'background-color 0.2s, box-shadow 0.2s',
                       <>
                         <CharacterImage
                           src="https://oss.gstonegames.com/data_file/clocktower/web/icons/djinn.png"
-                          alt="Jinx"
+                          alt={t('jinx.rule')}
                           sx={{
                             width: CONFIG.jinx.icon.width,
                             height: CONFIG.jinx.icon.height,
@@ -568,7 +549,7 @@ transition: 'background-color 0.2s, box-shadow 0.2s',
                     <>
                       <CharacterImage
                         src="https://oss.gstonegames.com/data_file/clocktower/web/icons/djinn.png"
-                        alt="Jinx"
+                        alt={t('jinx.rule')}
                         sx={{
                           width: CONFIG.jinx.icon.width,
                           height: CONFIG.jinx.icon.height,
@@ -648,7 +629,7 @@ transition: 'background-color 0.2s, box-shadow 0.2s',
                       {fullText.length > 0 && (
                         <CharacterImage
                           src="https://oss.gstonegames.com/data_file/clocktower/web/icons/djinn.png"
-                          alt="Jinx" sx={{ width: CONFIG.jinx.icon.width, height: CONFIG.jinx.icon.height, borderRadius: CONFIG.jinx.icon.borderRadius, flexShrink: 0, userDrag: 'none', WebkitUserDrag: 'none', pointerEvents: 'none' }}
+                          alt={t('jinx.rule')} sx={{ width: CONFIG.jinx.icon.width, height: CONFIG.jinx.icon.height, borderRadius: CONFIG.jinx.icon.borderRadius, flexShrink: 0, userDrag: 'none', WebkitUserDrag: 'none', pointerEvents: 'none' }}
                         />
                       )}
                       {fullText.map(([targetName, _]) => {
@@ -667,7 +648,7 @@ transition: 'background-color 0.2s, box-shadow 0.2s',
                         <Box sx={{ display: 'flex', alignItems: 'center', gap: CONFIG.jinx.iconGap, flexWrap: 'wrap', opacity: 0.7 }}>
                           <CharacterImage
                             src="https://oss.gstonegames.com/data_file/clocktower/web/icons/djinn.png"
-                            alt="Jinx" sx={{ width: CONFIG.jinx.icon.width, height: CONFIG.jinx.icon.height, borderRadius: CONFIG.jinx.icon.borderRadius, flexShrink: 0, userDrag: 'none', WebkitUserDrag: 'none', pointerEvents: 'none' }}
+                            alt={t('jinx.rule')} sx={{ width: CONFIG.jinx.icon.width, height: CONFIG.jinx.icon.height, borderRadius: CONFIG.jinx.icon.borderRadius, flexShrink: 0, userDrag: 'none', WebkitUserDrag: 'none', pointerEvents: 'none' }}
                           />
                           {iconOnly.map(([targetName, _]) => {
                             const tc = allCharacters?.find(c => c.name === targetName);
@@ -675,17 +656,10 @@ transition: 'background-color 0.2s, box-shadow 0.2s',
                           })}
                         </Box>
                       )}
-                      {fullText.map(([targetName, jinxData]) => {
-                        const tc = allCharacters?.find(c => c.name === targetName);
-                        return (
-                          <Box key={targetName} sx={{ display: 'flex', alignItems: 'center', borderRadius: 1.7, gap: CONFIG.jinx.iconGap, p: CONFIG.jinx.padding, backgroundColor: CONFIG.jinx.backgroundColor }}>
-                            {tc && <CharacterImage src={tc.image} alt={targetName} sx={{ width: CONFIG.jinx.icon.width, height: CONFIG.jinx.icon.height, borderRadius: CONFIG.jinx.icon.borderRadius, flexShrink: 0, userDrag: 'none', WebkitUserDrag: 'none', pointerEvents: 'none' }} />}
-                            <Typography variant="caption" sx={{ fontSize: CONFIG.jinx.text.fontSize, color: THEME_COLORS.text.primary, lineHeight: CONFIG.jinx.text.lineHeight, fontStyle: `${CONFIG.jinx.text.fontStyle} !important`, flex: 1 }}>
-                              {t('jinx.rule')}: {jinxData.reason}
-                            </Typography>
-                          </Box>
-                        );
-                      })}
+                      {fullText.map(([targetName, rule]) => (
+                        <InlineJinxRule key={targetName} target={allCharacters?.find(c => c.name === targetName)}
+                          reason={rule.reason} backgroundColor={rule.backgroundColor} />
+                      ))}
                     </Box>
                   )
                 );

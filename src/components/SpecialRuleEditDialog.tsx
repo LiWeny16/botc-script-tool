@@ -35,11 +35,6 @@ const SpecialRuleEditDialog = ({
     title: '',
     content: '',
   });
-  const [contentZh, setContentZh] = useState('');
-  const [contentEn, setContentEn] = useState('');
-  const [contentEs, setContentEs] = useState('');
-  const [contentDe, setContentDe] = useState('');
-
   // 辅助函数：从 string | I18nText 提取当前语言的文本
   const extractText = (text: string | I18nText | undefined): string => {
     if (!text) return '';
@@ -54,20 +49,6 @@ const SpecialRuleEditDialog = ({
         title: extractText(rule.title),
         content: extractText(rule.content),
       });
-
-      const content = rule.content;
-      if (content && typeof content !== 'string') {
-        setContentZh(content['cn'] ?? '');
-        setContentEn(content['en'] ?? '');
-        setContentEs(content.es ?? '');
-        setContentDe(content.de ?? '');
-      } else {
-        const fallback = typeof content === 'string' ? content : '';
-        setContentZh(fallback);
-        setContentEn(fallback);
-        setContentEs(fallback);
-        setContentDe(fallback);
-      }
     }
   }, [rule, language]);
 
@@ -75,8 +56,6 @@ const SpecialRuleEditDialog = ({
     if (rule) {
       // 根据当前语言更新对应的字段
       const updateI18nText = (oldText: string | I18nText | undefined, newValue: string): string | I18nText => {
-        if (!newValue) return '';
-
         // 如果旧值是字符串，需要转换为 I18nText 对象
         if (typeof oldText === 'string' || !oldText) {
           // 如果是中文环境，只保存中文
@@ -93,23 +72,13 @@ const SpecialRuleEditDialog = ({
         const result: I18nText = { ...oldText };
         result[language] = newValue;
 
-        // 如果只有一个语言有值，简化为字符串（向后兼容）
-        if (result['cn'] && !result['en'] && !result.es && !result.de) {
-          return result['cn'];
-        }
-
         return result;
       };
 
       onSave({
         ...rule,
         title: updateI18nText(rule.title, formData.title),
-        content: {
-          'cn': contentZh,
-          'en': contentEn,
-          'es': contentEs,
-          'de': contentDe,
-        },
+        content: updateI18nText(rule.content, formData.content),
       });
       onClose();
     }
@@ -170,15 +139,6 @@ const SpecialRuleEditDialog = ({
             onChange={(e) => {
               const value = e.target.value;
               setFormData((prev) => ({ ...prev, content: value }));
-              if (language === 'cn') {
-                setContentZh(value);
-              } else if (language === 'en') {
-                setContentEn(value);
-              } else if (language === 'es') {
-                setContentEs(value);
-              } else if (language === 'de') {
-                setContentDe(value);
-              }
             }}
             placeholder={t('specialRules.contentPlaceholder')}
             multiline

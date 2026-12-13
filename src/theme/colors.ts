@@ -1,4 +1,9 @@
 // Blood on the Clocktower Script Generator - Unified color configuration
+import { getContrastRatio } from '@mui/material/styles';
+
+export function readableInk(background: string) {
+  return getContrastRatio('#000000', background) >= 4.5 ? '#000000' : '#ffffff';
+}
 
 // Theme colors
 export const THEME_COLORS = {

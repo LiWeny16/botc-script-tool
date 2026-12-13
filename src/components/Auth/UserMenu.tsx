@@ -81,7 +81,7 @@ export default observer(function UserMenu() {
               {t('auth.apiGenerations')}
             </Typography>
             <Typography variant="caption" color="text.secondary" sx={{ ml: 'auto' }}>
-              {authStore.apiUsed}/{authStore.apiMax} today
+              {authStore.apiUsed}/{authStore.apiMax} {t('site.general.today')}
             </Typography>
           </Box>
           <LinearProgress

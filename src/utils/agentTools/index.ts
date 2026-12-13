@@ -1,6 +1,6 @@
+import { getEditorGuide } from './editorGuide';
 import {
   searchCharacters,
-  getCharacterDetail,
   addCharacter,
   removeCharacter,
   replaceCharacter,
@@ -9,14 +9,13 @@ import {
 } from './characterTools';
 
 import {
-  getConfig,
+  getConfig, getLayout, headerLayout, updateTower,
   setConfig,
   getUiConfig,
   setUiConfig,
   setTheme,
   resetUiConfig,
   searchKnowledgeTool,
-  getKnowledgeTopicTool,
 } from './configTools';
 
 import {
@@ -34,41 +33,44 @@ import {
 } from './scriptTools';
 
 import {
-  getJinxInfo,
   addCustomJinx,
   removeCustomJinx,
   updateJinx,
   listJinx,
 } from './jinxTools';
 
-export const ALL_TOOLS = {
-  // A: Character CRUD
+export const READ_TOOLS = {
   search_characters: searchCharacters,
-  get_character_detail: getCharacterDetail,
+  search_knowledge: searchKnowledgeTool,
+  get_script_summary: getScriptSummary,
+  get_editor_guide: getEditorGuide,
+  get_layout: getLayout,
+  get_config: getConfig,
+  get_ui_config: getUiConfig,
+  get_night_order: getNightOrder,
+  list_jinx: listJinx,
+};
+
+export const ALL_TOOLS = {
+  ...READ_TOOLS,
+  // A: Character CRUD
   add_character: addCharacter,
   remove_character: removeCharacter,
   replace_character: replaceCharacter,
   update_character: updateCharacter,
   // A2: Script metadata
-  get_script_summary: getScriptSummary,
   get_script_json: getScriptJson,
   update_title_info: updateTitleInfo,
   // B: Config & UI
-  get_config: getConfig,
+  set_header_layout: headerLayout,
+  update_tower: updateTower,
   set_config: setConfig,
-  get_ui_config: getUiConfig,
   set_ui_config: setUiConfig,
   set_theme: setTheme,
   reset_ui_config: resetUiConfig,
-  // C: Knowledge Base
-  search_knowledge: searchKnowledgeTool,
-  get_knowledge_topic: getKnowledgeTopicTool,
   // D: Night Order
-  get_night_order: getNightOrder,
   update_night_order: updateNightOrder,
   // E: Jinx Management
-  get_jinx_info: getJinxInfo,
-  list_jinx: listJinx,
   add_custom_jinx: addCustomJinx,
   remove_custom_jinx: removeCustomJinx,
   update_jinx: updateJinx,

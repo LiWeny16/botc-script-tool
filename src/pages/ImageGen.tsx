@@ -15,12 +15,13 @@ import ImageGenInput from '../components/ImageGen/ImageGenInput';
 export default observer(function ImageGen() {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const initialProjectName = React.useRef(t('site.untitledProject'));
 
   useEffect(() => {
     void (async () => {
       await imageGenStore.refreshProjects();
       if (imageGenStore.projects.length === 0) {
-        await imageGenStore.createNewProject('Untitled', false);
+        await imageGenStore.createNewProject(initialProjectName.current, false);
       } else {
         const cur = imageGenStore.projects.find(p => p.id === imageGenStore.currentProjectId)
           ?? imageGenStore.projects[0];
@@ -47,7 +48,7 @@ export default observer(function ImageGen() {
           height: 48,
         }}
       >
-        <IconButton size="small" onClick={() => navigate('/')} sx={{ mr: 0.5 }}>
+        <IconButton size="small" onClick={() => navigate('/')} sx={{ mr: 0.5 }} aria-label={t('common.back')}>
           <ArrowBackIcon sx={{ fontSize: 20 }} />
         </IconButton>
 
@@ -59,14 +60,14 @@ export default observer(function ImageGen() {
 
         <Tooltip title={t('imageGen.undo')} arrow>
           <span>
-            <IconButton size="small" disabled={!imageGenStore.canUndo} onClick={() => imageGenStore.undo()} sx={{ mr: 0.5 }}>
+            <IconButton size="small" disabled={!imageGenStore.canUndo} onClick={() => imageGenStore.undo()} sx={{ mr: 0.5 }} aria-label={t('imageGen.undo')}>
               <UndoIcon sx={{ fontSize: 20 }} />
             </IconButton>
           </span>
         </Tooltip>
         <Tooltip title={t('imageGen.redo')} arrow>
           <span>
-            <IconButton size="small" disabled={!imageGenStore.canRedo} onClick={() => imageGenStore.redo()} sx={{ mr: 1 }}>
+            <IconButton size="small" disabled={!imageGenStore.canRedo} onClick={() => imageGenStore.redo()} sx={{ mr: 1 }} aria-label={t('imageGen.redo')}>
               <RedoIcon sx={{ fontSize: 20 }} />
             </IconButton>
           </span>

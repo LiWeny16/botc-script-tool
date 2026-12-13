@@ -1,8 +1,10 @@
 import { useRef, useState } from 'react';
 import type { KeyboardEvent, PointerEvent } from 'react';
-import { Box } from '@mui/material';
+import { Box, useMediaQuery } from '@mui/material';
 import { observer } from 'mobx-react-lite';
-import { MAX_TITLE_CONTENT_GAP, MIN_TITLE_CONTENT_GAP, uiConfigStore } from '../stores/UIConfigStore';
+import { MAX_TITLE_CONTENT_GAP, MIN_TITLE_CONTENT_GAP, configuredReferenceHeaderGap, referenceHeaderGap, uiConfigStore } from '../stores/UIConfigStore';
+import { scriptStore } from '../stores/ScriptStore';
+import { appTheme } from '../theme/appTheme';
 import { useTranslation } from '../utils/i18n';
 import { THEME_COLORS } from '../theme/colors';
 
@@ -11,7 +13,11 @@ const TitleContentGapHandle = observer(() => {
   const { t } = useTranslation();
   const [dragging, setDragging] = useState(false);
   const drag = useRef<{ pointerId: number; startY: number; startGap: number; scale: number; moved: boolean } | null>(null);
-  const gap = Math.max(MIN_TITLE_CONTENT_GAP, Math.min(MAX_TITLE_CONTENT_GAP, uiConfigStore.config.titleContentGap || 0));
+  const isMobile = useMediaQuery(appTheme.breakpoints.down('md'));
+  const referenceHeader = !isMobile && !scriptStore.script?.specialRules?.length && uiConfigStore.config.normalHeaderStyle === 'reference';
+  const configuredGap = Math.max(MIN_TITLE_CONTENT_GAP, Math.min(MAX_TITLE_CONTENT_GAP, uiConfigStore.config.titleContentGap || 0));
+  const gap = referenceHeader ? referenceHeaderGap(configuredGap) : Math.round(configuredGap);
+  const setGap = (value: number, persist = true) => uiConfigStore.setTitleContentGap(referenceHeader ? configuredReferenceHeaderGap(value) : value, { persist });
 
   const handlePointerDown = (event: PointerEvent<HTMLElement>) => {
     if (event.pointerType === 'mouse' && event.button !== 0) return;
@@ -28,7 +34,7 @@ const TitleContentGapHandle = observer(() => {
     const current = drag.current;
     if (!current || current.pointerId !== event.pointerId) return;
     if (Math.abs(event.clientY - current.startY) >= 3 * current.scale) current.moved = true;
-    if (current.moved) uiConfigStore.setTitleContentGap(current.startGap + (event.clientY - current.startY) / current.scale, { persist: false });
+    if (current.moved) setGap(current.startGap + (event.clientY - current.startY) / current.scale, false);
   };
   const finishDrag = (event: PointerEvent<HTMLElement>) => {
     if (!drag.current || drag.current.pointerId !== event.pointerId) return;
@@ -47,7 +53,7 @@ const TitleContentGapHandle = observer(() => {
     else return;
     event.preventDefault();
     event.stopPropagation();
-    uiConfigStore.setTitleContentGap(next);
+    setGap(next);
   };
 
   return <Box

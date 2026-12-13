@@ -1,210 +1,135 @@
-import { useRef, useEffect } from 'react';
-import { Box, Typography, IconButton, alpha, CircularProgress, Alert } from '@mui/material';
-import CloseIcon from '@mui/icons-material/Close';
-import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
-import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useEffect, useMemo, useState } from 'react';
+import {
+  AssistantRuntimeProvider, ComposerPrimitive, ThreadPrimitive, WebSpeechDictationAdapter, WebSpeechSynthesisAdapter,
+  useExternalStoreRuntime, type ThreadMessageLike,
+} from '@assistant-ui/react';
+import { Button, Dialog, DialogActions, DialogTitle, Tooltip } from '@mui/material';
+import { ArrowDown, BookOpen, Maximize2, Minimize2, Settings2, Trash2, X } from 'lucide-react';
 import { observer } from 'mobx-react-lite';
+import { LANG_TO_BCP47 } from '../../utils/languages';
+import { configStore } from '../../stores/ConfigStore';
 import { useTranslation } from '../../utils/i18n';
-import { agentStore } from '../../stores/AgentStore';
-import { preloadKnowledge } from '../../utils/agentKnowledge';
+import { agentStore, type AgentMessage } from '../../stores/AgentStore';
 import AgentBubble from './AgentBubble';
 import AgentInput from './AgentInput';
 import AgentSettings from './AgentSettings';
-import { agentAccent, agentBg, agentBgHeader, agentPanelSurface, agentRadiusLg } from './agentStyles';
+import { imageAdapter } from './imageAttachment';
+import './agent.css';
 
-const dialogVariants = {
-  hidden: {
-    opacity: 0,
-    y: 24,
-    scale: 0.94,
-    transition: { duration: 0.2, ease: 'easeIn' as const },
-  },
-  visible: {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: { type: 'spring' as const, stiffness: 420, damping: 32 },
-  },
-};
+function convertMessage(m: AgentMessage): ThreadMessageLike {
+  return {
+    id: m.id, role: m.role, createdAt: new Date(m.timestamp),
+    content: [
+      ...(m.images ?? []).map(image => ({ type: 'image' as const, image })),
+      ...(m.content ? [{ type: 'text' as const, text: m.content }] : []),
+    ],
+    ...(m.streaming ? { status: { type: 'running' as const } } : {}),
+  };
+}
+
+const Suggestions = observer(() => {
+  const { t } = useTranslation();
+  const prompts = agentStore.editing ? ['agent.e1', 'agent.e2', 'agent.e3'] as const : ['agent.s1', 'agent.s2', 'agent.s3'] as const;
+  return <div className="st-prompts" key={prompts[0]}>
+    {prompts.map(key => <ThreadPrimitive.Suggestion key={key} prompt={t(key)} send={false}
+      onClick={() => document.querySelector<HTMLTextAreaElement>('.st-compose textarea')?.focus()}>
+      {t(`${key}Short`)}
+    </ThreadPrimitive.Suggestion>)}
+  </div>;
+});
 
 const AgentDialog = observer(() => {
   const { t } = useTranslation();
-  const messagesEndRef = useRef<HTMLDivElement>(null);
-  const isOpen = agentStore.dialogOpen;
+  const [expanded, setExpanded] = useState(false);
+  const [settings, setSettings] = useState<string>();
+  const [confirmClear, setConfirmClear] = useState(false);
+  const [imageError, setImageError] = useState(false);
+  const running = agentStore.status === 'thinking';
+  const open = agentStore.dialogOpen;
+  const editing = agentStore.editing;
+  const empty = !agentStore.messages.length;
+  const language = configStore.language;
+  const adapters = useMemo(() => ({
+    attachments: imageAdapter(setImageError),
+    dictation: WebSpeechDictationAdapter.isSupported() ?
+      new WebSpeechDictationAdapter({ language: LANG_TO_BCP47[language], continuous: false }) : undefined,
+    speech: 'speechSynthesis' in window ? new WebSpeechSynthesisAdapter() : undefined,
+  }), [language]);
+
+  const runtime = useExternalStoreRuntime({
+    messages: agentStore.messages.slice(), convertMessage, isRunning: running,
+    isSendDisabled: !agentStore.isConfigured,
+    adapters,
+    setMessages: list => agentStore.switchBranch(list),
+    onNew: async message => {
+      const text = message.content.filter(p => p.type === 'text').map(p => p.text).join('\n');
+      const images = (message.attachments ?? []).flatMap(a => a.content.filter(p => p.type === 'image').map(p => p.image));
+      await agentStore.sendMessage(text, images);
+    },
+    onCancel: async () => agentStore.cancelGeneration(),
+    onReload: id => agentStore.retry(id),
+  });
+  useEffect(() => {
+    if (open && !settings && !confirmClear && matchMedia('(pointer:fine)').matches) {
+      document.querySelector<HTMLTextAreaElement>('.st-compose textarea')?.focus({ preventScroll: true });
+    }
+  }, [open, settings, confirmClear]);
 
   useEffect(() => {
-    if (isOpen) {
-      messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-      preloadKnowledge(); // warm knowledge cache while user reads intro
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [agentStore.messages, isOpen]);
+    if (!open && runtime.thread.composer.getState().dictation) runtime.thread.composer.stopDictation();
+  }, [open, runtime]);
 
+  if (!open) return null;
+  const expandLabel = t(expanded ? 'agent.collapse' : 'agent.expand');
+  const configure = (id = agentStore.selectedProvider) => setSettings(id);
   return (
-    <AnimatePresence>
-      {isOpen && (
-        <Box
-          component={motion.div}
-          variants={dialogVariants}
-          initial="hidden"
-          animate="visible"
-          exit="hidden"
-          sx={{
-            position: 'fixed',
-            bottom: 88,
-            left: 24,
-            width: 400,
-            maxWidth: 'calc(100vw - 48px)',
-            height: 'min(520px, calc(100vh - 120px))',
-            zIndex: 1198,
-            display: 'flex',
-            flexDirection: 'column',
-            borderRadius: agentRadiusLg,
-            overflow: 'hidden',
-            ...agentPanelSurface,
-            boxShadow: '0 8px 40px rgba(0,0,0,0.14), 0 2px 12px rgba(0,0,0,0.08)',
-          }}
-        >
-          {/* Header */}
-          <Box
-            sx={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              px: 1.5,
-              py: 1,
-              flexShrink: 0,
-              borderBottom: '1px solid',
-              borderColor: alpha('#000', 0.06),
-              bgcolor: agentBgHeader,
-            }}
-          >
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75, minWidth: 0 }}>
-              <Box
-                sx={{
-                  width: 28,
-                  height: 28,
-                  borderRadius: '50%',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  background: 'linear-gradient(135deg, #ce93d8, #8e24aa)',
-                  color: '#fff',
-                  flexShrink: 0,
-                }}
-              >
-                <AutoAwesomeIcon sx={{ fontSize: 15 }} />
-              </Box>
-              <Typography
-                variant="subtitle2"
-                sx={{ fontWeight: 600, fontSize: '0.88rem', whiteSpace: 'nowrap' }}
-              >
-                {t('agent.title')}
-              </Typography>
-              {agentStore.status === 'thinking' && (
-                <CircularProgress size={14} sx={{ color: agentAccent, flexShrink: 0 }} />
-              )}
-            </Box>
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.25, flexShrink: 0 }}>
-              <AgentSettings />
-              <IconButton
-                size="small"
-                onClick={() => agentStore.clearHistory()}
-                sx={{ color: alpha('#000', 0.4), '&:hover': { color: '#ef5350' } }}
-              >
-                <DeleteOutlineIcon fontSize="small" />
-              </IconButton>
-              <IconButton
-                size="small"
-                onClick={() => agentStore.setDialogOpen(false)}
-                sx={{ color: alpha('#000', 0.4) }}
-              >
-                <CloseIcon fontSize="small" />
-              </IconButton>
-            </Box>
-          </Box>
-
-          {/* Messages */}
-          <Box
-            sx={{
-              flex: 1,
-              minHeight: 0,
-              overflowY: 'auto',
-              overflowX: 'hidden',
-              px: 1.5,
-              py: 1.5,
-              display: 'flex',
-              flexDirection: 'column',
-              bgcolor: agentBg,
-              '&::-webkit-scrollbar': { width: 4 },
-              '&::-webkit-scrollbar-thumb': { bgcolor: alpha('#000', 0.12), borderRadius: 2 },
-            }}
-          >
-            {agentStore.messages.length === 0 && (
-              <Box
-                sx={{
-                  flex: 1,
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  py: 4,
-                  px: 2,
-                  gap: 1,
-                }}
-              >
-                <AutoAwesomeIcon sx={{ fontSize: 36, color: alpha(agentAccent, 0.25) }} />
-                <Typography
-                  variant="body2"
-                  color="text.secondary"
-                  sx={{ textAlign: 'center', fontSize: '0.82rem', lineHeight: 1.6, maxWidth: 280 }}
-                >
-                  {agentStore.isConfigured
-                    ? t('agent.welcomeConfigured')
-                    : t('agent.welcomeNotConfigured')}
-                </Typography>
-              </Box>
-            )}
-
-            {agentStore.error && agentStore.messages.length > 0 && (
-              <Alert
-                severity="error"
-                onClose={() => agentStore.clearError()}
-                sx={{ mb: 1, py: 0.25, fontSize: '0.78rem', borderRadius: 1.5 }}
-              >
-                {agentStore.error}
-              </Alert>
-            )}
-
-            {agentStore.messages.map(msg => (
-              <AgentBubble key={msg.id} message={msg} />
-            ))}
-
-            {agentStore.status === 'thinking' && agentStore.messages.length > 0 && (
-              <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.8, px: 1, py: 0.5 }}>
-                <Box sx={{ display: 'flex', gap: 0.4 }}>
-                  {[0, 1, 2].map(i => (
-                    <Box
-                      key={i}
-                      component={motion.div}
-                      animate={{ opacity: [0.3, 1, 0.3], y: [0, -3, 0] }}
-                      transition={{ duration: 0.8, repeat: Infinity, delay: i * 0.15 }}
-                      sx={{ width: 6, height: 6, borderRadius: '50%', bgcolor: agentAccent }}
-                    />
-                  ))}
-                </Box>
-              </Box>
-            )}
-
-            <div ref={messagesEndRef} />
-          </Box>
-
-          <AgentInput />
-        </Box>
-      )}
-    </AnimatePresence>
+    <AssistantRuntimeProvider runtime={runtime}>
+      <ThreadPrimitive.Root role="dialog" aria-label={t('agent.title')} className={'st-panel' + (expanded ? ' st-wide' : '')}
+        onKeyDown={event => {
+          event.stopPropagation();
+          if (event.key === 'Escape' && !running && !event.nativeEvent.isComposing && !event.defaultPrevented) agentStore.setDialogOpen(false);
+        }}>
+        <header className="st-header">
+          <BookOpen size={18} /><strong>{t('agent.title')}</strong>
+          <div className="st-mode" data-editing={editing}>
+            {[false, true].map(edit => <Tooltip key={String(edit)} title={t(edit ? 'agent.editing' : 'agent.official')}>
+              <button type="button" aria-label={t(edit ? 'agent.edit' : 'agent.ask')} aria-pressed={editing === edit} disabled={running} onClick={() => agentStore.setEditing(edit)}>
+                {t(edit ? 'agent.edit' : 'agent.ask')}
+              </button>
+            </Tooltip>)}
+          </div>
+          <Tooltip title={t('agent.apiConfig')}><button aria-label={t('agent.apiConfig')} onClick={() => configure()} disabled={running}><Settings2 /></button></Tooltip>
+          {!empty && <Tooltip title={t('agent.clear')}><button aria-label={t('agent.clear')}
+            onClick={() => setConfirmClear(true)}><Trash2 /></button></Tooltip>}
+          <Tooltip title={expandLabel}><button className="st-resize" aria-label={expandLabel} onClick={() => setExpanded(!expanded)}>
+            {expanded ? <Minimize2 /> : <Maximize2 />}
+          </button></Tooltip>
+          <Tooltip title={t('common.close')}><button aria-label={t('common.close')} onClick={() => agentStore.setDialogOpen(false)}><X /></button></Tooltip>
+        </header>
+        <ComposerPrimitive.AttachmentDropzone className={'st-body' + (empty ? ' st-empty' : '')}>
+          {empty && <section key={String(editing)} className="st-welcome">
+            <h3>{t(editing ? 'agent.editTitle' : 'agent.askTitle')}</h3>
+            <p>{t(editing ? 'agent.editing' : 'agent.official')}</p>
+          </section>}
+          <ThreadPrimitive.Viewport className="st-viewport">
+            <ThreadPrimitive.Messages components={{ Message: AgentBubble }} />
+          </ThreadPrimitive.Viewport>
+          <div className="st-jump">
+            <ThreadPrimitive.ScrollToBottom aria-label={t('agent.scroll')}><ArrowDown size={17} /></ThreadPrimitive.ScrollToBottom>
+          </div>
+          <AgentInput configure={configure} imageError={imageError} clearImageError={() => setImageError(false)} />
+          {empty && <Suggestions />}
+        </ComposerPrimitive.AttachmentDropzone>
+      </ThreadPrimitive.Root>
+      {settings && <AgentSettings initialProvider={settings} onClose={() => setSettings(undefined)} />}
+      <Dialog className="st-dialog" open={confirmClear} onClose={() => setConfirmClear(false)}>
+        <DialogTitle>{t('agent.clearConfirm')}</DialogTitle>
+        <DialogActions>
+          <Button onClick={() => setConfirmClear(false)}>{t('common.cancel')}</Button>
+          <Button color="error" onClick={() => { agentStore.clearHistory(); setConfirmClear(false); }}>{t('agent.clear')}</Button>
+        </DialogActions>
+      </Dialog>
+    </AssistantRuntimeProvider>
   );
 });
-
 export default AgentDialog;

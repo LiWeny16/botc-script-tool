@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { manualPages } from './manual/index.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const docs = path.join(root, 'docs');
@@ -18,7 +19,28 @@ const expectedLocales = new Map([
   ['x-default', `${origin}/`],
 ]);
 
-assert.equal(urls.length, manifest.length + 4, 'sitemap includes the directory, locale pages, and every script');
+const guides = manualPages();
+const features = JSON.parse(read('features.json'));
+const full = read('llms-full.txt');
+const png = fs.readFileSync(path.join(docs, 'examples/ravenswood.png'));
+const pdf = fs.readFileSync(path.join(docs, 'examples/ravenswood.pdf')).toString('latin1');
+const sampleJson = JSON.parse(read('examples/ravenswood.json'));
+assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], features.features['print-pdf'].imagePixels);
+assert.ok(pdf.startsWith('%PDF-'));
+assert.equal(pdf.match(/\/Type\s*\/Page\b/g)?.length, features.example.pdfPages.length);
+assert.equal(sampleJson[0].name, features.example.title);
+assert.equal(sampleJson.length, 8);
+for (const slug of Object.keys(features.features)) assert.ok(features.topics[slug], slug);
+assert.equal(guides.length, 51);
+assert.equal(Object.keys(features.topics).length, 17);
+const titles = new Set();
+const descriptions = new Set();
+assert.equal(urls.length, manifest.length + 4 + guides.length, 'sitemap includes directory, locale pages, guides and every script');
+for (const guide of guides) assert.ok(urls.includes(origin + guide.path), `sitemap includes ${guide.path}`);
+const startup = read('index.html');
+assert.equal(startup.match(/<main class="app-startup"/g)?.length, 1);
+assert.match(startup, /<noscript>[\s\S]+Enable JavaScript[\s\S]+<\/noscript>/);
+assert.match(startup, /href="\/scripts\/"/);
 assert.equal(new Set(urls).size, urls.length, 'sitemap URLs are unique');
 assert.ok(!urls.some((url) => url.includes('#')), 'sitemap does not contain fragment routes');
 assert.ok(!urls.includes(`${origin}/repo`) && !urls.includes(`${origin}/changelog`), 'nonexistent paths are excluded');
@@ -33,7 +55,12 @@ for (const url of urls) {
   const canonical = [...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)];
   assert.equal(canonical.length, 1, `${url} has one canonical`);
   assert.equal(canonical[0][1], url, `${url} is self-canonical`);
-  assert.match(html, /<title>[^<]+<\/title>/);
+  const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
+  const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
+  assert.ok(title && !titles.has(title), `Missing or duplicate title on ${url}`);
+  assert.ok(description && !descriptions.has(description), `Missing or duplicate description on ${url}`);
+  titles.add(title);
+  descriptions.add(description);
   assert.match(html, /<main\b[^>]*>[\s\S]*<h1>/);
   assert.match(html, /googletagmanager\.com\/gtag\/js\?id=/, `${url} measures landing visits`);
   assert.doesNotMatch(html, /<meta\s+http-equiv=["']refresh["']/i, `${url} stays readable`);
@@ -45,20 +72,81 @@ for (const url of urls) {
     scriptUrls.push(url);
     const preview = html.match(/href="([^"]+#\/repo\/preview\?json=[^"]+)"/);
     assert.ok(preview, `${url} links to the JSON-backed preview`);
-    const hash = new URL(preview[1].replaceAll('&amp;', '&')).hash;
+    const hash = new URL(preview[1].replaceAll('&amp;', '&'), url).hash;
     const jsonUrl = decodeURIComponent(new URLSearchParams(hash.slice(hash.indexOf('?') + 1)).get('json'));
-    assert.ok(manifest.some((entry) => entry.jsonUrl === jsonUrl), `${url} points to a script in the manifest`);
+    const entry = manifest.find(entry => entry.jsonUrl === jsonUrl);
+    assert.ok(entry, `${url} points to a script in the manifest`);
+    const article = JSON.parse(jsonLd[0][1]);
+    assert.equal(decodeURIComponent(new URL(article.encoding.contentUrl).pathname), entry.jsonUrl);
+    if (entry.nameEn && entry.nameEn !== entry.name) {
+      assert.ok(html.includes(`?lang=en${hash}`), `${url} has an English preview`);
+      assert.match(html, /<section lang="en">/);
+    }
     assert.ok(fs.existsSync(path.join(docs, jsonUrl.slice(1))), `${jsonUrl} exists in the build`);
     assert.ok(!seenJsonUrls.has(jsonUrl), `${jsonUrl} has one landing page`);
     seenJsonUrls.add(jsonUrl);
     assert.match(html, /角色列表/, `${url} contains the script's characters`);
+    const source = JSON.parse(read(jsonUrl.slice(1)));
+    const jinxCount = source.reduce((count, item) => count
+      + Number(String(item.team).toLowerCase() === 'a jinxed' && !!item.ability && !!item.name)
+      + (item.jinxes?.length || 0), 0);
+    assert.equal((html.match(/<dt>/g) || []).length, jinxCount, `${url} includes the script's jinx descriptions`);
   }
 }
 
 assert.equal(scriptUrls.length, manifest.length);
 const directory = read('scripts/index.html');
-for (const url of scriptUrls) assert.ok(directory.includes(url), `directory links to ${url}`);
+for (const url of scriptUrls) assert.ok(directory.includes(`href="${new URL(url).pathname}"`), `directory links to ${url}`);
 const llms = read('llms.txt');
+for (const filename of ['llms-full.txt', 'features.json']) assert.ok(llms.includes(origin + '/' + filename));
+assert.match(startup, /href="\/examples\/"/);
+assert.match(startup, /href="\/docs\/choose-a-tool\/"/);
+assert.match(startup, /href="\/features.json"/);
+assert.match(startup, /href="\/docs\/"/);
+assert.match(directory, /href="\/docs\/zh-cn\/"/);
+const guideRoots = { 'zh-CN': '/docs/zh-cn/', en: '/docs/', es: '/docs/es/' };
+for (const guide of guides) {
+  const url = origin + guide.path;
+  const html = read(guide.path.slice(1) + 'index.html');
+  assert.ok(llms.includes(url), `llms.txt links to ${guide.path}`);
+  const topic = guide.slug;
+  const markdown = read(guide.markdownPath);
+  const language = guide.lang === 'cn' ? 'zh-CN' : guide.lang;
+  const record = features.topics[topic || 'index'][language];
+  assert.equal(record.url, url);
+  assert.equal(record.markdown, origin + guide.markdownPath);
+  assert.ok(html.includes(`type="text/markdown" href="${record.markdown}"`));
+  assert.ok(llms.includes(record.markdown));
+  assert.ok(markdown.includes(url) && markdown.includes(guide.description));
+  assert.ok(full.includes(markdown.trim().replace(/^#/gm, '##')), `Missing full text for ${url}`);
+  assert.doesNotMatch(markdown, /\{\{ravenswood\}\}/);
+  for (const [, link] of markdown.matchAll(/\]\(([^\s)]+)\)/g)) {
+    assert.ok(link.startsWith('https://'), `Non-absolute Markdown link ${link} in ${url}`);
+    const target = new URL(link);
+    if (target.origin === origin) assert.ok(fs.existsSync(path.join(docs, target.pathname)), link);
+  }
+  for (const [lang, prefix] of Object.entries({ ...guideRoots, 'x-default': guideRoots.en })) {
+    const alternate = origin + (topic === 'examples' ? prefix.replace('/docs/', '/examples/') : prefix + (topic ? topic + '/' : ''));
+    assert.ok(urls.includes(alternate) && html.includes(`hreflang="${lang}" href="${alternate}"`), `Bad alternate on ${url}`);
+  }
+  if (topic) assert.match(html, /<article>[\s\S]+<h2 id="section-1">/);
+  if (topic === 'quick-start') {
+    const sample = html.match(/<code class="language-json">([\s\S]+?)<\/code>/)[1];
+    assert.deepEqual(JSON.parse(sample.replaceAll('&quot;', '"')), sampleJson);
+  }
+  if (topic === 'examples') {
+    for (const asset of ['input', 'playerSheet', 'pdf']) {
+      assert.ok(html.includes(`href="${new URL(features.example[asset]).pathname}" download`));
+    }
+    assert.ok(html.includes(new URL(features.example.preview).hash));
+  }
+  for (const [, href] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+    const target = new URL(href, url);
+    if (target.origin !== origin) continue;
+    if (target.pathname.endsWith('/')) assert.ok(urls.includes(origin + target.pathname), `Bad link ${href} on ${url}`);
+    else assert.ok(fs.existsSync(path.join(docs, target.pathname)), `Missing ${href} on ${url}`);
+  }
+}
 for (const url of scriptUrls) assert.ok(llms.includes(url), `llms.txt links to ${url}`);
 
 for (const file of ['index.html', 'zh-cn/index.html', 'es/index.html']) {
@@ -77,4 +165,4 @@ const troublePage = scriptUrls.map((url) => read(new URL(url).pathname.slice(1))
   .find((html) => html.includes(encodeURIComponent(troubleUrl)));
 assert.ok(troublePage && troublePage.includes('洗衣妇') && troublePage.includes('Washerwoman'),
   'official character IDs resolve to readable Chinese and English names');
-console.log(`SEO output verified: ${urls.length} canonical URLs, ${scriptUrls.length} script previews and three language pages.`);
+console.log(`SEO output verified: ${urls.length} canonical URLs, ${scriptUrls.length} script previews, ${guides.length} documentation pages.`);

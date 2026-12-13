@@ -215,7 +215,7 @@ const ExportJsonDialog: React.FC<ExportJsonDialogProps> = ({
                     }}
                     variant="outlined"
                 >
-                    {copySuccess ? 'Copied!' : 'Copy Original JSON'}
+                    {copySuccess ? t('site.copiedShort') : t('site.copyOriginalJson')}
                 </Button>
                 <Button
                     onClick={onClose} // "取消"按钮也使用传入的onClose

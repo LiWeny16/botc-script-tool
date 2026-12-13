@@ -1,12 +1,30 @@
 // 特殊规则模板库
 // 用于添加自定义规则时提供预设模板
 import type { I18nText } from '../../types';
+import { ADDITIONAL_LANGUAGES } from '../../utils/languages';
+import { localePacks } from '../../utils/i18n/localePacks';
+import { legacyPacks } from '../../utils/i18n/legacyPacks';
 
 export interface SpecialRuleTemplate {
     id: string;
     title: I18nText;
     content: I18nText;
     description?: I18nText;
+}
+
+function withAdditionalTranslations(template: SpecialRuleTemplate): SpecialRuleTemplate {
+    const translated = (field: 'title' | 'content' | 'description'): I18nText =>
+        Object.fromEntries([...ADDITIONAL_LANGUAGES, 'de', 'es'].map(language => {
+            if (language === 'de' || language === 'es') return [language, legacyPacks[language].templates[template.id]?.[field] ?? template[field]?.en ?? ''];
+            const key = template.id as keyof typeof localePacks.ja.templates;
+            return [language, localePacks[language as keyof typeof localePacks].templates[key]?.[field] ?? template[field]?.en ?? ''];
+        }));
+    return {
+        ...template,
+        title: { ...template.title, ...translated('title') },
+        content: { ...template.content, ...translated('content') },
+        description: { ...template.description, ...translated('description') },
+    };
 }
 
 export const specialRuleTemplates: SpecialRuleTemplate[] = [
@@ -55,7 +73,7 @@ export const specialRuleTemplates: SpecialRuleTemplate[] = [
             'en': 'Adds strategic depth',
         },
     },
-];
+].map(withAdditionalTranslations);
 
 // 获取特殊规则模板
 export function getSpecialRuleTemplate(id: string): SpecialRuleTemplate | undefined {

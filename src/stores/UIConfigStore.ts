@@ -5,10 +5,17 @@ import { DEFAULT_SPECIAL_RULE_CONTENT_SIZE, DEFAULT_SPECIAL_RULE_TITLE_SIZE, SPE
 import { defaultHeaderAdjustment, normalizeHeaderAdjustment, normalizeHeaderLayout } from '../utils/headerLayout';
 import type { HeaderLayout, HeaderLayoutAdjustment, HeaderLayoutTarget } from '../utils/headerLayout';
 import { DEFAULT_A4_SCALE, normalizeA4Scale } from '../utils/a4Layout';
+import { CHERRY_CORNER_FLOWERS, isScriptThemeId, SCRIPT_THEME_PRESETS, type ScriptThemeId } from '../theme/scriptThemes';
+import { siteText } from '../utils/siteText';
 
 export const MIN_TITLE_CONTENT_GAP = 0;
 export const MAX_TITLE_CONTENT_GAP = 240;
 export const DEFAULT_TITLE_FONT_SIZE_MD = '6rem';
+export const REFERENCE_HEADER_TITLE_SCALE = 0.8125;
+
+// Keep the complete 0–240px setting useful while placing its old default at 18px.
+export const referenceHeaderGap = (value: number) => Math.round(value <= 72 ? value / 4 : 18 + (value - 72) * 222 / 168);
+export const configuredReferenceHeaderGap = (value: number) => value <= 18 ? value * 4 : 72 + (value - 18) * 168 / 222;
 
 // Custom font interface
 
@@ -55,7 +62,7 @@ export interface UIConfig {
   customMainBackground: string; // base64
 
   // Theme (overrides individual settings)
-  theme: 'none' | 'sakura';
+  theme: ScriptThemeId;
 
   // Corner flower decoration
   cornerFlower: 'default' | 'cherry-blossom';
@@ -79,6 +86,7 @@ export interface UIConfig {
   // Extra height distributed within the title area.
   titleContentGap: number;
   headerLayout: HeaderLayout;
+  normalHeaderStyle: 'reference' | 'legacy';
   layoutVersion: number;
   creditDefaultsVersion: number;
   towerLayoutVersion: number;
@@ -215,6 +223,7 @@ const DEFAULT_UI_CONFIG: UIConfig = {
   titleHeightMd: 100,
   titleContentGap: 72,
   headerLayout: normalizeHeaderLayout(),
+  normalHeaderStyle: 'reference',
   layoutVersion: CURRENT_LAYOUT_VERSION,
   creditDefaultsVersion: CURRENT_CREDIT_DEFAULTS_VERSION,
   towerLayoutVersion: CURRENT_TOWER_DEFAULTS_VERSION,
@@ -325,7 +334,23 @@ class UIConfigStore {
         const upgradeLayout = !Number.isFinite(restConfig.layoutVersion) || restConfig.layoutVersion < CURRENT_LAYOUT_VERSION;
         const upgradeCredits = !Number.isFinite(restConfig.creditDefaultsVersion) || restConfig.creditDefaultsVersion < CURRENT_CREDIT_DEFAULTS_VERSION;
         const upgradePageDefaults = !Number.isFinite(restConfig.pageDefaultsVersion) || restConfig.pageDefaultsVersion < CURRENT_PAGE_DEFAULTS_VERSION;
-        const headerLayout = normalizeHeaderLayout(upgradeLayout ? undefined : restConfig.headerLayout);
+        const upgradeNormalHeader = restConfig.normalHeaderStyle !== 'reference' && restConfig.normalHeaderStyle !== 'legacy';
+        const previousCreditY = restConfig.creditDefaultsVersion === 1 ? 16 : restConfig.creditDefaultsVersion >= 2 ? 24 : 0;
+        const customNormalLayout = !upgradeLayout && (['title', 'design', 'author', 'authorLine'] as const).some(target => {
+          const previous = normalizeHeaderAdjustment({ y: target === 'design' || target === 'author' ? previousCreditY : 0, ...restConfig.headerLayout?.[target] });
+          return previous.x !== 0 || previous.y !== (target === 'design' || target === 'author' ? previousCreditY : 0)
+            || previous.widthDelta !== 0 || previous.minHeight !== 0 || previous.scale !== 1;
+        });
+        const customNormalSettings = (Number.isFinite(restConfig.titleContentGap) && restConfig.titleContentGap !== 72)
+          || (Number.isFinite(restConfig.titleHeightMd) && restConfig.titleHeightMd !== 100)
+          || (restConfig.titleFontSize?.md && restConfig.titleFontSize.md !== '6rem'
+            && !(upgradeLayout && restConfig.titleFontSize.md === '4.5rem'));
+        const normalHeaderStyle = upgradeNormalHeader ? (customNormalLayout || customNormalSettings ? 'legacy' : 'reference') : restConfig.normalHeaderStyle;
+        const referenceHeader = normalHeaderStyle === 'reference';
+        const headerLayout = normalizeHeaderLayout(upgradeLayout ? undefined : restConfig.headerLayout, referenceHeader);
+        if (upgradeNormalHeader && referenceHeader && !upgradeLayout) {
+          for (const target of ['title', 'design', 'author', 'authorLine'] as const) headerLayout[target] = defaultHeaderAdjustment(target);
+        }
         const migrateAuthorOrigins = !Number.isFinite(restConfig.pageDefaultsVersion) || restConfig.pageDefaultsVersion < 1;
         const legacyCenteredAuthorLineTargets: HeaderLayoutTarget[] = migrateAuthorOrigins
           ? (upgradeLayout ? [] : (['authorLine', 'authorLineMobile'] as const).filter(target => headerLayout[target].x !== 0))
@@ -335,24 +360,26 @@ class UIConfigStore {
           for (const target of ['design', 'author'] as const) {
             const old = normalizeHeaderAdjustment(restConfig.headerLayout?.[target]);
             if (old.x === 0 && old.y === previousDefaultY && old.widthDelta === 0 && old.minHeight === 0 && old.scale === 1) {
-              headerLayout[target] = defaultHeaderAdjustment(target);
+              headerLayout[target] = defaultHeaderAdjustment(target, referenceHeader);
             }
           }
         }
         this.config = {
           ...DEFAULT_UI_CONFIG,
           ...restConfig,
+          theme: isScriptThemeId(restConfig.theme) ? restConfig.theme : DEFAULT_UI_CONFIG.theme,
           a4ExportScale: normalizeA4Scale(restConfig.a4ExportScale),
           // Upgrade the old defaults once; preserve deliberately adjusted sizes.
           ...upgradeSpecialRuleTypography(restConfig),
           layoutVersion: CURRENT_LAYOUT_VERSION,
+          normalHeaderStyle,
           creditDefaultsVersion: CURRENT_CREDIT_DEFAULTS_VERSION,
           pageDefaultsVersion: CURRENT_PAGE_DEFAULTS_VERSION,
           legacyCenteredAuthorLineTargets,
           towerLayoutVersion: upgradeLayout ? 0 : (restConfig.towerLayoutVersion ?? CURRENT_LAYOUT_VERSION),
           headerLayout,
           titleContentGap: !upgradeLayout && Number.isFinite(restConfig.titleContentGap)
-            ? Math.max(MIN_TITLE_CONTENT_GAP, Math.min(MAX_TITLE_CONTENT_GAP, Math.round(restConfig.titleContentGap)))
+            ? Math.max(MIN_TITLE_CONTENT_GAP, Math.min(MAX_TITLE_CONTENT_GAP, Math.round(restConfig.titleContentGap * 1000) / 1000))
             : DEFAULT_UI_CONFIG.titleContentGap,
           titleFontSize: { ...DEFAULT_UI_CONFIG.titleFontSize, ...restConfig.titleFontSize,
             ...(upgradeLayout && restConfig.titleFontSize?.md === '4.5rem' ? { md: DEFAULT_TITLE_FONT_SIZE_MD } : {}) },
@@ -373,7 +400,7 @@ class UIConfigStore {
               ? { cardPaddingY: DEFAULT_UI_CONFIG.characterCard.cardPaddingY } : {}),
           },
         };
-        if (upgradeLayout || upgradeCredits || upgradePageDefaults) this.saveConfig();
+        if (upgradeLayout || upgradeCredits || upgradePageDefaults || upgradeNormalHeader) this.saveConfig();
 
         // If localStorage has old font data, migrate to IndexedDB
         if (customFonts && Array.isArray(customFonts) && customFonts.length > 0) {
@@ -430,7 +457,7 @@ class UIConfigStore {
 
   setTitleContentGap(value: number, options: { persist?: boolean } = {}) {
     const safeValue = Number.isFinite(value)
-      ? Math.round(Math.max(MIN_TITLE_CONTENT_GAP, Math.min(MAX_TITLE_CONTENT_GAP, value)))
+      ? Math.round(Math.max(MIN_TITLE_CONTENT_GAP, Math.min(MAX_TITLE_CONTENT_GAP, value)) * 1000) / 1000
       : DEFAULT_UI_CONFIG.titleContentGap;
     this.config = { ...this.config, titleContentGap: safeValue };
     if (options.persist !== false) this.saveConfig();
@@ -784,12 +811,17 @@ class UIConfigStore {
     return this.config.towerImages;
   }
 
+  get themePreset() {
+    const { theme } = this.config;
+    return theme === 'none' ? undefined : SCRIPT_THEME_PRESETS[theme];
+  }
+
+  get titleFlourishUrl() {
+    return this.themePreset?.titleFlourish ?? '/imgs/images/sources/pattern.webp';
+  }
 
   get nightOrderBackgroundUrl() {
-    // Theme override
-    if (this.config.theme === 'sakura') {
-      return '/imgs/images/night_order/order_back_pink.jpg';
-    }
+    if (this.themePreset) return this.themePreset.nightOrderBackground;
     // If custom mode with custom background, use custom background
     if (this.config.nightOrderBackgroundMode === 'custom' && this.config.customNightOrderBackground) {
       return this.config.customNightOrderBackground;
@@ -811,10 +843,7 @@ class UIConfigStore {
   }
 
   get mainBackgroundUrl() {
-    // Theme override
-    if (this.config.theme === 'sakura') {
-      return '/imgs/images/background/back_pink.jpg';
-    }
+    if (this.themePreset) return this.themePreset.mainBackground;
     // If custom mode with custom background, use custom background
     if (this.config.mainBackgroundMode === 'custom' && this.config.customMainBackground) {
       return this.config.customMainBackground;
@@ -832,28 +861,8 @@ class UIConfigStore {
     }
   }
 
-  get cornerFlowers(): { bl: string; br: string; tr: string; tl: string } | null {
-    // Theme override
-    if (this.config.theme === 'sakura') {
-      return {
-        bl: '/imgs/images/sources/flowers/cherry-blossom3.png',
-        br: '/imgs/images/sources/flowers/cherry-blossom3.png',
-        tr: '/imgs/images/sources/flowers/cherry-blossom2.png',
-        tl: '/imgs/images/sources/flowers/cherry-blossom3.png',
-      };
-    }
-    switch (this.config.cornerFlower) {
-      case 'cherry-blossom':
-        return {
-          bl: '/imgs/images/sources/flowers/cherry-blossom3.png',
-          br: '/imgs/images/sources/flowers/cherry-blossom3.png',
-          tr: '/imgs/images/sources/flowers/cherry-blossom2.png',
-          tl: '/imgs/images/sources/flowers/cherry-blossom3.png',
-        };
-      case 'default':
-      default:
-        return null;
-    }
+  get cornerFlowers() {
+    return this.themePreset?.cornerFlowers ?? (this.config.cornerFlower === 'cherry-blossom' ? CHERRY_CORNER_FLOWERS : null);
   }
 
   get titleHeight() {
@@ -920,16 +929,16 @@ class UIConfigStore {
   // Get all available fonts (built-in + custom)
   get availableFonts() {
     const builtInFonts = [
-      { value: 'jicao, Dumbledor, serif', label: 'Jicao + Dumbledor (Default)' },
+      { value: 'jicao, Dumbledor, serif', label: siteText('fontDefault') },
       { value: '"Source Han Serif", "Source Han Serif SC", "Noto Serif CJK SC", "思源宋体", "Microsoft YaHei", "PingFang SC", serif', label: '思源宋体 (Source Han Serif)' },
-      { value: '"Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif', label: 'System Default' },
+      { value: '"Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif', label: siteText('fontSystemDefault') },
       { value: 'sans-serif', label: 'Sans-serif' },
       { value: 'monospace', label: 'Monospace' },
     ];
 
     const customFontOptions = this.config.customFonts.map(font => ({
       value: font.fontFamily,
-      label: `${font.name} (Custom)`,
+      label: siteText('fontCustom', { name: font.name }),
     }));
 
     return [...builtInFonts, ...customFontOptions];

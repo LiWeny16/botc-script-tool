@@ -3,7 +3,8 @@ import { Alert, Box, CircularProgress, Stack, Typography } from '@mui/material';
 import { a4PageFits, a4PageRoots, type A4Viewport } from '../utils/a4Layout';
 import { snapshotA4Page } from '../utils/a4Snapshot';
 import { A4_PREVIEW_TEXT } from '../utils/a4PreviewText';
-import type { Language } from '../utils/languages';
+import { isAdditionalLanguage, type Language } from '../utils/languages';
+import { localePacks } from '../utils/i18n/localePacks';
 import A4PreviewToolbar from './A4PreviewToolbar';
 import { usePreviewGestures } from './usePreviewGestures';
 
@@ -12,7 +13,7 @@ const COPY = {
   en: { preview: 'A4 page preview', preparing: 'Preparing preview…', overflow: 'This page exceeds A4. Adjust it before exporting or printing.' },
   es: { preview: 'Vista previa de página A4', preparing: 'Preparando vista previa…', overflow: 'Esta página supera A4. Ajústala antes de exportar o imprimir.' },
   de: { preview: 'A4-Seitenvorschau', preparing: 'Vorschau wird vorbereitet…', overflow: 'Diese Seite überschreitet A4. Passe sie vor dem Export oder Druck an.' },
-} satisfies Record<Language, Record<string, string>>;
+} satisfies Partial<Record<Language, Record<string, string>>>;
 
 export interface A4PreviewState { index: number; count: number; fits: boolean[]; ready: boolean }
 interface Props {
@@ -25,7 +26,7 @@ interface Props {
 }
 
 export default function A4LivePreview({ sourceFrame, viewport, language, initialPage = 0, onChange, fillHeight = false }: Props) {
-  const copy = COPY[language];
+  const copy = isAdditionalLanguage(language) ? localePacks[language].A4LivePreview : COPY[language];
   const { width: viewportWidth, height: viewportHeight } = viewport;
   const [index, setIndex] = useState(initialPage);
   const [markup, setMarkup] = useState<string | null>(null);

@@ -1,5 +1,6 @@
 import { Fab, Zoom } from '@mui/material';
 import { Add as AddIcon } from '@mui/icons-material';
+import { useTranslation } from '../utils/i18n';
 
 interface FloatingAddButtonProps {
   onClick: () => void;
@@ -7,11 +8,13 @@ interface FloatingAddButtonProps {
 }
 
 export default function FloatingAddButton({ onClick, show = true }: FloatingAddButtonProps) {
+  const { t } = useTranslation();
   return (
     <Zoom in={show}>
       <Fab
         color="primary"
-        aria-label="add character"
+        aria-label={t('site.general.addCharacter')}
+        title={t('site.general.addCharacter')}
         onClick={onClick}
         sx={{
           position: 'fixed',

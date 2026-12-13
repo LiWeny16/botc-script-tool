@@ -129,7 +129,7 @@ const OutputNodeInner = observer(function OutputNodeInner({ id, data, selected }
             <Box
               component="img"
               src={d.dataUrl}
-              alt="output"
+              alt={t('site.image.generatedAlt')}
               sx={{
                 width: '100%',
                 height: '100%',

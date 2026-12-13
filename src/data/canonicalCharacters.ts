@@ -12,7 +12,7 @@
  */
 
 import type { Character } from '../types';
-import type { Language } from '../utils/languages';
+import { isAdditionalLanguage, SUPPORTED_LANGUAGES, type Language } from '../utils/languages';
 import rolesData from './sources/roles.json';
 import rolesEsData from './sources/rolesEs.json';
 import rolesDeData from './sources/rolesDe.json';
@@ -22,6 +22,7 @@ import { normalizeCharacterId, toOfficialEnCharacterId, toZhCanonicalCharacterId
 import { getCustomCharacters } from './extras/custom';
 import { getFabledCharacters } from './extras/fabled';
 import { getLoricCharacters } from './extras/loric';
+import { getGameLocale, getGameNames, getLegacyGameSupplement, type GameLocalePack, type LegacyGameLanguage } from './gameLocale';
 
 function partialLocaleFromRole(role: Record<string, unknown>): Partial<CharacterLocale> {
   return {
@@ -109,37 +110,111 @@ function extrasCharacterRecord(language: Language): Record<string, Character> {
   };
 }
 
+/** Original dictionaries before fallback-only supplementation, used when regenerating the supplement. */
+export function buildLegacyCharacterBaseline(language: LegacyGameLanguage): Record<string, Character> {
+  return { ...buildDictionary(getCoreBases(), language), ...extrasCharacterRecord(language) };
+}
+
 const mergedDictCache: Partial<Record<Language, Record<string, Character>>> = {};
+const additionalDictCache: Partial<Record<Language, { pack: GameLocalePack | undefined; dictionary: Record<string, Character> }>> = {};
+
+function completeLegacyCharacter(base: Character, english: Character, language: LegacyGameLanguage): Character {
+  const supplement = getLegacyGameSupplement(language);
+  const result = { ...base };
+  const same = (a: string | undefined, b: string | undefined) =>
+    !!a && !!b && a.normalize('NFKC').replace(/\s+/g, ' ').trim().toLocaleLowerCase() === b.normalize('NFKC').replace(/\s+/g, ' ').trim().toLocaleLowerCase();
+  const resolve = (key: string, current: string | undefined, fallback: string | undefined) => {
+    const invalid = !!current && (supplement.unsafe[key] === current || /:[a-z][a-z0-9_-]*:/i.test(current));
+    if (current && !invalid && !same(current, fallback)) return current;
+    return supplement.values[key] ?? (invalid || !current ? fallback ?? '' : current);
+  };
+  for (const field of ['name', 'ability', 'firstNightReminder', 'otherNightReminder'] as const) {
+    const value = resolve(`role.${base.id}.${field}`, base[field], english[field]);
+    if (value !== undefined) result[field] = value;
+  }
+  for (const field of ['reminders', 'remindersGlobal'] as const) {
+    const reference = english[field];
+    if (!reference) continue;
+    const current = base[field] ?? [];
+    const values = Array.from({length: Math.max(reference.length, current.length)}, (_, index) =>
+      resolve(`role.${base.id}.${field}.${index}`, current[index], reference[index]) ?? '');
+    result[field] = values;
+  }
+  return result;
+}
 
 export function getMergedCharacterDictionary(language: Language): Record<string, Character> {
+  if (isAdditionalLanguage(language)) {
+    const pack = getGameLocale(language);
+    const cached = additionalDictCache[language];
+    if (cached && cached.pack === pack) return cached.dictionary;
+
+    // Start with exactly the English data, including project extras and all
+    // non-text fields. Only replace the generated text fields by stable ID.
+    const names = getGameNames(language);
+    const dictionary: Record<string, Character> = {};
+    for (const [id, base] of Object.entries(getMergedCharacterDictionary('en'))) {
+      const local = pack?.characters[id];
+      const character: Character = { ...base, name: local?.name ?? names[id] ?? base.name };
+      if (local?.ability !== undefined) character.ability = local.ability;
+      if (local?.firstNightReminder !== undefined) character.firstNightReminder = local.firstNightReminder;
+      if (local?.otherNightReminder !== undefined) character.otherNightReminder = local.otherNightReminder;
+      if (local?.reminders && base.reminders) {
+        character.reminders = base.reminders.map((value, index) => local.reminders?.[index] ?? value);
+      }
+      if (local?.remindersGlobal && base.remindersGlobal) {
+        character.remindersGlobal = base.remindersGlobal.map((value, index) => local.remindersGlobal?.[index] ?? value);
+      }
+      dictionary[id] = character;
+    }
+    additionalDictCache[language] = { pack, dictionary };
+    return dictionary;
+  }
   if (mergedDictCache[language]) return mergedDictCache[language]!;
 
-  mergedDictCache[language] = {
+  const dictionary = {
     ...buildDictionary(getCoreBases(), language),
     ...extrasCharacterRecord(language),
   };
-  return mergedDictCache[language]!;
+  if (language === 'es' || language === 'de') {
+    const english = getMergedCharacterDictionary('en');
+    for (const [id, character] of Object.entries(dictionary)) {
+      if (english[id]) dictionary[id] = completeLegacyCharacter(character, english[id], language);
+    }
+  }
+  mergedDictCache[language] = dictionary;
+  return dictionary;
 }
 
 export const CHARACTERS = getMergedCharacterDictionary('cn');
-export const CHARACTERS_EN = getMergedCharacterDictionary('en');
-export const CHARACTERS_ES = getMergedCharacterDictionary('es');
-export const CHARACTERS_DE = getMergedCharacterDictionary('de');
+// Keep the legacy exports available without warming unused dictionaries at startup.
+export const CHARACTERS_EN = /* @__PURE__ */ getMergedCharacterDictionary('en');
+export const CHARACTERS_ES = /* @__PURE__ */ getMergedCharacterDictionary('es');
+export const CHARACTERS_DE = /* @__PURE__ */ getMergedCharacterDictionary('de');
 
-const CHARACTER_DICTIONARIES: Record<Language, Record<string, Character>> = {
-  'cn': CHARACTERS,
-  en: CHARACTERS_EN,
-  es: CHARACTERS_ES,
-  de: CHARACTERS_DE,
-};
+// A loaded locale pack replaces its dictionary. Indexing by object identity
+// automatically drops the old name index, including any fallback names.
+const nameIndexes = new WeakMap<Record<string, Character>, Map<string, string>>();
+export function findIdInDictionary(dict: Record<string, Character>, name: string): string | null {
+  let index = nameIndexes.get(dict);
+  if (!index) {
+    index = new Map();
+    for (const [id, character] of Object.entries(dict)) {
+      // Preserve the previous first-match behavior when names collide.
+      if (!index.has(character.name)) index.set(character.name, id);
+    }
+    nameIndexes.set(dict, index);
+  }
+  return index.get(name) ?? null;
+}
 
 /** Get the full character table (including expansions) by UI language; equivalent to {@link getMergedCharacterDictionary} */
 export function getCharacterDictionary(language: Language): Record<string, Character> {
-  return CHARACTER_DICTIONARIES[language] ?? CHARACTER_DICTIONARIES['cn'];
+  return getMergedCharacterDictionary(language);
 }
 
 export function getAllCharacterDictionaries(): Array<[Language, Record<string, Character>]> {
-  return Object.entries(CHARACTER_DICTIONARIES) as Array<[Language, Record<string, Character>]>;
+  return SUPPORTED_LANGUAGES.map(language => [language, getMergedCharacterDictionary(language)]);
 }
 
 /**

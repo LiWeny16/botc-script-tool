@@ -33,8 +33,6 @@ import { useTranslation } from '../utils/i18n';
 import CharacterImage from './CharacterImage';
 import type { Character } from '../types';
 import { THEME_COLORS } from '../theme/colors';
-import { getFabledCharacters } from '../data/extras/fabled';
-import { getLoricCharacters } from '../data/extras/loric';
 import { configStore } from '../stores/ConfigStore';
 import { PINYIN_MAP } from '../data/utils/pinyinMap';
 
@@ -96,6 +94,7 @@ const CharacterItem = React.memo(({
         <>
             <ListItem
                 component="div"
+                data-character-id={character.id}
                 onClick={handleClick}
                 sx={{
                     py: 1.5,
@@ -280,8 +279,8 @@ const CharacterLibraryCard = observer(({
             outsider: [] as Character[],
             minion: [] as Character[],
             demon: [] as Character[],
-            fabled: getFabledCharacters(language), // 使用多语言传奇角色
-            loric: getLoricCharacters(language), // 使用多语言奇遇角色
+            fabled: [] as Character[],
+            loric: [] as Character[],
             traveler: [] as Character[],
         };
 
@@ -290,8 +289,7 @@ const CharacterLibraryCard = observer(({
 
         Object.values(currentCharacterData).forEach((char) => {
             const character = char as Character;
-            // 跳过重复的角色ID和传奇角色、奇遇角色（这些角色单独处理）
-            if (seenIds.has(character.id) || character.team === 'fabled' || character.team === 'loric') {
+            if (seenIds.has(character.id)) {
                 return;
             }
 
@@ -413,17 +411,21 @@ const CharacterLibraryCard = observer(({
         return chars;
     }, [currentTeam.key, filteredCharacters, selectedCharacters, searchTerm, seriesFilter]);
 
-    // 团队/系列/搜索变化时,回第1段;随后每帧补一段,共3段展开到全量
+    // Restart progressive rendering whenever the result set changes. One
+    // effect owns both frames so a fast search/tab change cannot cancel the
+    // remaining batch and leave matching roles invisible.
     useEffect(() => {
-        setRenderCount(currentCharacters.length ? Math.max(1, Math.ceil(currentCharacters.length / 3)) : 0);
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [currentTeam.key, seriesFilter, searchTerm]);
-    useEffect(() => {
-        if (renderCount < 0 || renderCount >= currentCharacters.length) return;
-        const step = Math.max(1, Math.ceil(currentCharacters.length / 3));
-        const id = requestAnimationFrame(() => setRenderCount(prev => Math.min(currentCharacters.length, prev + step)));
-        return () => cancelAnimationFrame(id);
-    }, [renderCount, currentCharacters.length]);
+        const total = currentCharacters.length;
+        const step = Math.ceil(total / 3);
+        setRenderCount(Math.min(step, total));
+        if (!total) return;
+        let secondFrame = 0;
+        const firstFrame = requestAnimationFrame(() => {
+            setRenderCount(Math.min(step * 2, total));
+            secondFrame = requestAnimationFrame(() => setRenderCount(total));
+        });
+        return () => { cancelAnimationFrame(firstFrame); cancelAnimationFrame(secondFrame); };
+    }, [currentCharacters]);
 
     // 滚动接近底部时追加下一批(原生渲染 + 增量,避免每帧重渲染)
     // 处理打开时重置状态
@@ -617,7 +619,7 @@ const CharacterLibraryCard = observer(({
                     >
                         {/* 拖拽层（直接操作 DOM transform，不走 framer-motion） */}
                         <Box ref={cardRef}>
-                            <Card
+                            <Card data-character-library
                                 sx={{
                                     width: { xs: 340, sm: 400 },
                                     height: {
@@ -673,6 +675,7 @@ const CharacterLibraryCard = observer(({
                                             onClick={(e) => { e.stopPropagation(); setIsPinned(!isPinned); }}
                                             size="small"
                                             title={isPinned ? t('library.unpin') : t('library.pin')}
+                                            aria-label={isPinned ? t('library.unpin') : t('library.pin')}
                                             sx={{
                                                 color: isPinned ? THEME_COLORS.good : 'text.secondary',
                                                 transition: 'all 0.2s',
@@ -685,6 +688,7 @@ const CharacterLibraryCard = observer(({
                                         <IconButton
                                             onClick={(e) => { e.stopPropagation(); handleClose(); }}
                                             size="small"
+                                            aria-label={t('common.close')}
                                             sx={{ '&:hover': { color: THEME_COLORS.evil, backgroundColor: 'rgba(244, 67, 54, 0.08)' } }}
                                         >
                                             <CloseIcon />
@@ -698,6 +702,7 @@ const CharacterLibraryCard = observer(({
                                         fullWidth
                                         size="small"
                                         placeholder={t('searchCharacters')}
+                                        inputProps={{ 'aria-label': t('searchCharacters') }}
                                         value={searchTerm}
                                         onChange={(e) => setSearchTerm(e.target.value)}
                                         inputRef={searchInputRef}
@@ -718,6 +723,7 @@ const CharacterLibraryCard = observer(({
                                         {teamTabs.map((tab, index) => (
                                             <Box
                                                 key={tab.key}
+                                                data-team-tab={tab.key}
                                                 onClick={() => setSelectedTab(index)}
                                                 sx={{
                                                     display: 'flex',

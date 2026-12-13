@@ -107,8 +107,8 @@ export function stripHtmlTags(text: string): string {
 }
 
 /**
- * Recursively strip HTML tags from all string values in a JSON-serializable structure.
- * Arrays and objects are traversed; strings are cleaned; all other primitives pass through.
+ * Recursively strip HTML tags from string values in a JSON-serializable structure.
+ * Team titles are plain text, so literal angle brackets in them are preserved.
  */
 export function deepStripHtml<T>(value: T): T {
   if (typeof value === 'string') {
@@ -120,9 +120,26 @@ export function deepStripHtml<T>(value: T): T {
   if (typeof value === 'object' && value !== null) {
     const richDocument = normalizeExplanationDocument(value);
     if (richDocument) return richDocument as T;
+    const source = value as Record<string, unknown>;
     const result: Record<string, unknown> = {};
     for (const key of Object.keys(value as object)) {
-      result[key] = deepStripHtml((value as Record<string, unknown>)[key]);
+      const child = source[key];
+      let cleaned: unknown;
+      if (key === 'team_titles' && Object.hasOwn(source, 'id') && source.id === '_meta'
+        && child !== null && typeof child === 'object' && !Array.isArray(child)) {
+        const titles: Record<string, unknown> = {};
+        for (const [team, title] of Object.entries(child)) {
+          Object.defineProperty(titles, team, {
+            value: typeof title === 'string' ? title : deepStripHtml(title),
+            enumerable: true, configurable: true, writable: true,
+          });
+        }
+        cleaned = titles;
+      } else {
+        cleaned = deepStripHtml(child);
+      }
+      // Define an own property even for "__proto__", without modifying a prototype.
+      Object.defineProperty(result, key, { value: cleaned, enumerable: true, configurable: true, writable: true });
     }
     return result as unknown as T;
   }

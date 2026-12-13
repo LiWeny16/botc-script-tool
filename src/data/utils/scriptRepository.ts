@@ -57,7 +57,7 @@ export async function loadScriptJson(url: string): Promise<string> {
   try {
     const response = await fetch(url);
     if (!response.ok) {
-      throw new Error(`加载剧本失败: ${response.statusText}`);
+      throw new Error(`HTTP ${response.status}: ${response.statusText}`);
     }
     const jsonData = await response.json();
     return JSON.stringify(jsonData, null, 2);

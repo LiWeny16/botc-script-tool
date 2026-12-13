@@ -71,6 +71,14 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+.route-loading {
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  color: #465f4c;
+  background: #f6f1dc;
+}
+
 body {
   margin: 0;
   min-width: 320px;

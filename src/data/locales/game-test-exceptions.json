@@ -1,0 +1,41 @@
+{
+  "japaneseAsterisk": {
+    "reason": "The upstream Japanese translation spells out 初日以外 (except the first day) in place of the asterisk. The test requires that phrase in every listed ability.",
+    "ids": ["undertaker", "monk", "exorcist", "innkeeper", "gambler", "professor", "assassin", "zombuul", "shabaloth", "po", "flowergirl", "towncrier", "oracle", "pithag", "fanggu", "vigormortis", "nodashii", "vortox", "harlot", "bonecollector", "lycanthrope", "acrobat", "lilmonsta", "lleech", "alhadikhia", "legion", "kazali", "lordoftyphon", "ojo", "duchess"]
+  },
+  "sharedEnglishNames": [
+    {"ids": ["bootlegger", "bootlegger_loric"], "reason": "Both project entries have the English name Bootlegger."},
+    {"ids": ["stormcatcher", "stormcatcher_loric"], "reason": "Both project entries have the English name Storm Catcher."},
+    {"ids": ["xionghaizi", "11a34ed5"], "reason": "Both project entries have the English name Rascal."},
+    {"ids": ["jiubao", "49ec3c63"], "reason": "Both project entries have the English name Bartender."},
+    {"ids": ["jiutoushe", "ba1c5756"], "reason": "Both project entries have the English name Hydra."}
+  ],
+  "setupBrackets": {
+    "reason": "Japanese 【】 and full-width ［］ are legitimate equivalents of ASCII setup brackets."
+  },
+  "setupRangeExpansion": {
+    "fr": {
+      "villageidiot": {
+        "source": "+0|+2",
+        "translation": "+0|+1|+2",
+        "reason": "The French text writes out +1 within the same integer range of +0 to +2."
+      }
+    }
+  },
+  "numericSourceText": {
+    "keys": ["role.hundun.firstNightReminder", "role.qiongqi.firstNightReminder", "role.taotie.firstNightReminder"],
+    "value": "0",
+    "reason": "These English source fields contain only the literal digit 0, which is language-independent and must not be translated."
+  },
+  "legacyUnchangedTokens": {
+    "de": ["?", "1", "2", "3", "X", "Gu", "Voodoo", "Nemesis"],
+    "es": ["?", "1", "2", "3", "X", "Gu", "Amigo", "Rival", "Visa"],
+    "reason": "Digits, punctuation, a game-specific proper noun, and established local words can be identical to English."
+  },
+  "additionalUnchangedTokens": {
+    "fr": ["Triangle", "3 votes", "Correct", "2nd", "Prince", "Gu", "Bug", "Rival", "Client", "Question", "Vengeance", "Visa"],
+    "pl": ["Outsider", "Demon", "Gu"],
+    "vi": ["Visa"],
+    "reason": "These tokens are established words or game terms in the target language."
+  }
+}

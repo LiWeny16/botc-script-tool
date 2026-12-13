@@ -220,9 +220,10 @@ export default observer(function CloudScriptDialog({
                           {fmtSize(s.size_bytes)} · {fmtDate(s.updated_at)}
                         </Typography>
                       </Box>
-                      <Tooltip title="Delete" arrow>
+                      <Tooltip title={t('site.general.delete')} arrow>
                         <IconButton
                           size="small"
+                          aria-label={t('site.general.delete')}
                           onClick={e => { e.stopPropagation(); handleDelete(s.id); }}
                           sx={{
                             opacity: 0,

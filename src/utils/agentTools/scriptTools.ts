@@ -27,6 +27,14 @@ export const updateTitleInfo = tool({
   description:
     '编辑剧本标题、作者、人数、标题图片等元数据。对标 UI 中双击标题区域打开的编辑对话框。',
   inputSchema: z.object({
+    titleFlourishScale: z.number().positive().optional(),
+    sideFirstNightTitle: z.string().optional(), sideOtherNightTitle: z.string().optional(),
+    textAlignment: z.enum(['left', 'center', 'right']).optional(),
+    authorAlignment: z.enum(['left', 'center', 'right']).optional(),
+    storytellerFirstNight: z.string().optional(), storytellerOtherNight: z.string().optional(),
+    storytellerFirstNightTitleImage: z.string().optional(), storytellerOtherNightTitleImage: z.string().optional(),
+    useStorytellerFirstNightTitleImage: z.boolean().optional(), useStorytellerOtherNightTitleImage: z.boolean().optional(),
+    storytellerFirstNightTitleImageSize: z.number().positive().optional(), storytellerOtherNightTitleImageSize: z.number().positive().optional(),
     title: z.string().optional().describe('剧本标题'),
     author: z.string().optional().describe('剧本作者'),
     playerCount: z.string().optional().describe('建议玩家数（如 "7-12"）'),
@@ -199,7 +207,12 @@ export const getNightOrder = tool({
     return {
       night,
       count: order.length,
-      order: order.map(a => ({ image: a.image, index: a.index })),
+      order: order.map(a => {
+        const candidates = s.all.filter(c => c.image === a.image);
+        const character = candidates.length === 1 ? candidates[0] :
+          candidates.find(c => (night === 'first' ? c.firstNight : c.otherNight) === a.index);
+        return { name: character?.name, id: character?.id, index: a.index };
+      }),
     };
   },
 });
@@ -209,14 +222,14 @@ export const updateNightOrder = tool({
   inputSchema: z.object({
     night: z.enum(['first', 'other']).describe('first=首夜, other=其他夜'),
     character_id: z.string().describe('角色ID'),
-    position: z.number().describe('新位置（整数，越大越晚行动）'),
+    position: z.number().describe('新位置（越大越晚行动，0 表示不行动）'),
   }),
   execute: async ({ night, character_id, position }) => {
     const s = scriptStore.script;
     if (!s) return { error: 'No script loaded' };
     const c = s.all.find(ch => isSameCharacter(ch.id, character_id));
     if (!c) return { error: `Character not in script: ${character_id}` };
-    scriptStore.updateCharacter(character_id, {
+    scriptStore.updateCharacter(c.id, {
       [night === 'first' ? 'firstNight' : 'otherNight']: position,
     } as Partial<Character>);
     return { character: c.name, night, newPosition: position };
@@ -254,7 +267,7 @@ export const importJson = tool({
 });
 
 export const exportJson = tool({
-  description: '导出当前剧本为JSON（触发下载）。',
+  description: '准备当前剧本的JSON，用户可点击下载。',
   inputSchema: z.object({}),
   execute: async () => {
     if (!scriptStore.script) return { error: 'No script loaded' };

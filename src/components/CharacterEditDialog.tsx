@@ -43,15 +43,19 @@ import type { Character } from '../types';
 import { getCharacterDictionary, getCharacterInDictionary } from '../data';
 import { useTranslation } from '../utils/i18n';
 import CharacterImage from './CharacterImage';
+import { IconOrnament } from './IconOrnament';
+import { IconOrnamentPicker } from './IconOrnamentPicker';
 import MarkdownEditor from './MarkdownEditor';
 import MarkdownRenderer from './MarkdownRenderer';
 import JsonEditor from './JsonEditor';
+import { BackgroundColorButton } from './EditorColorPalette';
+import { InlineJinxRule } from './InlineJinxRule';
 import { configStore } from '../stores/ConfigStore';
 import { scriptStore } from '../stores/ScriptStore';
 import { uiConfigStore } from '../stores/UIConfigStore';
 import { observer } from 'mobx-react-lite';
 import type { JinxInfo } from '../types';
-import { getTeamColor } from '../theme/colors';
+import { getTeamColor, readableInk } from '../theme/colors';
 import { isSameCharacter } from '../data/utils/characterIdMapping';
 
 interface CharacterEditDialogProps {
@@ -79,13 +83,26 @@ export default observer(function CharacterEditDialog({
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
   const [editData, setEditData] = useState<Partial<Character>>({});
-  const [jinxItems, setJinxItems] = useState<JinxItem[]>([]);
+  const script = scriptStore.script;
+  const jinxItems: JinxItem[] = Object.entries((character && script?.jinx[character.name]) || {})
+    .flatMap(([targetName, jinxInfo]) => {
+      const targetCharacter = script?.all.find(c => c.name === targetName);
+      return targetCharacter ? [{ targetCharacter, jinxInfo }] : [];
+    });
   const [newJinxTarget, setNewJinxTarget] = useState<Character | null>(null);
   const [newJinxDescription, setNewJinxDescription] = useState('');
+  const [newJinxColor, setNewJinxColor] = useState<string | null>(null);
+  const [jinxColors, setJinxColors] = useState(() => new Map<string, string | null>());
+  const jinxDefault = uiConfigStore.themePreset?.jinxBackground ?? '#EDE4D5';
+  const jinxColor = ({ targetCharacter, jinxInfo }: JinxItem) => jinxColors.has(targetCharacter.id)
+    ? jinxColors.get(targetCharacter.id) ?? undefined : jinxInfo.backgroundColor;
   const [editingJinxId, setEditingJinxId] = useState<string | null>(null);
   const [editingJinxReason, setEditingJinxReason] = useState('');
   const [dragActive, setDragActive] = useState(false);
   const [activeTab, setActiveTab] = useState(0);
+  const contentRef = React.useRef<HTMLDivElement>(null);
+  const [uploadedOrnament, setUploadedOrnament] = useState<string>();
+  const [loadingOrnament, setLoadingOrnament] = useState(false);
 
   // 样式滑块本地状态（拖拽时不写 store，松手才同步）
   const cc = uiConfigStore.config.characterCard;
@@ -154,7 +171,7 @@ export default observer(function CharacterEditDialog({
   const availableCharacters = scriptStore.script?.all.filter(c => c.id !== character?.id) || [];
 
   useEffect(() => {
-    if (character && scriptStore.script) {
+    if (character) {
       const defaultData: Partial<Character> =
         getCharacterInDictionary(getCharacterDictionary(language), character.id) ?? {};
       const mergedData = {
@@ -162,26 +179,8 @@ export default observer(function CharacterEditDialog({
         ...character,
       };
       setEditData(mergedData);
-
-      // 加载该角色相关的相克关系
-      const jinxes: JinxItem[] = [];
-      const currentCharName = character.name;
-      // 遍历剧本中的相克关系
-      if (scriptStore.script.jinx[currentCharName]) {
-        Object.entries(scriptStore.script.jinx[currentCharName]).forEach(([targetName, jinxInfo]) => {
-          const targetChar = scriptStore.script!.all.find(c => c.name === targetName);
-          if (targetChar) {
-            jinxes.push({
-              targetCharacter: targetChar,
-              jinxInfo,
-            });
-          }
-        });
-      }
-
-      setJinxItems(jinxes);
     }
-  }, [character, scriptStore.script, language]);
+  }, [character, language]);
 
   // Sync editData → jsonText (one-way, when not actively editing JSON)
   useEffect(() => {
@@ -260,33 +259,21 @@ export default observer(function CharacterEditDialog({
   const handleAddJinx = () => {
     if (newJinxTarget && newJinxDescription.trim() && character) {
       scriptStore.addCustomJinx(character, newJinxTarget, newJinxDescription.trim());
+      if (newJinxColor) setJinxColors(prev => new Map(prev).set(newJinxTarget.id, newJinxColor));
+      setNewJinxColor(null);
       setNewJinxTarget(null);
       setNewJinxDescription('');
-      
-      // 重新加载相克关系
-      setTimeout(() => {
-        const jinxes: JinxItem[] = [];
-        const currentCharName = character.name;
-        if (scriptStore.script && scriptStore.script.jinx[currentCharName]) {
-          Object.entries(scriptStore.script.jinx[currentCharName]).forEach(([targetName, jinxInfo]) => {
-            const targetChar = scriptStore.script!.all.find(c => c.name === targetName);
-            if (targetChar) {
-              jinxes.push({
-                targetCharacter: targetChar,
-                jinxInfo,
-              });
-            }
-          });
-        }
-        setJinxItems(jinxes);
-      }, 100);
     }
   };
 
   const handleDeleteJinx = (jinx: JinxItem) => {
     if (character && !jinx.jinxInfo.isOfficial) {
       scriptStore.removeCustomJinx(character, jinx.targetCharacter);
-      setJinxItems(prev => prev.filter(j => j.targetCharacter.id !== jinx.targetCharacter.id));
+      setJinxColors(prev => {
+        const next = new Map(prev);
+        next.delete(jinx.targetCharacter.id);
+        return next;
+      });
     }
   };
 
@@ -295,24 +282,12 @@ export default observer(function CharacterEditDialog({
     if (!character) return;
     const newDisplay = !jinx.jinxInfo.display;
     scriptStore.updateOfficialJinx(character, jinx.targetCharacter, { display: newDisplay });
-    // 更新本地状态
-    setJinxItems(prev => prev.map(j => 
-      j.targetCharacter.id === jinx.targetCharacter.id 
-        ? { ...j, jinxInfo: { ...j.jinxInfo, display: newDisplay } }
-        : j
-    ));
   };
 
   // 处理编辑官方相克规则
   const handleEditOfficialJinx = (jinx: JinxItem, newReason: string) => {
     if (!character) return;
     scriptStore.updateOfficialJinx(character, jinx.targetCharacter, { reason: newReason });
-    // 更新本地状态
-    setJinxItems(prev => prev.map(j => 
-      j.targetCharacter.id === jinx.targetCharacter.id 
-        ? { ...j, jinxInfo: { ...j.jinxInfo, reason: newReason } }
-        : j
-    ));
   };
 
   const handleSave = () => {
@@ -338,13 +313,17 @@ export default observer(function CharacterEditDialog({
       }
     }
 
+    const colorChanges = jinxItems.flatMap(({ targetCharacter: target }) =>
+      jinxColors.has(target.id) ? [{ target, color: jinxColors.get(target.id) ?? null }] : []);
     // 2. 如果正在添加新的相克规则，先添加它
     if (newJinxTarget && newJinxDescription.trim()) {
       scriptStore.addCustomJinx(character, newJinxTarget, newJinxDescription.trim());
+      if (newJinxColor) colorChanges.push({ target: newJinxTarget, color: newJinxColor });
       // 清除添加表单
       setNewJinxTarget(null);
       setNewJinxDescription('');
     }
+    if (colorChanges.length) scriptStore.setJinxBackgrounds(character, colorChanges);
     
     if (character) {
       const updates: Partial<Character> = {};
@@ -431,6 +410,20 @@ export default observer(function CharacterEditDialog({
 
   const displayName = editData.name || character.name;
   const displayImage = editData.image || character.image || '';
+  const previewScale = activeTab === 5 ? 1 : 0.58;
+  const previewWidth = Math.max(42, sliderAvatarW * previewScale);
+  const previewHeight = Math.max(42, sliderAvatarH * previewScale);
+  const ornamentUploads = new Map<string, string>();
+  if (activeTab === 5) {
+    for (const role of script?.all ?? []) {
+      if (role.iconOrnament?.startsWith('data:') && !ornamentUploads.has(role.iconOrnament)) {
+        ornamentUploads.set(role.iconOrnament, role.name);
+      }
+    }
+    if (uploadedOrnament && !ornamentUploads.has(uploadedOrnament)) {
+      ornamentUploads.set(uploadedOrnament, t('imageGen.refPanel.custom'));
+    }
+  }
   const activeTeam = String(editData.team || character.team || 'townsfolk');
   const rawTeamColor = getTeamColor(activeTeam, editData.teamColor);
   const mutedTeamColors: Record<string, string> = {
@@ -587,19 +580,18 @@ export default observer(function CharacterEditDialog({
         }}
       >
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 1.5 }}>
-          <CharacterImage
-            src={displayImage}
-            alt={displayName}
-            sx={{
-              width: Math.max(42, sliderAvatarW * 0.58),
-              height: Math.max(42, sliderAvatarH * 0.58),
-              borderRadius: sliderAvatarBR,
-              objectFit: 'cover',
-              flexShrink: 0,
-              backgroundColor: alpha(teamColor, 0.08),
-              border: `1px solid ${alpha(teamColor, 0.2)}`,
-            }}
-          />
+          <Box sx={{
+            position: 'relative', width: previewWidth, height: previewHeight, flexShrink: 0,
+            borderRadius: sliderAvatarBR, bgcolor: activeTab === 5 ? '#faf5e8' : alpha(teamColor, 0.08),
+            boxShadow: `inset 0 0 0 1px ${alpha(teamColor, 0.2)}`,
+          }}>
+            <IconOrnament value={editData.iconOrnament} author={editData.author}
+              width={previewWidth} height={previewHeight} />
+            <CharacterImage src={displayImage} alt={displayName} sx={{
+              position: 'relative', zIndex: 1, width: '100%', height: '100%',
+              borderRadius: sliderAvatarBR, objectFit: 'cover',
+            }} />
+          </Box>
           <Box sx={{ minWidth: 0, flex: 1 }}>
             <Typography variant="h6" sx={{ fontSize: 18, fontWeight: 800, color: teamColor }} noWrap>
               {displayName}
@@ -621,6 +613,18 @@ export default observer(function CharacterEditDialog({
         <Box sx={{ color: '#344054', lineHeight: 1.7, fontSize: 14, overflowWrap: 'anywhere' }}>
           <MarkdownRenderer content={editData.ability || character.ability || ''} />
         </Box>
+        {activeTab === 3 && (
+          <Stack spacing={0.5} sx={{ mt: 1, '&:empty': { display: 'none' } }}>
+            {jinxItems.filter(item => item.jinxInfo.display !== false).map(item => (
+              <InlineJinxRule key={item.targetCharacter.name} target={item.targetCharacter}
+                reason={item.targetCharacter.id === editingJinxId ? editingJinxReason : item.jinxInfo.reason}
+                backgroundColor={jinxColor(item)} />
+            ))}
+            {newJinxTarget && newJinxDescription.trim() && (
+              <InlineJinxRule target={newJinxTarget} reason={newJinxDescription} backgroundColor={newJinxColor ?? undefined} />
+            )}
+          </Stack>
+        )}
       </Paper>
     </Box>
   );
@@ -656,7 +660,14 @@ export default observer(function CharacterEditDialog({
         }}
       >
         <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 2 }}>
-          <Box sx={{ minWidth: 0 }}>
+          {activeTab === 5 && (
+            <Box sx={{ position: 'relative', display: { xs: 'block', md: 'none' }, width: 69, height: 55, flexShrink: 0 }}>
+              <IconOrnament value={editData.iconOrnament} author={editData.author} width={69} height={55} />
+              <CharacterImage src={displayImage} alt={displayName} sx={{ position: 'relative', zIndex: 1,
+                width: '100%', height: '100%', objectFit: 'cover' }} />
+            </Box>
+          )}
+          <Box sx={{ minWidth: 0, flex: 1 }}>
             <Typography sx={{ color: '#667085', fontSize: 13, fontWeight: 720, mb: 0.5 }}>
               {t('editCharacter')}
             </Typography>
@@ -680,6 +691,7 @@ export default observer(function CharacterEditDialog({
           <IconButton
             onClick={onClose}
             size="small"
+            aria-label={t('common.close')}
             sx={{
               width: 36,
               height: 36,
@@ -706,9 +718,14 @@ export default observer(function CharacterEditDialog({
       >
         <Tabs
           value={activeTab}
-          onChange={(_, value) => setActiveTab(value)}
+          onChange={(_, value) => {
+            if (loadingOrnament) return;
+            contentRef.current?.scrollTo(0, 0);
+            setActiveTab(value);
+          }}
           variant="scrollable"
           scrollButtons="auto"
+          allowScrollButtonsMobile
           sx={{
             minHeight: 42,
             '& .MuiTabs-indicator': {
@@ -727,10 +744,12 @@ export default observer(function CharacterEditDialog({
           <Tab label={t('reminderTokens')} sx={tabSx} />
           <Tab label={t('customJinx.management')} sx={tabSx} />
           <Tab label={t('ui.category.iconSize')} sx={tabSx} />
+          <Tab label={t('site.ornament.tab')} sx={tabSx} />
         </Tabs>
       </Box>
 
       <DialogContent
+        ref={contentRef}
         sx={{
           p: { xs: 2, sm: 3 },
           height: contentMinHeight,
@@ -1081,6 +1100,7 @@ export default observer(function CharacterEditDialog({
                 {jinxItems.map((jinx, index) => {
                   const isEditing = editingJinxId === jinx.targetCharacter.id;
                   const isHidden = jinx.jinxInfo.display === false;
+                  const background = jinxColor(jinx);
                   
                   return (
                     <ListItem
@@ -1100,14 +1120,14 @@ export default observer(function CharacterEditDialog({
                         alignItems: 'stretch',
                       }}
                     >
-                      <Box sx={{ display: 'flex', alignItems: 'flex-start', width: '100%', gap: 1.5 }}>
+                      <Box sx={{ display: 'flex', alignItems: 'flex-start', width: '100%', gap: 1.5, flexWrap: { xs: 'wrap', sm: 'nowrap' } }}>
                         <CharacterImage
                           src={jinx.targetCharacter.image}
                           alt={jinx.targetCharacter.name}
                           sx={{ width: 40, height: 40, borderRadius: 1, flexShrink: 0 }}
                         />
                         <Box sx={{ flex: 1, minWidth: 0 }}>
-                          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 0.5 }}>
+                          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 0.5, flexWrap: 'wrap' }}>
                             <Typography variant="subtitle2" fontWeight="bold">
                               {jinx.targetCharacter.name}
                             </Typography>
@@ -1130,7 +1150,10 @@ export default observer(function CharacterEditDialog({
                           
                           {/* 显示或编辑相克规则文本 */}
                           {!isEditing ? (
-                            <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
+                            <Typography variant="body2" color="text.secondary" sx={{
+                              mt: 0.5, overflowWrap: 'anywhere',
+                              ...(background && { bgcolor: background, color: readableInk(background), borderRadius: 1, px: 1, py: 0.5 }),
+                            }}>
                               {jinx.jinxInfo.reason}
                             </Typography>
                           ) : (
@@ -1148,7 +1171,12 @@ export default observer(function CharacterEditDialog({
 
                         {/* 操作按钮 */}
                         {!isEditDisabled && (
-                          <Box sx={{ display: 'flex', gap: 0.5, flexShrink: 0 }}>
+                          <Box sx={{ display: 'flex', gap: 0.5, flexShrink: 0, width: { xs: '100%', sm: 'auto' }, justifyContent: 'flex-end' }}>
+                            {character.id && jinx.targetCharacter.id && (
+                              <BackgroundColorButton label={jinx.targetCharacter.name} accent={teamColor}
+                                value={background} fallback={jinxDefault}
+                                onSelect={color => setJinxColors(prev => new Map(prev).set(jinx.targetCharacter.id, color))} />
+                            )}
                             {!isEditing ? (
                               <>
                                 {/* 显示/隐藏按钮 */}
@@ -1156,6 +1184,7 @@ export default observer(function CharacterEditDialog({
                                   size="small"
                                   onClick={() => handleToggleJinxDisplay(jinx)}
                                   title={isHidden ? t('customJinx.show') : t('customJinx.hide')}
+                                  aria-label={isHidden ? t('customJinx.show') : t('customJinx.hide')}
                                 >
                                   {isHidden ? (
                                     <VisibilityOffIcon fontSize="small" />
@@ -1172,6 +1201,7 @@ export default observer(function CharacterEditDialog({
                                     setEditingJinxReason(jinx.jinxInfo.reason);
                                   }}
                                   title={t('customJinx.edit')}
+                                  aria-label={t('customJinx.edit')}
                                 >
                                   <EditIcon fontSize="small" />
                                 </IconButton>
@@ -1182,6 +1212,7 @@ export default observer(function CharacterEditDialog({
                                     size="small"
                                     onClick={() => handleDeleteJinx(jinx)}
                                     title={t('customJinx.delete')}
+                                    aria-label={t('customJinx.delete')}
                                   >
                                     <DeleteIcon fontSize="small" />
                                   </IconButton>
@@ -1199,6 +1230,7 @@ export default observer(function CharacterEditDialog({
                                     setEditingJinxReason('');
                                   }}
                                   title={t('common.save')}
+                                  aria-label={t('common.save')}
                                 >
                                   <CheckIcon fontSize="small" />
                                 </IconButton>
@@ -1211,6 +1243,7 @@ export default observer(function CharacterEditDialog({
                                     setEditingJinxReason('');
                                   }}
                                   title={t('common.cancel')}
+                                  aria-label={t('common.cancel')}
                                 >
                                   <CancelIcon fontSize="small" />
                                 </IconButton>
@@ -1235,7 +1268,10 @@ export default observer(function CharacterEditDialog({
                     <Typography sx={formLabelSx}>{t('customJinx.selectTarget')}</Typography>
                     <Autocomplete
                       value={newJinxTarget}
-                      onChange={(_, newValue) => setNewJinxTarget(newValue)}
+                      onChange={(_, newValue) => {
+                        setNewJinxTarget(newValue);
+                        if (newValue && !newValue.id) setNewJinxColor(null);
+                      }}
                       options={availableCharacters}
                       getOptionLabel={(option) => option.name}
                       renderOption={(props, option) => (
@@ -1281,6 +1317,13 @@ export default observer(function CharacterEditDialog({
                       slotProps={{ htmlInput: { 'aria-label': t('customJinx.description') } }}
                     />
                   </Box>
+                  {character.id && (!newJinxTarget || newJinxTarget.id) && (
+                    <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 1 }}>
+                      <Typography sx={formLabelSx}>{t('site.editor.backgroundColor')}</Typography>
+                      <BackgroundColorButton label={t('customJinx.addNew')} accent={teamColor}
+                        value={newJinxColor ?? undefined} fallback={jinxDefault} onSelect={setNewJinxColor} />
+                    </Box>
+                  )}
                   <Button
                     variant="contained"
                     startIcon={<AddIcon />}
@@ -1349,6 +1392,17 @@ export default observer(function CharacterEditDialog({
                     )}
                   </Stack>
                 </Paper>
+              </Box>
+            )}
+            {activeTab === 5 && (
+              <Box component="section">
+                <Typography sx={sectionTitleSx}>{t('site.ornament.title')}</Typography>
+                <IconOrnamentPicker value={editData.iconOrnament} uploads={ornamentUploads}
+                  disabled={isEditDisabled} accent={teamColor} onLoading={setLoadingOrnament}
+                  onSelect={(value, uploaded) => {
+                    if (uploaded) setUploadedOrnament(value);
+                    handleChange('iconOrnament', value);
+                  }} />
               </Box>
             )}
               </Box>
@@ -1431,7 +1485,7 @@ export default observer(function CharacterEditDialog({
         <Button
           onClick={handleSave}
           variant="contained"
-          disabled={isEditDisabled || !!idError}
+          disabled={isEditDisabled || !!idError || loadingOrnament}
           sx={{
             borderRadius: 1.5,
             px: 2.5,

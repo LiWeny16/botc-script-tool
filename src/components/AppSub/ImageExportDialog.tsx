@@ -4,11 +4,13 @@ import { DownloadOutlined, ImageOutlined, PrintOutlined, UploadFileOutlined } fr
 import { zipSync } from 'fflate';
 import { observer } from 'mobx-react-lite';
 import type { Script } from '../../types';
-import type { Language } from '../../utils/languages';
+import { isAdditionalLanguage, type Language } from '../../utils/languages';
+import { localePacks } from '../../utils/i18n/localePacks';
 import { ExportContentTooLargeError, exportScriptImages, type MissingExportImage } from '../../utils/imageExport';
 import { openA4PrintWindow, PrintWindowBlockedError, printA4Pages, updateA4PrintProgress } from '../../utils/printA4Pages';
 import { a4Viewport, normalizeA4Scale } from '../../utils/a4Layout';
 import { uiConfigStore } from '../../stores/UIConfigStore';
+import { trackExportImage, trackExportPdf } from '../../utils/analytics';
 import A4ScaleControl from '../A4ScaleControl';
 import A4LivePreview, { type A4PreviewState } from '../A4LivePreview';
 import A4PreviewSourceFrame from '../A4PreviewSourceFrame';
@@ -50,7 +52,7 @@ const COPY = {
     printHint: 'Wähle im Druckdialog A4 hochkant, keine Ränder und 100 % Skalierung. Wähle einen Drucker oder speichere als PDF.', imageHint: 'Lade die aktuelle Seite oder alle Seiten als ZIP herunter.',
     proxy: 'Eingeschränkte öffentliche Bildlinks werden an den Bildproxy gesendet; das Skript bleibt im Browser.', blocked: 'Der Browser hat das Druckfenster blockiert. Erlaube Pop-ups und versuche es erneut.', printFailed: 'Der Druck konnte nicht geöffnet werden. Bitte erneut versuchen.',
   },
-} satisfies Record<Language, Record<string, string>>;
+} satisfies Partial<Record<Language, Record<string, string>>>;
 
 export type ExportMode = 'image' | 'print';
 type OutputAction = 'page' | 'all' | 'print';
@@ -63,11 +65,12 @@ function safeFilename(value: string) {
 function saveBlob(blob: Blob, filename: string) {
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a'); link.href = url; link.download = filename; link.click();
+  trackExportImage();
   window.setTimeout(() => URL.revokeObjectURL(url), 30000);
 }
 
 const ImageExportDialog = observer(function ImageExportDialog({ open, onClose, language, scriptTitle, initialMode = 'image', initialPage = 0, script, sourceFrame }: Props) {
-  const copy = COPY[language];
+  const copy = isAdditionalLanguage(language) ? localePacks[language].ImageExportDialog : COPY[language];
   const scale = normalizeA4Scale(uiConfigStore.config.a4ExportScale);
   const viewport = a4Viewport(scale);
   const [mode, setMode] = useState<ExportMode>(initialMode);
@@ -124,6 +127,9 @@ const ImageExportDialog = observer(function ImageExportDialog({ open, onClose, l
         if (action === 'print') {
           if (!reserved || reserved.closed) return;
           const job = printA4Pages(result.pages, safeFilename(scriptTitle), copy.print, reserved);
+          // printA4Pages replaces the document synchronously, then prints after the images decode.
+          // The browser exposes the print request, not whether a PDF was ultimately saved.
+          reserved.addEventListener('beforeprint', trackExportPdf, { once: true });
           handedOff = true; printWindow.current = null;
           await job;
         } else if (action === 'page') {

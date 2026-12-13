@@ -19,11 +19,12 @@ import {
   KeyboardReturn,
   DensitySmall,
 } from '@mui/icons-material';
-import { THEME_COLORS } from '../theme/colors';
+import { EditorColorPalette } from './EditorColorPalette';
 import { normalizeColor, normalizeFontSize, sanitizeAbilitySource } from '../utils/richTextSanitizer';
 import { abilitySourceToEditorHtml, serializeEditorHtml } from '../utils/richTextConvert';
 import { applyColorSpan, applyFontSizeSpan, removeColorSpan, removeFontSizeSpan, execEditorCommand } from '../utils/richTextContentEditable';
 import { markdownRichTextSx } from '../utils/richTextStyles';
+import { useTranslation, type TranslationKey } from '../utils/i18n';
 
 interface MarkdownEditorProps {
   value: string;
@@ -52,18 +53,13 @@ interface BlockToolDef {
   command: string;
 }
 
-const PRESET_COLORS = [
-  { label: 'Evil', color: THEME_COLORS.evil },
-  { label: 'Good', color: THEME_COLORS.good },
-  { label: 'Purple', color: THEME_COLORS.purple },
-  { label: 'Fabled', color: THEME_COLORS.fabled },
-  { label: 'Loric', color: THEME_COLORS.loric },
-  { label: 'Black', color: '#000000' },
-  { label: 'Gray', color: THEME_COLORS.gray },
-];
-
 const PRESET_FONT_SIZES = [12, 13, 14, 15, 16, 18, 20, 24];
 
+const TOOL_LABELS: Record<string, TranslationKey> = {
+  bold: 'site.editor.bold', italic: 'site.editor.italic', boldItalic: 'site.editor.boldItalic',
+  underline: 'site.editor.underline', strikethrough: 'site.editor.strike', lineBreak: 'site.editor.lineBreak',
+  paragraph: 'site.editor.paragraph', ul: 'site.editor.bullets', ol: 'site.editor.numbers',
+};
 /** Popover opens upward above the toolbar button. */
 const popoverAboveProps = {
   anchorOrigin: { vertical: 'top' as const, horizontal: 'left' as const },
@@ -160,11 +156,13 @@ export default function MarkdownEditor({
   minRows = 4,
   maxRows = 7,
 }: MarkdownEditorProps) {
+  const { t: translate } = useTranslation();
   const [colorAnchor, setColorAnchor] = useState<HTMLElement | null>(null);
   const [fontSizeAnchor, setFontSizeAnchor] = useState<HTMLElement | null>(null);
   const [customColor, setCustomColor] = useState('#0078ba');
   const [isEmpty, setIsEmpty] = useState(!value);
   const editorRef = useRef<HTMLDivElement>(null);
+  const colorRange = useRef<Range | null>(null);
   const internalUpdateRef = useRef(false);
   const valueRef = useRef(value);
   valueRef.current = value;
@@ -198,19 +196,31 @@ export default function MarkdownEditor({
     applyEditorHtml(value);
   }, [value, applyEditorHtml]);
 
+  // Typing in the palette's HEX field moves the browser selection out of the editor.
+  const restoreColorSelection = useCallback((editor: HTMLDivElement) => {
+    editor.focus();
+    const range = colorRange.current;
+    const selection = window.getSelection();
+    if (selection && range && editor.contains(range.commonAncestorContainer)) {
+      selection.removeAllRanges();
+      selection.addRange(range);
+    }
+    colorRange.current = null;
+  }, []);
+
   const insertColor = useCallback(
     (rawColor: string) => {
       const safeColor = normalizeColor(rawColor);
       const editor = editorRef.current;
       if (!safeColor || !editor) return;
 
-      editor.focus();
+      restoreColorSelection(editor);
       const applied = execEditorCommand('foreColor', safeColor);
       if (!applied) applyColorSpan(editor, safeColor);
       syncFromEditor();
       setColorAnchor(null);
     },
-    [syncFromEditor],
+    [restoreColorSelection, syncFromEditor],
   );
 
   const insertFontSize = useCallback(
@@ -263,11 +273,11 @@ export default function MarkdownEditor({
   const removeColor = useCallback(() => {
     const editor = editorRef.current;
     if (!editor) return;
-    editor.focus();
+    restoreColorSelection(editor);
     removeColorSpan(editor);
     syncFromEditor();
     setColorAnchor(null);
-  }, [syncFromEditor]);
+  }, [restoreColorSelection, syncFromEditor]);
 
   const handlePaste = useCallback(
     (e: ClipboardEvent<HTMLDivElement>) => {
@@ -393,7 +403,8 @@ export default function MarkdownEditor({
             key={t.key}
             size="small"
             disabled={disabled}
-            title={t.title}
+            title={translate(TOOL_LABELS[t.key])}
+            aria-label={translate(TOOL_LABELS[t.key])}
             onMouseDown={(e) => e.preventDefault()}
             onClick={() => editorRef.current && t.run(editorRef.current)}
             sx={btnSx}
@@ -409,7 +420,8 @@ export default function MarkdownEditor({
             key={t.key}
             size="small"
             disabled={disabled}
-            title={t.title}
+            title={translate(TOOL_LABELS[t.key])}
+            aria-label={translate(TOOL_LABELS[t.key])}
             onMouseDown={(e) => e.preventDefault()}
             onClick={() => {
               const editor = editorRef.current;
@@ -426,7 +438,8 @@ export default function MarkdownEditor({
         <IconButton
           size="small"
           disabled={disabled}
-          title="Font Size"
+          title={translate('site.editor.fontSize')}
+          aria-label={translate('site.editor.fontSize')}
           onMouseDown={(e) => e.preventDefault()}
           onClick={(e) => setFontSizeAnchor(e.currentTarget)}
           sx={btnSx}
@@ -437,9 +450,14 @@ export default function MarkdownEditor({
         <IconButton
           size="small"
           disabled={disabled}
-          title="Text Color"
+          title={translate('site.editor.textColor')}
+          aria-label={translate('site.editor.textColor')}
           onMouseDown={(e) => e.preventDefault()}
-          onClick={(e) => setColorAnchor(e.currentTarget)}
+          onClick={e => {
+            const selection = window.getSelection();
+            colorRange.current = selection?.rangeCount ? selection.getRangeAt(0).cloneRange() : null;
+            setColorAnchor(e.currentTarget);
+          }}
           sx={btnSx}
         >
           <FormatColorText fontSize="small" />
@@ -448,7 +466,8 @@ export default function MarkdownEditor({
         <IconButton
           size="small"
           disabled={disabled}
-          title="Clear Formatting"
+          title={translate('site.editor.clear')}
+          aria-label={translate('site.editor.clear')}
           onMouseDown={(e) => e.preventDefault()}
           onClick={clearFormatting}
           sx={btnSx}
@@ -484,7 +503,7 @@ export default function MarkdownEditor({
               '&:hover': { borderColor: teamColor, color: teamColor, backgroundColor: alpha(teamColor, 0.04) },
             }}
           >
-            Default (14px)
+            {translate('site.editor.defaultSize')}
           </Box>
           <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 0.75 }}>
             {PRESET_FONT_SIZES.map((size) => (
@@ -518,83 +537,14 @@ export default function MarkdownEditor({
       <Popover
         open={Boolean(colorAnchor)}
         anchorEl={colorAnchor}
-        onClose={() => setColorAnchor(null)}
+        disableEnforceFocus
+        onClose={() => { colorRange.current = null; setColorAnchor(null); }}
         {...popoverAboveProps}
       >
-        <Box sx={{ p: 1.5, width: 220 }}>
-          <Box
-            component="button"
-            type="button"
-            onClick={removeColor}
-            sx={{
-              width: '100%',
-              height: 32,
-              mb: 1,
-              borderRadius: 1,
-              border: '1px dashed',
-              borderColor: alpha('#101828', 0.18),
-              backgroundColor: 'transparent',
-              cursor: 'pointer',
-              p: 0,
-              fontSize: 13,
-              fontWeight: 640,
-              color: '#667085',
-              '&:hover': { borderColor: teamColor, color: teamColor, backgroundColor: alpha(teamColor, 0.04) },
-            }}
-          >
-            Default
-          </Box>
-          <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 0.75, mb: 1.5 }}>
-            {PRESET_COLORS.map(({ label: colorLabel, color }) => (
-              <Box
-                key={colorLabel}
-                component="button"
-                type="button"
-                onClick={() => insertColor(color)}
-                sx={{
-                  width: 36,
-                  height: 36,
-                  borderRadius: 1,
-                  border: '2px solid',
-                  borderColor: alpha('#101828', 0.12),
-                  backgroundColor: color,
-                  cursor: 'pointer',
-                  p: 0,
-                  '&:hover': { borderColor: teamColor },
-                }}
-                aria-label={colorLabel}
-              />
-            ))}
-          </Box>
-          <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
-            <Box
-              component="input"
-              type="color"
-              value={customColor}
-              onChange={(e) => setCustomColor(e.target.value)}
-              sx={{ width: 36, height: 36, p: 0, border: 'none', background: 'none', cursor: 'pointer' }}
-              aria-label="Custom color"
-            />
-            <Box
-              component="button"
-              type="button"
-              onClick={() => insertColor(customColor)}
-              sx={{
-                flex: 1,
-                py: 0.75,
-                borderRadius: 1,
-                border: 'none',
-                cursor: 'pointer',
-                backgroundColor: alpha(teamColor, 0.12),
-                color: teamColor,
-                fontWeight: 700,
-                fontSize: 13,
-              }}
-            >
-              Apply Color
-            </Box>
-          </Box>
-        </Box>
+        <EditorColorPalette accent={teamColor} value={customColor} onSelect={color => {
+          if (color === null) removeColor();
+          else { setCustomColor(color); insertColor(color); }
+        }} />
       </Popover>
 
       <Box

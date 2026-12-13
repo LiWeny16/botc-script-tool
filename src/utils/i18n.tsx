@@ -1,9 +1,9 @@
-import React, { createContext, useContext, type ReactNode } from 'react';
+import React, { createContext, useContext, useEffect, type ReactNode } from 'react';
 import { observer } from 'mobx-react-lite';
 import { configStore } from '../stores/ConfigStore';
 import { translations, type TranslationKey } from './i18n/index';
 export { translations, type TranslationKey };
-import type { Language } from './languages';
+import { LANG_TO_BCP47, type Language } from './languages';
 
 // Create i18n context
 interface I18nContextType {
@@ -16,9 +16,14 @@ const I18nContext = createContext<I18nContextType | null>(null);
 
 // i18n Provider component
 export const I18nProvider: React.FC<{ children: ReactNode }> = observer(({ children }) => {
+  const language = configStore.language;
+  useEffect(() => {
+    document.documentElement.lang = LANG_TO_BCP47[language];
+  }, [language]);
+
   const t = (key: TranslationKey): string => {
     const lang = configStore.language;
-    return translations[lang]?.[key] || translations.en[key] || translations.cn[key] || key;
+    return translations[lang]?.[key] ?? translations.en[key] ?? translations.cn[key] ?? key;
   };
 
   const setLanguage = (lang: Language) => {
@@ -27,7 +32,7 @@ export const I18nProvider: React.FC<{ children: ReactNode }> = observer(({ child
 
   const value: I18nContextType = {
     t,
-    language: configStore.language,
+    language,
     setLanguage,
   };
 

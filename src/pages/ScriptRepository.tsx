@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
   Container,
@@ -17,7 +17,7 @@ import {
 } from '@mui/material';
 import SearchIcon from '@mui/icons-material/Search';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
-import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
+import DocsButton from '../components/DocsButton';
 import { observer } from 'mobx-react-lite';
 import { searchScripts, type ScriptData } from '../data/utils/scriptRepository';
 import { THEME_COLORS } from '../theme/colors';
@@ -25,7 +25,7 @@ import { useTranslation } from '../utils/i18n';
 import LanguageSwitcher from '../components/LanguageSwitcher';
 import { trackOpenRepo } from '../utils/analytics';
 
-type RepoScript = ScriptData & { nameEn?: string };
+type RepoScript = ScriptData & { nameEn?: string; builtInFallback?: boolean };
 
 const ScriptRepository = observer(() => {
   const navigate = useNavigate();
@@ -53,7 +53,9 @@ const ScriptRepository = observer(() => {
     setPage(1);
   };
 
-  const getDisplayName = (s: RepoScript) => (language === 'en' && s.nameEn ? s.nameEn : s.name);
+  const getDisplayName = useCallback((s: RepoScript) => (language !== 'cn' && s.nameEn ? s.nameEn : s.name), [language]);
+  const getAuthor = useCallback((s: RepoScript) => s.builtInFallback ? t('customJinx.official') : s.author || t('repo.unknownAuthor'), [t]);
+  const getDescription = useCallback((s: RepoScript) => s.builtInFallback ? t('site.officialScript') : s.description, [t]);
 
   useEffect(() => {
     trackOpenRepo();
@@ -70,7 +72,7 @@ const ScriptRepository = observer(() => {
           id: s.id,
           name: s.name,
           nameEn: s.nameEn,
-          author: s.author || 'Unknown',
+          author: s.author || '',
           description: s.description || '',
           category: (s.category || 'custom'),
           logo: s.logo || undefined,
@@ -78,7 +80,7 @@ const ScriptRepository = observer(() => {
         }));
         setAllScripts(list);
       } catch {
-        setAllScripts(searchScripts('').map(s => ({ ...s })));
+        setAllScripts(searchScripts('').map(s => ({ ...s, builtInFallback: true })));
       } finally {
         setLoading(false);
       }
@@ -93,12 +95,14 @@ const ScriptRepository = observer(() => {
     if (q) {
       result = result.filter(s =>
         getDisplayName(s).toLowerCase().includes(q) ||
-        s.author.toLowerCase().includes(q) ||
-        (s.description || '').toLowerCase().includes(q)
+        s.name.toLowerCase().includes(q) ||
+        (s.nameEn || '').toLowerCase().includes(q) ||
+        getAuthor(s).toLowerCase().includes(q) ||
+        (getDescription(s) || '').toLowerCase().includes(q)
       );
     }
     return result.filter(s => s.category === category);
-  }, [category, searchQuery, allScripts, language]);
+  }, [category, searchQuery, allScripts, getDisplayName, getAuthor, getDescription]);
 
   // Reset page when filtered results change
   useEffect(() => {
@@ -125,7 +129,7 @@ const ScriptRepository = observer(() => {
     >
       <Container maxWidth="lg">
         {/* Back button and language switcher */}
-        <Box sx={{ mb: 3, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <Box sx={{ mb: 3, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 1 }}>
           <Button
             startIcon={<ArrowBackIcon />}
             onClick={() => navigate('/')}
@@ -136,22 +140,7 @@ const ScriptRepository = observer(() => {
             {t('repo.backToGenerator')}
           </Button>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-            <Button
-              variant="outlined"
-              size="small"
-              startIcon={<AutoAwesomeIcon />}
-              onClick={() => navigate('/image-gen')}
-              sx={{
-                borderColor: '#9c27b0',
-                color: '#9c27b0',
-                '&:hover': {
-                  borderColor: '#7b1fa2',
-                  backgroundColor: 'rgba(156, 39, 176, 0.08)',
-                },
-              }}
-            >
-              {t('imageGen.nav.imageGen')}
-            </Button>
+            <DocsButton compact />
             <LanguageSwitcher />
           </Box>
         </Box>
@@ -182,7 +171,7 @@ const ScriptRepository = observer(() => {
         </Typography>
 
         {/* Category and search */}
-        <Box sx={{ mb: 2, display: 'flex', justifyContent: 'center', gap: 2 }}>
+        <Box sx={{ mb: 2, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 2 }}>
           <Button
             variant={category === 'official' ? 'contained' : 'outlined'}
             onClick={() => handleCategoryChange('official')}
@@ -238,6 +227,7 @@ const ScriptRepository = observer(() => {
             fullWidth
             variant="outlined"
             placeholder={t('repo.searchPlaceholder')}
+            inputProps={{ 'aria-label': t('repo.searchPlaceholder') }}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             InputProps={{
@@ -278,12 +268,13 @@ const ScriptRepository = observer(() => {
               gap: 3,
             }}
           >
-            {pagedScripts.map((script) => (
+            {pagedScripts.map((script, index) => (
               <Card
                 key={script.jsonUrl}
                 sx={{
                   height: '100%',
-                  transition: 'all 0.3s',
+                  transition: 'transform 160ms ease, box-shadow 160ms ease',
+                  '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
                   '&:hover': {
                     transform: 'translateY(-4px)',
                     boxShadow: 6,
@@ -299,6 +290,8 @@ const ScriptRepository = observer(() => {
                       <CardMedia
                         component="img"
                         image={script.logo}
+                        loading={index < columns ? 'eager' : 'lazy'}
+                        decoding="async"
                         alt={getDisplayName(script)}
                         sx={{
                           height: 120,
@@ -327,7 +320,7 @@ const ScriptRepository = observer(() => {
                         fontSize: '0.9rem',
                       }}
                     >
-                      {t('repo.author')}：{script.author}
+                      {t('repo.author')}：{getAuthor(script)}
                     </Typography>
                     <Typography
                       sx={{
@@ -336,7 +329,7 @@ const ScriptRepository = observer(() => {
                         lineHeight: 1.6,
                       }}
                     >
-                      {script.description}
+                      {getDescription(script)}
                     </Typography>
                   </CardContent>
                 </CardActionArea>

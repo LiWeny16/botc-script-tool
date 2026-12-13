@@ -205,7 +205,10 @@ export function useHeaderLayoutDrag(target: HeaderLayoutTarget, mode: 'move' | '
       return;
     }
     let updates: Partial<HeaderLayoutAdjustment>;
-    if (event.key === 'Home') updates = mode === 'move' ? { x: 0, y: defaultHeaderAdjustment(target).y } : { widthDelta: 0, minHeight: 0, scale: 1 };
+    if (event.key === 'Home') {
+      const defaults = defaultHeaderAdjustment(target, uiConfigStore.config.normalHeaderStyle === 'reference');
+      updates = mode === 'move' ? { x: defaults.x, y: defaults.y } : { widthDelta: defaults.widthDelta, minHeight: defaults.minHeight, scale: defaults.scale };
+    }
     else if (mode === 'move' && event.key === 'ArrowLeft') updates = { x: current.x - step };
     else if (mode === 'move' && event.key === 'ArrowRight') updates = { x: current.x + step };
     else if (mode === 'move' && event.key === 'ArrowUp') updates = { y: current.y - step };

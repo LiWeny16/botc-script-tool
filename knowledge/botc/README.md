@@ -1,5 +1,14 @@
 # BOTC Knowledge Base
 
+> These files are historical design notes. AI ST does not load them.
+> For game rules, [AI ST](../../src/utils/agentKnowledge.ts) queries the
+> [English wiki](https://wiki.bloodontheclocktower.com/Main_Page) and
+> [Chinese wiki](https://clocktower-wiki.gstonegames.com/) through MediaWiki.
+> It uses local names and aliases to select pages, keeps successful requests in
+> memory for 30 minutes and links excerpts to their page revisions.
+> Run `node scripts/test-agent.mjs` with fixtures or add `--live-wiki` for
+> live retrieval. Both modes intercept model requests and need no API keys.
+
 This is a personal, source-linked knowledge base for helping AI reason about Blood on the Clocktower script design.
 
 It is intentionally not a scraped copy of the official wiki. The goal is to keep a compact rules ontology, design heuristics, and pointers to authoritative sources and local structured data.
@@ -35,4 +44,3 @@ When using this knowledge base, instruct the AI to:
 3. Generate scripts as proposals that require human playtesting.
 4. Check local character metadata and jinx data before finalizing a script.
 5. Clearly label any homebrew or inferred design rule as unofficial.
-

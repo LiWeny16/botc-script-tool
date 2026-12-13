@@ -157,7 +157,7 @@ const SpecialRulesSection = ({ rules, layoutTarget, allowLayoutDrag = false, onD
                     minWidth: 0,
                     fontFamily: uiConfigStore.specialRuleTitleFont,
                     fontWeight: 'bold',
-                    color: '#543a24',
+                    color: uiConfigStore.themePreset?.specialRuleTitleColor ?? '#543a24',
                     fontSize: createResponsiveFontSize(titleFontBase),
                     lineHeight: 1.2,
                     textAlign: 'center',

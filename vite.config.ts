@@ -29,6 +29,35 @@ export default defineConfig({
   plugins: [
     react(),
     {
+      name: 'botc-docs',
+      configureServer(server) {
+        server.middlewares.use(async (req, res, next) => {
+          const path = (req.url || '/').split('?')[0]
+          const article = /^\/(docs|examples)(\/[^.]*)?(index\.html)?$/.test(path)
+          const resource = /^\/docs\/[a-z0-9/-]+\.md$|^\/(llms(-full)?\.txt|features\.json)$/.test(path)
+          if (!article && !resource) return next()
+          try {
+            const { manualPages } = await server.ssrLoadModule('/scripts/manual/index.mjs')
+            const guides = manualPages(false)
+            let body: string | undefined
+            if (resource) {
+              const { manualResources } = await server.ssrLoadModule('/scripts/manual/resources.mjs')
+              body = manualResources(guides).get(path)
+            } else {
+              const pathname = path.replace(/index\.html$/, '').replace(/\/?$/, '/')
+              body = guides.find((p: { path: string }) => p.path === pathname)?.html
+            }
+            const mime = path.endsWith('.md') ? 'text/markdown' : path.endsWith('.json') ? 'application/json' : resource ? 'text/plain' : 'text/html'
+            res.setHeader('Content-Type', mime + '; charset=utf-8')
+            res.statusCode = body ? 200 : 404
+            res.end(body ?? 'Page not found')
+          } catch (error) {
+            next(error)
+          }
+        })
+      },
+    },
+    {
       name: 'botc-art-cache-manifest',
       configureServer(server) {
         server.middlewares.use('/art-cache-manifest.json', (_req, res) => {
@@ -64,6 +93,9 @@ export default defineConfig({
         // 分包策略 - 使用函数形式
         manualChunks(id) {
           if (id.includes('node_modules')) {
+            // Keep the optional assistant runtime and provider SDKs out of the main vendor chunk.
+            if (id.includes('@assistant-ui/') || id.includes('/assistant-stream/')) return undefined
+            if (id.includes('@ai-sdk/') || id.includes('/ai/dist/')) return 'agent-sdk'
             // 状态管理 + 路由 + 滚动条（极少更新，必须在 react 前匹配）
             if (id.includes('mobx') || id.includes('react-router') || id.includes('overlayscrollbars')) {
               return 'state-vendor'
@@ -80,8 +112,9 @@ export default defineConfig({
             if (id.includes('@dnd-kit')) {
               return 'dnd-vendor'
             }
-            // 其他第三方库
-            return 'vendor'
+            // Let the bundler keep route-only dependencies (e.g. XYFlow)
+            // and optional assistant dependencies with their lazy entry points.
+            return undefined
           }
         },
       },

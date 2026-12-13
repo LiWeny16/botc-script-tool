@@ -1,164 +1,28 @@
 import { tool } from 'ai';
 import { z } from 'zod';
 import { scriptStore } from '../../stores/ScriptStore';
-import { CHARACTERS_EN, getCharacterInDictionary, getCharacterDictionary } from '../../data/canonicalCharacters';
+import { getCharacterInDictionary } from '../../data/canonicalCharacters';
 import type { Character } from '../../types';
 import { isSameCharacter } from '../../data/utils/characterIdMapping';
-import { PINYIN_MAP } from '../../data/utils/pinyinMap';
-import { searchAliases } from '../../data/utils/characterAliases';
-import { getLang, getDict, buildLocaleMap } from './helpers';
-
-// ── A1: Character Search ──
+import { getDict, getLang } from './helpers';
+import { lookupCharacters } from '../agentKnowledge';
+import { isAdditionalLanguage, SUPPORTED_LANGUAGES } from '../languages';
 
 export const searchCharacters = tool({
-  description:
-    '搜索角色库。支持中/英/西语名称、ID、别名、拼音模糊搜索，可按队伍过滤。' +
-    '当用户提到任何角色名（中文/英文/西语/简称/昵称）时，必须先用此工具验证角色身份。' +
-    '返回三语名字和官方ID，确保后续操作使用正确的角色ID。',
-  inputSchema: z.object({
-    query: z.string().describe('搜索关键词（名称、ID、别名、拼音均可）'),
-    team: z.enum(['townsfolk', 'outsider', 'minion', 'demon', 'traveler', 'fabled']).optional().describe('按队伍过滤'),
-    lang: z.enum(['cn', 'en', 'es']).optional().describe('返回语言，不指定则使用当前应用语言'),
-    limit: z.number().optional().default(10).describe('最大返回数量'),
-  }),
-  execute: async ({ query, team, lang, limit }) => {
-    const q = query.toLowerCase().trim();
-    if (!q) return { count: 0, characters: [] };
-
-    const targetLang = lang || getLang();
-    const seen = new Set<string>();
-    const results: Array<{
-      id: string;
-      name: string;
-      name_cn: string;
-      name_en: string;
-      name_es: string;
-      team: string;
-      ability: string;
-      firstNight: number;
-      otherNight: number;
-    }> = [];
-
-    // helper: collect a character if not already seen
-    function collect(id: string, c: Character) {
-      if (seen.has(id) || results.length >= limit) return;
-      if (team && c.team !== team) return;
-      seen.add(id);
-      results.push({
-        id,
-        name: c.name,
-        name_cn: c.name,
-        name_en: c.name,
-        name_es: '',
-        team: c.team,
-        ability: c.ability?.slice(0, 100) ?? '',
-        firstNight: c.firstNight,
-        otherNight: c.otherNight,
-      });
-    }
-
-    // ── Step 1: Alias search ──
-    const aliasIds = searchAliases(query);
-    if (aliasIds.length > 0) {
-      const targetDict = getCharacterDictionary(targetLang);
-      for (const aid of aliasIds) {
-        if (results.length >= limit) break;
-        const c = getCharacterInDictionary(targetDict, aid);
-        if (c) collect(c.id, c);
+  description: 'Find characters by full name or ID. Returns editor IDs plus verified ability excerpts from the official wikis. Retry with the full name if missing.',
+  inputSchema: z.object({ query: z.string(), lang: z.enum(SUPPORTED_LANGUAGES).optional() }),
+  execute: async ({ query, lang }) => {
+    const language = lang ?? getLang();
+    if (isAdditionalLanguage(language)) {
+      try {
+        const { preloadGameLocale } = await import('../../data/gameLocale');
+        await preloadGameLocale(language);
+      } catch {
+        return { characters: [], sources: [], error: 'Could not load the requested character names.' };
       }
     }
-
-    // ── Step 2: Cross-language dictionary search ──
-    const localeMap = buildLocaleMap();
-
-    // Use English dict as iteration base (most complete)
-    for (const [enId, c] of Object.entries(CHARACTERS_EN)) {
-      if (results.length >= limit) break;
-      if (seen.has(enId)) continue;
-
-      const locales = localeMap.get(enId);
-      const nameCn = locales?.name_cn ?? '';
-      const nameEn = locales?.name_en ?? c.name ?? '';
-      const nameEs = locales?.name_es ?? '';
-      const abilityCn = locales?.ability_cn ?? '';
-      const abilityEn = locales?.ability_en ?? c.ability ?? '';
-      const abilityEs = locales?.ability_es ?? '';
-
-      // Four-way match (same pattern as CharacterLibraryCard)
-      const nameMatch = nameCn.toLowerCase().includes(q) || nameEn.toLowerCase().includes(q) || nameEs.toLowerCase().includes(q);
-      const abilityMatch = abilityCn.toLowerCase().includes(q) || abilityEn.toLowerCase().includes(q) || abilityEs.toLowerCase().includes(q);
-      const pinyinCn = PINYIN_MAP[nameCn];
-      const pinyinMatch = pinyinCn ? pinyinCn.includes(q) : false;
-      const idMatch = enId.toLowerCase().includes(q) || q.includes(enId.toLowerCase().slice(0, 4));
-
-      if (!nameMatch && !abilityMatch && !pinyinMatch && !idMatch) continue;
-      if (team && c.team !== team) continue;
-
-      seen.add(enId);
-
-      // Get the character in the target language for name/ability
-      const targetDict = getCharacterDictionary(targetLang);
-      const targetChar = getCharacterInDictionary(targetDict, enId) ?? c;
-      // Fallback: if target dict doesn't have this char, use English
-      const fallbackEn = getCharacterInDictionary(CHARACTERS_EN, enId);
-
-      results.push({
-        id: enId,
-        name: targetChar.name || fallbackEn?.name || nameEn || nameCn,
-        name_cn: nameCn || fallbackEn?.name || '',
-        name_en: nameEn || nameCn,
-        name_es: nameEs || '',
-        team: c.team,
-        ability: (targetChar.ability || fallbackEn?.ability || c.ability || '').slice(0, 100),
-        firstNight: c.firstNight,
-        otherNight: c.otherNight,
-      });
-    }
-
-    return { count: results.length, characters: results };
-  },
-});
-
-// ── A2: Character Detail & CRUD ──
-
-export const getCharacterDetail = tool({
-  description: '获取单个角色的完整信息（三语名称、能力、队伍、夜序、提醒标记）。仅在需要完整信息时使用。任何角色操作前建议先用 search_characters 确认ID。',
-  inputSchema: z.object({
-    character_id: z.string().describe('角色ID（紧凑英文格式，如 "imp", "washerwoman", "lilmonsta"）'),
-    lang: z.enum(['cn', 'en', 'es']).optional().describe('返回语言，不指定则使用当前应用语言'),
-  }),
-  execute: async ({ character_id: cid, lang }) => {
-    const targetLang = lang || getLang();
-    const targetDict = getCharacterDictionary(targetLang);
-    const c = getCharacterInDictionary(targetDict, cid);
-    if (!c) return { error: `Character not found: ${cid}`, hint: 'Try search_characters with the character name to find the correct ID.' };
-
-    // Collect trilingual names
-    const cnDict = getCharacterDictionary('cn');
-    const enDict = CHARACTERS_EN;
-    const esDict = getCharacterDictionary('es');
-    const cnChar = getCharacterInDictionary(cnDict, cid);
-    const enChar = getCharacterInDictionary(enDict, cid);
-    const esChar = getCharacterInDictionary(esDict, cid);
-
-    return {
-      id: c.id,
-      name: c.name,
-      name_cn: cnChar?.name ?? '',
-      name_en: enChar?.name ?? c.name,
-      name_es: esChar?.name ?? '',
-      team: c.team,
-      ability: c.ability,
-      ability_cn: cnChar?.ability ?? '',
-      ability_en: enChar?.ability ?? '',
-      ability_es: esChar?.ability ?? '',
-      firstNight: c.firstNight,
-      firstNightReminder: c.firstNightReminder,
-      otherNight: c.otherNight,
-      otherNightReminder: c.otherNightReminder,
-      reminders: c.reminders,
-      setup: c.setup,
-    };
+    const characters = await lookupCharacters(query, language);
+    return { characters: characters.map(({ id, name }) => ({ id, name })), sources: characters.flatMap(c => c.sources) };
   },
 });
 
@@ -194,7 +58,7 @@ export const removeCharacter = tool({
 });
 
 export const replaceCharacter = tool({
-  description: '替换剧本中的角色（保留原位置）。',
+  description: '替换一个角色，总数不变。同队保留位置，跨队移到新队末尾。',
   inputSchema: z.object({
     old_id: z.string().describe('要移除的角色ID'),
     new_id: z.string().describe('要添加的角色ID'),
@@ -209,7 +73,11 @@ export const replaceCharacter = tool({
     if (!newChar) return { error: `Character not found: ${new_id}` };
     const ok = scriptStore.replaceCharacter(old, newChar);
     if (!ok) return { error: `Replace failed — ${new_id} may already exist` };
-    return { removed: old.name, added: newChar.name, team: newChar.team };
+    return {
+      removed: old.name, added: newChar.name, team: newChar.team, playerCountUnchanged: true,
+      total: scriptStore.script?.all.length,
+      placement: old.team === newChar.team ? 'Original slot' : 'Moved to end of new group. Do not claim same display position.',
+    };
   },
 });
 
@@ -244,7 +112,7 @@ export const updateCharacter = tool({
     }
     if (Object.keys(filtered).length === 0) return { error: 'No fields to update' };
 
-    scriptStore.updateCharacter(character_id, filtered);
+    scriptStore.updateCharacter(c.id, filtered, c);
     return {
       updated: c.name,
       fields: Object.keys(filtered),

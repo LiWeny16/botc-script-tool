@@ -11,6 +11,10 @@
  *   4. Preserve user input — don't clear localStorage on parse errors.
  */
 
+import { siteText } from './siteText';
+import { normalizeIconOrnament, normalizeIconOrnaments } from './iconOrnament';
+import { normalizeJinxBackgrounds } from './jinxBackgrounds';
+
 // ── Safe JSON parse ──────────────────────────────────────────────────────
 
 export interface SafeParseOk<T> {
@@ -31,11 +35,11 @@ export type SafeParseResult<T> = SafeParseOk<T> | SafeParseErr;
  */
 export function safeJsonParse<T = unknown>(input: string): SafeParseResult<T> {
   if (typeof input !== 'string') {
-    return { ok: false, message: `Expected a JSON string, got ${typeof input}` };
+    return { ok: false, message: siteText('jsonExpectedType', { type: typeof input }) };
   }
   const trimmed = input.trim();
   if (!trimmed) {
-    return { ok: false, message: 'JSON input is empty' };
+    return { ok: false, message: siteText('jsonEmpty') };
   }
   try {
     const value = JSON.parse(trimmed) as T;
@@ -45,8 +49,8 @@ export function safeJsonParse<T = unknown>(input: string): SafeParseResult<T> {
     // Extract line/column info if present
     const match = msg.match(/at position (\d+)/);
     const friendly = match
-      ? `JSON syntax error at position ${match[1]}: ${msg}`
-      : `JSON syntax error: ${msg}`;
+      ? siteText('jsonSyntaxAt', { position: match[1], message: msg })
+      : siteText('jsonSyntax', { message: msg });
     return { ok: false, message: friendly };
   }
 }
@@ -55,6 +59,18 @@ export function safeJsonParse<T = unknown>(input: string): SafeParseResult<T> {
 
 export function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+/** Keep only own, non-empty string titles; team keys are kept exactly as supplied. */
+export function normalizeTeamTitles(value: unknown): Record<string, string> | undefined {
+  if (!isRecord(value)) return undefined;
+  const titles: Record<string, string> = Object.create(null);
+  for (const [team, title] of Object.entries(value)) {
+    if (team && typeof title === 'string' && title.trim()) {
+      titles[team] = title.trim();
+    }
+  }
+  return Object.keys(titles).length ? titles : undefined;
 }
 
 export function asString(value: unknown, fallback: string = ''): string {
@@ -119,6 +135,7 @@ export interface NormalizedScriptEntry {
   team?: string;
   teamColor?: string;
   image?: string;
+  iconOrnament?: string;
   firstNight?: number;
   otherNight?: number;
   firstNightReminder?: string;
@@ -151,6 +168,9 @@ export interface NormalizedScriptEntry {
   second_page_order?: string;
   name_en?: string;
   nameEn?: string;
+  team_titles?: Record<string, string>;
+  icon_ornaments?: Record<string, string>;
+  jinx_backgrounds?: ReturnType<typeof normalizeJinxBackgrounds>;
   // special_rule fields
   title?: unknown;
   content?: unknown;
@@ -216,6 +236,18 @@ export function normalizeScriptJsonInput(raw: unknown): NormalizeResult {
     }
 
     const normalized: NormalizedScriptEntry = { id };
+
+    if (id === '_meta') {
+      const titles = normalizeTeamTitles(Object.hasOwn(entry, 'team_titles') ? entry.team_titles : undefined);
+      if (titles) normalized.team_titles = titles;
+      const ornaments = normalizeIconOrnaments(entry.icon_ornaments);
+      if (ornaments) normalized.icon_ornaments = ornaments;
+      const backgrounds = normalizeJinxBackgrounds(entry.jinx_backgrounds);
+      if (backgrounds.length) normalized.jinx_backgrounds = backgrounds;
+    }
+
+    const ornament = normalizeIconOrnament(entry.iconOrnament);
+    if (ornament !== undefined) normalized.iconOrnament = ornament;
 
     // String fields
     for (const key of ['name', 'ability', 'team', 'teamColor',

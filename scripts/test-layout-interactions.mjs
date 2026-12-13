@@ -5,7 +5,7 @@ import { createServer } from 'vite';
 
 const server = await createServer({ server: { host: '127.0.0.1', port: 0 }, logLevel: 'error' });
 await server.listen();
-const url = server.resolvedUrls.local[0];
+const url = new URL('?lang=en', server.resolvedUrls.local[0]).href;
 const browser = await chromium.launch({ headless: true });
 const errors = [];
 const fixture = [
@@ -26,6 +26,7 @@ const fixture = [
 
 async function loadScript(page, data) {
   page.on('pageerror', error => errors.push(String(error)));
+  await page.route('**/*', route => new URL(route.request().url()).origin === new URL(url).origin ? route.continue() : route.abort());
   await page.goto(url);
   await page.locator('#script-preview').waitFor();
   await page.getByRole('textbox', { name: 'Script JSON' }).fill(JSON.stringify(data));
@@ -384,7 +385,8 @@ try {
   await newEditor.getByRole('button', { name: 'Save', exact: true }).click();
   await freshPage.locator('.inline-state-rules').waitFor();
   const newMeta = JSON.parse(await freshPage.getByRole('textbox', { name: 'Script JSON' }).inputValue())[0];
-  assert.deepEqual(Object.keys(newMeta.footer_components[0].richTextDocuments).sort(), ['cn', 'de', 'en', 'es']);
+  const { SUPPORTED_LANGUAGES } = await server.ssrLoadModule('/src/utils/languages.ts');
+  assert.deepEqual(Object.keys(newMeta.footer_components[0].richTextDocuments).sort(), [...SUPPORTED_LANGUAGES].sort());
 
   await freshPage.evaluate(async () => {
     const request = indexedDB.open('botc-tower-images-db', 1);

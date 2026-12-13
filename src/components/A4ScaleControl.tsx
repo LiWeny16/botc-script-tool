@@ -3,17 +3,18 @@ import { Box, Button, Slider, Stack, TextField, Typography } from '@mui/material
 import { observer } from 'mobx-react-lite';
 import { uiConfigStore } from '../stores/UIConfigStore';
 import { DEFAULT_A4_SCALE, MAX_A4_SCALE, MIN_A4_SCALE, normalizeA4Scale } from '../utils/a4Layout';
-import type { Language } from '../utils/languages';
+import { isAdditionalLanguage, type Language } from '../utils/languages';
+import { localePacks } from '../utils/i18n/localePacks';
 
 const COPY = {
   cn: { label: 'A4 导出缩放', hint: '比例越大，文字越大，一页能容纳的内容越少。', reset: '恢复 54%' },
   en: { label: 'A4 export scale', hint: 'A larger scale makes text larger and fits less content on a page.', reset: 'Reset to 54%' },
   es: { label: 'Escala de exportación A4', hint: 'Una escala mayor amplía el texto y deja menos espacio en la página.', reset: 'Restablecer al 54 %' },
   de: { label: 'A4-Exportskalierung', hint: 'Eine größere Skalierung vergrößert die Schrift und verringert den Platz auf der Seite.', reset: 'Auf 54 % zurücksetzen' },
-} satisfies Record<Language, Record<string, string>>;
+} satisfies Partial<Record<Language, Record<string, string>>>;
 
 const A4ScaleControl = observer(function A4ScaleControl({ language, disabled = false }: { language: Language; disabled?: boolean }) {
-  const copy = COPY[language];
+  const copy = isAdditionalLanguage(language) ? localePacks[language].A4ScaleControl : COPY[language];
   const scale = normalizeA4Scale(uiConfigStore.config.a4ExportScale);
   const [draft, setDraft] = useState(String(scale));
   useEffect(() => { setDraft(String(scale)); }, [scale]);

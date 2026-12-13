@@ -29,7 +29,7 @@ import { SecondPageAddButton } from './SecondPageAddButton';
 import { SecondPageSortableItem } from './SecondPageSortableItem';
 import { THEME_COLORS } from '../theme/colors';
 import { useTranslation } from '../utils/i18n';
-import { DEFAULT_TITLE_FONT_SIZE_MD, MAX_TITLE_CONTENT_GAP, uiConfigStore } from '../stores/UIConfigStore';
+import { DEFAULT_TITLE_FONT_SIZE_MD, MAX_TITLE_CONTENT_GAP, REFERENCE_HEADER_TITLE_SCALE, referenceHeaderGap, uiConfigStore } from '../stores/UIConfigStore';
 import { configStore } from '../stores/ConfigStore';
 import { scriptStore } from '../stores/ScriptStore';
 import {
@@ -68,6 +68,7 @@ export interface ScriptRendererProps {
     onDeleteCharacter?: (character: Character) => void;
     onReplaceCharacter?: (character: Character, position: { x: number; y: number }) => void;
     onAddCustomCharacter?: (team: string) => void;
+    onEditTeamTitle?: (team: string, title: string, hasCustomTitle: boolean) => void;
     onTitleEdit?: (mode: 'main' | 'firstNight' | 'otherNight') => void;
     onEditNightOrderTitle?: (side: 'first' | 'other') => void;
     onSecondPageTitleEdit?: () => void;  // 第二页标题编辑
@@ -97,6 +98,7 @@ const ScriptRenderer = observer(({
     onDeleteCharacter = () => { },
     onReplaceCharacter = () => { },
     onAddCustomCharacter,
+    onEditTeamTitle,
     onTitleEdit = () => { },
     onEditNightOrderTitle,
     onSecondPageTitleEdit = () => { },
@@ -159,7 +161,8 @@ const ScriptRenderer = observer(({
     const authorLineLayoutTarget = hasSpecialRules
         ? (isMobile ? 'authorLineWithRulesMobile' : 'authorLineWithRules')
         : (isMobile ? 'authorLineMobile' : 'authorLine');
-    const authorAlignment = script.authorAlignment || (hasSpecialRules || compact || uiConfigStore.config.legacyCenteredAuthorLineTargets?.includes(authorLineLayoutTarget) ? 'center' : 'right');
+    const referenceHeader = !hasSpecialRules && !isMobile && !compact && uiConfigStore.config.normalHeaderStyle === 'reference';
+    const authorAlignment = script.authorAlignment || (hasSpecialRules || compact || referenceHeader || uiConfigStore.config.legacyCenteredAuthorLineTargets?.includes(authorLineLayoutTarget) ? 'center' : 'right');
     const titleAdjustment = uiConfigStore.config.headerLayout[titleLayoutTarget];
     const ruleAdjustment = uiConfigStore.config.headerLayout[ruleLayoutTarget];
     const designAdjustment = uiConfigStore.config.headerLayout[designLayoutTarget];
@@ -174,7 +177,7 @@ const ScriptRenderer = observer(({
     const firstNightDrag = useNightOrderDrag('first');
     const otherNightDrag = useNightOrderDrag('other');
     const resetHeaderTarget = (target: HeaderLayoutTarget) => () => {
-        uiConfigStore.setHeaderLayout(target, defaultHeaderAdjustment(target), { resetAnchor: true });
+        uiConfigStore.setHeaderLayout(target, defaultHeaderAdjustment(target, uiConfigStore.config.normalHeaderStyle === 'reference'), { resetAnchor: true });
     };
     const menuLabels = {
         edit: t('ui.edit'),
@@ -325,7 +328,7 @@ const ScriptRenderer = observer(({
             const match = configured.match(/^([\d.]+)(rem|px)$/);
             if (!match) { setFittedTitleSize(null); return; }
             const rootSize = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-            const baseSize = Number(match[1]) * (match[2] === 'rem' ? rootSize : 1);
+            const baseSize = Number(match[1]) * (match[2] === 'rem' ? rootSize : 1) * (referenceHeader ? REFERENCE_HEADER_TITLE_SCALE : 1);
             const style = getComputedStyle(title);
             const context = document.createElement('canvas').getContext('2d');
             if (!context) return;
@@ -342,7 +345,7 @@ const ScriptRenderer = observer(({
         resizeObserver.observe(box);
         document.fonts.ready.then(measure);
         return () => { active = false; resizeObserver.disconnect(); };
-    }, [displayedTitle, compact, hasSpecialRules, isMobile, readOnly, exportMode, script.useTitleImage, uiConfigStore.titleFontSizeMd, uiConfigStore.scriptTitleFont, headerCreditsWidth]);
+    }, [displayedTitle, compact, hasSpecialRules, isMobile, readOnly, exportMode, script.useTitleImage, uiConfigStore.titleFontSizeMd, uiConfigStore.scriptTitleFont, headerCreditsWidth, referenceHeader]);
     const allCharacters = useMemo<Character[]>(() => {
         return Object.values(script.characters).flat();
     }, [script.characters]);
@@ -432,7 +435,7 @@ const ScriptRenderer = observer(({
                         id="second_page_top"
                         component="img"
                         src={"/imgs/images/sources/back_4.webp"}
-                        alt="Decorative torn paper"
+                                alt=""
                         sx={{
                             position: "relative",
                             top: "0%",
@@ -499,6 +502,7 @@ const ScriptRenderer = observer(({
                         onDeleteCharacter={readOnly ? () => { } : onDeleteCharacter}
                         onReplaceCharacter={readOnly ? () => { } : onReplaceCharacter}
                         onAddCustomCharacter={onAddCustomCharacter}
+                        onEditTeamTitle={onEditTeamTitle}
                         disableDrag={readOnly}
                         readOnly={readOnly}
                     />
@@ -517,6 +521,7 @@ const ScriptRenderer = observer(({
                         onDeleteCharacter={readOnly ? () => { } : onDeleteCharacter}
                         onReplaceCharacter={readOnly ? () => { } : onReplaceCharacter}
                         onAddCustomCharacter={onAddCustomCharacter}
+                        onEditTeamTitle={onEditTeamTitle}
                         disableDrag={readOnly}
                         readOnly={readOnly}
                     />
@@ -535,6 +540,7 @@ const ScriptRenderer = observer(({
                         onDeleteCharacter={readOnly ? () => { } : onDeleteCharacter}
                         onReplaceCharacter={readOnly ? () => { } : onReplaceCharacter}
                         onAddCustomCharacter={onAddCustomCharacter}
+                        onEditTeamTitle={onEditTeamTitle}
                         disableDrag={readOnly}
                         readOnly={readOnly}
                     />
@@ -571,6 +577,7 @@ const ScriptRenderer = observer(({
                             onDeleteCharacter={readOnly ? () => { } : onDeleteCharacter}
                             onReplaceCharacter={readOnly ? () => { } : onReplaceCharacter}
                             onAddCustomCharacter={onAddCustomCharacter}
+                            onEditTeamTitle={onEditTeamTitle}
                             disableDrag={readOnly}
                             readOnly={readOnly}
                         />
@@ -578,7 +585,7 @@ const ScriptRenderer = observer(({
                 }
                 return null;
         }
-    }, [script, readOnly, onSecondPageTitleEdit, onTitleEdit, onReorderCharacters, onUpdateCharacter, onEditCharacter, onDeleteCharacter, onReplaceCharacter, onAddCustomCharacter, onSpecialRuleEdit, onSpecialRuleDelete]);
+    }, [script, readOnly, onSecondPageTitleEdit, onTitleEdit, onReorderCharacters, onUpdateCharacter, onEditCharacter, onDeleteCharacter, onReplaceCharacter, onAddCustomCharacter, onEditTeamTitle, onSpecialRuleEdit, onSpecialRuleDelete]);
 
     const storytellerTitleContentSpacing = Math.min(
         uiConfigStore.config.storytellerNightSheet.titleContentSpacing,
@@ -597,14 +604,52 @@ const ScriptRenderer = observer(({
         textShadow: '0 1px 0 rgba(255, 255, 255, 0.45)',
         cursor: readOnly ? 'default' : 'pointer',
     };
-    const storytellerPageBackgroundImage = `url(${uiConfigStore.mainBackgroundUrl})`;
+    const themePreset = uiConfigStore.themePreset;
+    const paperColor = themePreset?.paperColor;
+    const paperTexture = `url(${uiConfigStore.mainBackgroundUrl})`;
+    const paperBackgroundImage = paperColor
+        ? `linear-gradient(to right, transparent, ${paperColor} 14% 86%, transparent), ${paperTexture}`
+        : paperTexture;
+    const cornerFlowers = uiConfigStore.cornerFlowers;
+    const cornerClearance = cornerFlowers?.topClearance;
+    const headerArtworkInset = compact ? 0 : cornerClearance ?? 0;
+    const railTexture = `url(${uiConfigStore.nightOrderBackgroundUrl})`;
+    const railTrim = themePreset?.nightOrderTrim;
+    const railBackground = (direction: 'left' | 'right') => railTrim
+        ? `linear-gradient(to ${direction}, ${railTrim.gilt} 0 1px, ${railTrim.ribbon} 1px 3px, transparent 3px), ${railTexture}`
+        : railTexture;
+    const leftRail = railBackground('left');
+    const rightRail = railBackground('right');
+    const footerArtwork = themePreset?.footerArtwork;
+    const towerImages = footerArtwork?.replaceDefaultTowers
+        ? uiConfigStore.activeTowerImages.filter(image => !image.isDefault)
+        : uiConfigStore.activeTowerImages;
+    const themeFooter = footerArtwork && (
+        <CharacterImage
+            data-theme-footer-artwork
+            src={footerArtwork.src}
+            alt={footerArtwork.alt}
+            sx={{
+                position: 'absolute',
+                left: 0,
+                bottom: 0,
+                width: '100%',
+                zIndex: backgroundIndex,
+                opacity: footerArtwork.opacity,
+                userSelect: 'none',
+                WebkitUserDrag: 'none',
+                pointerEvents: 'none',
+            }}
+        />
+    );
     const storytellerPageBackgroundSize = `100% 100%`;
     const storytellerPageBackgroundPosition = `center`;
     const storytellerPageBackgroundRepeat = `no-repeat`;
     const storytellerNightPageSx = {
         flex: 1,
         minHeight: '100vh',
-        backgroundImage: storytellerPageBackgroundImage,
+        backgroundImage: paperBackgroundImage,
+        backgroundColor: paperColor ?? 'background.paper',
         backgroundSize: storytellerPageBackgroundSize,
         backgroundPosition: storytellerPageBackgroundPosition,
         backgroundRepeat: storytellerPageBackgroundRepeat,
@@ -613,7 +658,7 @@ const ScriptRenderer = observer(({
         boxShadow: 'none',
         display: 'flex',
         flexDirection: 'column',
-        '& > *': {
+        '& > :not([data-theme-footer-artwork])': {
             position: 'relative',
             zIndex: backgroundIndex + 3,
         },
@@ -624,7 +669,8 @@ const ScriptRenderer = observer(({
     };
     
     // Keep the draggable boundary attached to the header itself, not a margin below it.
-    const headerExtra = compact ? 0 : Math.max(0, Math.min(MAX_TITLE_CONTENT_GAP, uiConfigStore.config.titleContentGap || 0));
+    const configuredHeaderExtra = compact ? 0 : Math.max(0, Math.min(MAX_TITLE_CONTENT_GAP, uiConfigStore.config.titleContentGap || 0));
+    const headerExtra = referenceHeader ? referenceHeaderGap(configuredHeaderExtra) : Math.round(configuredHeaderExtra);
     const inlineHeaderCredits = !hasSpecialRules && !compact && (!readOnly || exportMode) && (showDesignCredit || showAuthorCredit);
     const specialRuleTitleTopOffset = hasSpecialRules && !compact ? 20 : 0;
     const specialHeaderMinHeight = Math.max(uiConfigStore.titleHeight, 120, headerCreditsHeight + 16) + specialRuleTitleTopOffset;
@@ -642,7 +688,7 @@ const ScriptRenderer = observer(({
             justifySelf: inlineHeaderCredits ? 'start' : undefined,
             alignSelf: inlineHeaderCredits ? { xs: 'flex-start', md: 'end' } : undefined,
             ml: inlineHeaderCredits ? { xs: 0, md: 2 } : 0,
-            mt: inlineHeaderCredits ? { xs: 0, md: '24px' } : 0,
+            mt: inlineHeaderCredits ? { xs: 0, md: '24px' } : headerArtworkInset,
             top: inlineHeaderCredits ? 'auto' : hasSpecialRules && !compact
                 ? { xs: 12 + headerExtra / 2, md: `${Math.max(8, (headerRowHeight - headerCreditsHeight) / 2)}px` }
                 : { xs: 12 + headerExtra / 2, sm: 16 + headerExtra / 2, md: 95 + headerExtra / 2 },
@@ -893,17 +939,17 @@ const ScriptRenderer = observer(({
                 >
                     {/* 装饰花纹（紧凑模式隐藏） */}
                     {!compact && (() => {
-                      const cf = uiConfigStore.cornerFlowers;
+                      const cf = cornerFlowers;
                       const blSrc = cf?.bl || '/imgs/images/sources/flowers/flower3_2.png';
                       const brSrc = cf?.br || '/imgs/images/sources/flowers/flower4.png';
                       const trSrc = cf?.tr || '/imgs/images/sources/flowers/flower7.png';
                       const tlSrc = cf?.tl || '/imgs/images/sources/flowers/flower4_2.png';
                       const blTransform = cf ? 'scaleX(-1)' : 'none';
-                      const tlTransform = cf ? 'scaleX(-1) scaleY(-1)' : 'rotate(180deg)';
+                      const tlTransform = cf?.topLeftTransform ?? (cf ? 'scaleX(-1) scaleY(-1)' : 'rotate(180deg)');
                       return <>
                     <CharacterImage
                         src={blSrc}
-                        alt="左下角装饰花纹"
+                        alt=""
                         sx={{
                             position: 'absolute',
                             bottom: 0,
@@ -919,7 +965,7 @@ const ScriptRenderer = observer(({
                     />
                     <CharacterImage
                         src={brSrc}
-                        alt="右下角装饰花纹"
+                        alt=""
                         sx={{
                             position: 'absolute',
                             bottom: 0,
@@ -934,12 +980,12 @@ const ScriptRenderer = observer(({
                     />
                     <CharacterImage
                         src={trSrc}
-                        alt="右上角装饰花纹"
+                        alt=""
                         sx={{
                             position: 'absolute',
                             top: 0,
                             right: 0,
-                            maxWidth: { xs: '35%', sm: '20%', md: '20%' },
+                            maxWidth: cf?.topMaxWidth ?? { xs: '35%', sm: '20%', md: '20%' },
                             opacity: 1,
                             pointerEvents: 'none',
                             zIndex: backgroundIndex,
@@ -949,13 +995,13 @@ const ScriptRenderer = observer(({
                     />
                     <CharacterImage
                         src={tlSrc}
-                        alt="左上角装饰花纹"
+                        alt=""
                         sx={{
                             position: 'absolute',
                             top: 0,
                             left: 0,
                             transform: tlTransform,
-                            maxWidth: { xs: '25%', sm: '20%', md: '15%' },
+                            maxWidth: cf?.topMaxWidth ?? { xs: '25%', sm: '20%', md: '15%' },
                             opacity: 1,
                             pointerEvents: 'none',
                             zIndex: backgroundIndex,
@@ -974,7 +1020,7 @@ const ScriptRenderer = observer(({
                             padding: compact ? 0.3 : 1.5,
                             flexShrink: 0,
                             position: 'relative',
-                            backgroundImage: `url(${uiConfigStore.nightOrderBackgroundUrl})`,
+                            backgroundImage: leftRail,
                             display: 'flex',
                             alignItems: 'flex-start',
                             justifyContent: "center",
@@ -1005,8 +1051,8 @@ const ScriptRenderer = observer(({
                         sx={{
                             flex: 1,
                             minWidth: 0,
-                            backgroundImage: compact ? 'none' : `url(${uiConfigStore.mainBackgroundUrl})`,
-                            backgroundColor: compact ? '#EDE4D5' : 'transparent',
+                            backgroundImage: compact ? 'none' : paperBackgroundImage,
+                            backgroundColor: compact ? '#EDE4D5' : paperColor ?? 'transparent',
                             backgroundSize: '100% 100%',
                             backgroundPosition: 'top center',
                             backgroundRepeat: 'no-repeat',
@@ -1041,6 +1087,7 @@ const ScriptRenderer = observer(({
                                 : 0,
                             position: 'relative',
                             zIndex: 'auto',
+                            pt: headerArtworkInset,
                             px: { xs: 2, sm: 3, md: 4 },
                             pr: hasSpecialRules ? '64px' : undefined,
                             '@media print': hasSpecialRules && !compact ? { mt: 0, pr: 4 } : { pr: 4 },
@@ -1167,7 +1214,7 @@ const ScriptRenderer = observer(({
                                         position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)',
                                         width: { xs: `${95 * (script.titleFlourishScale ?? 1)}%`, md: `${110 * (script.titleFlourishScale ?? 1)}%` },
                                         height: `${125 * (script.titleFlourishScale ?? 1)}%`, pointerEvents: 'none',
-                                        backgroundImage: 'url(/imgs/images/sources/pattern.webp)', backgroundSize: 'contain',
+                                        backgroundImage: `url(${uiConfigStore.titleFlourishUrl})`, backgroundSize: 'contain',
                                         backgroundPosition: 'center', backgroundRepeat: 'no-repeat', opacity: 0.6, zIndex: 0,
                                     }} />}
                                     {!readOnly && !compact && <HeaderLayoutFrame target={titleLayoutTarget} moveLabel={t('ui.dragHeaderTitle')}
@@ -1238,7 +1285,7 @@ const ScriptRenderer = observer(({
                                                             sm: `calc(${uiConfigStore.titleFontSizeMd} * ${3.4 / 6 * COMPACT_SCALE})`,
                                                             md: hasSpecialRules
                                                                 ? `calc(${uiConfigStore.titleFontSizeMd} * ${0.8 * COMPACT_SCALE})`
-                                                                : fittedTitleSize && !compact ? `${fittedTitleSize}px` : `calc(${uiConfigStore.titleFontSizeMd} * ${COMPACT_SCALE})`
+                                                                : fittedTitleSize && !compact ? `${fittedTitleSize}px` : `calc(${uiConfigStore.titleFontSizeMd} * ${COMPACT_SCALE * (referenceHeader ? REFERENCE_HEADER_TITLE_SCALE : 1)})`
                                                           },
                                                     '@media print': hasSpecialRules && !compact ? {
                                                         fontSize: `calc(${uiConfigStore.titleFontSizeMd} * 0.8)`,
@@ -1372,7 +1419,7 @@ const ScriptRenderer = observer(({
                                         fontSize: { xs: '0.55rem', sm: '0.6rem', md: '0.65rem' },
                                         whiteSpace: 'nowrap',
                                       }}>
-                                        Author &amp; Design: Onion
+                            {t('site.render.authorCredit')}
                                       </Typography>
                                     </Box>
                                   </>
@@ -1383,6 +1430,8 @@ const ScriptRenderer = observer(({
                             {(script?.author || script?.playerCount) && (
                                 <Box sx={{
                                     mt: hasSpecialRules && !compact ? 0 : 0.5,
+                                    position: 'relative',
+                                    top: referenceHeader && authorAlignment === 'center' ? 11 : 0,
                                     width: hasSpecialRules && !compact ? { xs: '100%', md: '43%' } : '100%',
                                     display: 'flex',
                                     justifyContent: authorAlignment === 'left' ? 'flex-start'
@@ -1472,6 +1521,7 @@ const ScriptRenderer = observer(({
                                             onDeleteCharacter={readOnly ? () => { } : onDeleteCharacter}
                                             onReplaceCharacter={readOnly ? () => { } : onReplaceCharacter}
                                             onAddCustomCharacter={onAddCustomCharacter}
+                                            onEditTeamTitle={onEditTeamTitle}
                                             disableDrag={readOnly}
                                             readOnly={readOnly}
                                             compact={compact}
@@ -1494,6 +1544,7 @@ const ScriptRenderer = observer(({
                                             onDeleteCharacter={readOnly ? () => { } : onDeleteCharacter}
                                             onReplaceCharacter={readOnly ? () => { } : onReplaceCharacter}
                                             onAddCustomCharacter={onAddCustomCharacter}
+                                            onEditTeamTitle={onEditTeamTitle}
                                             disableDrag={readOnly}
                                             readOnly={readOnly}
                                             compact={compact}
@@ -1517,6 +1568,7 @@ const ScriptRenderer = observer(({
                                             onDeleteCharacter={readOnly ? () => { } : onDeleteCharacter}
                                             onReplaceCharacter={readOnly ? () => { } : onReplaceCharacter}
                                             onAddCustomCharacter={onAddCustomCharacter}
+                                            onEditTeamTitle={onEditTeamTitle}
                                             disableDrag={readOnly}
                                             readOnly={readOnly}
                                             compact={compact}
@@ -1597,25 +1649,8 @@ const ScriptRenderer = observer(({
                         {/* Background decoration - Tower Image Overlays */}
                         {!compact && (
                           <>
-                            {uiConfigStore.config.theme === 'sakura' && (
-                              <CharacterImage
-                                component="img"
-                                src="/imgs/images/background/back_cherry.jpg"
-                                alt="back_cherry"
-                                sx={{
-                                  position: "absolute",
-                                  left: "0%",
-                                  bottom: "0",
-                                  width: "100%",
-                                  zIndex: backgroundIndex,
-                                  opacity: 0.5,
-                                  userSelect: 'none',
-                                  WebkitUserDrag: 'none',
-                                  pointerEvents: 'none',
-                                }}
-                              />
-                            )}
-                            {uiConfigStore.activeTowerImages.map(img => (
+                            {themeFooter}
+                            {towerImages.map(img => (
                                 <TowerImageOverlay
                                   key={img.id}
                                   image={img}
@@ -1650,7 +1685,7 @@ const ScriptRenderer = observer(({
                             padding: compact ? 0.3 : 1.5,
                             flexShrink: 0,
                             position: 'relative',
-                            backgroundImage: `url(${uiConfigStore.nightOrderBackgroundUrl})`,
+                            backgroundImage: rightRail,
                             display: 'flex',
                             alignItems: 'flex-start',
                             justifyContent: "center",
@@ -1711,17 +1746,17 @@ const ScriptRenderer = observer(({
                     >
                         {/* 装饰花纹 */}
                         {(() => {
-                          const cf = uiConfigStore.cornerFlowers;
+                          const cf = cornerFlowers;
                           const blSrc = cf?.bl || '/imgs/images/sources/flowers/flower3_2.png';
                           const brSrc = cf?.br || '/imgs/images/sources/flowers/flower4.png';
                           const trSrc = cf?.tr || '/imgs/images/sources/flowers/flower7.png';
                           const tlSrc = cf?.tl || '/imgs/images/sources/flowers/flower4_2.png';
                           const blTransform = cf ? 'scaleX(-1)' : 'none';
-                          const tlTransform = cf ? 'scaleX(-1) scaleY(-1)' : 'rotate(180deg)';
+                          const tlTransform = cf?.topLeftTransform ?? (cf ? 'scaleX(-1) scaleY(-1)' : 'rotate(180deg)');
                           return <>
                         <CharacterImage
                             src={blSrc}
-                            alt="左下角装饰花纹"
+                        alt=""
                             sx={{
                                 position: 'absolute',
                                 bottom: 0,
@@ -1737,7 +1772,7 @@ const ScriptRenderer = observer(({
                         />
                         <CharacterImage
                             src={brSrc}
-                            alt="右下角装饰花纹"
+                        alt=""
                             sx={{
                                 position: 'absolute',
                                 bottom: 0,
@@ -1752,12 +1787,12 @@ const ScriptRenderer = observer(({
                         />
                         <CharacterImage
                             src={trSrc}
-                            alt="右上角装饰花纹"
+                        alt=""
                             sx={{
                                 position: 'absolute',
                                 top: 0,
                                 right: 0,
-                                maxWidth: { xs: '35%', sm: '20%', md: '20%' },
+                                maxWidth: cf?.topMaxWidth ?? { xs: '35%', sm: '20%', md: '20%' },
                                 opacity: 1,
                                 pointerEvents: 'none',
                                 zIndex: backgroundIndex,
@@ -1767,13 +1802,13 @@ const ScriptRenderer = observer(({
                         />
                         <CharacterImage
                             src={tlSrc}
-                            alt="左上角装饰花纹"
+                        alt=""
                             sx={{
                                 position: 'absolute',
                                 top: 0,
                                 left: 0,
                                 transform: tlTransform,
-                                maxWidth: { xs: '25%', sm: '20%', md: '15%' },
+                                maxWidth: cf?.topMaxWidth ?? { xs: '25%', sm: '20%', md: '15%' },
                                 opacity: 1,
                                 pointerEvents: 'none',
                                 zIndex: backgroundIndex,
@@ -1789,7 +1824,7 @@ const ScriptRenderer = observer(({
                                 padding: 1.5,
                                 flexShrink: 0,
                                 position: 'relative',
-                                backgroundImage: `url(${uiConfigStore.nightOrderBackgroundUrl})`,
+                                backgroundImage: leftRail,
                                 width: '200px',
                                 boxShadow: 'none',
                             }}>
@@ -1802,9 +1837,10 @@ const ScriptRenderer = observer(({
                             id="footer-paper-2"
                             ref={page3ContainerRef}
                             sx={{
-                                pt: 2,
+                                 pt: cornerClearance ?? 2,
                                 flex: 1,
-                                backgroundImage: `url(${uiConfigStore.mainBackgroundUrl})`,
+                                 backgroundImage: paperBackgroundImage,
+                                 backgroundColor: paperColor ?? 'background.paper',
                                 backgroundSize: '100% 100%',
                                 backgroundPosition: 'center',
                                 backgroundRepeat: 'no-repeat',
@@ -1875,25 +1911,8 @@ const ScriptRenderer = observer(({
                             />
 
                             {/* Background decoration - Tower Image Overlays */}
-                            {uiConfigStore.config.theme === 'sakura' && (
-                              <CharacterImage
-                                component="img"
-                                src="/imgs/images/background/back_cherry.jpg"
-                                alt="back_cherry"
-                                sx={{
-                                  position: "absolute",
-                                  left: "0%",
-                                  bottom: "0",
-                                  width: "100%",
-                                  zIndex: backgroundIndex,
-                                  opacity: 0.5,
-                                  userSelect: 'none',
-                                  WebkitUserDrag: 'none',
-                                  pointerEvents: 'none',
-                                }}
-                              />
-                            )}
-                            {uiConfigStore.activeTowerImages.map(img => (
+                            {themeFooter}
+                            {towerImages.map(img => (
                                 <TowerImageOverlay
                                   key={img.id}
                                   image={img}
@@ -1921,7 +1940,7 @@ const ScriptRenderer = observer(({
                                 padding: 1.5,
                                 flexShrink: 0,
                                 position: 'relative',
-                                backgroundImage: `url(${uiConfigStore.nightOrderBackgroundUrl})`,
+                                backgroundImage: rightRail,
                                 width: '200px',
                                 boxShadow: 'none',
                             }}>
@@ -1962,20 +1981,20 @@ const ScriptRenderer = observer(({
 
                     {/* Corner flowers */}
                     {(() => {
-                        const cf = uiConfigStore.cornerFlowers;
+                        const cf = cornerFlowers;
                         const blSrc = cf?.bl || '/imgs/images/sources/flowers/flower3_2.png';
                         const brSrc = cf?.br || '/imgs/images/sources/flowers/flower4.png';
                         const trSrc = cf?.tr || '/imgs/images/sources/flowers/flower7.png';
                         const tlSrc = cf?.tl || '/imgs/images/sources/flowers/flower4_2.png';
 
                         const blTransform = cf ? 'scaleX(-1)' : 'none';
-                        const tlTransform = cf ? 'scaleX(-1) scaleY(-1)' : 'rotate(180deg)';
+                        const tlTransform = cf?.topLeftTransform ?? (cf ? 'scaleX(-1) scaleY(-1)' : 'rotate(180deg)');
 
                         return (
                         <>
                             <CharacterImage
                                 src={blSrc}
-                                alt="左下角装饰花纹"
+                        alt=""
                                 sx={{
                                     position: 'absolute',
                                     bottom: 0,
@@ -1992,7 +2011,7 @@ const ScriptRenderer = observer(({
 
                             <CharacterImage
                                 src={brSrc}
-                                alt="右下角装饰花纹"
+                        alt=""
                                 sx={{
                                     position: 'absolute',
                                     bottom: 0,
@@ -2008,12 +2027,12 @@ const ScriptRenderer = observer(({
 
                             <CharacterImage
                                 src={trSrc}
-                                alt="右上角装饰花纹"
+                        alt=""
                                 sx={{
                                     position: 'absolute',
                                     top: 0,
                                     right: 0,
-                                    maxWidth: { xs: '35%', sm: '20%', md: '20%' },
+                                    maxWidth: cf?.topMaxWidth ?? { xs: '35%', sm: '20%', md: '20%' },
                                     opacity: 1,
                                     pointerEvents: 'none',
                                     zIndex: backgroundIndex + 4,
@@ -2024,13 +2043,13 @@ const ScriptRenderer = observer(({
 
                             <CharacterImage
                                 src={tlSrc}
-                                alt="左上角装饰花纹"
+                        alt=""
                                 sx={{
                                     position: 'absolute',
                                     top: 0,
                                     left: 0,
                                     transform: tlTransform,
-                                    maxWidth: { xs: '25%', sm: '20%', md: '15%' },
+                                    maxWidth: cf?.topMaxWidth ?? { xs: '25%', sm: '20%', md: '15%' },
                                     opacity: 1,
                                     pointerEvents: 'none',
                                     zIndex: backgroundIndex + 4,
@@ -2049,7 +2068,7 @@ const ScriptRenderer = observer(({
                                 padding: 1.5,
                                 flexShrink: 0,
                                 position: 'relative',
-                                backgroundImage: `url(${uiConfigStore.nightOrderBackgroundUrl})`,
+                                backgroundImage: leftRail,
                                 width: '56px',
                                 boxShadow: 'none',
                             }}
@@ -2061,6 +2080,7 @@ const ScriptRenderer = observer(({
                         elevation={0}
                         sx={storytellerNightPageSx}
                     >
+                        {footerArtwork?.onNightOrderPage && themeFooter}
                         <Box
                             sx={{
                                 display: 'grid',
@@ -2068,7 +2088,7 @@ const ScriptRenderer = observer(({
                                 gap: { xs: 1.5, md: 2 },
                                 alignItems: 'start',
                                 px: { xs: 1.25, sm: 2.5, md: 3.5 },
-                                pt: { xs: 2, md: 2.5 },
+                                pt: cornerClearance ?? { xs: 2, md: 2.5 },
                                 pb: { xs: 2, md: 2.5 },
                             }}
                         >
@@ -2145,7 +2165,7 @@ const ScriptRenderer = observer(({
                                 padding: 1.5,
                                 flexShrink: 0,
                                 position: 'relative',
-                                backgroundImage: `url(${uiConfigStore.nightOrderBackgroundUrl})`,
+                                backgroundImage: rightRail,
                                 width: '56px',
                                 boxShadow: 'none',
                             }}

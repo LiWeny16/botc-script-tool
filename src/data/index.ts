@@ -10,6 +10,7 @@ export {
   getAllCharacterDictionaries,
   getMergedCharacterDictionary,
   getCharacterInDictionary,
+  findIdInDictionary,
 } from './canonicalCharacters';
 
 // Jinx data exports

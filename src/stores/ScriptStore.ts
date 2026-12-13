@@ -1,11 +1,76 @@
 import { makeAutoObservable } from 'mobx';
-import type { Script, Character, NightAction } from '../types';
+import type { Script, Character, JinxBackground, NightAction } from '../types';
 import { isSameCharacter } from '../data/utils/characterIdMapping';
 import { findCharacterIndex, hasCharacterId, jsonEntryIds, matchesCharacterId } from '../data/utils/characterIdentity';
 import { configStore } from './ConfigStore';
-import { loadCachedScriptData, safeJsonParse, saveCachedScriptData } from '../utils/jsonSafety';
+import { isRecord, loadCachedScriptData, normalizeTeamTitles, safeJsonParse, saveCachedScriptData } from '../utils/jsonSafety';
 import { deepStripHtml } from '../utils/richTextEditorUtils';
 import { NIGHT_ICON_IMAGES, OTHER_NIGHT_ICON_IMAGES } from '../utils/scriptGenerator';
+import { siteText } from '../utils/siteText';
+import { jinxBackgroundPair, normalizeJinxBackgroundColor, normalizeJinxBackgrounds } from '../utils/jinxBackgrounds';
+import { normalizeIconOrnament, normalizeIconOrnaments } from '../utils/iconOrnament';
+
+function appearanceMeta(json: unknown[], create: boolean, script?: Script | null) {
+  let meta = json.find((entry): entry is Record<string, unknown> => isRecord(entry) && entry.id === '_meta');
+  if (!meta && create) {
+    meta = { id: '_meta', name: script?.title || 'Custom Script', author: script?.author || '' };
+    json.unshift(meta);
+  }
+  return meta;
+}
+
+function writeIconOrnament(json: unknown[], oldId: unknown, newId: unknown, value: string | undefined, script?: Script | null) {
+  const meta = appearanceMeta(json, value !== undefined && hasCharacterId(newId), script);
+  if (!meta) return;
+  const ornaments = normalizeIconOrnaments(meta.icon_ornaments) ?? Object.create(null) as Record<string, string>;
+  for (const key of Object.keys(ornaments)) {
+    if (matchesCharacterId(key, oldId) || matchesCharacterId(key, newId)) delete ornaments[key];
+  }
+  if (hasCharacterId(newId) && value !== undefined) ornaments[newId] = value;
+  if (Object.keys(ornaments).length) meta.icon_ornaments = ornaments;
+  else delete meta.icon_ornaments;
+}
+
+function writeJinxBackgrounds(json: unknown[], backgrounds: JinxBackground[], script?: Script | null) {
+  const meta = appearanceMeta(json, backgrounds.length > 0, script);
+  if (meta) {
+    if (backgrounds.length) meta.jinx_backgrounds = backgrounds;
+    else delete meta.jinx_backgrounds;
+  }
+}
+
+function withoutJinxBackgroundCharacter(backgrounds: unknown, id: string): JinxBackground[] {
+  return normalizeJinxBackgrounds(backgrounds).filter(entry => !matchesCharacterId(entry.character1, id) && !matchesCharacterId(entry.character2, id));
+}
+
+function renameJinxBackgroundCharacter(backgrounds: unknown, oldId: string, newId: string): JinxBackground[] {
+  return normalizeJinxBackgrounds(normalizeJinxBackgrounds(backgrounds).map(entry => ({
+    ...entry,
+    character1: matchesCharacterId(entry.character1, oldId) ? newId : entry.character1,
+    character2: matchesCharacterId(entry.character2, oldId) ? newId : entry.character2,
+  })));
+}
+
+function renameJinxCharacter(jinx: Script['jinx'], oldName: string, newName: string): Script['jinx'] {
+  if (oldName === newName) return jinx;
+  const renamed: Script['jinx'] = Object.create(null);
+  for (const [name, entries] of Object.entries(jinx)) {
+    const nextName = name === oldName ? newName : name;
+    renamed[nextName] = Object.assign(Object.create(null), renamed[nextName]);
+    for (const [target, info] of Object.entries(entries)) renamed[nextName][target === oldName ? newName : target] = info;
+  }
+  return renamed;
+}
+
+function withoutJinxCharacter(jinx: Script['jinx'], name: string): Script['jinx'] {
+  const remaining: Script['jinx'] = Object.create(null);
+  for (const [source, entries] of Object.entries(jinx)) {
+    if (source === name) continue;
+    const targets = Object.entries(entries).filter(([target]) => target !== name);
+    if (targets.length) remaining[source] = Object.fromEntries(targets);
+  }
+  return remaining;
+}
 
 class ScriptStore {
   script: Script | null = null;
@@ -27,7 +92,7 @@ class ScriptStore {
       throw new Error(parsed.message);
     }
     if (!Array.isArray(parsed.value)) {
-      throw new Error('originalJson must be an array');
+      throw new Error(siteText('jsonOriginalArray'));
     }
     return parsed.value;
   }
@@ -58,13 +123,33 @@ class ScriptStore {
   private generateNormalizedJson(script: Script) {
     try {
       const jsonArray: any[] = [];
+      let originalArray: any[] = [];
+      try {
+        originalArray = this.safeParseOriginalJsonArray();
+      } catch { /* keep empty */ }
 
       // 1. Add _meta
+      const originalMeta = originalArray.find((item: any) => item && typeof item === 'object' && !Array.isArray(item) && item.id === '_meta');
       const meta: any = {
         id: '_meta',
         name: script.title,
         author: script.author || '',
       };
+      // These official fields are not edited by this app. Preserve them in
+      // the normalized export without restoring other cleared editor fields.
+      for (const key of ['firstNight', 'otherNight', 'bootlegger', 'hideTitle', 'almanac', 'background']) {
+        if (originalMeta && Object.hasOwn(originalMeta, key)) meta[key] = originalMeta[key];
+      }
+      const teamTitles = normalizeTeamTitles(Object.hasOwn(script, 'teamTitles') ? script.teamTitles : undefined);
+      if (teamTitles) meta.team_titles = teamTitles;
+      const jinxBackgrounds = normalizeJinxBackgrounds(script.jinxBackgrounds);
+      if (jinxBackgrounds.length) meta.jinx_backgrounds = jinxBackgrounds;
+      const iconOrnaments: Record<string, string> = Object.create(null);
+      for (const character of script.all) {
+        const ornament = normalizeIconOrnament(character.iconOrnament);
+        if (hasCharacterId(character.id) && ornament !== undefined) iconOrnaments[character.id] = ornament;
+      }
+      if (Object.keys(iconOrnaments).length) meta.icon_ornaments = iconOrnaments;
       if (script.footerComponents?.length) meta.footer_components = script.footerComponents;
       if (script.footerDefaultsVersion !== undefined) meta.footer_defaults_version = script.footerDefaultsVersion;
       if (script.footerLayoutVersion !== undefined) meta.footer_layout_version = script.footerLayoutVersion;
@@ -163,12 +248,6 @@ class ScriptStore {
 
       jsonArray.push(meta);
 
-      // Pre-fetch original JSON array for jinx extraction
-      let originalArray: any[] = [];
-      try {
-        originalArray = this.safeParseOriginalJsonArray();
-      } catch { /* keep empty */ }
-
       // Helper: find original JSON entry for a character ID
       const findOrig = (charId: string) => originalArray?.find((item: any) => {
         if (typeof item === 'string') return isSameCharacter(item, charId);
@@ -194,6 +273,8 @@ class ScriptStore {
         if (character.reminders && character.reminders.length > 0) charJson.reminders = character.reminders;
         if (character.remindersGlobal && character.remindersGlobal.length > 0) charJson.remindersGlobal = character.remindersGlobal;
         if (character.setup) charJson.setup = character.setup;
+        const ornament = normalizeIconOrnament(character.iconOrnament);
+        if (!hasCharacterId(character.id) && ornament !== undefined) charJson.iconOrnament = ornament;
 
         // Copy inline jinxes from original JSON (Dante's Code format: jinxes inside character object)
         const origItem = findOrig(character.id);
@@ -282,7 +363,13 @@ class ScriptStore {
     // drag & drop, jinx/night-order matching, JSON round-trip). A rename is allowed,
     // but an empty id or a collision would make every later lookup ambiguous, so such
     // a change is dropped while the rest of the edit is still applied.
-    const effectiveUpdates = this.sanitizeCharacterIdChange(characterId, updates);
+    const effectiveUpdates = { ...this.sanitizeCharacterIdChange(characterId, updates) };
+    if (Object.hasOwn(effectiveUpdates, 'iconOrnament') && effectiveUpdates.iconOrnament !== undefined) {
+      const ornament = normalizeIconOrnament(effectiveUpdates.iconOrnament);
+      if (ornament === undefined) delete effectiveUpdates.iconOrnament;
+      else effectiveUpdates.iconOrnament = ornament;
+    }
+    if (!Object.keys(effectiveUpdates).length) return;
 
     console.log('ScriptStore.updateCharacter called:', {
       characterId,
@@ -296,13 +383,18 @@ class ScriptStore {
     let updated = false;
     let targetCharacter: Character | null = null;
     let foundTeam: string | null = null;
+    let targetIdlessOccurrence = 0;
 
     // Find the character to update (should only exist in one team).
     // `findCharacterIndex` matches the live object first, then the exact id, then the
     // normalized id, and never falls back to `undefined === undefined`.
     for (const team of Object.keys(updatedScript.characters)) {
       const teamCharacters = updatedScript.characters[team];
-      const charIndex = findCharacterIndex(teamCharacters, targetHint ?? characterId);
+      if (!hasCharacterId(characterId) && targetHint && targetHint.team !== team) continue;
+      let charIndex = findCharacterIndex(teamCharacters, targetHint ?? characterId);
+      if (!hasCharacterId(characterId) && targetHint && !teamCharacters.includes(targetHint)) {
+        charIndex = teamCharacters.findIndex(item => !hasCharacterId(item.id) && item.name === targetHint.name);
+      }
       if (charIndex !== -1) {
         if (targetCharacter) {
           // If a character was already found, duplicate ID detected — this is a problem
@@ -312,6 +404,11 @@ class ScriptStore {
 
         targetCharacter = updatedScript.characters[team][charIndex];
         foundTeam = team;
+        if (!hasCharacterId(characterId)) {
+          targetIdlessOccurrence = teamCharacters.slice(0, charIndex).filter(item =>
+            !hasCharacterId(item.id) && item.name === targetCharacter?.name,
+          ).length;
+        }
 
         // Create updated character
         const updatedCharacter = {
@@ -324,7 +421,7 @@ class ScriptStore {
           // Remove from original team
           updatedScript.characters = {
             ...updatedScript.characters,
-            [team]: updatedScript.characters[team].filter(c => !isSameCharacter(c.id, characterId))
+            [team]: updatedScript.characters[team].filter((_, index) => index !== charIndex)
           };
 
           // If original team is empty, delete the team
@@ -345,8 +442,8 @@ class ScriptStore {
           // Update within the same team
           updatedScript.characters = {
             ...updatedScript.characters,
-            [team]: updatedScript.characters[team].map(c =>
-              isSameCharacter(c.id, characterId) ? updatedCharacter : c
+            [team]: updatedScript.characters[team].map((c, index) =>
+              index === charIndex ? updatedCharacter : c
             )
           };
         }
@@ -358,7 +455,12 @@ class ScriptStore {
 
     // Update character in all array
     if (targetCharacter && updated) {
-      const allIndex = findCharacterIndex(updatedScript.all, targetHint ?? characterId);
+      const allIndex = hasCharacterId(characterId)
+        ? findCharacterIndex(updatedScript.all, targetHint ?? characterId)
+        : updatedScript.all.reduce((found, item, index) => {
+          if (found.index !== -1 || hasCharacterId(item.id) || item.name !== targetCharacter?.name || item.team !== targetCharacter?.team) return found;
+          return found.count === targetIdlessOccurrence ? { index, count: found.count } : { index: -1, count: found.count + 1 };
+        }, { index: -1, count: 0 }).index;
       if (allIndex !== -1) {
         updatedScript.all = [...updatedScript.all];
         updatedScript.all[allIndex] = {
@@ -369,13 +471,24 @@ class ScriptStore {
     }
 
     if (updated) {
+      if (targetCharacter && typeof effectiveUpdates.name === 'string') {
+        updatedScript.jinx = renameJinxCharacter(updatedScript.jinx, targetCharacter.name, effectiveUpdates.name);
+      }
+      if (effectiveUpdates.id && hasCharacterId(characterId)) {
+        const backgrounds = renameJinxBackgroundCharacter(updatedScript.jinxBackgrounds, characterId, effectiveUpdates.id);
+        updatedScript.jinxBackgrounds = backgrounds.length ? backgrounds : undefined;
+      }
       this.setScript(updatedScript);
       console.log('ScriptStore - Character updated successfully, preparing JSON sync:', {
         characterId,
         updatedCharacter: updatedScript.all.find(c => isSameCharacter(c.id, characterId)),
       });
       // Use the new precise update method
-      this.updateCharacterInJson(characterId, effectiveUpdates, targetCharacter);
+      this.updateCharacterInJson(characterId, effectiveUpdates, targetCharacter, targetIdlessOccurrence);
+      // The normalized export must see rewritten inline jinx references and
+      // metadata before an immediate export, not the previous source JSON.
+      this.generateNormalizedJson(updatedScript);
+      this.saveToStorage();
     } else {
       console.log('Character to update not found:', characterId);
     }
@@ -528,6 +641,42 @@ class ScriptStore {
     this.setScript(updatedScript);
   }
 
+  // Change only the displayed team heading, without changing character teams.
+  setTeamTitle(team: string, title: string): void {
+    if (!this.script || typeof team !== 'string' || !team || typeof title !== 'string') return;
+
+    try {
+      // An empty input may be an unfinished edit, not a request to replace
+      // the current script with an empty array.
+      if (!this.originalJson.trim()) throw new Error(siteText('jsonEmpty'));
+      const json = this.safeParseOriginalJsonArray();
+      const titles: Record<string, string> = normalizeTeamTitles(
+        Object.hasOwn(this.script, 'teamTitles') ? this.script.teamTitles : undefined,
+      ) ?? Object.create(null);
+      const trimmedTitle = title.trim();
+      if (trimmedTitle) titles[team] = trimmedTitle;
+      else delete titles[team];
+
+      const teamTitles = Object.keys(titles).length ? titles : undefined;
+      let meta = json.find((entry: any) => entry && typeof entry === 'object' && !Array.isArray(entry) && entry.id === '_meta');
+      if (!meta && teamTitles) {
+        meta = { id: '_meta', name: this.script.title?.trim() ? this.script.title : 'Custom Script' };
+        json.unshift(meta);
+      }
+      if (meta) {
+        if (teamTitles) meta.team_titles = teamTitles;
+        else delete meta.team_titles;
+      }
+
+      // Write the source first: setScript regenerates normalized JSON from it.
+      this.originalJson = JSON.stringify(json, null, 2);
+      this.setScript({ ...this.script, teamTitles });
+    } catch (error) {
+      // Never replace an invalid, potentially in-progress JSON edit.
+      console.error('Failed to save team title:', error);
+    }
+  }
+
   // Set author avatar image (base64 data URL)
   setAuthorImage(image: string) {
     if (!this.script) return;
@@ -537,6 +686,9 @@ class ScriptStore {
   // Add character to script
   addCharacter(character: Character) {
     if (!this.script) return false;
+    if (character.iconOrnament !== undefined && normalizeIconOrnament(character.iconOrnament) === undefined) {
+      character = { ...character, iconOrnament: undefined };
+    }
 
     const updatedScript = { ...this.script };
 
@@ -587,6 +739,12 @@ class ScriptStore {
 
     // Remove from all array
     updatedScript.all = updatedScript.all.filter(c => !this.isSameCharacterEntry(c, character));
+    if (!updatedScript.all.some(c => c.name === character.name)) updatedScript.jinx = withoutJinxCharacter(updatedScript.jinx, character.name);
+
+    if (hasCharacterId(character.id)) {
+      const backgrounds = withoutJinxBackgroundCharacter(updatedScript.jinxBackgrounds, character.id);
+      updatedScript.jinxBackgrounds = backgrounds.length ? backgrounds : undefined;
+    }
 
     this.setScript(updatedScript);
     // Use the new precise delete method
@@ -596,6 +754,9 @@ class ScriptStore {
   // Replace character (preserving original position)
   replaceCharacter(oldCharacter: Character, newCharacter: Character) {
     if (!this.script) return false;
+    if (newCharacter.iconOrnament !== undefined && normalizeIconOrnament(newCharacter.iconOrnament) === undefined) {
+      newCharacter = { ...newCharacter, iconOrnament: undefined };
+    }
 
     const updatedScript = { ...this.script };
     
@@ -617,12 +778,21 @@ class ScriptStore {
     // Replace in all array (preserving position)
     updatedScript.all = [...updatedScript.all];
     updatedScript.all[allIndex] = newCharacter;
+    if (hasCharacterId(oldCharacter.id) && !matchesCharacterId(oldCharacter.id, newCharacter.id)) {
+      if (!updatedScript.all.some(c => c.name === oldCharacter.name)) updatedScript.jinx = withoutJinxCharacter(updatedScript.jinx, oldCharacter.name);
+      const backgrounds = withoutJinxBackgroundCharacter(updatedScript.jinxBackgrounds, oldCharacter.id);
+      updatedScript.jinxBackgrounds = backgrounds.length ? backgrounds : undefined;
+    } else if (oldCharacter.name !== newCharacter.name) {
+      updatedScript.jinx = renameJinxCharacter(updatedScript.jinx, oldCharacter.name, newCharacter.name);
+    }
 
-    // Process team arrays
+    // Keep the card's slot on same-team replacements, including after a drag.
+    let insertionIndex = updatedScript.characters[newCharacter.team]?.length ?? 0;
     // 1. Remove old character from old team
     if (updatedScript.characters[oldCharacter.team]) {
       const oldTeamIndex = findCharacterIndex(updatedScript.characters[oldCharacter.team], oldCharacter);
       if (oldTeamIndex !== -1) {
+        if (oldCharacter.team === newCharacter.team) insertionIndex = oldTeamIndex;
         updatedScript.characters = {
           ...updatedScript.characters,
           [oldCharacter.team]: updatedScript.characters[oldCharacter.team].filter(
@@ -639,12 +809,11 @@ class ScriptStore {
     }
 
     // 2. Add to new team
-    if (!updatedScript.characters[newCharacter.team]) {
-      updatedScript.characters[newCharacter.team] = [];
-    }
+    const nextTeam = [...(updatedScript.characters[newCharacter.team] ?? [])];
+    nextTeam.splice(insertionIndex, 0, newCharacter);
     updatedScript.characters = {
       ...updatedScript.characters,
-      [newCharacter.team]: [...updatedScript.characters[newCharacter.team], newCharacter]
+      [newCharacter.team]: nextTeam
     };
 
     this.setScript(updatedScript);
@@ -874,6 +1043,41 @@ class ScriptStore {
     this.syncSpecialRuleToJson(rule);
   }
 
+  // Set colors for existing relationships without changing their rule text or source.
+  setJinxBackgrounds(character: Character, updates: Array<{ target: Character; color: string | null }>) {
+    if (!this.script || !hasCharacterId(character.id) || !Array.isArray(updates)) return;
+    try {
+      if (!this.originalJson.trim()) throw new Error(siteText('jsonEmpty'));
+      const json = this.safeParseOriginalJsonArray();
+      const source = this.script.all.find(item => matchesCharacterId(item.id, character.id));
+      if (!source) return;
+      const jinx = { ...this.script.jinx };
+      let backgrounds = normalizeJinxBackgrounds(this.script.jinxBackgrounds);
+      let changed = false;
+      for (const update of updates) {
+        const target = this.script.all.find(item => matchesCharacterId(item.id, update?.target?.id));
+        const pair = target && jinxBackgroundPair(source.id, target.id);
+        const color = update?.color === null ? null : normalizeJinxBackgroundColor(update?.color);
+        if (!target || !pair || color === undefined || (!jinx[source.name]?.[target.name] && !jinx[target.name]?.[source.name])) continue;
+        backgrounds = backgrounds.filter(item => item.character1 !== pair[0] || item.character2 !== pair[1]);
+        if (color) backgrounds.push({ character1: pair[0], character2: pair[1], color });
+        for (const [from, to] of [[source.name, target.name], [target.name, source.name]]) {
+          const rule = jinx[from]?.[to];
+          if (!rule) continue;
+          const { backgroundColor: _previous, ...rest } = rule;
+          jinx[from] = { ...jinx[from], [to]: color ? { ...rest, backgroundColor: color } : rest };
+        }
+        changed = true;
+      }
+      if (!changed) return;
+      writeJinxBackgrounds(json, backgrounds, this.script);
+      this.originalJson = JSON.stringify(json, null, 2);
+      this.setScript({ ...this.script, jinx, jinxBackgrounds: backgrounds.length ? backgrounds : undefined });
+    } catch (error) {
+      console.error('Failed to save jinx backgrounds:', error);
+    }
+  }
+
   // Add custom jinx relationship
   addCustomJinx(characterA: Character, characterB: Character, description: string) {
     if (!this.script) return;
@@ -882,14 +1086,12 @@ class ScriptStore {
 
     // Update jinx relationship (using character names as keys)
     if (description) {
-      if (!updatedScript.jinx[characterA.name]) {
-        updatedScript.jinx[characterA.name] = {};
+      for (const [from, to] of [[characterA.name, characterB.name], [characterB.name, characterA.name]]) {
+        if (!updatedScript.jinx[from]) updatedScript.jinx[from] = {};
+        const backgroundColor = updatedScript.jinx[from][to]?.backgroundColor
+          || updatedScript.jinx[to]?.[from]?.backgroundColor;
+        updatedScript.jinx[from][to] = { reason: description, display: true, isOfficial: false, ...(backgroundColor ? { backgroundColor } : {}) };
       }
-      updatedScript.jinx[characterA.name][characterB.name] = {
-        reason: description,
-        display: true,
-        isOfficial: false,
-      };
     }
 
     // Sync JSON first so generateNormalizedJson (called by setScript) sees updated jinxes
@@ -936,6 +1138,9 @@ class ScriptStore {
 
   // Delete custom jinx relationship
   removeCustomJinx(characterA: Character, characterB: Character) {
+    if (!this.script) return;
+
+    this.setJinxBackgrounds(characterA, [{ target: characterB, color: null }]);
     if (!this.script) return;
 
     const updatedScript = { ...this.script };
@@ -1140,6 +1345,16 @@ class ScriptStore {
             if (charObj.jinxes.length === 0) delete charObj.jinxes;
           }
         }
+      }
+
+      // A rule may originally be stored on the other character. Leaving that
+      // inline copy would resurrect a removed rule or overwrite an edited one.
+      const reverse = jsonArray.find((item: any) => item && typeof item === 'object' && !Array.isArray(item)
+        && item.id !== '_meta' && item.team !== 'a jinxed' && item.team !== 'special_rule'
+        && matchesCharacterId(item.id, characterB.id));
+      if (reverse && Array.isArray(reverse.jinxes)) {
+        reverse.jinxes = reverse.jinxes.filter((entry: unknown) => !isRecord(entry) || !matchesCharacterId(entry.id, characterA.id));
+        if (!reverse.jinxes.length) delete reverse.jinxes;
       }
 
       // Clean up any legacy team: 'a jinxed' format entries
@@ -1621,13 +1836,19 @@ class ScriptStore {
   // ===== New precise JSON update methods =====
 
   // Update a single character's JSON (only modify that character, preserving original format)
-  private updateCharacterInJson(characterId: string, updates: Partial<Character>, targetCharacter?: Character | null) {
+  private updateCharacterInJson(characterId: string, updates: Partial<Character>, targetCharacter?: Character | null, targetIdlessOccurrence = 0) {
     console.log('updateCharacterInJson:', { characterId, updates });
     try {
       const jsonArray = this.safeParseOriginalJsonArray();
+      const nextId = updates.id ?? characterId;
+      const ornamentChanged = Object.hasOwn(updates, 'iconOrnament');
+      const idChanged = updates.id !== undefined && updates.id !== characterId;
+      const writeOrnamentMeta = hasCharacterId(nextId) && (ornamentChanged || idChanged);
+      const itemUpdates = { ...updates };
+      if (writeOrnamentMeta) delete itemUpdates.iconOrnament;
       
       let updated = false;
-      let matchedIdlessItem = false;
+      let matchedIdlessItems = 0;
       const newJsonArray = jsonArray.map((item: any) => {
         const itemObj = typeof item === 'string' ? { id: item } : (item || {});
         const itemId = itemObj.id;
@@ -1636,8 +1857,9 @@ class ScriptStore {
         const matchesById = matchesCharacterId(itemId, characterId);
         // A JSON entry with no id can still be the edited character: claim the first
         // one whose name matches, so giving an id-less character an id round-trips.
-        const matchesIdlessByName = !hasItemId && !hasCharacterId(characterId) && !matchedIdlessItem &&
-          !!targetCharacter?.name && itemObj.name === targetCharacter.name;
+        const isIdlessCandidate = !hasItemId && !hasCharacterId(characterId) && !!targetCharacter?.name &&
+          itemObj.name === targetCharacter.name && itemObj.team === targetCharacter.team;
+        const matchesIdlessByName = isIdlessCandidate && matchedIdlessItems++ === targetIdlessOccurrence;
 
         if (
           (matchesById || matchesIdlessByName) &&
@@ -1646,16 +1868,16 @@ class ScriptStore {
           itemObj.team !== 'special_rule'
         ) {
           updated = true;
-          if (!hasItemId) matchedIdlessItem = true;
           
           // If simple format (only ID string)
           if (typeof item === 'string') {
+            if (Object.keys(itemUpdates).length === 0) return item;
             // In official ID mode, keep simple format (don't save custom info to JSON),
             // but a rename still has to be written back.
             if (configStore.config.officialIdParseMode) {
               // Official ID mode: keep simple format, don't modify JSON
               console.log('Official ID mode: keeping simple format, not saving custom data to JSON');
-              return updates.id ? updates.id : item;
+              return itemUpdates.id ? itemUpdates.id : item;
             } else {
               // Normal mode: upgrade to full format, preserving all character fields (avoid losing name/ability/team)
               console.log('Normal mode: upgrading to full format, adding custom fields');
@@ -1665,24 +1887,26 @@ class ScriptStore {
                 : { id: characterId };
               return {
                 ...base,
-                ...updates,
+                ...itemUpdates,
               };
             }
           } else {
+            const sourceItem = writeOrnamentMeta && Object.hasOwn(item, 'iconOrnament') ? { ...item } : item;
+            if (sourceItem !== item) delete sourceItem.iconOrnament;
             // Full format: only update modified fields
             // In official ID mode, remove night order customizations (use official data)
             if (configStore.config.officialIdParseMode) {
-              const updatedItem = { ...item };
+              const updatedItem = { ...sourceItem };
               // Remove night order fields, let them be fetched from official library
-              if ('firstNight' in updates || 'otherNight' in updates) {
+              if ('firstNight' in itemUpdates || 'otherNight' in itemUpdates) {
                 delete updatedItem.firstNight;
                 delete updatedItem.otherNight;
                 console.log('Official ID mode: removing night order customization, using official data');
               }
               // Apply other non-night-order updates
-              const nonNightUpdates = Object.keys(updates)
+              const nonNightUpdates = Object.keys(itemUpdates)
                 .filter(key => key !== 'firstNight' && key !== 'otherNight')
-                .reduce((acc, key) => ({ ...acc, [key]: (updates as any)[key] }), {} as Partial<Character>);
+                .reduce((acc, key) => ({ ...acc, [key]: (itemUpdates as any)[key] }), {} as Partial<Character>);
               return {
                 ...updatedItem,
                 ...nonNightUpdates,
@@ -1690,8 +1914,8 @@ class ScriptStore {
             } else {
               // Normal mode: update normally
               return {
-                ...item,
-                ...updates,
+                ...sourceItem,
+                ...itemUpdates,
               };
             }
           }
@@ -1700,6 +1924,24 @@ class ScriptStore {
       });
       
       if (updated) {
+        if (writeOrnamentMeta) {
+          const value = ornamentChanged ? updates.iconOrnament : targetCharacter?.iconOrnament;
+          writeIconOrnament(newJsonArray, characterId, nextId, normalizeIconOrnament(value), this.script);
+        }
+        if (updates.id && hasCharacterId(characterId)) {
+          // Keep custom rule references and color pairs attached to the renamed id.
+          for (const item of newJsonArray) {
+            if (!item || typeof item !== 'object' || Array.isArray(item)) continue;
+            if (item.team === 'a jinxed' && matchesCharacterId(item.id, characterId)) item.id = updates.id;
+            for (const key of ['jinxes', 'jinx']) {
+              if (!Array.isArray(item[key])) continue;
+              item[key] = item[key].map((entry: any) => entry && matchesCharacterId(entry.id, characterId)
+                ? { ...entry, id: updates.id } : entry);
+            }
+          }
+          const meta = appearanceMeta(newJsonArray, false);
+          if (meta) writeJinxBackgrounds(newJsonArray, renameJinxBackgroundCharacter(meta.jinx_backgrounds, characterId, updates.id));
+        }
         this.setOriginalJson(JSON.stringify(newJsonArray, null, 2));
         console.log('Character JSON updated');
       } else {
@@ -1760,8 +2002,12 @@ class ScriptStore {
         if (character.reminders && character.reminders.length > 0) newItem.reminders = character.reminders;
         if (character.remindersGlobal && character.remindersGlobal.length > 0) newItem.remindersGlobal = character.remindersGlobal;
         if (character.setup) newItem.setup = character.setup;
+        if (!hasCharacterId(character.id) && character.iconOrnament !== undefined) newItem.iconOrnament = character.iconOrnament;
         
         jsonArray.splice(insertIndex, 0, newItem);
+      }
+      if (hasCharacterId(character.id)) {
+        writeIconOrnament(jsonArray, undefined, character.id, normalizeIconOrnament(character.iconOrnament), this.script);
       }
       
       this.setOriginalJson(JSON.stringify(jsonArray, null, 2));
@@ -1792,6 +2038,12 @@ class ScriptStore {
         }
         return true;
       });
+
+      if (hasId) {
+        const meta = appearanceMeta(newJsonArray, false);
+        if (meta) writeJinxBackgrounds(newJsonArray, withoutJinxBackgroundCharacter(meta.jinx_backgrounds, character.id));
+        writeIconOrnament(newJsonArray, character.id, undefined, undefined, this.script);
+      }
       
       this.setOriginalJson(JSON.stringify(newJsonArray, null, 2));
       console.log('Character removed from JSON');
@@ -1842,9 +2094,16 @@ class ScriptStore {
         if (newCharacter.reminders && newCharacter.reminders.length > 0) newItem.reminders = newCharacter.reminders;
         if (newCharacter.remindersGlobal && newCharacter.remindersGlobal.length > 0) newItem.remindersGlobal = newCharacter.remindersGlobal;
         if (newCharacter.setup) newItem.setup = newCharacter.setup;
+        if (!hasCharacterId(newCharacter.id) && newCharacter.iconOrnament !== undefined) newItem.iconOrnament = newCharacter.iconOrnament;
         
         jsonArray[index] = newItem;
       }
+
+      if (hasCharacterId(oldCharacter.id) && !matchesCharacterId(oldCharacter.id, newCharacter.id)) {
+        const meta = appearanceMeta(jsonArray, false);
+        if (meta) writeJinxBackgrounds(jsonArray, withoutJinxBackgroundCharacter(meta.jinx_backgrounds, oldCharacter.id));
+      }
+      writeIconOrnament(jsonArray, oldCharacter.id, newCharacter.id, normalizeIconOrnament(newCharacter.iconOrnament), this.script);
       
       this.setOriginalJson(JSON.stringify(jsonArray, null, 2));
       console.log('Character replaced');

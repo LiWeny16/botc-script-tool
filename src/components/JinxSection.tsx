@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { observer } from 'mobx-react-lite';
 import type { Character, Script, JinxInfo } from '../types';
 import CharacterImage from './CharacterImage';
-import { THEME_COLORS } from '../theme/colors';
+import { THEME_COLORS, readableInk } from '../theme/colors';
 import { uiConfigStore } from '../stores/UIConfigStore';
 import { useTranslation } from '../utils/i18n';
 import { scriptStore } from '../stores/ScriptStore';
@@ -96,7 +96,7 @@ const JinxSection = observer(({ script, compact = false }: JinxSectionProps) => 
             }}>
                 <CharacterImage
                     src="https://oss.gstonegames.com/data_file/clocktower/web/icons/djinn.png"
-                    alt="Jinx Icon"
+                    alt={t('site.jinx.icon')}
                     sx={{
                         width: { xs: 30 * COMPACT_SCALE, sm: 35 * COMPACT_SCALE, md: 75 * COMPACT_SCALE },
                         height: { xs: 30 * COMPACT_SCALE, sm: 35 * COMPACT_SCALE, md: 75 * COMPACT_SCALE },
@@ -149,6 +149,7 @@ const JinxSection = observer(({ script, compact = false }: JinxSectionProps) => 
                     return (
                         <Paper
                             key={jinxKey}
+                            data-jinx-pair={jinxKey}
                             elevation={0}
                             onMouseEnter={() => setHoveredJinxKey(jinxKey)}
                             onMouseLeave={() => setHoveredJinxKey(null)}
@@ -157,7 +158,7 @@ const JinxSection = observer(({ script, compact = false }: JinxSectionProps) => 
                                 display: 'flex',
                                 alignItems: 'center',
                                 p: 0.3 * COMPACT_SCALE,
-                                backgroundColor: uiConfigStore.config.theme === 'sakura' ? 'rgba(255, 218, 224, 0.5)' : 'rgba(237, 228, 213, 0.6)',
+                                backgroundColor: jinx.jinxInfo.backgroundColor ?? uiConfigStore.themePreset?.jinxBackground ?? 'rgba(237, 228, 213, 0.6)',
                                 borderRadius: 2,
                                 border: '1px solid rgba(0, 0, 0, 0.1)',
                             }}
@@ -203,7 +204,7 @@ const JinxSection = observer(({ script, compact = false }: JinxSectionProps) => 
                             {/* 灯神图标 */}
                             <CharacterImage
                                 src="https://oss.gstonegames.com/data_file/clocktower/web/icons/djinn.png"
-                                alt="Jinx Icon"
+                                alt={t('site.jinx.icon')}
                                 sx={{
                                     width: { xs: 30 * COMPACT_SCALE, sm: 35 * COMPACT_SCALE, md: 45 * COMPACT_SCALE },
                                     height: { xs: 30 * COMPACT_SCALE, sm: 35 * COMPACT_SCALE, md: 45 * COMPACT_SCALE },
@@ -238,7 +239,7 @@ const JinxSection = observer(({ script, compact = false }: JinxSectionProps) => 
                                         fontFamily: uiConfigStore.jinxTextFont,
                                         fontSize: { xs: `${0.85 * COMPACT_SCALE}rem`, sm: `${0.9 * COMPACT_SCALE}rem`, md: `${1.14 * COMPACT_SCALE}rem` },
                                         lineHeight: 1.6,
-                                        color: THEME_COLORS.text.primary,
+                                        color: jinx.jinxInfo.backgroundColor ? readableInk(jinx.jinxInfo.backgroundColor) : THEME_COLORS.text.primary,
                                         fontStyle: 'italic',
                                     }}
                                 >
