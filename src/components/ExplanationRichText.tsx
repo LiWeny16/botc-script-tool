@@ -5,6 +5,12 @@ import type { RichTextDocument, RichTextNode } from '../types';
 import { uiConfigStore } from '../stores/UIConfigStore';
 import { normalizeExplanationDocument } from '../utils/explanationRichText';
 
+// Curly quotes in Chinese paragraphs otherwise start a second Latin font
+// download. Leave mixed-language paragraphs and custom fonts untouched.
+const needsLatin = (node: RichTextNode): boolean => node.type === 'text'
+  ? /[\p{Script=Latin}0-9]/u.test(node.text)
+  : Boolean(node.children?.some(needsLatin));
+
 const renderNode = (node: RichTextNode, key: string, first = false): ReactNode => {
   if (node.type === 'text') return first ? createElement('span', { key, 'data-explanation-first': true }, node.text) : node.text;
   const children = (node.children || []).map((child, index) => renderNode(child, `${key}-${index}`));
@@ -13,8 +19,10 @@ const renderNode = (node: RichTextNode, key: string, first = false): ReactNode =
 
 const ExplanationRichText = observer(({ document: value, reserveActions = false }: { document: RichTextDocument; reserveActions?: boolean }) => {
   const safe = normalizeExplanationDocument(value);
+  const font = uiConfigStore.stateRuleContentFont;
   return <Box className="explanation-rich-text" sx={{
-    fontFamily: uiConfigStore.stateRuleContentFont,
+    fontFamily: font === 'jicao, Dumbledor, serif' && !safe?.nodes.some(needsLatin)
+      ? 'jicao, jicaoMarks, serif' : font,
     fontSize: uiConfigStore.specialRuleContentFontSize,
     color: '#302b25', lineHeight: 1.4, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere',
     '& p, & div': { m: 0, '&:not(:last-child)': { mb: 0.5 } },

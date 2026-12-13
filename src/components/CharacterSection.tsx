@@ -313,9 +313,12 @@ const CharacterSection = observer(({
           ...(canEditTitle && {
             position: 'relative', cursor: 'pointer', borderRadius: '2px',
             '&::before': { content: '""', position: 'absolute', inset: '-6px -4px' },
-            '&:hover, &:focus-visible': { outline: '1px dashed #607963', outlineOffset: '3px' },
-            '&:hover .team-title-edit-hint, &:focus-visible .team-title-edit-hint': { opacity: 1 },
-            '@media (hover: none), (pointer: coarse)': { '& .team-title-edit-hint': { opacity: 1 } },
+            '&:focus-visible': { outline: '1px dashed #607963', outlineOffset: '3px' },
+            '&:focus-visible .team-title-edit-hint': { opacity: 1 },
+            '@media (any-hover: hover)': {
+              '&:hover': { outline: '1px dashed #607963', outlineOffset: '3px' },
+              '&:hover .team-title-edit-hint': { opacity: 1 },
+            },
             '@media print': { outline: 'none !important', '&::before': { display: 'none' } },
           }),
         }}>

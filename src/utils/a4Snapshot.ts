@@ -18,7 +18,11 @@ export function snapshotA4Page(source: Document, index: number): string | null {
   const clone = page.cloneNode(true) as HTMLElement;
   clone.dataset.a4GuidePage = 'true';
   clone.querySelectorAll('script, iframe').forEach(node => node.remove());
-  clone.querySelectorAll('img').forEach(image => { image.loading = 'eager'; });
+  clone.querySelectorAll('img').forEach(image => {
+    image.loading = 'eager';
+    // The static iframe has no React load handlers to clear the blur.
+    image.removeAttribute('data-art-pending');
+  });
   const root = copy.createElement('div'); root.id = 'root'; root.appendChild(clone); copy.body.appendChild(root);
   return `<!doctype html>${copy.documentElement.outerHTML}`;
 }

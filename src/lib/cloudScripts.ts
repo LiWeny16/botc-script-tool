@@ -176,12 +176,14 @@ export async function shareScript(name: string, json: string): Promise<string | 
   return shareId;
 }
 
-export async function loadSharedScript(shareId: string): Promise<{ name: string; json: string } | null> {
-  const { data } = await supabase
+export async function loadSharedScript(shareId: string, signal?: AbortSignal): Promise<{ name: string; json: string } | null> {
+  const query = supabase
     .from('shared_scripts')
     .select('name, script, expires_at')
-    .eq('share_id', shareId)
-    .single();
+    .eq('share_id', shareId);
+  if (signal) query.abortSignal(signal);
+  const { data, error } = await query.maybeSingle();
+  if (error) throw new Error(error.message);
 
   if (!data) return null;
 

@@ -52,6 +52,47 @@ try {
   assert.deepEqual(baseline.slice(1), input.slice(1));
   const expected = [{ ...baseline[0], team_titles: titles }, ...input.slice(1)];
   assert.equal(await heading('townsfolk').textContent(), 'Good·Townsfolk');
+  const hint = heading('townsfolk').locator('.team-title-edit-hint');
+  const hintOpacity = async () => hint.evaluate(async el => {
+    getComputedStyle(el).opacity;
+    await Promise.all(el.getAnimations().map(animation => animation.finished));
+    return getComputedStyle(el).opacity;
+  });
+  await page.mouse.move(0, 0);
+  assert.equal(await hintOpacity(), '0');
+  await heading('townsfolk').hover();
+  assert.equal(await hintOpacity(), '1');
+  await page.mouse.move(0, 0);
+  assert.equal(await hintOpacity(), '0');
+  const divider = page.locator('[data-header-gap-divider]');
+  const height = () => divider.evaluate(el => {
+    const r = el.getBoundingClientRect();
+    return r.y + r.height / 2 - el.closest('#main_script').getBoundingClientRect().y;
+  });
+  const originalGap = Number(await divider.getAttribute('aria-valuenow'));
+  await divider.press('Home');
+  const minimum = await height();
+  for (const theme of ['Christmas', 'Sakura', 'Default']) {
+    await page.getByRole('button', { name: /Adjust Export Settings/i }).click();
+    const drawer = page.locator('.MuiDrawer-paper');
+    await drawer.getByRole('group', { name: 'Theme', exact: true }).getByRole('radio', { name: theme, exact: true }).check();
+    await page.keyboard.press('Escape');
+    await drawer.waitFor({ state: 'detached' });
+    assert.ok(Math.abs(await height() - minimum) < 1, theme + ' must not reserve additional space at zero');
+    await divider.press('Shift+ArrowDown');
+    assert.ok(Math.abs(await height() - minimum - 10) < 1);
+    await divider.scrollIntoViewIfNeeded();
+    const rect = await divider.boundingBox();
+    await page.mouse.move(rect.x + rect.width / 2, rect.y + rect.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(rect.x + rect.width / 2, rect.y - 80, { steps: 6 });
+    await page.mouse.up();
+    assert.equal(await divider.getAttribute('aria-valuenow'), '0');
+    assert.ok(Math.abs(await height() - minimum) < 1, theme + ' divider drag minimum');
+  }
+  for (let i = 0; i < originalGap; i++) await divider.press('ArrowDown');
+  await page.keyboard.press('Shift+Tab');
+  assert.equal(await hintOpacity(), '1', 'keyboard focus reveals the edit affordance');
   await heading('townsfolk').press('Enter');
   assert.equal(await field.inputValue(), 'Good·Townsfolk');
   await field.fill('Do not save');
@@ -118,6 +159,16 @@ try {
   }), 'Long headings must wrap within the section');
   assert.deepEqual(errors, []);
   console.log('Passed read-only print preview, language switch, reset, reimport and narrow layout');
+
+  const touch = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, serviceWorkers: 'block' });
+  await touch.route('**/*', route => new URL(route.request().url()).origin === base.origin ? route.continue() : route.abort());
+  await touch.goto(new URL('?lang=en#/', base).href, { waitUntil: 'domcontentloaded' });
+  const touchTitle = touch.locator('#script-preview [data-team-title="townsfolk"]').first();
+  assert.equal(await touchTitle.locator('.team-title-edit-hint').evaluate(el => getComputedStyle(el).opacity), '0');
+  await touchTitle.tap();
+  await touch.getByRole('dialog').getByRole('textbox').waitFor({ timeout: 10000 });
+  await touch.close();
+  console.log('Passed touch editing with the pencil hidden at rest');
 } finally {
   await browser.close();
 }

@@ -13,6 +13,7 @@ import { DEFAULT_LANGUAGE, isAdditionalLanguage } from './utils/languages';
 import { appTheme } from './theme/appTheme';
 import ScriptRenderer from './components/ScriptRenderer';
 import './index.css';
+import { FullResolutionArt } from './utils/displayArt';
 
 interface ExportSnapshot { script: Script; uiConfig: UIConfig; appConfig: AppConfig }
 
@@ -66,10 +67,18 @@ export function ExportRenderHost() {
       if (!cancelled) window.parent.postMessage({ type: 'botc-export-layout', requestId: render.requestId }, location.origin);
       await document.fonts.ready;
       // Wait for image dimensions and React's fallback images before measuring.
-      await Promise.all(Array.from(document.images, image => Promise.race([
-        image.decode().catch(() => undefined),
-        new Promise<void>(resolve => setTimeout(resolve, 12000)),
-      ])));
+      if (cancelled) return;
+      const images = Array.from(document.images);
+      // Only images with unknown dimensions can change a live layout.
+      // Actual export waits for a full decode of original-resolution images.
+      const live = render.requestId !== undefined;
+      const required = live ? images.filter(image => !image.complete && (!image.width || !image.height)) : images;
+      let timer = 0;
+      await Promise.race([
+        Promise.all(required.map(image => image.decode().catch(() => undefined))),
+        new Promise<void>(resolve => { timer = window.setTimeout(resolve, live ? 3200 : 12000); }),
+      ]);
+      window.clearTimeout(timer);
       await nextFrame(); await nextFrame(); await nextFrame();
       if (!cancelled) window.parent.postMessage({ type: 'botc-export-rendered', requestId: render.requestId }, location.origin);
     })();
@@ -77,7 +86,9 @@ export function ExportRenderHost() {
   }, [render]);
 
   return <ThemeProvider theme={appTheme}><CssBaseline /><I18nProvider>
-    {render && <ScriptRenderer script={render.script} theme={appTheme} readOnly exportMode />}
+    {render && <FullResolutionArt.Provider value={render.requestId === undefined}>
+      <ScriptRenderer script={render.script} theme={appTheme} readOnly exportMode />
+    </FullResolutionArt.Provider>}
   </I18nProvider></ThemeProvider>;
 }
 

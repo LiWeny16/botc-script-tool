@@ -1,0 +1,111 @@
+[
+  {
+    "name": "独占鳌头",
+    "author": "上海7221俱乐部",
+    "sourceName": "钟楼剧本博物馆",
+    "sourceUrl": "https://wiki.biligame.com/jbzlbwgwjcygf/独占鳌头",
+    "jsonUrl": "https://cdn.jsdelivr.net/gh/Roushelfy/botc-script-museum@main/docs/json/971807213458817028.json",
+    "roleCount": 25,
+    "featuredIds": ["shugenja", "widow", "fanggu"]
+  },
+  {
+    "name": "沸反盈天",
+    "author": "Richard Black",
+    "sourceName": "钟楼剧本博物馆",
+    "sourceUrl": "https://wiki.biligame.com/jbzlbwgwjcygf/沸反盈天",
+    "jsonUrl": "https://cdn.jsdelivr.net/gh/Roushelfy/botc-script-museum@main/docs/json/822150606968848457.json",
+    "roleCount": 25,
+    "featuredIds": ["noble", "godfather", "zombuul"]
+  },
+  {
+    "name": "锦夜未央",
+    "author": "清清Jungle",
+    "sourceName": "钟楼剧本博物馆",
+    "sourceUrl": "https://wiki.biligame.com/jbzlbwgwjcygf/锦夜未央",
+    "jsonUrl": "https://cdn.jsdelivr.net/gh/Roushelfy/botc-script-museum@main/docs/json/1082249462736224263.json",
+    "roleCount": 25,
+    "featuredIds": ["grandmother", "scarletwoman", "po"]
+  },
+  {
+    "name": "静候佳音",
+    "author": "花曲&Richard Black",
+    "sourceName": "钟楼剧本博物馆",
+    "sourceUrl": "https://wiki.biligame.com/jbzlbwgwjcygf/静候佳音",
+    "jsonUrl": "https://cdn.jsdelivr.net/gh/Roushelfy/botc-script-museum@main/docs/json/973205912488509463.json",
+    "roleCount": 25,
+    "featuredIds": ["pixie", "poisoner", "imp"]
+  },
+  {
+    "name": "枯木逢春",
+    "author": "Cody",
+    "sourceName": "钟楼剧本博物馆",
+    "sourceUrl": "https://wiki.biligame.com/jbzlbwgwjcygf/枯木逢春",
+    "jsonUrl": "https://cdn.jsdelivr.net/gh/Roushelfy/botc-script-museum@main/docs/json/924512343499472966.json",
+    "roleCount": 24,
+    "featuredIds": ["monk", "pithag", "kazali"]
+  },
+  {
+    "name": "莫逆之交",
+    "author": "板",
+    "sourceName": "钟楼剧本博物馆",
+    "sourceUrl": "https://wiki.biligame.com/jbzlbwgwjcygf/莫逆之交",
+    "jsonUrl": "https://cdn.jsdelivr.net/gh/Roushelfy/botc-script-museum@main/docs/json/934919800920997905.json",
+    "roleCount": 26,
+    "featuredIds": ["chef", "baron", "lilmonsta"]
+  },
+  {
+    "name": "时过境迁",
+    "author": "清清Jungle",
+    "sourceName": "钟楼剧本博物馆",
+    "sourceUrl": "https://wiki.biligame.com/jbzlbwgwjcygf/时过境迁",
+    "jsonUrl": "https://cdn.jsdelivr.net/gh/Roushelfy/botc-script-museum@main/docs/json/991542639685795876.json",
+    "roleCount": 25,
+    "featuredIds": ["qintianjian", "assassin", "pukka"]
+  },
+  {
+    "name": "信口雌黄",
+    "author": "努力努力",
+    "sourceName": "钟楼剧本博物馆",
+    "sourceUrl": "https://wiki.biligame.com/jbzlbwgwjcygf/信口雌黄",
+    "jsonUrl": "https://cdn.jsdelivr.net/gh/Roushelfy/botc-script-museum@main/docs/json/981716209775935488.json",
+    "roleCount": 25,
+    "featuredIds": ["dreamer", "boffin", "yaggababble"]
+  },
+  {
+    "name": "凶诡难辨",
+    "author": "鸭木布拉夫钟楼小镇",
+    "sourceName": "钟楼剧本博物馆",
+    "sourceUrl": "https://wiki.biligame.com/jbzlbwgwjcygf/凶诡难辨",
+    "jsonUrl": "https://cdn.jsdelivr.net/gh/Roushelfy/botc-script-museum@main/docs/json/979770130056609796.json",
+    "roleCount": 25,
+    "featuredIds": ["investigator", "witch", "shabaloth"]
+  },
+  {
+    "name": "只手遮天",
+    "nameEn": "To Cast Large Shadow",
+    "author": "Richard Black",
+    "sourceName": "钟楼剧本博物馆",
+    "sourceUrl": "https://wiki.biligame.com/jbzlbwgwjcygf/只手遮天",
+    "jsonUrl": "https://cdn.jsdelivr.net/gh/Roushelfy/botc-script-museum@main/docs/json/784613258711531560.json",
+    "roleCount": 25,
+    "featuredIds": ["flowergirl", "devilsadvocate", "lleech"]
+  },
+  {
+    "name": "一限生机",
+    "author": "清清Jungle",
+    "sourceName": "钟楼剧本博物馆",
+    "sourceUrl": "https://wiki.biligame.com/jbzlbwgwjcygf/一限生机",
+    "jsonUrl": "https://cdn.jsdelivr.net/gh/Roushelfy/botc-script-museum@main/docs/json/1007619995067219971.json",
+    "roleCount": 26,
+    "featuredIds": ["librarian", "xaan", "vigormortis"]
+  },
+  {
+    "name": "闲言碎语",
+    "author": "SUI染钟楼剧本制作组",
+    "sourceName": "钟楼剧本博物馆",
+    "sourceUrl": "https://wiki.biligame.com/jbzlbwgwjcygf/闲言碎语",
+    "jsonUrl": "https://cdn.jsdelivr.net/gh/Roushelfy/botc-script-museum@main/docs/json/958294219806474247.json",
+    "roleCount": 24,
+    "featuredIds": ["alsaahir", "goblin", "imp"]
+  }
+]

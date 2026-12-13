@@ -101,7 +101,7 @@ export function BackgroundColorButton({ value, fallback, label, accent, onSelect
         anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
         transformOrigin={{ vertical: 'top', horizontal: 'right' }}
         slotProps={{ paper: { role: 'dialog', 'aria-label': title, sx: { borderRadius: '8px', mt: 0.5 } } }}>
-        <EditorColorPalette accent={accent} background value={value}
+        <EditorColorPalette accent={accent} background value={value ?? (/^#[0-9a-f]{6}$/i.test(fallback) ? fallback : undefined)}
           onSelect={color => { onSelect(color); setAnchor(null); }} />
       </Popover>
     </>

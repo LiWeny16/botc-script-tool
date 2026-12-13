@@ -87,7 +87,7 @@ class ConfigStore {
     if (searchParams.has('lang')) {
       searchParams.delete('lang');
       const search = searchParams.toString();
-      window.history.replaceState({}, '', window.location.pathname + (search ? `?${search}` : '') + window.location.hash);
+      window.history.replaceState(window.history.state, '', window.location.pathname + (search ? `?${search}` : '') + window.location.hash);
     }
 
     const hash = window.location.hash;
@@ -112,7 +112,7 @@ class ConfigStore {
     params.set('lang', lang);
     if (hashPath === '#') hashPath = '#/';
     const newHash = `${hashPath}?${params.toString()}`;
-    window.history.replaceState({}, '', window.location.pathname + window.location.search + newHash);
+    window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search + newHash);
   }
 
   // Set language

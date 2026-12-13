@@ -15,6 +15,8 @@ import { isAdditionalLanguage, type Language } from '../utils/languages';
 import { localePacks } from '../utils/i18n/localePacks';
 import A4ScaleControl from './A4ScaleControl';
 import ImageExportDialog from './AppSub/ImageExportDialog';
+import { useTranslation } from '../utils/i18n';
+import { usePreviewTimeout } from './usePreviewTimeout';
 
 const COPY = {
   cn: { title: 'A4 布局预览', checking: '正在检查页面…', fit: '在 A4 范围内', overflow: '超出 A4，请调整后再导出', page: '第', pageEnd: '页', openPreview: '放大查看 A4 预览', previewTip: '双击放大预览',
@@ -39,6 +41,8 @@ const A4LayoutGuide = observer(function A4LayoutGuide({ language, previewFrameRe
   const openTimer = useRef<number | null>(null);
   const [fits, setFits] = useState<boolean[]>([]);
   const [checking, setChecking] = useState(true);
+  const { timeout, reload } = usePreviewTimeout(checking);
+  const { t } = useTranslation();
   const [selected, setSelected] = useState(0);
   const [previewOpen, setPreviewOpen] = useState(false);
 
@@ -60,7 +64,7 @@ const A4LayoutGuide = observer(function A4LayoutGuide({ language, previewFrameRe
       frame.dataset.a4RequestId = String(id);
       frame.contentWindow?.postMessage({ type: 'botc-export-snapshot', snapshot, requestId: id }, location.origin);
     };
-    const schedule = () => { window.clearTimeout(timer); timer = window.setTimeout(send, 350); };
+    const schedule = () => { window.clearTimeout(timer); timer = window.setTimeout(send, frame.dataset.a4RequestId ? 160 : 0); };
     const receive = (event: MessageEvent<{ type: string; requestId?: number }>) => {
       if (event.origin !== location.origin || event.source !== frame.contentWindow) return;
       if (event.data?.type === 'botc-export-ready') {
@@ -117,7 +121,8 @@ const A4LayoutGuide = observer(function A4LayoutGuide({ language, previewFrameRe
         <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5, mb: 1.5 }}>{copy.hint}</Typography>
         <Box sx={{ maxWidth: 440 }}><A4ScaleControl language={language} /></Box>
         <Stack direction="row" flexWrap="wrap" gap={1} sx={{ mt: 1.5 }} aria-live="polite">
-          {checking ? <Typography variant="body2" color="text.secondary">{copy.checking}</Typography> : fits.map((fit, index) => <Button
+          {timeout ? <Button color="warning" onClick={() => reload(frameRef.current)}>{t('site.progress.timeout')} {t('site.catalog.retry')}</Button> :
+          checking ? <Typography variant="body2" color="text.secondary">{copy.checking}</Typography> : fits.map((fit, index) => <Button
             key={index} size="small" variant={selected === index ? 'outlined' : 'text'}
             color={fit ? 'success' : 'error'} onClick={() => setSelected(index)}
             startIcon={fit ? <CheckCircleOutline /> : <ErrorOutline />}
@@ -142,7 +147,8 @@ const A4LayoutGuide = observer(function A4LayoutGuide({ language, previewFrameRe
           src={`${import.meta.env.BASE_URL}export-render.html`}
           style={{ position: 'absolute', top: 0, left: 0, width: viewport.width, height: viewport.height, border: 0,
             transformOrigin: 'top left', transform: `scale(${PREVIEW_WIDTH / viewport.width})`, pointerEvents: 'none' }} />
-        {checking && <Box role="status" aria-label={copy.checking} sx={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', bgcolor: 'rgba(246,241,220,.65)' }}><CircularProgress size={24} /></Box>}
+        {checking && !timeout && <Box role="status" aria-label={copy.checking} sx={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center',
+          'iframe[data-a4-status="layout"] + &': { display: 'none' }, bgcolor: 'rgba(246,241,220,.65)' }}><CircularProgress size={24} /></Box>}
       </Box>
     </Stack>
     {previewOpen && frameRef.current && <ImageExportDialog open sourceFrame={frameRef.current} initialPage={selected}

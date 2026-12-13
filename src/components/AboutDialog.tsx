@@ -24,13 +24,13 @@ import { useState, useCallback, type ReactNode } from 'react';
 import { THEME_COLORS } from '../theme/colors';
 import { useTranslation } from '../utils/i18n';
 import type { TranslationKey } from '../utils/i18n';
+import { email as CONTACT_EMAIL } from '../utils/contact.json';
+import { VersionSettings } from './SiteUpdate';
 
 interface AboutDialogProps {
   open: boolean;
   onClose: () => void;
 }
-
-const CONTACT_EMAIL = 'a454888395@gmail.com';
 
 async function copyEmailToClipboard(text: string): Promise<void> {
   try {
@@ -216,6 +216,7 @@ const AboutDialog = ({ open, onClose }: AboutDialogProps) => {
       </DialogTitle>
 
       <DialogContent sx={{ pt: 2 }}>
+        <VersionSettings />
         {/* About the project */}
         <Box sx={{ mb: 4 }}>
           <Typography

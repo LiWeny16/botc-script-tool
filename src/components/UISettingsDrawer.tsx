@@ -44,6 +44,7 @@ import { localePacks } from '../utils/i18n/localePacks';
 import { legacyPacks } from '../utils/i18n/legacyPacks';
 import { isScriptThemeId, SCRIPT_THEME_IDS, SCRIPT_THEME_LABELS } from '../theme/scriptThemes';
 import FontUploader from './FontUploader';
+import { JinxBackgroundSetting } from './JinxBackgroundSetting';
 
 interface UISettingsDrawerProps {
   open: boolean;
@@ -88,7 +89,7 @@ const UISettingsDrawer = observer(({ open, onClose, onOpenTowerImageDialog }: UI
       keywords: [
         '背景', '图片', '上传', '自定义', '夜晚', '顺序', '中间', '区域',
         'background', 'image', 'upload', 'custom', 'night', 'order', 'main', 'area',
-        t('ui.theme'), ...SCRIPT_THEME_IDS.map(id => t(SCRIPT_THEME_LABELS[id])),
+        t('ui.theme'), t('site.jinx.defaultBackground'), 'jinx', '相克', ...SCRIPT_THEME_IDS.map(id => t(SCRIPT_THEME_LABELS[id])),
       ],
     },
     {
@@ -305,6 +306,9 @@ const UISettingsDrawer = observer(({ open, onClose, onOpenTowerImageDialog }: UI
                       ))}
                     </RadioGroup>
                   </FormControl>
+
+                  <JinxBackgroundSetting value={uiConfigStore.jinxColorOverride} accent="#315F53"
+                    onSelect={color => uiConfigStore.setJinxColorOverride(color)} />
 
                   {/* 提示信息 */}
                   <Box sx={{ 

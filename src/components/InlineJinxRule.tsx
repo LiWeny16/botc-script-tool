@@ -16,13 +16,14 @@ export const InlineJinxRule = observer(function InlineJinxRule({ target, reason,
   const { t } = useTranslation();
   const mobile = useMediaQuery(useTheme().breakpoints.down('md'));
   const config = uiConfigStore.config.characterCard;
+  const color = backgroundColor ?? uiConfigStore.jinxColorOverride;
   const padding = config.jinxPadding * (mobile ? 0.6 : 1);
   const iconScale = (mobile ? 0.65 : 1) * 0.8;
   return (
     <Box data-jinx-target={target?.id} sx={{
       display: 'flex', alignItems: 'center', borderRadius: 1.7,
       gap: config.jinxIconGap * (mobile ? 0.6 : 1), px: padding,
-      backgroundColor: backgroundColor ?? uiConfigStore.themePreset?.jinxBackground ?? '#EDE4D5',
+      backgroundColor: color ?? uiConfigStore.jinxPresetColor,
     }}>
       {target && <CharacterImage src={target.image} alt={target.name} draggable={false} sx={{
         width: config.jinxIconWidthMd * iconScale, height: config.jinxIconHeightMd * iconScale,
@@ -31,7 +32,7 @@ export const InlineJinxRule = observer(function InlineJinxRule({ target, reason,
       <Typography variant="caption" sx={{
         py: padding, flex: 1, minWidth: 0, overflowWrap: 'anywhere',
         fontSize: mobile ? '0.7rem' : `calc(${config.jinxTextFontSizeMd} * 0.93)`,
-        color: backgroundColor ? readableInk(backgroundColor) : THEME_COLORS.text.primary,
+        color: color ? readableInk(color) : THEME_COLORS.text.primary,
         lineHeight: config.jinxTextLineHeight, fontStyle: 'italic !important',
       }}>
         {t('jinx.rule')}: {reason}

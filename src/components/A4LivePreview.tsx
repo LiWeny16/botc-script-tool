@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { Alert, Box, CircularProgress, Stack, Typography } from '@mui/material';
+import { Alert, Box, Button, CircularProgress, Stack, Typography } from '@mui/material';
+import { useTranslation } from '../utils/i18n';
+import { usePreviewTimeout } from './usePreviewTimeout';
 import { a4PageFits, a4PageRoots, type A4Viewport } from '../utils/a4Layout';
 import { snapshotA4Page } from '../utils/a4Snapshot';
 import { A4_PREVIEW_TEXT } from '../utils/a4PreviewText';
@@ -31,6 +33,8 @@ export default function A4LivePreview({ sourceFrame, viewport, language, initial
   const [index, setIndex] = useState(initialPage);
   const [markup, setMarkup] = useState<string | null>(null);
   const [sourceReady, setSourceReady] = useState(false);
+  const { timeout, reload } = usePreviewTimeout(!sourceReady);
+  const { t } = useTranslation();
   const [info, setInfo] = useState<{ count: number; fits: boolean[] }>({ count: 0, fits: [] });
   const [zoom, setZoom] = useState(100);
   const [size, setSize] = useState({ width: 600, height: 600 });
@@ -73,7 +77,9 @@ export default function A4LivePreview({ sourceFrame, viewport, language, initial
       setInfo(old => old.count === pages.length && old.fits.every((fit, i) => fit === fits[i]) ? old : { count: pages.length, fits });
       setSourceReady(Boolean(html) && sourceFrame.dataset.a4Status === 'ready');
     };
-    const queue = () => { window.clearTimeout(timer); timer = window.setTimeout(refresh, 50); };
+    const queue = () => {
+      if (!timer) timer = window.setTimeout(() => { timer = 0; refresh(); }, 75);
+    };
     const bind = () => {
       const doc = sourceFrame.contentDocument;
       if (doc !== activeDoc) {
@@ -117,6 +123,7 @@ export default function A4LivePreview({ sourceFrame, viewport, language, initial
   };
   const fitWidth = () => setZoom(Math.min(500, Math.round(availableWidth / (viewport.width * fitScale) * 100)));
 
+  if (timeout) return <Alert severity="warning" action={<Button onClick={() => reload(sourceFrame)}>{t('site.catalog.retry')}</Button>}>{t('site.progress.timeout')}</Alert>;
   if (!markup) return <Stack role="status" alignItems="center" justifyContent="center" spacing={1.5} sx={{ minHeight: 260, height: fillHeight ? '100%' : undefined, bgcolor: '#eeeae0', borderRadius: 1 }}>
     <CircularProgress size={28} /><Typography variant="body2">{copy.preparing}</Typography>
   </Stack>;
@@ -137,7 +144,8 @@ export default function A4LivePreview({ sourceFrame, viewport, language, initial
         </Box>
       </Box>
     </Box>
-    {!sourceReady && <Box role="status" aria-label={copy.preparing} sx={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', bgcolor: 'rgba(238,234,224,.68)', borderRadius: 1 }}><CircularProgress size={28} /></Box>}
+    {!sourceReady && <Typography role="status" variant="caption" sx={{ position: 'absolute', right: 12, bottom: 12,
+      color: '#183b32', bgcolor: '#fffcf3', borderRadius: 1, px: 1.5, py: .5, pointerEvents: 'none' }}>{copy.preparing}</Typography>}
     </Box>
     <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 1 }}>{A4_PREVIEW_TEXT[language].hint}</Typography>
   </Box>;

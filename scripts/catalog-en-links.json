@@ -1,0 +1,210 @@
+[
+  {
+    "name": "Boozling",
+    "author": "Lau",
+    "sourceName": "BotC Scripts",
+    "sourceUrl": "https://www.botcscripts.com/script/173/9.0.0",
+    "jsonUrl": "https://www.botcscripts.com/script/173/9.0.0/download",
+    "roleCount": 25,
+    "featuredIds": [
+      "pixie",
+      "cerenovus",
+      "fanggu"
+    ]
+  },
+  {
+    "name": "Catfishing",
+    "author": "Emily",
+    "sourceName": "BotC Scripts",
+    "sourceUrl": "https://www.botcscripts.com/script/3/11.1.1",
+    "jsonUrl": "https://www.botcscripts.com/script/3/11.1.1/download",
+    "roleCount": 30,
+    "featuredIds": [
+      "snakecharmer",
+      "widow",
+      "vigormortis"
+    ]
+  },
+  {
+    "name": "Extension Cord",
+    "author": "Viva La Sam",
+    "sourceName": "BotC Scripts",
+    "sourceUrl": "https://www.botcscripts.com/script/42/5.1.0",
+    "jsonUrl": "https://www.botcscripts.com/script/42/5.1.0/download",
+    "roleCount": 30,
+    "featuredIds": [
+      "dreamer",
+      "marionette",
+      "nodashii"
+    ]
+  },
+  {
+    "name": "Hide and Seek",
+    "author": "Narninian & Zaba",
+    "sourceName": "BotC Scripts",
+    "sourceUrl": "https://www.botcscripts.com/script/69/6.1.0",
+    "jsonUrl": "https://www.botcscripts.com/script/69/6.1.0/download",
+    "roleCount": 25,
+    "featuredIds": [
+      "undertaker",
+      "mezepheles",
+      "ojo"
+    ]
+  },
+  {
+    "name": "Lunar Eclipse v1.6",
+    "author": "Ekin",
+    "sourceName": "BotC Scripts",
+    "sourceUrl": "https://www.botcscripts.com/script/312/1.6.0",
+    "jsonUrl": "https://www.botcscripts.com/script/312/1.6.0/download",
+    "roleCount": 25,
+    "featuredIds": [
+      "lycanthrope",
+      "assassin",
+      "zombuul"
+    ]
+  },
+  {
+    "name": "Onion Pies",
+    "author": "Tej",
+    "sourceName": "BotC Scripts",
+    "sourceUrl": "https://www.botcscripts.com/script/4008/1.0.0",
+    "jsonUrl": "https://www.botcscripts.com/script/4008/1.0.0/download",
+    "roleCount": 24,
+    "featuredIds": [
+      "chef",
+      "poisoner",
+      "imp"
+    ]
+  },
+  {
+    "name": "The Passage of Time",
+    "author": "Delta",
+    "sourceName": "BotC Scripts",
+    "sourceUrl": "https://www.botcscripts.com/script/7519/2.3.2",
+    "jsonUrl": "https://www.botcscripts.com/script/7519/2.3.2/download",
+    "roleCount": 30,
+    "featuredIds": [
+      "engineer",
+      "wizard",
+      "shabaloth"
+    ]
+  },
+  {
+    "name": "Ride the Cyclone",
+    "author": "Paradox",
+    "sourceName": "BotC Scripts",
+    "sourceUrl": "https://www.botcscripts.com/script/4098/6.0.0",
+    "jsonUrl": "https://www.botcscripts.com/script/4098/6.0.0/download",
+    "roleCount": 28,
+    "featuredIds": [
+      "balloonist",
+      "boffin",
+      "alhadikhia"
+    ]
+  },
+  {
+    "name": "China Shop",
+    "author": "Autumn",
+    "sourceName": "BotC Scripts",
+    "sourceUrl": "https://www.botcscripts.com/script/4583/2.6.0",
+    "jsonUrl": "https://www.botcscripts.com/script/4583/2.6.0/download",
+    "roleCount": 25,
+    "featuredIds": [
+      "fool",
+      "witch",
+      "lordoftyphon"
+    ]
+  },
+  {
+    "name": "Separation Of Church and State",
+    "author": "Aero",
+    "sourceName": "BotC Scripts",
+    "sourceUrl": "https://www.botcscripts.com/script/154/2.5.0",
+    "jsonUrl": "https://www.botcscripts.com/script/154/2.5.0/download",
+    "roleCount": 26,
+    "featuredIds": [
+      "highpriestess",
+      "harpy",
+      "legion"
+    ]
+  },
+  {
+    "name": "One in one out",
+    "author": "Baron von Klutz",
+    "sourceName": "BotC Scripts",
+    "sourceUrl": "https://www.botcscripts.com/script/5318/1.0.0",
+    "jsonUrl": "https://www.botcscripts.com/script/5318/1.0.0/download",
+    "roleCount": 26,
+    "featuredIds": [
+      "villageidiot",
+      "mezepheles",
+      "kazali"
+    ]
+  },
+  {
+    "name": "Poppyganda",
+    "author": "Dan",
+    "sourceName": "BotC Scripts",
+    "sourceUrl": "https://www.botcscripts.com/script/79/3.0.0",
+    "jsonUrl": "https://www.botcscripts.com/script/79/3.0.0/download",
+    "roleCount": 24,
+    "featuredIds": [
+      "poppygrower",
+      "eviltwin",
+      "vortox"
+    ]
+  },
+  {
+    "name": "Accounting for Everyone",
+    "author": "Zadon",
+    "sourceName": "BotC Scripts",
+    "sourceUrl": "https://www.botcscripts.com/script/119/2.2.0",
+    "jsonUrl": "https://www.botcscripts.com/script/119/2.2.0/download",
+    "roleCount": 25,
+    "featuredIds": [
+      "king",
+      "vizier",
+      "fanggu"
+    ]
+  },
+  {
+    "name": "Outed Evil",
+    "author": "Manny",
+    "sourceName": "BotC Scripts",
+    "sourceUrl": "https://www.botcscripts.com/script/196/5.0.0",
+    "jsonUrl": "https://www.botcscripts.com/script/196/5.0.0/download",
+    "roleCount": 31,
+    "featuredIds": [
+      "alchemist",
+      "psychopath",
+      "lleech"
+    ]
+  },
+  {
+    "name": "The Ballad of Seat 7",
+    "author": "TrashWarlock",
+    "sourceName": "BotC Scripts",
+    "sourceUrl": "https://www.botcscripts.com/script/6687/6.0.0",
+    "jsonUrl": "https://www.botcscripts.com/script/6687/6.0.0/download",
+    "roleCount": 29,
+    "featuredIds": [
+      "fisherman",
+      "boomdandy",
+      "pukka"
+    ]
+  },
+  {
+    "name": "A Blade In The Dark",
+    "author": "SummerM",
+    "sourceName": "BotC Scripts",
+    "sourceUrl": "https://www.botcscripts.com/script/10596/1.0.0",
+    "jsonUrl": "https://www.botcscripts.com/script/10596/1.0.0/download",
+    "roleCount": 26,
+    "featuredIds": [
+      "nightwatchman",
+      "assassin",
+      "yaggababble"
+    ]
+  }
+]

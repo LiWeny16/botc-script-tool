@@ -146,6 +146,7 @@ const JinxSection = observer(({ script, compact = false }: JinxSectionProps) => 
             }}>
                 {uniqueJinxes.map((jinx, index) => {
                     const jinxKey = `${jinx.characterA.id}-${jinx.characterB.id}-${index}`;
+                    const background = jinx.jinxInfo.backgroundColor ?? uiConfigStore.jinxColorOverride;
                     return (
                         <Paper
                             key={jinxKey}
@@ -158,7 +159,7 @@ const JinxSection = observer(({ script, compact = false }: JinxSectionProps) => 
                                 display: 'flex',
                                 alignItems: 'center',
                                 p: 0.3 * COMPACT_SCALE,
-                                backgroundColor: jinx.jinxInfo.backgroundColor ?? uiConfigStore.themePreset?.jinxBackground ?? 'rgba(237, 228, 213, 0.6)',
+                                backgroundColor: background ?? uiConfigStore.themePreset?.jinxBackground ?? 'rgba(237, 228, 213, 0.6)',
                                 borderRadius: 2,
                                 border: '1px solid rgba(0, 0, 0, 0.1)',
                             }}
@@ -239,7 +240,7 @@ const JinxSection = observer(({ script, compact = false }: JinxSectionProps) => 
                                         fontFamily: uiConfigStore.jinxTextFont,
                                         fontSize: { xs: `${0.85 * COMPACT_SCALE}rem`, sm: `${0.9 * COMPACT_SCALE}rem`, md: `${1.14 * COMPACT_SCALE}rem` },
                                         lineHeight: 1.6,
-                                        color: jinx.jinxInfo.backgroundColor ? readableInk(jinx.jinxInfo.backgroundColor) : THEME_COLORS.text.primary,
+                                        color: background ? readableInk(background) : THEME_COLORS.text.primary,
                                         fontStyle: 'italic',
                                     }}
                                 >

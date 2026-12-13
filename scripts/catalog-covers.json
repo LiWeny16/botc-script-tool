@@ -1,0 +1,79 @@
+{
+  "/scripts/json/custom/一夜鱼龙舞3.2.json": {
+    "src": "/scripts/covers/cover-36a7e351bb7d-23bb827c7d45.webp",
+    "blur": "data:image/webp;base64,UklGRgoBAABXRUJQVlA4WAoAAAAQAAAAFQAACwAAQUxQSJMAAAARd6C2bRs25NHpNSIC7R1ZPplPWziorb1N/jjgj4OloEPBFMBwQFDQZYAhIcHAVABVQLEQHICHDBER/VcQEAAizgDAgnFKAKKLKqOIJNz2m6xIKfovt9NObSRLtpfZPowec7bcP39/O73OjePwdnyt9RTddf44J1Njsjpofb2ZIQefUl3f1wJ8aVqUpaDgQ2ScIwEAVlA4IFAAAACwAwCdASoWAAwAPyWAtVGuKKUisAgBwCSJZQAASB7mIIwuUebQAAD970udSDSEnlLLoyRAXzHShOhq1z45/j3Gmfb3vOCXozwO+h6FbCwoAA==",
+    "width": 496,
+    "height": 270,
+    "size": 52840
+  },
+  "/scripts/json/custom/放飞理想-Drus阿源.json": {
+    "src": "/scripts/covers/cover-8c7cfaf2e3c6-6e64fe1e94dd.webp",
+    "blur": "data:image/webp;base64,UklGRsgAAABXRUJQVlA4WAoAAAAQAAAACwAACwAAQUxQSGMAAAARd6AgbQMWTsBfRATkiaSvmAJDWtuefL/B//0GE6AlkMIGWAYTYAJMgU4OGXQy6ESQRg4R/U9ARARqWpYg3CtyhxntscXS3Z+7Ue7+vaM2puusFU+WIZLU9AObAQrBCAAi/AAAVlA4ID4AAABwAQCdASoMAAwABIByJbACdABbgAD8i4/H+8Yfz76Bk+8DsOLbBYpYEmVWkvF0P+cLm+HiVn3AVQ4qyHV8AA==",
+    "width": 270,
+    "height": 270,
+    "size": 8048
+  },
+  "/scripts/json/custom/疯哑急.json": {
+    "src": "/scripts/covers/cover-31667ccb2963-13bee3fff5b7.webp",
+    "blur": "data:image/webp;base64,UklGRuQAAABXRUJQVlA4WAoAAAAQAAAAEQAACwAAQUxQSIAAAAARd6CgbRs2piHo3RYRMdLLaIUmgoPatpUIKhBBCmgBbcD6AWCkABZgNIAH8ABogLEEXxrMTfFDRPQ/dN0JJlNTVZwwKVZVrCmTYn243+emWh66/jNsPW3VfTnnT2Is35xzMdZe/voD+J1J2jAA4ln5F2mo7R0FgLG2FtIwl8WTAFZQOCA+AAAAsAIAnQEqEgAMAASAciWMAxNhCuANXJIaCiJI7QsAAPjPKiAV3gPn+tehsqyex0AARjwGITruo5bbBiAAAAA=",
+    "width": 397,
+    "height": 270,
+    "size": 31248
+  },
+  "/scripts/json/custom/飞越疯人院2-太一.json": {
+    "src": "/scripts/covers/cover-e4a396c4b7d8-c4569dfd3448.webp",
+    "blur": "data:image/webp;base64,UklGRtoAAABXRUJQVlA4WAoAAAAQAAAAFwAABwAAQUxQSHkAAAARd6CmbQM2BCBdVyMijjxJpcIBQ1rbnpzfoBNCCWyASTAFpsAUmAJT4B8GfRksglJIIomI/qfAI85sKl1QRWTbqpqTIfQSR4yTJMHP3rdz5eTTTI7vZhTWLMLb8XzvDierXQxwnMAoLJUx0qXv/iqQmj71bTtOAkcDAFZQOCA6AAAAkAMAnQEqGAAIAD8lfLRRrielIrAIAcAkiUAVgAII5fxOGrOxQAD+uYeHoB3l6YBaMV8/KnzgvWWAAA==",
+    "width": 540,
+    "height": 173,
+    "size": 37450
+  },
+  "/scripts/json/official/Bad Moon Rising.json": {
+    "src": "/scripts/covers/cover-345db9e1657b-6126b04b2741.webp",
+    "blur": "data:image/webp;base64,UklGRroAAABXRUJQVlA4WAoAAAAQAAAACwAACwAAQUxQSGYAAAARd6CwbRsUjhkiInirerI3Y+cDbAIATEIES6ABZgTQAoMIFsD5nV8bQARoIA0sV0T/Q4QIyTx0XNeSdS9NA0yTZsosWq9ba9NxPzpNH6+7I/rw/j0B5fP3RIzOu1BZOi6hwgDHtwRWUDggLgAAALABAJ0BKgwADAAEgHIlsAJ0AHVamAAA1ncDuLVchu4sbezj9loMeutZFc4AAAA=",
+    "width": 270,
+    "height": 270,
+    "size": 38642
+  },
+  "/scripts/json/official/Secret Whispering.json": {
+    "src": "/scripts/covers/cover-82c34ef241bc-ce2d79e57d77.webp",
+    "blur": "data:image/webp;base64,UklGRgoBAABXRUJQVlA4WAoAAAAQAAAAEwAACwAAQUxQSIoAAAARd6C4bRM4xbcnEBEx2Wr9i363cFBr25q8X4Pv/xtogGkAgQKzApYADeANWACkgTXg0GBnDegT0f8AILSRBADCL8pQAoBq9sfaEMDJ7vXZOgJEfh2ncywB1Tz/0zCXxN7iOf6G2hD7i9v3c6ktsd/u749jHwr2i251WFWWWAVZ2VUzQxBKB2loJABWUDggWgAAALADAJ0BKhQADAA/JXq0Ua4npSKwCAHAJIlkAL84Fw0fFAQT/TRYAP4y1u0J13c8Mv2YUB6zNhKquEMQKdjaemjSpH//j7qAVYKUge3lGGmEo+4/hLucA6gAAA==",
+    "width": 445,
+    "height": 270,
+    "size": 37032
+  },
+  "/scripts/json/official/Sects & Violets.json": {
+    "src": "/scripts/covers/cover-7888ddc8509b-704cc0afd6ec.webp",
+    "blur": "data:image/webp;base64,UklGRrwAAABXRUJQVlA4WAoAAAAQAAAACwAACwAAQUxQSGoAAAARd6CwkQw45+cOEREGLDjE9eMSrGnbVjWuwQuCBLivABqgCJqg/hugAQqhCIrgITygiP4Hy3EyT8mW5dq8GZVlLDjtslaa0W57LRrtddSCNH1PysDpf1MaNt8Z4jDbRh0jnCIQAMKaCg4AVlA4ICwAAAAQAgCdASoMAAwABIByJYgC7AEPRYhWYCAAAP7ALZsg7Mj+TciCHpLi2zAAAA==",
+    "width": 270,
+    "height": 270,
+    "size": 34700
+  },
+  "/scripts/json/official/Supreme Pleasure.json": {
+    "src": "/scripts/covers/cover-9251aeea2711-14db59b267f9.webp",
+    "blur": "data:image/webp;base64,UklGRsQAAABXRUJQVlA4WAoAAAAQAAAACwAACwAAQUxQSF8AAAARd6CmbQMW90pXRITMvjRhS8AYAAA1dwZFUAKxEaTAEBogAfYaQBrMYAopUDSDiOj/BIBfhBnnGHPjuoI5YZlaOuqXxtbFdna2au/v58oli9Y5oMgpUwsi7VgCAoQxBgBWUDggPgAAALABAJ0BKgwADAAEgHIlsAJ0ANi3SAAAzJe3B5O3jSHx7kXg3rXyDjBH12d5SdbJ5K1QkPyN64WycTZaOHAA",
+    "width": 270,
+    "height": 270,
+    "size": 17556
+  },
+  "/scripts/json/official/Trouble Brewing.json": {
+    "src": "/scripts/covers/cover-217a02239925-cc58b8fdc71d.webp",
+    "blur": "data:image/webp;base64,UklGRrwAAABXRUJQVlA4WAoAAAAQAAAACwAACwAAQUxQSGkAAAARd0A2aZuDjknbiIhsZ7xnmwZGtW0rIQKLBlpAA3gAn3sBS6AJNIDPLcInAlSgAzF+RP8DwUWDw1AxLm0S98arpsUcvIOgj8+3ae7+vKvjjuD+9ea8lggW09zZYlyUmcoYfgB5nIWSTAIAVlA4ICwAAACQAQCdASoMAAwABIByJagCdACfMwAA/a/0/ngliesq2FK2GvDroUvSn0QAAA==",
+    "width": 270,
+    "height": 270,
+    "size": 39146
+  },
+  "/scripts/json/official_mix/上帝缺席.json": {
+    "src": "/scripts/covers/cover-89b1b0e731b3-ca5dba80e85a.webp",
+    "blur": "data:image/webp;base64,UklGRvIAAABXRUJQVlA4WAoAAAAQAAAAFwAACQAAQUxQSIkAAAARd6C2bRs2Bs9piiIiAr+LNljCQW3tadM66F8HAQMlBSgg4CCpAlTwdwpQQeYAJUwBOZiIgoiI/gsIiljjge8tEYG7KSDzAUDcuvsFYhoCpWL/fj1InrI4Kdrr/7co0kJZvM3ORJaF6frD7fMcI6mU7XFy93MdL8x8j27McrXNYsOl0WWRzEmrGQBWUDggQgAAANADAJ0BKhgACgA/JXy2Ui4npSKwCAHAJIllAL84H2//UHPFz2brwADbCYzrzeDV7o1u8CykK5OoM+KMDX4EfrgAAA==",
+    "width": 300,
+    "height": 120,
+    "size": 9282
+  },
+  "/scripts/json/official_mix/仇海溺行.json": {
+    "src": "/scripts/covers/cover-2c8d1ab2b21a-2e8d385a38e0.webp",
+    "blur": "data:image/webp;base64,UklGRvAAAABXRUJQVlA4WAoAAAAQAAAAFwAACQAAQUxQSI8AAAARd6C4bRQ2RntdASIixofbtcXTPRzU2rY0EIFFkAaDBFZgVgAroAE8gRX4rQB8JPilAfwNtjwR/Q83iv2bm3WpYxqvtgwer5YMwcUK0fz1IiRoal+zlZZxs51q+Ng13+cOi59eUr/mkhI4/ppVn2yVAPI49d5/MgQAUkpFqyBsp4lsAEBS5xkXxYgJIXN6BwBWUDggOgAAABADAJ0BKhgACgAu5ZLJZKSuLi4OAORLKAW9wSt+FF4kAAD4PXjv6RnHBChOJDW2W36uO4+bac6AAAA=",
+    "width": 540,
+    "height": 221,
+    "size": 62064
+  }
+}

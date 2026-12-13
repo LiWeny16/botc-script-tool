@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-08-30T13:10:29.271Z",
-  "version": 1,
+  "generatedAt": "2026-12-13T07:58:31.253Z",
+  "version": 2,
   "scripts": [
     {
-      "id": "custom-v3-v3-0-1-json",
+      "id": "custom-v3-v3-0-1-json-23eb8343",
       "name": "彩虹派对V3",
       "nameEn": "LGBT's Party V3",
       "author": "左影 & 小完能大雷子",
@@ -11,11 +11,52 @@
       "category": "custom",
       "logo": "",
       "jsonUrl": "/scripts/json/custom/彩虹派对-左影&小完能大雷子v3.0.1.json",
+      "roles": [
+        "模范情侣",
+        "内裤模特",
+        "任务M",
+        "男科医生",
+        "安全套销售",
+        "纯情派",
+        "黑皮体育生",
+        "帅受",
+        "纯攻",
+        "疾控志愿者",
+        "恋爱高手",
+        "熬夜冠军",
+        "训狗S",
+        "Side",
+        "小三",
+        "花痴",
+        "钻石男大",
+        "天菜",
+        "Inpa爱好者",
+        "会所头牌",
+        "邪恶的0.5",
+        "恐同份子",
+        "肌肉公0",
+        "持久大1",
+        "炮王",
+        "酒店前台",
+        "文武黄",
+        "恋脚福利",
+        "剧情教主",
+        "目的地酒吧",
+        "攻",
+        "受"
+      ],
+      "roleCount": 32,
+      "sourceName": "钟楼剧本博物馆",
+      "sourceUrl": "https://wiki.biligame.com/jbzlbwgwjcygf/彩虹派对",
+      "referenceAuthor": "北京星爵爷（左影）&小完能大雷子",
+      "aliases": [
+        "彩虹派对"
+      ],
       "file": "彩虹派对-左影&小完能大雷子v3.0.1.json",
       "dir": "custom"
     },
     {
-      "id": "custom-drus-json",
+      "id": "custom-drus-json-233639af",
       "name": "放飞理想",
       "nameEn": "Dream Now!",
       "author": "阿源",
@@ -23,11 +64,31 @@
       "category": "custom",
       "logo": "https://www.bloodstar.xyz/p/Drus/5GMXJ/_meta.png",
       "jsonUrl": "/scripts/json/custom/放飞理想-Drus阿源.json",
+      "roles": [
+        "白日梦想家",
+        "失去梦想家",
+        "氪金梦想家",
+        "扼杀梦想家",
+        "云端筑梦师",
+        "哨兵",
+        "冒险家"
+      ],
+      "roleCount": 7,
+      "cover": {
+        "src": "/scripts/covers/cover-8c7cfaf2e3c6-6e64fe1e94dd.webp",
+        "blur": "data:image/webp;base64,UklGRsgAAABXRUJQVlA4WAoAAAAQAAAACwAACwAAQUxQSGMAAAARd6AgbQMWTsBfRATkiaSvmAJDWtuefL/B//0GE6AlkMIGWAYTYAJMgU4OGXQy6ESQRg4R/U9ARARqWpYg3CtyhxntscXS3Z+7Ue7+vaM2puusFU+WIZLU9AObAQrBCAAi/AAAVlA4ID4AAABwAQCdASoMAAwABIByJbACdABbgAD8i4/H+8Yfz76Bk+8DsOLbBYpYEmVWkvF0P+cLm+HiVn3AVQ4qyHV8AA==",
+        "width": 270,
+        "height": 270,
+        "size": 8048
+      },
+      "sourceName": "钟楼剧本博物馆",
+      "sourceUrl": "https://wiki.biligame.com/jbzlbwgwjcygf/放飞理想",
+      "referenceAuthor": "阿源",
       "file": "放飞理想-Drus阿源.json",
       "dir": "custom"
     },
     {
-      "id": "custom-2-2-json",
+      "id": "custom-2-2-json-2b333454",
       "name": "飞跃疯人院2",
       "nameEn": "Crazy House 2",
       "author": "太一",
@@ -35,11 +96,48 @@
       "category": "custom",
       "logo": "https://www.bloodstar.xyz/p/humlet/FRY7-9/_meta.png",
       "jsonUrl": "/scripts/json/custom/飞越疯人院2-太一.json",
+      "roles": [
+        "juggler",
+        "pixie",
+        "noble",
+        "送报童",
+        "游歌者",
+        "balloonist",
+        "exorcist",
+        "innkeeper",
+        "ravenkeeper",
+        "殉教少女",
+        "magician",
+        "lunatic",
+        "雪人",
+        "hermit",
+        "玩偶",
+        "mastermind",
+        "xaan",
+        "imp",
+        "pukka",
+        "病房监控"
+      ],
+      "roleCount": 20,
+      "cover": {
+        "src": "/scripts/covers/cover-e4a396c4b7d8-c4569dfd3448.webp",
+        "blur": "data:image/webp;base64,UklGRtoAAABXRUJQVlA4WAoAAAAQAAAAFwAABwAAQUxQSHkAAAARd6CmbQM2BCBdVyMijjxJpcIBQ1rbnpzfoBNCCWyASTAFpsAUmAJT4B8GfRksglJIIomI/qfAI85sKl1QRWTbqpqTIfQSR4yTJMHP3rdz5eTTTI7vZhTWLMLb8XzvDierXQxwnMAoLJUx0qXv/iqQmj71bTtOAkcDAFZQOCA6AAAAkAMAnQEqGAAIAD8lfLRRrielIrAIAcAkiUAVgAII5fxOGrOxQAD+uYeHoB3l6YBaMV8/KnzgvWWAAA==",
+        "width": 540,
+        "height": 173,
+        "size": 37450
+      },
+      "sourceName": "钟楼剧本博物馆",
+      "sourceUrl": "https://wiki.biligame.com/jbzlbwgwjcygf/飞越疯人院Ⅱ",
+      "referenceAuthor": "太一",
+      "aliases": [
+        "飞越疯人院Ⅱ"
+      ],
       "file": "飞越疯人院2-太一.json",
-      "dir": "custom"
+      "dir": "custom",
+      "roleArt": "/scripts/role-art/d6e328d050e9.webp"
     },
     {
-      "id": "custom-json",
+      "id": "custom-json-8306c36a",
       "name": "疯 哑 急",
       "nameEn": "",
       "author": "庸医",
@@ -47,11 +145,60 @@
       "category": "custom",
       "logo": "https://www.helloimg.com/i/2025/06/06/6842b46ebbad1.png",
       "jsonUrl": "/scripts/json/custom/疯哑急.json",
+      "roles": [
+        "amnesiac",
+        "langzhong",
+        "empath",
+        "villageidiot",
+        "bountyhunter",
+        "banshee",
+        "magician",
+        "bianlianshi",
+        "savant",
+        "pixie",
+        "snakecharmer",
+        "gossip",
+        "wudaozhe",
+        "mutant",
+        "drunk",
+        "lunatic",
+        "barber",
+        "nichen",
+        "harpy",
+        "marionette",
+        "cerenovus",
+        "goblin",
+        "godfather",
+        "lilmonsta",
+        "taotie",
+        "vigormortis",
+        "alhadikhia",
+        "往生者",
+        "无敌说书人",
+        "圣洁之魂",
+        "疯哑急",
+        "进阶相克规则"
+      ],
+      "roleCount": 32,
+      "cover": {
+        "src": "/scripts/covers/cover-31667ccb2963-13bee3fff5b7.webp",
+        "blur": "data:image/webp;base64,UklGRuQAAABXRUJQVlA4WAoAAAAQAAAAEQAACwAAQUxQSIAAAAARd6CgbRs2piHo3RYRMdLLaIUmgoPatpUIKhBBCmgBbcD6AWCkABZgNIAH8ABogLEEXxrMTfFDRPQ/dN0JJlNTVZwwKVZVrCmTYn243+emWh66/jNsPW3VfTnnT2Is35xzMdZe/voD+J1J2jAA4ln5F2mo7R0FgLG2FtIwl8WTAFZQOCA+AAAAsAIAnQEqEgAMAASAciWMAxNhCuANXJIaCiJI7QsAAPjPKiAV3gPn+tehsqyex0AARjwGITruo5bbBiAAAAA=",
+        "width": 397,
+        "height": 270,
+        "size": 31248
+      },
+      "sourceName": "钟楼剧本博物馆",
+      "sourceUrl": "https://wiki.biligame.com/jbzlbwgwjcygf/疯哑急",
+      "referenceAuthor": "庸医",
+      "aliases": [
+        "疯哑急"
+      ],
       "file": "疯哑急.json",
-      "dir": "custom"
+      "dir": "custom",
+      "roleArt": "/scripts/role-art/ccdcc158197d.webp"
     },
     {
-      "id": "custom-v3-0-zets-json",
+      "id": "custom-v3-0-zets-json-8d5a5273",
       "name": "复活庆典v3.0",
       "nameEn": "Heathens vs Easters",
       "author": "Zets",
@@ -59,11 +206,47 @@
       "category": "custom",
       "logo": "https://i.postimg.cc/Vs30P8F4/image.png",
       "jsonUrl": "/scripts/json/custom/复活庆典-Zets.json",
+      "roles": [
+        "amnesiac",
+        "librarian",
+        "bountyhunter",
+        "pixie",
+        "balloonist",
+        "savant",
+        "nightwatchman",
+        "huntsman",
+        "fisherman",
+        "farmer",
+        "virgin",
+        "异教徒",
+        "cannibal",
+        "mutant",
+        "damsel",
+        "drunk",
+        "lunatic",
+        "heretic",
+        "marionette",
+        "baron",
+        "cerenovus",
+        "scarletwoman",
+        "nodashii",
+        "vigormortis",
+        "lilmonsta",
+        "灯神"
+      ],
+      "roleCount": 26,
+      "sourceName": "钟楼剧本博物馆",
+      "sourceUrl": "https://wiki.biligame.com/jbzlbwgwjcygf/复活庆典",
+      "referenceAuthor": "Zets",
+      "aliases": [
+        "复活庆典"
+      ],
       "file": "复活庆典-Zets.json",
-      "dir": "custom"
+      "dir": "custom",
+      "roleArt": "/scripts/role-art/6025d9b12f4d.webp"
     },
     {
-      "id": "custom-json",
+      "id": "custom-json-a51f6e90",
       "name": "开心快乐猴",
       "nameEn": "Happy Happy Monkey",
       "author": "开心猴·祥东&开心猴·小赤",
@@ -71,11 +254,40 @@
       "category": "custom",
       "logo": "https://free.picui.cn/free/2025/09/21/68d009247c692.png",
       "jsonUrl": "/scripts/json/custom/开心快乐猴-祥东&小赤.json",
+      "roles": [
+        "investigator",
+        "chef",
+        "daoke",
+        "empath",
+        "sailor",
+        "towncrier",
+        "oracle",
+        "jinyiwei",
+        "seamstress",
+        "nightwatchman",
+        "savant",
+        "soldier",
+        "wudaozhe",
+        "recluse",
+        "drunk",
+        "golem",
+        "snitch",
+        "harpy",
+        "witch",
+        "xaan",
+        "widow",
+        "开心猴"
+      ],
+      "roleCount": 22,
+      "sourceName": "钟楼剧本博物馆",
+      "sourceUrl": "https://wiki.biligame.com/jbzlbwgwjcygf/开心快乐猴",
+      "referenceAuthor": "开心猴•祥东&开心猴",
       "file": "开心快乐猴-祥东&小赤.json",
-      "dir": "custom"
+      "dir": "custom",
+      "roleArt": "/scripts/role-art/e5fc4bc518f7.webp"
     },
     {
-      "id": "custom-3-2-json",
+      "id": "custom-3-2-json-bcd6294c",
       "name": "一夜鱼龙舞",
       "nameEn": "",
       "author": "驯鹿&痴愚",
@@ -83,11 +295,52 @@
       "category": "custom",
       "logo": "https://oss.gstonegames.com/data_file/clocktower/edition_icon/custom/d_2930053946861_e94fce3e.jpg",
       "jsonUrl": "/scripts/json/custom/一夜鱼龙舞3.2.json",
+      "roles": [
+        "司簿",
+        "qintianjian",
+        "yinyangshi",
+        "舞狮人",
+        "yinluren",
+        "daoshi",
+        "zhifu",
+        "香客",
+        "御史",
+        "tixingguan",
+        "舞龙头",
+        "舞龙尾",
+        "chongfei",
+        "sage",
+        "鱼灯",
+        "天子",
+        "红颜",
+        "sweetheart",
+        "朱厌",
+        "gudiao",
+        "祸斗",
+        "契灵",
+        "诡美人",
+        "长安红茶",
+        "冤",
+        "凤",
+        "舞龙身"
+      ],
+      "roleCount": 27,
+      "cover": {
+        "src": "/scripts/covers/cover-36a7e351bb7d-23bb827c7d45.webp",
+        "blur": "data:image/webp;base64,UklGRgoBAABXRUJQVlA4WAoAAAAQAAAAFQAACwAAQUxQSJMAAAARd6C2bRs25NHpNSIC7R1ZPplPWziorb1N/jjgj4OloEPBFMBwQFDQZYAhIcHAVABVQLEQHICHDBER/VcQEAAizgDAgnFKAKKLKqOIJNz2m6xIKfovt9NObSRLtpfZPowec7bcP39/O73OjePwdnyt9RTddf44J1Njsjpofb2ZIQefUl3f1wJ8aVqUpaDgQ2ScIwEAVlA4IFAAAACwAwCdASoWAAwAPyWAtVGuKKUisAgBwCSJZQAASB7mIIwuUebQAAD970udSDSEnlLLoyRAXzHShOhq1z45/j3Gmfb3vOCXozwO+h6FbCwoAA==",
+        "width": 496,
+        "height": 270,
+        "size": 52840
+      },
+      "sourceName": "钟楼剧本博物馆",
+      "sourceUrl": "https://wiki.biligame.com/jbzlbwgwjcygf/一夜鱼龙舞",
+      "referenceAuthor": "驯鹿&痴愚",
       "file": "一夜鱼龙舞3.2.json",
-      "dir": "custom"
+      "dir": "custom",
+      "roleArt": "/scripts/role-art/76d07eb79f86.webp"
     },
     {
-      "id": "official-bad-moon-rising-json",
+      "id": "official-bad-moon-rising-json-4b926e97",
       "name": "黯月初升",
       "nameEn": "Bad Moon Rising",
       "author": "Official",
@@ -95,23 +348,88 @@
       "category": "official",
       "logo": "/imgs/images/scripts/official/Logo_bad_moon_rising.png",
       "jsonUrl": "/scripts/json/official/Bad Moon Rising.json",
+      "roles": [
+        "grandmother",
+        "sailor",
+        "chambermaid",
+        "exorcist",
+        "innkeeper",
+        "gambler",
+        "gossip",
+        "courtier",
+        "professor",
+        "minstrel",
+        "tealady",
+        "pacifist",
+        "fool",
+        "goon",
+        "lunatic",
+        "tinker",
+        "moonchild",
+        "godfather",
+        "devilsadvocate",
+        "assassin",
+        "mastermind",
+        "zombuul",
+        "pukka",
+        "shabaloth",
+        "po"
+      ],
+      "roleCount": 25,
+      "cover": {
+        "src": "/scripts/covers/cover-345db9e1657b-6126b04b2741.webp",
+        "blur": "data:image/webp;base64,UklGRroAAABXRUJQVlA4WAoAAAAQAAAACwAACwAAQUxQSGYAAAARd6CwbRsUjhkiInirerI3Y+cDbAIATEIES6ABZgTQAoMIFsD5nV8bQARoIA0sV0T/Q4QIyTx0XNeSdS9NA0yTZsosWq9ba9NxPzpNH6+7I/rw/j0B5fP3RIzOu1BZOi6hwgDHtwRWUDggLgAAALABAJ0BKgwADAAEgHIlsAJ0AHVamAAA1ncDuLVchu4sbezj9loMeutZFc4AAAA=",
+        "width": 270,
+        "height": 270,
+        "size": 38642
+      },
+      "sourceName": "Blood on the Clocktower Wiki",
+      "sourceUrl": "https://wiki.bloodontheclocktower.com/Bad_Moon_Rising",
       "file": "Bad Moon Rising.json",
-      "dir": "official"
+      "dir": "official",
+      "roleArt": "/scripts/role-art/d5fb72cecf95.webp"
     },
     {
-      "id": "official-secret-whispering-json",
+      "id": "official-secret-whispering-json-84d3457a",
       "name": "窃窃私语",
-      "nameEn": "Secret Whispering",
-      "author": "Official",
+      "nameEn": "Laissez un Faire",
+      "author": "Steven Medway",
       "description": "",
       "category": "official",
       "logo": "https://oss.gstonegames.com/static/image/team/202206/c_8013445915561_50d8c906.jpg",
       "jsonUrl": "/scripts/json/official/Secret Whispering.json",
+      "roles": [
+        "savant",
+        "artist",
+        "balloonist",
+        "amnesiac",
+        "fisherman",
+        "cannibal",
+        "lunatic",
+        "mutant",
+        "widow",
+        "goblin",
+        "leviathan"
+      ],
+      "roleCount": 11,
+      "cover": {
+        "src": "/scripts/covers/cover-82c34ef241bc-ce2d79e57d77.webp",
+        "blur": "data:image/webp;base64,UklGRgoBAABXRUJQVlA4WAoAAAAQAAAAEwAACwAAQUxQSIoAAAARd6C4bRM4xbcnEBEx2Wr9i363cFBr25q8X4Pv/xtogGkAgQKzApYADeANWACkgTXg0GBnDegT0f8AILSRBADCL8pQAoBq9sfaEMDJ7vXZOgJEfh2ncywB1Tz/0zCXxN7iOf6G2hD7i9v3c6ktsd/u749jHwr2i251WFWWWAVZ2VUzQxBKB2loJABWUDggWgAAALADAJ0BKhQADAA/JXq0Ua4npSKwCAHAJIlkAL84Fw0fFAQT/TRYAP4y1u0J13c8Mv2YUB6zNhKquEMQKdjaemjSpH//j7qAVYKUge3lGGmEo+4/hLucA6gAAA==",
+        "width": 445,
+        "height": 270,
+        "size": 37032
+      },
+      "aliases": [
+        "Secret Whispering"
+      ],
+      "sourceName": "The Pandemonium Institute",
+      "sourceUrl": "https://bloodontheclocktower.com/pages/custom-scripts",
       "file": "Secret Whispering.json",
-      "dir": "official"
+      "dir": "official",
+      "roleArt": "/scripts/role-art/11fe94d66fc7.webp"
     },
     {
-      "id": "official-sects-violets-json",
+      "id": "official-sects-violets-json-11d4eab0",
       "name": "梦陨春宵",
       "nameEn": "Sects & Violets",
       "author": "Official",
@@ -119,23 +437,88 @@
       "category": "official",
       "logo": "/imgs/images/scripts/official/Logo_sects_and_violets.png",
       "jsonUrl": "/scripts/json/official/Sects & Violets.json",
+      "roles": [
+        "clockmaker",
+        "dreamer",
+        "snakecharmer",
+        "mathematician",
+        "flowergirl",
+        "towncrier",
+        "oracle",
+        "savant",
+        "seamstress",
+        "philosopher",
+        "artist",
+        "juggler",
+        "sage",
+        "mutant",
+        "sweetheart",
+        "barber",
+        "klutz",
+        "eviltwin",
+        "witch",
+        "cerenovus",
+        "pithag",
+        "fanggu",
+        "vigormortis",
+        "nodashii",
+        "vortox"
+      ],
+      "roleCount": 25,
+      "cover": {
+        "src": "/scripts/covers/cover-7888ddc8509b-704cc0afd6ec.webp",
+        "blur": "data:image/webp;base64,UklGRrwAAABXRUJQVlA4WAoAAAAQAAAACwAACwAAQUxQSGoAAAARd6CwkQw45+cOEREGLDjE9eMSrGnbVjWuwQuCBLivABqgCJqg/hugAQqhCIrgITygiP4Hy3EyT8mW5dq8GZVlLDjtslaa0W57LRrtddSCNH1PysDpf1MaNt8Z4jDbRh0jnCIQAMKaCg4AVlA4ICwAAAAQAgCdASoMAAwABIByJYgC7AEPRYhWYCAAAP7ALZsg7Mj+TciCHpLi2zAAAA==",
+        "width": 270,
+        "height": 270,
+        "size": 34700
+      },
+      "sourceName": "Blood on the Clocktower Wiki",
+      "sourceUrl": "https://wiki.bloodontheclocktower.com/Sects_%26_Violets",
       "file": "Sects & Violets.json",
-      "dir": "official"
+      "dir": "official",
+      "roleArt": "/scripts/role-art/dc28f6978d19.webp"
     },
     {
-      "id": "official-supreme-pleasure-json",
+      "id": "official-supreme-pleasure-json-1e65ad15",
       "name": "无上愉悦",
-      "nameEn": "Supreme Pleasure",
-      "author": "Official",
+      "nameEn": "No Greater Joy",
+      "author": "Steven Medway",
       "description": "",
       "category": "official",
       "logo": "https://clocktower-wiki.gstonegames.com/images/thumb/c/ce/Ngj.png/450px-Ngj.png",
-      "jsonUrl": "/scripts/json/official/Supreme Pleasure.json",
-      "file": "Supreme Pleasure.json",
-      "dir": "official"
+      "jsonUrl": "/scripts/json/official/supreme pleasure.json",
+      "roles": [
+        "investigator",
+        "empath",
+        "chambermaid",
+        "clockmaker",
+        "artist",
+        "sage",
+        "drunk",
+        "klutz",
+        "scarletwoman",
+        "baron",
+        "imp"
+      ],
+      "roleCount": 11,
+      "cover": {
+        "src": "/scripts/covers/cover-9251aeea2711-14db59b267f9.webp",
+        "blur": "data:image/webp;base64,UklGRsQAAABXRUJQVlA4WAoAAAAQAAAACwAACwAAQUxQSF8AAAARd6CmbQMW90pXRITMvjRhS8AYAAA1dwZFUAKxEaTAEBogAfYaQBrMYAopUDSDiOj/BIBfhBnnGHPjuoI5YZlaOuqXxtbFdna2au/v58oli9Y5oMgpUwsi7VgCAoQxBgBWUDggPgAAALABAJ0BKgwADAAEgHIlsAJ0ANi3SAAAzJe3B5O3jSHx7kXg3rXyDjBH12d5SdbJ5K1QkPyN64WycTZaOHAA",
+        "width": 270,
+        "height": 270,
+        "size": 17556
+      },
+      "aliases": [
+        "Supreme Pleasure"
+      ],
+      "sourceName": "The Pandemonium Institute",
+      "sourceUrl": "https://bloodontheclocktower.com/pages/custom-scripts",
+      "file": "supreme pleasure.json",
+      "dir": "official",
+      "roleArt": "/scripts/role-art/552e69d63b19.webp"
     },
     {
-      "id": "official-trouble-brewing-json",
+      "id": "official-trouble-brewing-json-9d5171b6",
       "name": "暗流涌动",
       "nameEn": "Trouble Brewing",
       "author": "Official",
@@ -143,11 +526,46 @@
       "category": "official",
       "logo": "/imgs/images/scripts/official/Logo_trouble_brewing.png",
       "jsonUrl": "/scripts/json/official/Trouble Brewing.json",
+      "roles": [
+        "washerwoman",
+        "librarian",
+        "investigator",
+        "chef",
+        "empath",
+        "fortuneteller",
+        "undertaker",
+        "monk",
+        "ravenkeeper",
+        "virgin",
+        "slayer",
+        "soldier",
+        "mayor",
+        "butler",
+        "drunk",
+        "recluse",
+        "saint",
+        "poisoner",
+        "spy",
+        "scarletwoman",
+        "baron",
+        "imp"
+      ],
+      "roleCount": 22,
+      "cover": {
+        "src": "/scripts/covers/cover-217a02239925-cc58b8fdc71d.webp",
+        "blur": "data:image/webp;base64,UklGRrwAAABXRUJQVlA4WAoAAAAQAAAACwAACwAAQUxQSGkAAAARd0A2aZuDjknbiIhsZ7xnmwZGtW0rIQKLBlpAA3gAn3sBS6AJNIDPLcInAlSgAzF+RP8DwUWDw1AxLm0S98arpsUcvIOgj8+3ae7+vKvjjuD+9ea8lggW09zZYlyUmcoYfgB5nIWSTAIAVlA4ICwAAACQAQCdASoMAAwABIByJagCdACfMwAA/a/0/ngliesq2FK2GvDroUvSn0QAAA==",
+        "width": 270,
+        "height": 270,
+        "size": 39146
+      },
+      "sourceName": "Blood on the Clocktower Wiki",
+      "sourceUrl": "https://wiki.bloodontheclocktower.com/Trouble_Brewing",
       "file": "Trouble Brewing.json",
-      "dir": "official"
+      "dir": "official",
+      "roleArt": "/scripts/role-art/9f87c385b8ba.webp"
     },
     {
-      "id": "official-mix-vs-vs-sui-json",
+      "id": "official-mix-vs-vs-sui-json-22c9287b",
       "name": "裁缝vs暴乱",
       "nameEn": "Seamstress vs Riot",
       "author": "Sui染钟楼",
@@ -155,11 +573,25 @@
       "category": "official_mix",
       "logo": "https://i.postimg.cc/mkW8SPQC/copy.png",
       "jsonUrl": "/scripts/json/official_mix/裁缝vs暴乱-Sui染钟楼.json",
+      "roles": [
+        "seamstress",
+        "riot",
+        "私货商人",
+        "骗人精"
+      ],
+      "roleCount": 4,
+      "sourceName": "钟楼剧本博物馆",
+      "sourceUrl": "https://wiki.biligame.com/jbzlbwgwjcygf/裁缝与暴乱",
+      "referenceAuthor": "Sui",
+      "aliases": [
+        "裁缝与暴乱"
+      ],
       "file": "裁缝vs暴乱-Sui染钟楼.json",
-      "dir": "official_mix"
+      "dir": "official_mix",
+      "roleArt": "/scripts/role-art/9bf667c6c618.webp"
     },
     {
-      "id": "official-mix-json",
+      "id": "official-mix-json-0921f465",
       "name": "仇海溺行",
       "nameEn": "Harold Holt's Revenge",
       "author": "Theo",
@@ -167,11 +599,51 @@
       "category": "official_mix",
       "logo": "https://oss.gstonegames.com/data_file/clocktower/upload/1703695124_197011_2232.png",
       "jsonUrl": "/scripts/json/official_mix/仇海溺行.json",
+      "roles": [
+        "librarian",
+        "investigator",
+        "empath",
+        "balloonist",
+        "dreamer",
+        "snakecharmer",
+        "towncrier",
+        "slayer",
+        "seamstress",
+        "savant",
+        "courtier",
+        "amnesiac",
+        "magician",
+        "atheist",
+        "lunatic",
+        "mutant",
+        "politician",
+        "damsel",
+        "cerenovus",
+        "goblin",
+        "baron",
+        "pithag",
+        "marionette",
+        "leviathan",
+        "灯神",
+        "私货商人"
+      ],
+      "roleCount": 26,
+      "cover": {
+        "src": "/scripts/covers/cover-2c8d1ab2b21a-2e8d385a38e0.webp",
+        "blur": "data:image/webp;base64,UklGRvAAAABXRUJQVlA4WAoAAAAQAAAAFwAACQAAQUxQSI8AAAARd6C4bRQ2RntdASIixofbtcXTPRzU2rY0EIFFkAaDBFZgVgAroAE8gRX4rQB8JPilAfwNtjwR/Q83iv2bm3WpYxqvtgwer5YMwcUK0fz1IiRoal+zlZZxs51q+Ng13+cOi59eUr/mkhI4/ppVn2yVAPI49d5/MgQAUkpFqyBsp4lsAEBS5xkXxYgJIXN6BwBWUDggOgAAABADAJ0BKhgACgAu5ZLJZKSuLi4OAORLKAW9wSt+FF4kAAD4PXjv6RnHBChOJDW2W36uO4+bac6AAAA=",
+        "width": 540,
+        "height": 221,
+        "size": 62064
+      },
+      "sourceName": "钟楼剧本博物馆",
+      "sourceUrl": "https://wiki.biligame.com/jbzlbwgwjcygf/仇海溺行",
+      "referenceAuthor": "Theo",
       "file": "仇海溺行.json",
-      "dir": "official_mix"
+      "dir": "official_mix",
+      "roleArt": "/scripts/role-art/2741cff0e1e9.webp"
     },
     {
-      "id": "official-mix-json",
+      "id": "official-mix-json-fd6c5e7f",
       "name": "大师之夜",
       "nameEn": "Master's Night",
       "author": "旅店王老板",
@@ -179,11 +651,43 @@
       "category": "official_mix",
       "logo": "",
       "jsonUrl": "/scripts/json/official_mix/大师之夜.json",
+      "roles": [
+        "chef",
+        "washerwoman",
+        "monk",
+        "empath",
+        "fortuneteller",
+        "gambler",
+        "oracle",
+        "ravenkeeper",
+        "snakecharmer",
+        "bountyhunter",
+        "alchemist",
+        "preacher",
+        "magician",
+        "lunatic",
+        "barber",
+        "klutz",
+        "puzzlemaster",
+        "psychopath",
+        "godfather",
+        "fearmonger",
+        "marionette",
+        "lleech",
+        "fanggu",
+        "lilmonsta",
+        "imp"
+      ],
+      "roleCount": 25,
+      "sourceName": "钟楼剧本博物馆",
+      "sourceUrl": "https://wiki.biligame.com/jbzlbwgwjcygf/大师之夜",
+      "referenceAuthor": "王鑫",
       "file": "大师之夜.json",
-      "dir": "official_mix"
+      "dir": "official_mix",
+      "roleArt": "/scripts/role-art/6a7460e938d7.webp"
     },
     {
-      "id": "official-mix-json",
+      "id": "official-mix-json-59f68d45",
       "name": "灵异蜂蜜",
       "nameEn": "Supernatural Honey",
       "author": "星火乐",
@@ -191,11 +695,46 @@
       "category": "official_mix",
       "logo": "",
       "jsonUrl": "/scripts/json/official_mix/灵异蜂蜜-星火乐.json",
+      "roles": [
+        "失败的上帝",
+        "成步堂牢大",
+        "奶龙",
+        "librarian",
+        "pixie",
+        "juggler",
+        "empath",
+        "sailor",
+        "gossip",
+        "savant",
+        "professor",
+        "artist",
+        "virgin",
+        "alchemist",
+        "bianlianshi",
+        "atheist",
+        "drunk",
+        "politician",
+        "hatter",
+        "zealot",
+        "spy",
+        "godfather",
+        "cerenovus",
+        "pithag",
+        "wizard",
+        "shabaloth",
+        "kazali",
+        "yaggababble"
+      ],
+      "roleCount": 28,
+      "sourceName": "钟楼剧本博物馆",
+      "sourceUrl": "https://wiki.biligame.com/jbzlbwgwjcygf/灵异蜂蜜",
+      "referenceAuthor": "星火乐",
       "file": "灵异蜂蜜-星火乐.json",
-      "dir": "official_mix"
+      "dir": "official_mix",
+      "roleArt": "/scripts/role-art/bcf85471aff2.webp"
     },
     {
-      "id": "official-mix-json",
+      "id": "official-mix-json-2fda8c3b",
       "name": "奇异人生",
       "nameEn": "Strange Life",
       "author": "海雾&奇异人生推理馆",
@@ -203,11 +742,45 @@
       "category": "official_mix",
       "logo": "",
       "jsonUrl": "/scripts/json/official_mix/奇异人生-海雾&奇异人生推理馆.json",
+      "roles": [
+        "哨兵",
+        "第七十一次循环",
+        "pixie",
+        "snakecharmer",
+        "dreamer",
+        "cultleader",
+        "lycanthrope",
+        "courtier",
+        "philosopher",
+        "savant",
+        "alchemist",
+        "cannibal",
+        "poppygrower",
+        "banshee",
+        "atheist",
+        "drunk",
+        "recluse",
+        "saint",
+        "golem",
+        "heretic",
+        "poisoner",
+        "scarletwoman",
+        "goblin",
+        "psychopath",
+        "yaggababble",
+        "fanggu",
+        "老穷奇"
+      ],
+      "roleCount": 27,
+      "sourceName": "钟楼剧本博物馆",
+      "sourceUrl": "https://wiki.biligame.com/jbzlbwgwjcygf/奇异人生",
+      "referenceAuthor": "海雾＆奇异人生推理馆",
       "file": "奇异人生-海雾&奇异人生推理馆.json",
-      "dir": "official_mix"
+      "dir": "official_mix",
+      "roleArt": "/scripts/role-art/d79ff1d67fc7.webp"
     },
     {
-      "id": "official-mix-json",
+      "id": "official-mix-json-11f42596",
       "name": "上帝缺席",
       "nameEn": "God Absent",
       "author": "Richard Black",
@@ -215,11 +788,57 @@
       "category": "official_mix",
       "logo": "https://s1.ax1x.com/2023/01/23/pSYPuSf.png",
       "jsonUrl": "/scripts/json/official_mix/上帝缺席.json",
+      "roles": [
+        "washerwoman",
+        "librarian",
+        "investigator",
+        "grandmother",
+        "fortuneteller",
+        "monk",
+        "chambermaid",
+        "gambler",
+        "oracle",
+        "philosopher",
+        "ravenkeeper",
+        "juggler",
+        "nightwatchman",
+        "drunk",
+        "recluse",
+        "moonchild",
+        "klutz",
+        "poisoner",
+        "scarletwoman",
+        "godfather",
+        "marionette",
+        "imp",
+        "pukka",
+        "vigormortis",
+        "nodashii",
+        "barista",
+        "judge",
+        "harlot",
+        "deviant",
+        "bonecollector",
+        "天使",
+        "地狱藏书员"
+      ],
+      "roleCount": 32,
+      "cover": {
+        "src": "/scripts/covers/cover-89b1b0e731b3-ca5dba80e85a.webp",
+        "blur": "data:image/webp;base64,UklGRvIAAABXRUJQVlA4WAoAAAAQAAAAFwAACQAAQUxQSIkAAAARd6C2bRs2Bs9piiIiAr+LNljCQW3tadM66F8HAQMlBSgg4CCpAlTwdwpQQeYAJUwBOZiIgoiI/gsIiljjge8tEYG7KSDzAUDcuvsFYhoCpWL/fj1InrI4Kdrr/7co0kJZvM3ORJaF6frD7fMcI6mU7XFy93MdL8x8j27McrXNYsOl0WWRzEmrGQBWUDggQgAAANADAJ0BKhgACgA/JXy2Ui4npSKwCAHAJIllAL84H2//UHPFz2brwADbCYzrzeDV7o1u8CykK5OoM+KMDX4EfrgAAA==",
+        "width": 300,
+        "height": 120,
+        "size": 9282
+      },
+      "sourceName": "钟楼剧本博物馆",
+      "sourceUrl": "https://wiki.biligame.com/jbzlbwgwjcygf/上帝缺席",
+      "referenceAuthor": "MtyJ",
       "file": "上帝缺席.json",
-      "dir": "official_mix"
+      "dir": "official_mix",
+      "roleArt": "/scripts/role-art/9f87c385b8ba.webp"
     },
     {
-      "id": "official-mix-json",
+      "id": "official-mix-json-6bdaae9e",
       "name": "说书人之怒",
       "nameEn": "The Storyteller's Rage",
       "author": "Richard Black",
@@ -227,11 +846,45 @@
       "category": "official_mix",
       "logo": "https://i.postimg.cc/9QTWVNGL/copy.png",
       "jsonUrl": "/scripts/json/official_mix/说书人之怒.json",
+      "roles": [
+        "savant",
+        "amnesiac",
+        "cannibal",
+        "mathematician",
+        "pixie",
+        "philosopher",
+        "monk",
+        "atheist",
+        "alchemist",
+        "magician",
+        "poppygrower",
+        "bountyhunter",
+        "snakecharmer",
+        "butler",
+        "puzzlemaster",
+        "drunk",
+        "lunatic",
+        "marionette",
+        "cerenovus",
+        "mezepheles",
+        "pithag",
+        "lilmonsta",
+        "zombuul",
+        "legion",
+        "vortox",
+        "天启召唤者",
+        "灯神"
+      ],
+      "roleCount": 27,
+      "sourceName": "钟楼剧本博物馆",
+      "sourceUrl": "https://wiki.biligame.com/jbzlbwgwjcygf/说书人之怒",
+      "referenceAuthor": "Richard",
       "file": "说书人之怒.json",
-      "dir": "official_mix"
+      "dir": "official_mix",
+      "roleArt": "/scripts/role-art/45e539ddcabe.webp"
     },
     {
-      "id": "official-mix-xi-xi-habby-json",
+      "id": "official-mix-xi-xi-habby-json-3a890e6c",
       "name": "心理博弈XI",
       "nameEn": "Psychological Game XI",
       "author": "Habby",
@@ -239,23 +892,91 @@
       "category": "official_mix",
       "logo": "https://free.picui.cn/free/2025/10/10/68e7dc193c39f.png",
       "jsonUrl": "/scripts/json/official_mix/心理博弈XI-Habby.json",
+      "roles": [
+        "不平则鸣",
+        "圣洁之魂",
+        "灯神",
+        "bountyhunter",
+        "noble",
+        "highpriestess",
+        "innkeeper",
+        "gambler",
+        "lycanthrope",
+        "towncrier",
+        "gossip",
+        "nightwatchman",
+        "seamstress",
+        "acrobat",
+        "cannibal",
+        "mayor",
+        "recluse",
+        "moonchild",
+        "tinker",
+        "hatter",
+        "poisoner",
+        "godfather",
+        "assassin",
+        "pithag",
+        "widow",
+        "po",
+        "vigormortis",
+        "leviathan"
+      ],
+      "roleCount": 28,
+      "sourceName": "钟楼剧本博物馆",
+      "sourceUrl": "https://wiki.biligame.com/jbzlbwgwjcygf/心理博弈XI",
+      "referenceAuthor": "Habby",
       "file": "心理博弈XI-Habby.json",
-      "dir": "official_mix"
+      "dir": "official_mix",
+      "roleArt": "/scripts/role-art/fe20ccab6d78.webp"
     },
     {
-      "id": "official-mix-json",
+      "id": "official-mix-json-26d4a3d7",
       "name": "夜半狂欢",
-      "nameEn": "Midnight Carnival",
+      "nameEn": "The Midnight Oasis",
       "author": "Zets",
       "description": "快速上手剧本",
       "category": "official_mix",
       "logo": "",
       "jsonUrl": "/scripts/json/official_mix/夜半狂欢.json",
+      "roles": [
+        "noble",
+        "balloonist",
+        "snakecharmer",
+        "savant",
+        "amnesiac",
+        "engineer",
+        "huntsman",
+        "professor",
+        "fisherman",
+        "farmer",
+        "poppygrower",
+        "cannibal",
+        "atheist",
+        "damsel",
+        "drunk",
+        "golem",
+        "barber",
+        "mezepheles",
+        "poisoner",
+        "pithag",
+        "psychopath",
+        "alhadikhia",
+        "vigormortis"
+      ],
+      "roleCount": 23,
+      "aliases": [
+        "Midnight Carnival"
+      ],
+      "sourceName": "钟楼剧本博物馆",
+      "sourceUrl": "https://wiki.biligame.com/jbzlbwgwjcygf/夜半狂欢",
+      "referenceAuthor": "Zets",
       "file": "夜半狂欢.json",
-      "dir": "official_mix"
+      "dir": "official_mix",
+      "roleArt": "/scripts/role-art/b1993fcd827a.webp"
     },
     {
-      "id": "official-mix-json",
+      "id": "official-mix-json-968dcf15",
       "name": "爪牙大乱斗",
       "nameEn": "Minions Brawl",
       "author": "Nicky",
@@ -263,8 +984,1413 @@
       "category": "official_mix",
       "logo": "",
       "jsonUrl": "/scripts/json/official_mix/爪牙大乱斗.json",
+      "roles": [
+        "私货商人",
+        "barber",
+        "klutz",
+        "ogre",
+        "zealot",
+        "plaguedoctor",
+        "godfather",
+        "mezepheles",
+        "poisoner",
+        "devilsadvocate",
+        "harpy",
+        "witch",
+        "cerenovus",
+        "fearmonger",
+        "pithag",
+        "psychopath",
+        "assassin",
+        "eviltwin",
+        "goblin",
+        "boomdandy",
+        "mastermind",
+        "organgrinder",
+        "baron",
+        "scarletwoman",
+        "vizier",
+        "lilmonsta"
+      ],
+      "roleCount": 26,
+      "sourceName": "钟楼剧本博物馆",
+      "sourceUrl": "https://wiki.biligame.com/jbzlbwgwjcygf/爪牙大乱斗",
+      "referenceAuthor": "Nicky",
       "file": "爪牙大乱斗.json",
-      "dir": "official_mix"
+      "dir": "official_mix",
+      "roleArt": "/scripts/role-art/0bd1a3ea9f62.webp"
     }
-  ]
+  ],
+  "links": [
+    {
+      "name": "独占鳌头",
+      "author": "上海7221俱乐部",
+      "sourceName": "钟楼剧本博物馆",
+      "sourceUrl": "https://wiki.biligame.com/jbzlbwgwjcygf/独占鳌头",
+      "jsonUrl": "https://cdn.jsdelivr.net/gh/Roushelfy/botc-script-museum@main/docs/json/971807213458817028.json",
+      "roleCount": 25,
+      "featuredIds": [
+        "shugenja",
+        "widow",
+        "fanggu"
+      ],
+      "id": "link-b9054b3456f1",
+      "category": "official_mix",
+      "description": "",
+      "roleArt": "/scripts/role-art/e92173859eae.webp"
+    },
+    {
+      "name": "沸反盈天",
+      "author": "Richard Black",
+      "sourceName": "钟楼剧本博物馆",
+      "sourceUrl": "https://wiki.biligame.com/jbzlbwgwjcygf/沸反盈天",
+      "jsonUrl": "https://cdn.jsdelivr.net/gh/Roushelfy/botc-script-museum@main/docs/json/822150606968848457.json",
+      "roleCount": 25,
+      "featuredIds": [
+        "noble",
+        "godfather",
+        "zombuul"
+      ],
+      "id": "link-e16d575f6d13",
+      "category": "official_mix",
+      "description": "",
+      "roleArt": "/scripts/role-art/c217374e5351.webp"
+    },
+    {
+      "name": "锦夜未央",
+      "author": "清清Jungle",
+      "sourceName": "钟楼剧本博物馆",
+      "sourceUrl": "https://wiki.biligame.com/jbzlbwgwjcygf/锦夜未央",
+      "jsonUrl": "https://cdn.jsdelivr.net/gh/Roushelfy/botc-script-museum@main/docs/json/1082249462736224263.json",
+      "roleCount": 25,
+      "featuredIds": [
+        "grandmother",
+        "scarletwoman",
+        "po"
+      ],
+      "id": "link-263dfd8fe8e6",
+      "category": "official_mix",
+      "description": "",
+      "roleArt": "/scripts/role-art/5b69ea6b8e3f.webp"
+    },
+    {
+      "name": "静候佳音",
+      "author": "花曲&Richard Black",
+      "sourceName": "钟楼剧本博物馆",
+      "sourceUrl": "https://wiki.biligame.com/jbzlbwgwjcygf/静候佳音",
+      "jsonUrl": "https://cdn.jsdelivr.net/gh/Roushelfy/botc-script-museum@main/docs/json/973205912488509463.json",
+      "roleCount": 25,
+      "featuredIds": [
+        "pixie",
+        "poisoner",
+        "imp"
+      ],
+      "id": "link-70feebde2746",
+      "category": "official_mix",
+      "description": "",
+      "roleArt": "/scripts/role-art/75765440353c.webp"
+    },
+    {
+      "name": "枯木逢春",
+      "author": "Cody",
+      "sourceName": "钟楼剧本博物馆",
+      "sourceUrl": "https://wiki.biligame.com/jbzlbwgwjcygf/枯木逢春",
+      "jsonUrl": "https://cdn.jsdelivr.net/gh/Roushelfy/botc-script-museum@main/docs/json/924512343499472966.json",
+      "roleCount": 24,
+      "featuredIds": [
+        "monk",
+        "pithag",
+        "kazali"
+      ],
+      "id": "link-9baa0fe43742",
+      "category": "official_mix",
+      "description": "",
+      "roleArt": "/scripts/role-art/fbe055ec8700.webp"
+    },
+    {
+      "name": "莫逆之交",
+      "author": "板",
+      "sourceName": "钟楼剧本博物馆",
+      "sourceUrl": "https://wiki.biligame.com/jbzlbwgwjcygf/莫逆之交",
+      "jsonUrl": "https://cdn.jsdelivr.net/gh/Roushelfy/botc-script-museum@main/docs/json/934919800920997905.json",
+      "roleCount": 26,
+      "featuredIds": [
+        "chef",
+        "baron",
+        "lilmonsta"
+      ],
+      "id": "link-9ebc67a09794",
+      "category": "official_mix",
+      "description": "",
+      "roleArt": "/scripts/role-art/60ee9a0a35d5.webp"
+    },
+    {
+      "name": "时过境迁",
+      "author": "清清Jungle",
+      "sourceName": "钟楼剧本博物馆",
+      "sourceUrl": "https://wiki.biligame.com/jbzlbwgwjcygf/时过境迁",
+      "jsonUrl": "https://cdn.jsdelivr.net/gh/Roushelfy/botc-script-museum@main/docs/json/991542639685795876.json",
+      "roleCount": 25,
+      "featuredIds": [
+        "qintianjian",
+        "assassin",
+        "pukka"
+      ],
+      "id": "link-b7af0010154f",
+      "category": "official_mix",
+      "description": "",
+      "roleArt": "/scripts/role-art/d42f19c31de9.webp"
+    },
+    {
+      "name": "信口雌黄",
+      "author": "努力努力",
+      "sourceName": "钟楼剧本博物馆",
+      "sourceUrl": "https://wiki.biligame.com/jbzlbwgwjcygf/信口雌黄",
+      "jsonUrl": "https://cdn.jsdelivr.net/gh/Roushelfy/botc-script-museum@main/docs/json/981716209775935488.json",
+      "roleCount": 25,
+      "featuredIds": [
+        "dreamer",
+        "boffin",
+        "yaggababble"
+      ],
+      "id": "link-9de4a049895e",
+      "category": "official_mix",
+      "description": "",
+      "roleArt": "/scripts/role-art/6c9dc7837377.webp"
+    },
+    {
+      "name": "凶诡难辨",
+      "author": "鸭木布拉夫钟楼小镇",
+      "sourceName": "钟楼剧本博物馆",
+      "sourceUrl": "https://wiki.biligame.com/jbzlbwgwjcygf/凶诡难辨",
+      "jsonUrl": "https://cdn.jsdelivr.net/gh/Roushelfy/botc-script-museum@main/docs/json/979770130056609796.json",
+      "roleCount": 25,
+      "featuredIds": [
+        "investigator",
+        "witch",
+        "shabaloth"
+      ],
+      "id": "link-391bd4396232",
+      "category": "official_mix",
+      "description": "",
+      "roleArt": "/scripts/role-art/153e39ed4450.webp"
+    },
+    {
+      "name": "只手遮天",
+      "nameEn": "To Cast Large Shadow",
+      "author": "Richard Black",
+      "sourceName": "钟楼剧本博物馆",
+      "sourceUrl": "https://wiki.biligame.com/jbzlbwgwjcygf/只手遮天",
+      "jsonUrl": "https://cdn.jsdelivr.net/gh/Roushelfy/botc-script-museum@main/docs/json/784613258711531560.json",
+      "roleCount": 25,
+      "featuredIds": [
+        "flowergirl",
+        "devilsadvocate",
+        "lleech"
+      ],
+      "id": "link-b38234a9479e",
+      "category": "official_mix",
+      "description": "",
+      "roleArt": "/scripts/role-art/68f31c9f26ce.webp"
+    },
+    {
+      "name": "一限生机",
+      "author": "清清Jungle",
+      "sourceName": "钟楼剧本博物馆",
+      "sourceUrl": "https://wiki.biligame.com/jbzlbwgwjcygf/一限生机",
+      "jsonUrl": "https://cdn.jsdelivr.net/gh/Roushelfy/botc-script-museum@main/docs/json/1007619995067219971.json",
+      "roleCount": 26,
+      "featuredIds": [
+        "librarian",
+        "xaan",
+        "vigormortis"
+      ],
+      "id": "link-1b53f50633ee",
+      "category": "official_mix",
+      "description": "",
+      "roleArt": "/scripts/role-art/bd189aef0b71.webp"
+    },
+    {
+      "name": "闲言碎语",
+      "author": "SUI染钟楼剧本制作组",
+      "sourceName": "钟楼剧本博物馆",
+      "sourceUrl": "https://wiki.biligame.com/jbzlbwgwjcygf/闲言碎语",
+      "jsonUrl": "https://cdn.jsdelivr.net/gh/Roushelfy/botc-script-museum@main/docs/json/958294219806474247.json",
+      "roleCount": 24,
+      "featuredIds": [
+        "alsaahir",
+        "goblin",
+        "imp"
+      ],
+      "id": "link-d736463fac72",
+      "category": "official_mix",
+      "description": "",
+      "roleArt": "/scripts/role-art/0628e6df9fdc.webp"
+    },
+    {
+      "name": "Boozling",
+      "author": "Lau",
+      "sourceName": "BotC Scripts",
+      "sourceUrl": "https://www.botcscripts.com/script/173/9.0.0",
+      "jsonUrl": "https://www.botcscripts.com/script/173/9.0.0/download",
+      "roleCount": 25,
+      "featuredIds": [
+        "pixie",
+        "cerenovus",
+        "fanggu"
+      ],
+      "id": "link-ddcdac97e826",
+      "category": "official_mix",
+      "description": "",
+      "roleArt": "/scripts/role-art/9bc2150a73ee.webp"
+    },
+    {
+      "name": "Catfishing",
+      "author": "Emily",
+      "sourceName": "BotC Scripts",
+      "sourceUrl": "https://www.botcscripts.com/script/3/11.1.1",
+      "jsonUrl": "https://www.botcscripts.com/script/3/11.1.1/download",
+      "roleCount": 30,
+      "featuredIds": [
+        "snakecharmer",
+        "widow",
+        "vigormortis"
+      ],
+      "id": "link-16fd172ce76d",
+      "category": "official_mix",
+      "description": "",
+      "roleArt": "/scripts/role-art/e1422ef476ed.webp"
+    },
+    {
+      "name": "Extension Cord",
+      "author": "Viva La Sam",
+      "sourceName": "BotC Scripts",
+      "sourceUrl": "https://www.botcscripts.com/script/42/5.1.0",
+      "jsonUrl": "https://www.botcscripts.com/script/42/5.1.0/download",
+      "roleCount": 30,
+      "featuredIds": [
+        "dreamer",
+        "marionette",
+        "nodashii"
+      ],
+      "id": "link-8e389da49e33",
+      "category": "official_mix",
+      "description": "",
+      "roleArt": "/scripts/role-art/761c205bcdab.webp"
+    },
+    {
+      "name": "Hide and Seek",
+      "author": "Narninian & Zaba",
+      "sourceName": "BotC Scripts",
+      "sourceUrl": "https://www.botcscripts.com/script/69/6.1.0",
+      "jsonUrl": "https://www.botcscripts.com/script/69/6.1.0/download",
+      "roleCount": 25,
+      "featuredIds": [
+        "undertaker",
+        "mezepheles",
+        "ojo"
+      ],
+      "id": "link-8bb12349c2b9",
+      "category": "official_mix",
+      "description": "",
+      "roleArt": "/scripts/role-art/85e6bceab75d.webp"
+    },
+    {
+      "name": "Lunar Eclipse v1.6",
+      "author": "Ekin",
+      "sourceName": "BotC Scripts",
+      "sourceUrl": "https://www.botcscripts.com/script/312/1.6.0",
+      "jsonUrl": "https://www.botcscripts.com/script/312/1.6.0/download",
+      "roleCount": 25,
+      "featuredIds": [
+        "lycanthrope",
+        "assassin",
+        "zombuul"
+      ],
+      "id": "link-352a68900a3a",
+      "category": "official_mix",
+      "description": "",
+      "roleArt": "/scripts/role-art/16d011a28db8.webp"
+    },
+    {
+      "name": "Onion Pies",
+      "author": "Tej",
+      "sourceName": "BotC Scripts",
+      "sourceUrl": "https://www.botcscripts.com/script/4008/1.0.0",
+      "jsonUrl": "https://www.botcscripts.com/script/4008/1.0.0/download",
+      "roleCount": 24,
+      "featuredIds": [
+        "chef",
+        "poisoner",
+        "imp"
+      ],
+      "id": "link-6aca87795e15",
+      "category": "official_mix",
+      "description": "",
+      "roleArt": "/scripts/role-art/4c7ab319b927.webp"
+    },
+    {
+      "name": "The Passage of Time",
+      "author": "Delta",
+      "sourceName": "BotC Scripts",
+      "sourceUrl": "https://www.botcscripts.com/script/7519/2.3.2",
+      "jsonUrl": "https://www.botcscripts.com/script/7519/2.3.2/download",
+      "roleCount": 30,
+      "featuredIds": [
+        "engineer",
+        "wizard",
+        "shabaloth"
+      ],
+      "id": "link-ad5e24269ef4",
+      "category": "official_mix",
+      "description": "",
+      "roleArt": "/scripts/role-art/f14ee3c09b81.webp"
+    },
+    {
+      "name": "Ride the Cyclone",
+      "author": "Paradox",
+      "sourceName": "BotC Scripts",
+      "sourceUrl": "https://www.botcscripts.com/script/4098/6.0.0",
+      "jsonUrl": "https://www.botcscripts.com/script/4098/6.0.0/download",
+      "roleCount": 28,
+      "featuredIds": [
+        "balloonist",
+        "boffin",
+        "alhadikhia"
+      ],
+      "id": "link-30fd774811e9",
+      "category": "official_mix",
+      "description": "",
+      "roleArt": "/scripts/role-art/04a69e8fdfc6.webp"
+    },
+    {
+      "name": "China Shop",
+      "author": "Autumn",
+      "sourceName": "BotC Scripts",
+      "sourceUrl": "https://www.botcscripts.com/script/4583/2.6.0",
+      "jsonUrl": "https://www.botcscripts.com/script/4583/2.6.0/download",
+      "roleCount": 25,
+      "featuredIds": [
+        "fool",
+        "witch",
+        "lordoftyphon"
+      ],
+      "id": "link-a11990084d1f",
+      "category": "official_mix",
+      "description": "",
+      "roleArt": "/scripts/role-art/1c469e369b74.webp"
+    },
+    {
+      "name": "Separation Of Church and State",
+      "author": "Aero",
+      "sourceName": "BotC Scripts",
+      "sourceUrl": "https://www.botcscripts.com/script/154/2.5.0",
+      "jsonUrl": "https://www.botcscripts.com/script/154/2.5.0/download",
+      "roleCount": 26,
+      "featuredIds": [
+        "highpriestess",
+        "harpy",
+        "legion"
+      ],
+      "id": "link-1ca92c690eab",
+      "category": "official_mix",
+      "description": "",
+      "roleArt": "/scripts/role-art/cd9336cc7909.webp"
+    },
+    {
+      "name": "One in one out",
+      "author": "Baron von Klutz",
+      "sourceName": "BotC Scripts",
+      "sourceUrl": "https://www.botcscripts.com/script/5318/1.0.0",
+      "jsonUrl": "https://www.botcscripts.com/script/5318/1.0.0/download",
+      "roleCount": 26,
+      "featuredIds": [
+        "villageidiot",
+        "mezepheles",
+        "kazali"
+      ],
+      "id": "link-182a8d803d92",
+      "category": "official_mix",
+      "description": "",
+      "roleArt": "/scripts/role-art/a3913a0ba9ed.webp"
+    },
+    {
+      "name": "Poppyganda",
+      "author": "Dan",
+      "sourceName": "BotC Scripts",
+      "sourceUrl": "https://www.botcscripts.com/script/79/3.0.0",
+      "jsonUrl": "https://www.botcscripts.com/script/79/3.0.0/download",
+      "roleCount": 24,
+      "featuredIds": [
+        "poppygrower",
+        "eviltwin",
+        "vortox"
+      ],
+      "id": "link-66e7d06802a7",
+      "category": "official_mix",
+      "description": "",
+      "roleArt": "/scripts/role-art/5ab66caa0640.webp"
+    },
+    {
+      "name": "Accounting for Everyone",
+      "author": "Zadon",
+      "sourceName": "BotC Scripts",
+      "sourceUrl": "https://www.botcscripts.com/script/119/2.2.0",
+      "jsonUrl": "https://www.botcscripts.com/script/119/2.2.0/download",
+      "roleCount": 25,
+      "featuredIds": [
+        "king",
+        "vizier",
+        "fanggu"
+      ],
+      "id": "link-de1f9ed0afd6",
+      "category": "official_mix",
+      "description": "",
+      "roleArt": "/scripts/role-art/2f484c37a58f.webp"
+    },
+    {
+      "name": "Outed Evil",
+      "author": "Manny",
+      "sourceName": "BotC Scripts",
+      "sourceUrl": "https://www.botcscripts.com/script/196/5.0.0",
+      "jsonUrl": "https://www.botcscripts.com/script/196/5.0.0/download",
+      "roleCount": 31,
+      "featuredIds": [
+        "alchemist",
+        "psychopath",
+        "lleech"
+      ],
+      "id": "link-2c3122198348",
+      "category": "official_mix",
+      "description": "",
+      "roleArt": "/scripts/role-art/9a258f10d66b.webp"
+    },
+    {
+      "name": "The Ballad of Seat 7",
+      "author": "TrashWarlock",
+      "sourceName": "BotC Scripts",
+      "sourceUrl": "https://www.botcscripts.com/script/6687/6.0.0",
+      "jsonUrl": "https://www.botcscripts.com/script/6687/6.0.0/download",
+      "roleCount": 29,
+      "featuredIds": [
+        "fisherman",
+        "boomdandy",
+        "pukka"
+      ],
+      "id": "link-7e9a20284834",
+      "category": "official_mix",
+      "description": "",
+      "roleArt": "/scripts/role-art/cccc3aa68ce1.webp"
+    },
+    {
+      "name": "A Blade In The Dark",
+      "author": "SummerM",
+      "sourceName": "BotC Scripts",
+      "sourceUrl": "https://www.botcscripts.com/script/10596/1.0.0",
+      "jsonUrl": "https://www.botcscripts.com/script/10596/1.0.0/download",
+      "roleCount": 26,
+      "featuredIds": [
+        "nightwatchman",
+        "assassin",
+        "yaggababble"
+      ],
+      "id": "link-4199cf284a93",
+      "category": "official_mix",
+      "description": "",
+      "roleArt": "/scripts/role-art/df5f3617eb95.webp"
+    }
+  ],
+  "roleNames": {
+    "juggler": {
+      "cn": "杂耍艺人",
+      "en": "Juggler",
+      "de": "Jongleur",
+      "es": "Malabarista"
+    },
+    "pixie": {
+      "cn": "小精灵",
+      "en": "Pixie",
+      "de": "Elfe",
+      "es": "Duendecillo"
+    },
+    "noble": {
+      "cn": "贵族",
+      "en": "Noble",
+      "de": "Noble",
+      "es": "Noble"
+    },
+    "balloonist": {
+      "cn": "气球驾驶员",
+      "en": "Balloonist",
+      "de": "Ballonfahrer",
+      "es": "Aeronauta"
+    },
+    "exorcist": {
+      "cn": "驱魔人",
+      "en": "Exorcist",
+      "de": "Exorzist",
+      "es": "Exorcista"
+    },
+    "innkeeper": {
+      "cn": "旅店老板",
+      "en": "Innkeeper",
+      "de": "Gastwirt",
+      "es": "Posadero"
+    },
+    "ravenkeeper": {
+      "cn": "守鸦人",
+      "en": "Ravenkeeper",
+      "de": "Rabenhüter",
+      "es": "Guardián de cuervos"
+    },
+    "magician": {
+      "cn": "魔术师",
+      "en": "Magician",
+      "de": "Magier",
+      "es": "Mago"
+    },
+    "lunatic": {
+      "cn": "疯子",
+      "en": "Lunatic",
+      "de": "Wahnsinniger",
+      "es": "Lunático"
+    },
+    "hermit": {
+      "cn": "隐士",
+      "en": "Hermit",
+      "de": "Eremit",
+      "es": "Ermitaño"
+    },
+    "mastermind": {
+      "cn": "主谋",
+      "en": "Mastermind",
+      "de": "Drahtzieher",
+      "es": "Mente maestra"
+    },
+    "xaan": {
+      "cn": "限",
+      "en": "Xaan",
+      "de": "Xaan",
+      "es": "Xaan"
+    },
+    "imp": {
+      "cn": "小恶魔",
+      "en": "Imp",
+      "de": "Teufel",
+      "es": "Diablillo"
+    },
+    "pukka": {
+      "cn": "普卡",
+      "en": "Pukka",
+      "de": "Pukka",
+      "es": "Pukka"
+    },
+    "amnesiac": {
+      "cn": "失忆者",
+      "en": "Amnesiac",
+      "de": "Amnesie Patient",
+      "es": "Amnésico"
+    },
+    "langzhong": {
+      "cn": "郎中",
+      "en": "Herb Doctor",
+      "es": "Herbolario"
+    },
+    "empath": {
+      "cn": "共情者",
+      "en": "Empath",
+      "de": "Empath",
+      "es": "Empático"
+    },
+    "villageidiot": {
+      "cn": "村夫",
+      "en": "Village Idiot",
+      "de": "Dorftrottel",
+      "es": "Tonto del pueblo"
+    },
+    "bountyhunter": {
+      "cn": "赏金猎人",
+      "en": "Bounty Hunter",
+      "de": "Kopfgeldjäger",
+      "es": "Cazarrecompensas"
+    },
+    "banshee": {
+      "cn": "报丧女妖",
+      "en": "Banshee",
+      "de": "Banshee",
+      "es": "Banshee"
+    },
+    "bianlianshi": {
+      "cn": "变脸师",
+      "en": "Face Changer",
+      "es": "Cambiarostros"
+    },
+    "savant": {
+      "cn": "博学者",
+      "en": "Savant",
+      "de": "Gelehrter",
+      "es": "Erudito"
+    },
+    "snakecharmer": {
+      "cn": "舞蛇人",
+      "en": "Snake Charmer",
+      "de": "Schlangenbeschwörer",
+      "es": "Encantador de Serpientes"
+    },
+    "gossip": {
+      "cn": "造谣者",
+      "en": "Gossip",
+      "de": "Schwätzer",
+      "es": "Chismoso"
+    },
+    "wudaozhe": {
+      "cn": "悟道者",
+      "en": "Enlightened One",
+      "es": "Iluminado"
+    },
+    "mutant": {
+      "cn": "畸形秀演员",
+      "en": "Mutant",
+      "de": "Mutant",
+      "es": "Mutante"
+    },
+    "drunk": {
+      "cn": "酒鬼",
+      "en": "Drunk",
+      "de": "Trunkenbold",
+      "es": "Borracho"
+    },
+    "barber": {
+      "cn": "理发师",
+      "en": "Barber",
+      "de": "Friseur",
+      "es": "Barbero"
+    },
+    "nichen": {
+      "cn": "逆臣",
+      "en": "Turncoat",
+      "es": "Renegado"
+    },
+    "harpy": {
+      "cn": "鹰身女妖",
+      "en": "Harpy",
+      "de": "Harpiye",
+      "es": "Arpía"
+    },
+    "marionette": {
+      "cn": "提线木偶",
+      "en": "Marionette",
+      "de": "Marionette",
+      "es": "Marioneta"
+    },
+    "cerenovus": {
+      "cn": "洗脑师",
+      "en": "Cerenovus",
+      "de": "Cerenovus",
+      "es": "Cerenovus"
+    },
+    "goblin": {
+      "cn": "哥布林",
+      "en": "Goblin",
+      "de": "Goblin",
+      "es": "Goblin"
+    },
+    "godfather": {
+      "cn": "教父",
+      "en": "Godfather",
+      "de": "Pate",
+      "es": "Padrino"
+    },
+    "lilmonsta": {
+      "cn": "小怪宝",
+      "en": "Lil' Monsta",
+      "de": "kleines Monster",
+      "es": "Lil' Monsta"
+    },
+    "taotie": {
+      "cn": "饕餮",
+      "en": "Taotie",
+      "es": "Taotie"
+    },
+    "vigormortis": {
+      "cn": "亡骨魔",
+      "en": "Vigormortis",
+      "de": "Vigormortis",
+      "es": "Vigormortis"
+    },
+    "alhadikhia": {
+      "cn": "哈迪寂亚",
+      "en": "Al-Hadikhia",
+      "de": "Al-Hadikhia",
+      "es": "Al-Hadikhia"
+    },
+    "librarian": {
+      "cn": "图书管理员",
+      "en": "Librarian",
+      "de": "Bibliothekar",
+      "es": "Bibliotecario"
+    },
+    "nightwatchman": {
+      "cn": "守夜人",
+      "en": "Nightwatchman",
+      "de": "Nachtwächter",
+      "es": "Sereno"
+    },
+    "huntsman": {
+      "cn": "巡山人",
+      "en": "Huntsman",
+      "de": "Jäger",
+      "es": "Cazador"
+    },
+    "fisherman": {
+      "cn": "渔夫",
+      "en": "Fisherman",
+      "de": "Fischer",
+      "es": "Pescador"
+    },
+    "farmer": {
+      "cn": "农夫",
+      "en": "Farmer",
+      "de": "Bauer",
+      "es": "Granjero"
+    },
+    "virgin": {
+      "cn": "贞洁者",
+      "en": "Virgin",
+      "de": "Jungfrau",
+      "es": "Virgen"
+    },
+    "cannibal": {
+      "cn": "食人族",
+      "en": "Cannibal",
+      "de": "Kannibale",
+      "es": "Caníbal"
+    },
+    "damsel": {
+      "cn": "落难少女",
+      "en": "Damsel",
+      "de": "Damsel",
+      "es": "Damisela"
+    },
+    "heretic": {
+      "cn": "异端分子",
+      "en": "Heretic",
+      "de": "Ketzer",
+      "es": "Hereje"
+    },
+    "baron": {
+      "cn": "男爵",
+      "en": "Baron",
+      "de": "Baron",
+      "es": "Barón"
+    },
+    "scarletwoman": {
+      "cn": "红唇女郎",
+      "en": "Scarlet Woman",
+      "de": "Scharlachrote Dame",
+      "es": "Mujer escarlata"
+    },
+    "nodashii": {
+      "cn": "诺-达鲺",
+      "en": "No Dashii",
+      "de": "No Dashii",
+      "es": "No Dashii"
+    },
+    "investigator": {
+      "cn": "调查员",
+      "en": "Investigator",
+      "de": "Ermittler",
+      "es": "Investigador"
+    },
+    "chef": {
+      "cn": "厨师",
+      "en": "Chef",
+      "de": "Koch",
+      "es": "Chef"
+    },
+    "daoke": {
+      "cn": "刀客",
+      "en": "Swordman",
+      "es": "Espadachin"
+    },
+    "sailor": {
+      "cn": "水手",
+      "en": "Sailor",
+      "de": "Seefahrer",
+      "es": "Marinero"
+    },
+    "towncrier": {
+      "cn": "城镇公告员",
+      "en": "Town Crier",
+      "de": "Stadtschreier",
+      "es": "Pregonero"
+    },
+    "oracle": {
+      "cn": "神谕者",
+      "en": "Oracle",
+      "de": "Orakel",
+      "es": "Oráculo"
+    },
+    "jinyiwei": {
+      "cn": "锦衣卫",
+      "en": "Brocadier",
+      "es": "Brocadier"
+    },
+    "seamstress": {
+      "cn": "女裁缝",
+      "en": "Seamstress",
+      "de": "Schneiderin",
+      "es": "Costurera"
+    },
+    "soldier": {
+      "cn": "士兵",
+      "en": "Soldier",
+      "de": "Soldat",
+      "es": "Soldado"
+    },
+    "recluse": {
+      "cn": "陌客",
+      "en": "Recluse",
+      "de": "Einsiedler",
+      "es": "Recluso"
+    },
+    "golem": {
+      "cn": "魔像",
+      "en": "Golem",
+      "de": "Golem",
+      "es": "Gólem"
+    },
+    "snitch": {
+      "cn": "告密者",
+      "en": "Snitch",
+      "de": "Verräter",
+      "es": "Soplón"
+    },
+    "witch": {
+      "cn": "女巫",
+      "en": "Witch",
+      "de": "Hexe",
+      "es": "Bruja"
+    },
+    "widow": {
+      "cn": "寡妇",
+      "en": "Widow",
+      "de": "Schwarze Witwe",
+      "es": "Viuda"
+    },
+    "qintianjian": {
+      "cn": "钦天监",
+      "en": "Stargazer",
+      "es": "Astrologo"
+    },
+    "yinyangshi": {
+      "cn": "阴阳师",
+      "en": "Yin-Yang Diviner",
+      "es": "Adivino Yin-Yang"
+    },
+    "yinluren": {
+      "cn": "引路人",
+      "en": "Guide",
+      "es": "Guia"
+    },
+    "daoshi": {
+      "cn": "道士",
+      "en": "Daoshi",
+      "es": "Daoshi"
+    },
+    "zhifu": {
+      "cn": "知府",
+      "en": "Prefect",
+      "es": "Prefecto"
+    },
+    "tixingguan": {
+      "cn": "提刑官",
+      "en": "Magistrate",
+      "es": "Magistrado"
+    },
+    "chongfei": {
+      "cn": "宠妃",
+      "en": "Favored Consort",
+      "es": "Consorte Favorita"
+    },
+    "sage": {
+      "cn": "贤者",
+      "en": "Sage",
+      "de": "Weise",
+      "es": "Sabio"
+    },
+    "sweetheart": {
+      "cn": "心上人",
+      "en": "Sweetheart",
+      "de": "Liebling",
+      "es": "Adorable"
+    },
+    "gudiao": {
+      "cn": "蛊雕",
+      "en": "Gu Diao",
+      "es": "Gu Diao"
+    },
+    "grandmother": {
+      "cn": "祖母",
+      "en": "Grandmother",
+      "de": "Großmutter",
+      "es": "Abuela"
+    },
+    "chambermaid": {
+      "cn": "侍女",
+      "en": "Chambermaid",
+      "de": "Zimmermädchen",
+      "es": "Sirvienta"
+    },
+    "gambler": {
+      "cn": "赌徒",
+      "en": "Gambler",
+      "de": "Glücksspieler",
+      "es": "Tahúr"
+    },
+    "courtier": {
+      "cn": "侍臣",
+      "en": "Courtier",
+      "de": "Hofdame",
+      "es": "Cortesano"
+    },
+    "professor": {
+      "cn": "教授",
+      "en": "Professor",
+      "de": "Professor",
+      "es": "Profesor"
+    },
+    "minstrel": {
+      "cn": "吟游诗人",
+      "en": "Minstrel",
+      "de": "Minnesängerin",
+      "es": "Juglar"
+    },
+    "tealady": {
+      "cn": "茶艺师",
+      "en": "Tea Lady",
+      "de": "Teedame",
+      "es": "Dama del té"
+    },
+    "pacifist": {
+      "cn": "和平主义者",
+      "en": "Pacifist",
+      "de": "Pazifist",
+      "es": "Pacifista"
+    },
+    "fool": {
+      "cn": "弄臣",
+      "en": "Fool",
+      "de": "Narr",
+      "es": "Bufón"
+    },
+    "goon": {
+      "cn": "莽夫",
+      "en": "Goon",
+      "de": "Schwindler",
+      "es": "Matón"
+    },
+    "tinker": {
+      "cn": "修补匠",
+      "en": "Tinker",
+      "de": "Bastler",
+      "es": "Manitas"
+    },
+    "moonchild": {
+      "cn": "月之子",
+      "en": "Moonchild",
+      "de": "Mondkind",
+      "es": "Niña de la Luna"
+    },
+    "devilsadvocate": {
+      "cn": "魔鬼代言人",
+      "en": "Devil's Advocate",
+      "de": "Teufels Anwalt",
+      "es": "Abogado del diablo"
+    },
+    "assassin": {
+      "cn": "刺客",
+      "en": "Assassin",
+      "de": "Assassin",
+      "es": "Asesino"
+    },
+    "zombuul": {
+      "cn": "僵怖",
+      "en": "Zombuul",
+      "de": "Zombuul",
+      "es": "Zombuul"
+    },
+    "shabaloth": {
+      "cn": "沙巴洛斯",
+      "en": "Shabaloth",
+      "de": "Shabaloth",
+      "es": "Shabaloth"
+    },
+    "po": {
+      "cn": "珀",
+      "en": "Po",
+      "de": "Po",
+      "es": "Po"
+    },
+    "artist": {
+      "cn": "艺术家",
+      "en": "Artist",
+      "de": "Künstler",
+      "es": "Artista"
+    },
+    "leviathan": {
+      "cn": "利维坦",
+      "en": "Leviathan",
+      "de": "Leviathan",
+      "es": "Leviatán"
+    },
+    "clockmaker": {
+      "cn": "钟表匠",
+      "en": "Clockmaker",
+      "de": "Uhrenmacher",
+      "es": "Relojero"
+    },
+    "dreamer": {
+      "cn": "筑梦师",
+      "en": "Dreamer",
+      "de": "Träumer",
+      "es": "Soñador"
+    },
+    "mathematician": {
+      "cn": "数学家",
+      "en": "Mathematician",
+      "de": "Mathematiker",
+      "es": "Matemático"
+    },
+    "flowergirl": {
+      "cn": "卖花女孩",
+      "en": "Flowergirl",
+      "de": "Blumenmädchen",
+      "es": "Florista"
+    },
+    "philosopher": {
+      "cn": "哲学家",
+      "en": "Philosopher",
+      "de": "Philosoph",
+      "es": "Filósofo"
+    },
+    "klutz": {
+      "cn": "呆瓜",
+      "en": "Klutz",
+      "de": "Tollpatsch",
+      "es": "Patoso"
+    },
+    "eviltwin": {
+      "cn": "镜像双子",
+      "en": "Evil Twin",
+      "de": "Böser Zwilling",
+      "es": "Gemela malvada"
+    },
+    "pithag": {
+      "cn": "麻脸巫婆",
+      "en": "Pit-Hag",
+      "de": "Trankbrauerin",
+      "es": "Pit-Hag"
+    },
+    "fanggu": {
+      "cn": "方古",
+      "en": "Fang Gu",
+      "de": "Fang Gu",
+      "es": "Fang Gu"
+    },
+    "vortox": {
+      "cn": "涡流",
+      "en": "Vortox",
+      "de": "Vortox",
+      "es": "Vortox"
+    },
+    "washerwoman": {
+      "cn": "洗衣妇",
+      "en": "Washerwoman",
+      "de": "Waschweib",
+      "es": "Lavandera"
+    },
+    "fortuneteller": {
+      "cn": "占卜师",
+      "en": "Fortune Teller",
+      "de": "Wahrsagerin",
+      "es": "Pitonisa"
+    },
+    "undertaker": {
+      "cn": "送葬者",
+      "en": "Undertaker",
+      "de": "Totengräber",
+      "es": "Enterrador"
+    },
+    "monk": {
+      "cn": "僧侣",
+      "en": "Monk",
+      "de": "Mönch",
+      "es": "Monje"
+    },
+    "slayer": {
+      "cn": "猎手",
+      "en": "Slayer",
+      "de": "Dämonenjäger",
+      "es": "Exterminador"
+    },
+    "mayor": {
+      "cn": "镇长",
+      "en": "Mayor",
+      "de": "Bürgermeister",
+      "es": "Alcalde"
+    },
+    "butler": {
+      "cn": "管家",
+      "en": "Butler",
+      "de": "Butler",
+      "es": "Mayordomo"
+    },
+    "saint": {
+      "cn": "圣徒",
+      "en": "Saint",
+      "de": "Heilige",
+      "es": "Santo"
+    },
+    "poisoner": {
+      "cn": "投毒者",
+      "en": "Poisoner",
+      "de": "Giftmischer",
+      "es": "Envenenador"
+    },
+    "spy": {
+      "cn": "间谍",
+      "en": "Spy",
+      "de": "Spion",
+      "es": "Espía"
+    },
+    "riot": {
+      "cn": "暴乱",
+      "en": "Riot",
+      "de": "Riot",
+      "es": "Riot"
+    },
+    "atheist": {
+      "cn": "无神论者",
+      "en": "Atheist",
+      "de": "Atheist",
+      "es": "Ateo"
+    },
+    "politician": {
+      "cn": "政客",
+      "en": "Politician",
+      "de": "Politiker",
+      "es": "Político"
+    },
+    "alchemist": {
+      "cn": "炼金术士",
+      "en": "Alchemist",
+      "de": "Alchemist",
+      "es": "Alquimista"
+    },
+    "preacher": {
+      "cn": "传教士",
+      "en": "Preacher",
+      "de": "Prädiger",
+      "es": "Predicador"
+    },
+    "puzzlemaster": {
+      "cn": "解谜大师",
+      "en": "Puzzlemaster",
+      "de": "Rätselmeister",
+      "es": "Maestro del puzle"
+    },
+    "psychopath": {
+      "cn": "精神病患者",
+      "en": "Psychopath",
+      "de": "Psychopath",
+      "es": "Psicópata"
+    },
+    "fearmonger": {
+      "cn": "恐惧之灵",
+      "en": "Fearmonger",
+      "de": "Panikmacher",
+      "es": "Fearmonger"
+    },
+    "lleech": {
+      "cn": "痢蛭",
+      "en": "Lleech",
+      "de": "Blutsauger",
+      "es": "Lleech"
+    },
+    "hatter": {
+      "cn": "帽匠",
+      "en": "Hatter",
+      "de": "Hutmacher",
+      "es": "Sombrerero"
+    },
+    "zealot": {
+      "cn": "狂热者",
+      "en": "Zealot",
+      "de": "Zealot",
+      "es": "Fanático"
+    },
+    "wizard": {
+      "cn": "巫师",
+      "en": "Wizard",
+      "de": "Zauberer",
+      "es": "Hechicero"
+    },
+    "kazali": {
+      "cn": "卡扎力",
+      "en": "Kazali",
+      "de": "Kazali",
+      "es": "Kazali"
+    },
+    "yaggababble": {
+      "cn": "牙噶巴卜",
+      "en": "Yaggababble",
+      "de": "Yaggababble",
+      "es": "Yaggababble"
+    },
+    "cultleader": {
+      "cn": "异教领袖",
+      "en": "Cult Leader",
+      "de": "Kultführer",
+      "es": "Líder de culto"
+    },
+    "lycanthrope": {
+      "cn": "半兽人",
+      "en": "Lycanthrope",
+      "de": "Werwolf",
+      "es": "Licántropo"
+    },
+    "poppygrower": {
+      "cn": "罂粟种植者",
+      "en": "Poppy Grower",
+      "de": "Mohnbauer",
+      "es": "Cultivador de opio"
+    },
+    "barista": {
+      "cn": "咖啡师",
+      "en": "Barista",
+      "de": "Barista",
+      "es": "Barista"
+    },
+    "judge": {
+      "cn": "法官",
+      "en": "Judge",
+      "de": "Judge",
+      "es": "Juez"
+    },
+    "harlot": {
+      "cn": "流莺",
+      "en": "Harlot",
+      "de": "Harlot",
+      "es": "Meretriz"
+    },
+    "deviant": {
+      "cn": "怪咖",
+      "en": "Deviant",
+      "de": "Deviant",
+      "es": "Pervertido"
+    },
+    "bonecollector": {
+      "cn": "集骨者",
+      "en": "Bone Collector",
+      "de": "Bone Collector",
+      "es": "Coleccionista de Huesos"
+    },
+    "mezepheles": {
+      "cn": "灵言师",
+      "en": "Mezepheles",
+      "de": "Mezepheles",
+      "es": "Mezepheles"
+    },
+    "legion": {
+      "cn": "军团",
+      "en": "Legion",
+      "de": "Legion",
+      "es": "Legión"
+    },
+    "highpriestess": {
+      "cn": "女祭司",
+      "en": "High Priestess",
+      "de": "Hohepriesterin",
+      "es": "Suma sacerdotisa"
+    },
+    "acrobat": {
+      "cn": "杂技演员",
+      "en": "Acrobat",
+      "de": "Akrobat",
+      "es": "Acróbata"
+    },
+    "engineer": {
+      "cn": "工程师",
+      "en": "Engineer",
+      "de": "Ingenieur",
+      "es": "Ingeniero"
+    },
+    "ogre": {
+      "cn": "食人魔",
+      "en": "Ogre",
+      "de": "Oger",
+      "es": "Ogro"
+    },
+    "plaguedoctor": {
+      "cn": "瘟疫医生",
+      "en": "Plague Doctor",
+      "de": "Plague Doctor",
+      "es": "Doctor de plaga"
+    },
+    "boomdandy": {
+      "cn": "炸弹人",
+      "en": "Boomdandy",
+      "de": "Boomdandy",
+      "es": "Boomdandy"
+    },
+    "organgrinder": {
+      "cn": "街头风琴手",
+      "en": "Organ Grinder",
+      "de": "Drehorgelspieler",
+      "es": "Organillero"
+    },
+    "vizier": {
+      "cn": "维齐尔",
+      "en": "Vizier",
+      "de": "Wesier",
+      "es": "Visir"
+    },
+    "shugenja": {
+      "cn": "修行者",
+      "en": "Shugenja",
+      "de": "Shugenja",
+      "es": "Shugenja"
+    },
+    "boffin": {
+      "cn": "科学怪人",
+      "en": "Boffin",
+      "de": "Wissenschaftler",
+      "es": "Rata de laboratorio"
+    },
+    "alsaahir": {
+      "cn": "戏法师",
+      "en": "Alsaahir",
+      "de": "Alsaahir",
+      "es": "Alsaahir"
+    },
+    "ojo": {
+      "cn": "奥赫",
+      "en": "Ojo",
+      "de": "Ojo",
+      "es": "Ojo"
+    },
+    "lordoftyphon": {
+      "cn": "堤丰之首",
+      "en": "Lord of Typhon",
+      "de": "Lord of Typhon",
+      "es": "Señor de Typhon"
+    },
+    "king": {
+      "cn": "国王",
+      "en": "King",
+      "de": "König",
+      "es": "Rey"
+    }
+  }
 }

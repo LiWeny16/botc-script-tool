@@ -49,6 +49,7 @@ import MarkdownEditor from './MarkdownEditor';
 import MarkdownRenderer from './MarkdownRenderer';
 import JsonEditor from './JsonEditor';
 import { BackgroundColorButton } from './EditorColorPalette';
+import { JinxBackgroundSetting } from './JinxBackgroundSetting';
 import { InlineJinxRule } from './InlineJinxRule';
 import { configStore } from '../stores/ConfigStore';
 import { scriptStore } from '../stores/ScriptStore';
@@ -93,7 +94,10 @@ export default observer(function CharacterEditDialog({
   const [newJinxDescription, setNewJinxDescription] = useState('');
   const [newJinxColor, setNewJinxColor] = useState<string | null>(null);
   const [jinxColors, setJinxColors] = useState(() => new Map<string, string | null>());
-  const jinxDefault = uiConfigStore.themePreset?.jinxBackground ?? '#EDE4D5';
+  // undefined leaves the saved preference alone, null previews a reset.
+  const [defaultDraft, setDefaultDraft] = useState<string | null>();
+  const defaultOverride = defaultDraft === undefined ? uiConfigStore.jinxColorOverride : defaultDraft;
+  const jinxDefault = defaultOverride ?? uiConfigStore.jinxPresetColor;
   const jinxColor = ({ targetCharacter, jinxInfo }: JinxItem) => jinxColors.has(targetCharacter.id)
     ? jinxColors.get(targetCharacter.id) ?? undefined : jinxInfo.backgroundColor;
   const [editingJinxId, setEditingJinxId] = useState<string | null>(null);
@@ -323,6 +327,7 @@ export default observer(function CharacterEditDialog({
       setNewJinxTarget(null);
       setNewJinxDescription('');
     }
+    if (defaultDraft !== undefined) uiConfigStore.setJinxColorOverride(defaultDraft);
     if (colorChanges.length) scriptStore.setJinxBackgrounds(character, colorChanges);
     
     if (character) {
@@ -618,10 +623,10 @@ export default observer(function CharacterEditDialog({
             {jinxItems.filter(item => item.jinxInfo.display !== false).map(item => (
               <InlineJinxRule key={item.targetCharacter.name} target={item.targetCharacter}
                 reason={item.targetCharacter.id === editingJinxId ? editingJinxReason : item.jinxInfo.reason}
-                backgroundColor={jinxColor(item)} />
+                backgroundColor={jinxColor(item) ?? jinxDefault} />
             ))}
             {newJinxTarget && newJinxDescription.trim() && (
-              <InlineJinxRule target={newJinxTarget} reason={newJinxDescription} backgroundColor={newJinxColor ?? undefined} />
+              <InlineJinxRule target={newJinxTarget} reason={newJinxDescription} backgroundColor={newJinxColor ?? jinxDefault} />
             )}
           </Stack>
         )}
@@ -1095,6 +1100,13 @@ export default observer(function CharacterEditDialog({
                   </Paper>
                 )}
 
+            {!isEditDisabled && (
+              <Paper elevation={0} sx={{ p: 2, mb: 2, borderRadius: 2.5 }}>
+                <JinxBackgroundSetting value={defaultOverride ?? undefined} accent={teamColor}
+                  onSelect={setDefaultDraft} />
+              </Paper>
+            )}
+
             {jinxItems.length > 0 && (
               <List sx={{ mb: 2, p: 0 }}>
                 {jinxItems.map((jinx, index) => {
@@ -1152,7 +1164,8 @@ export default observer(function CharacterEditDialog({
                           {!isEditing ? (
                             <Typography variant="body2" color="text.secondary" sx={{
                               mt: 0.5, overflowWrap: 'anywhere',
-                              ...(background && { bgcolor: background, color: readableInk(background), borderRadius: 1, px: 1, py: 0.5 }),
+                              bgcolor: background ?? jinxDefault, color: readableInk(background ?? jinxDefault),
+                              borderRadius: 1, px: 1, py: 0.5,
                             }}>
                               {jinx.jinxInfo.reason}
                             </Typography>
@@ -1317,7 +1330,7 @@ export default observer(function CharacterEditDialog({
                       slotProps={{ htmlInput: { 'aria-label': t('customJinx.description') } }}
                     />
                   </Box>
-                  {character.id && (!newJinxTarget || newJinxTarget.id) && (
+                  {character.id && newJinxTarget?.id && (
                     <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 1 }}>
                       <Typography sx={formLabelSx}>{t('site.editor.backgroundColor')}</Typography>
                       <BackgroundColorButton label={t('customJinx.addNew')} accent={teamColor}

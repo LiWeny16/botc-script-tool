@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import ts from 'typescript';
+import { normalizeId, readCharacterNames } from './catalog-characters.mjs';
 import { escapeHtml, staticPage, buildGaScript, structuredData, buildHreflangLinks } from './site-page.mjs';
 import { manualPages } from './manual/index.mjs';
 import { manualResources } from './manual/resources.mjs';
@@ -19,7 +19,37 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DOCS_DIR = path.join(ROOT, 'docs');
 const SCRIPTS_OUT_DIR = path.join(DOCS_DIR, 'scripts');
 const MANIFEST_PATH = path.join(SCRIPTS_OUT_DIR, 'json', 'manifest.json');
+const CONTACT_PATH = path.join(ROOT, 'src', 'utils', 'contact.json');
 const DRY_RUN = process.argv.includes('--dry-run') || process.env.DRY_RUN === '1';
+
+function httpsUrl(value) {
+  if (typeof value !== 'string') return '';
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && !url.username && !url.password ? url.href : '';
+  } catch {
+    return '';
+  }
+}
+
+function sourceLink(entry, language = 'cn') {
+  const url = httpsUrl(entry.sourceUrl);
+  const label = entry.sourceUnverified
+    ? (language === 'en' ? 'Project archive · original source unverified' : '项目存档 · 原始出处待核实')
+    : (entry.sourceName || (language === 'en' ? 'Original source unverified' : '原始出处待核实'));
+  const link = url ? `<a href="${escapeHtml(url)}" rel="noopener noreferrer">${escapeHtml(label)}</a>` : escapeHtml(label);
+  if (!entry.referenceAuthor) return link;
+  const author = escapeHtml(entry.referenceAuthor);
+  return link + (language === 'en' ? ` (credited to ${author} there, versions may differ)` : `（来源页署名为「${author}」，版本可能不同）`);
+}
+
+function copyrightNotice(email) {
+  const contact = `<a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a>`;
+  return `<section aria-label="来源与免责声明"><h2>来源与免责声明</h2>
+  <p>本站是非官方社区工具，与 The Pandemonium Institute、剧本作者或来源网站没有隶属关系。剧本、角色、文字及图片的权利归各自权利人所有。</p>
+  <p>如有侵权，请联系 ${contact}，我们会核实并删除相关内容。</p>
+  <p lang="en">This is an unofficial community tool. Scripts, characters, text and images belong to their respective rights holders. For an infringement or removal request, contact ${contact}.</p></section>`;
+}
 
 function plainText(value) {
   return String(value ?? '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
@@ -133,40 +163,6 @@ function generateLanguagePage(lang) {
     canonical: LANGUAGE_URLS[lang], body, jsonLd: STRUCTURED_DATA[lang], alternates: LANGUAGE_URLS });
 }
 
-function normalizeId(id) {
-  return String(id).toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]/g, '');
-}
-
-function readCharacterNames() {
-  const entries = new Map();
-  const roles = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/sources/roles.json'), 'utf8'));
-  for (const role of roles) entries.set(normalizeId(role.id), { en: role.name, team: role.team });
-
-  // Read Chinese names from the project's canonical TypeScript data without evaluating it.
-  const source = fs.readFileSync(path.join(ROOT, 'src/data/characters/characters.ts'), 'utf8');
-  const file = ts.createSourceFile('characters.ts', source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
-  function visit(node) {
-    if (ts.isVariableDeclaration(node) && node.name.getText(file) === 'ZH_CORE_CHARACTERS'
-        && node.initializer && ts.isObjectLiteralExpression(node.initializer)) {
-      for (const property of node.initializer.properties) {
-        if (!ts.isPropertyAssignment(property) || !ts.isObjectLiteralExpression(property.initializer)) continue;
-        const id = ts.isStringLiteral(property.name) || ts.isIdentifier(property.name) ? property.name.text : '';
-        const fields = {};
-        for (const field of property.initializer.properties) {
-          if (ts.isPropertyAssignment(field) && ts.isStringLiteral(field.initializer)) {
-            fields[field.name.getText(file).replace(/^["']|["']$/g, '')] = field.initializer.text;
-          }
-        }
-        const key = normalizeId(id);
-        if (key && fields.name) entries.set(key, { ...entries.get(key), cn: fields.name, team: fields.team || entries.get(key)?.team });
-      }
-    }
-    ts.forEachChild(node, visit);
-  }
-  visit(file);
-  return entries;
-}
-
 const TEAM_LABELS = {
   townsfolk: '镇民 / Townsfolk', outsider: '外来者 / Outsiders',
   minion: '爪牙 / Minions', demon: '恶魔 / Demons',
@@ -211,7 +207,7 @@ function readScriptContent(entry, characterNames) {
 
 const CATEGORY_LABELS = { official: '官方剧本', official_mix: '官方角色混编', custom: '自定义剧本' };
 
-function generateScriptPage(entry, characterNames) {
+export function generateScriptPage(entry, characterNames, contactEmail) {
   const name = entry.name || entry.file;
   const englishName = entry.nameEn && entry.nameEn !== name ? entry.nameEn : '';
   const author = entry.author || '未知';
@@ -236,18 +232,20 @@ function generateScriptPage(entry, characterNames) {
 <main>
   <p><a href="/scripts/">剧本目录</a> / ${escapeHtml(category)}</p>
   <h1>${escapeHtml(name)}${englishName ? ` <span class="muted">（${escapeHtml(englishName)}）</span>` : ''}</h1>
-  <p class="muted">${escapeHtml(category)} · 作者：${escapeHtml(author)}</p>
+  <p class="muted">${escapeHtml(category)} · 作者：${escapeHtml(author)} · 剧本来源：${sourceLink(entry)}</p>
   <p>${escapeHtml(overview)}</p>
   ${entry.description ? `<section><h2>剧本介绍</h2><p class="description">${escapeHtml(entry.description)}</p></section>` : ''}
   <div class="actions"><a class="button" href="${escapeHtml(previewUrl(entry))}">预览和打印剧本</a><a href="${escapeHtml(assetUrl(entry.jsonUrl))}" download>下载剧本 JSON</a></div>
   ${summaryEn ? `<section lang="en"><h2>${escapeHtml(englishName)} script for Blood on the Clocktower</h2>
     <p>${escapeHtml(summaryEn)}. ${entry.category === 'custom' ? 'Custom character text stays in its original language.' : ''}</p>
+    <p>Author: ${escapeHtml(author)} · Source: ${sourceLink(entry, 'en')}</p>
     <p><a href="${escapeHtml(previewUrl(entry, 'en'))}">Preview and print in English</a> · <a href="${escapeHtml(assetUrl(entry.jsonUrl))}" download>Download JSON</a> · <a href="/docs/print-pdf/">Save an A4 PDF</a></p>
   </section>` : ''}
   ${grouped ? `<section><h2>角色列表</h2>${grouped}</section>` : ''}
   ${jinxes.length ? `<section><h2>剧本附带的相克说明</h2><p>以下内容来自这份剧本的 JSON，仅适用于此版本。</p>
     <dl>${jinxes.map(([pair, rule]) => `<dt><strong>${escapeHtml(pair)}</strong></dt><dd>${escapeHtml(rule)}</dd>`).join('')}</dl></section>` : ''}
   <p>想改编这份剧本？先<a href="/docs/zh-cn/repository/">导入仓库剧本</a>，再<a href="/docs/zh-cn/custom-jinx/">编写相克</a>或<a href="/docs/zh-cn/print-pdf/">打印和保存 PDF</a>。</p>
+  ${copyrightNotice(contactEmail)}
 </main><footer><a href="/scripts/">返回剧本目录</a> · <a href="/">打开剧本工具</a></footer>`;
   const jsonLd = {
     '@context': 'https://schema.org', '@type': 'CreativeWork', name,
@@ -260,25 +258,31 @@ function generateScriptPage(entry, characterNames) {
   return staticPage({ lang: 'zh-CN', title, description, canonical, body, jsonLd });
 }
 
-function generateDirectory(entries) {
+export function generateDirectory(entries, links, contactEmail) {
   const groups = Object.entries(CATEGORY_LABELS).map(([category, label]) => {
     const items = entries.filter((entry) => entry.category === category);
     if (!items.length) return '';
     return `<section><h2>${label}</h2><ul class="directory">${items.map((entry) =>
-      `<li><a href="${escapeHtml(entryPath(entry))}">${escapeHtml(entry.name)}${entry.nameEn ? `（${escapeHtml(entry.nameEn)}）` : ''}</a> — ${escapeHtml(entry.author || '未知')}${entry.description ? `<br><span class="muted">${escapeHtml(summary(entry.description, 100))}</span>` : ''}</li>`
+      `<li><a href="${escapeHtml(entryPath(entry))}">${escapeHtml(entry.name)}${entry.nameEn ? `（${escapeHtml(entry.nameEn)}）` : ''}</a> — ${escapeHtml(entry.author || '未知')} · 来源：${sourceLink(entry)}${entry.description ? `<br><span class="muted">${escapeHtml(summary(entry.description, 100))}</span>` : ''}</li>`
     ).join('')}</ul></section>`;
   }).join('');
   const title = '血染钟楼剧本目录 · Blood on the Clocktower Scripts';
   const description = '浏览血染钟楼官方、官方角色混编和自定义剧本，查看角色列表，并预览或下载剧本 JSON。 Browse BOTC scripts, download JSON or print an A4 player sheet.';
   const english = entries.filter(entry => entry.category === 'official' && entry.nameEn)
     .map(entry => `<a href="${entryPath(entry)}">${escapeHtml(entry.nameEn)}</a>`).join(' · ');
+  const externalLinks = links.filter(entry => httpsUrl(entry?.sourceUrl) && typeof entry?.name === 'string' && entry.name.trim());
+  const external = externalLinks.length ? `<section><h2>外部剧本 · External scripts</h2>
+    <p>以下作品链接到来源网站；内容由来源网站提供。</p><p lang="en">These links open the original source; content is provided by that site.</p>
+    <ul class="directory">${externalLinks.map(entry =>
+      `<li><a href="${escapeHtml(httpsUrl(entry.sourceUrl))}" rel="noopener noreferrer">${escapeHtml(entry.name)}${entry.nameEn ? `（${escapeHtml(entry.nameEn)}）` : ''}</a> — 作者 / Author：${escapeHtml(entry.author || '未知')} · 来源 / Source：${sourceLink(entry)}</li>`
+    ).join('')}</ul></section>` : '';
   const body = `<header><nav aria-label="导航"><a href="/">BOTC 剧本工具</a><a href="/docs/zh-cn/">使用文档</a><a href="/zh-cn/">工具介绍</a><a href="/es/" lang="es">Español</a></nav></header>
 <main><h1>血染钟楼剧本目录</h1><p class="lead">选择剧本，核对角色构成和相克，下载 JSON 或打印玩家页。</p>
 <p><a href="/#/repo">打开交互式剧本仓库</a> · <a href="/">制作自己的剧本</a></p>
 <section lang="en"><h2>Blood on the Clocktower scripts</h2>
 <p>Open a character list, download its JSON or print an A4 sheet. For a custom layout, <a href="/docs/import-json/">import the file</a> and <a href="/docs/print-pdf/">save a PDF</a>.</p>
-<p>${english}</p></section>${groups}
-<p><a href="/scripts/json/manifest.json">剧本索引 · Script index (JSON)</a></p></main>
+<p>${english}</p></section>${groups}${external}
+<p><a href="/scripts/json/manifest.json">剧本索引 · Script index (JSON)</a></p>${copyrightNotice(contactEmail)}</main>
 <footer><a href="/">打开剧本工具</a></footer>`;
   const jsonLd = {
     '@context': 'https://schema.org', '@type': 'CollectionPage', name: title,
@@ -315,15 +319,19 @@ function directoryText(entries) {
 function main() {
   const indexPath = path.join(DOCS_DIR, 'index.html');
   const sourceHtml = fs.readFileSync(indexPath, 'utf8');
-  const entries = JSON.parse(fs.readFileSync(MANIFEST_PATH, 'utf8')).scripts;
+  const manifest = JSON.parse(fs.readFileSync(MANIFEST_PATH, 'utf8'));
+  const entries = manifest.scripts;
   if (!Array.isArray(entries)) throw new Error('Script manifest is missing its scripts array');
-  const characterNames = readCharacterNames();
+  const links = Array.isArray(manifest.links) ? manifest.links : [];
+  const contactEmail = JSON.parse(fs.readFileSync(CONTACT_PATH, 'utf8')).email;
+  if (typeof contactEmail !== 'string' || !/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(contactEmail)) throw new Error('Invalid contact email');
+  const characterNames = readCharacterNames(ROOT);
 
   writeFile(indexPath, generateRootHtml(sourceHtml));
   writeFile(path.join(DOCS_DIR, 'zh-cn', 'index.html'), generateLanguagePage('cn'));
   writeFile(path.join(DOCS_DIR, 'es', 'index.html'), generateLanguagePage('es'));
-  writeFile(path.join(SCRIPTS_OUT_DIR, 'index.html'), generateDirectory(entries));
-  for (const entry of entries) writeFile(path.join(SCRIPTS_OUT_DIR, `${entrySlug(entry)}.html`), generateScriptPage(entry, characterNames));
+  writeFile(path.join(SCRIPTS_OUT_DIR, 'index.html'), generateDirectory(entries, links, contactEmail));
+  for (const entry of entries) writeFile(path.join(SCRIPTS_OUT_DIR, `${entrySlug(entry)}.html`), generateScriptPage(entry, characterNames, contactEmail));
   const guides = manualPages();
   for (const guide of guides) writeFile(path.join(DOCS_DIR, guide.path, 'index.html'), guide.html);
   writeFile(path.join(DOCS_DIR, 'sitemap.xml'), generateSitemapXml(entries, guides));
@@ -334,4 +342,4 @@ function main() {
   console.log(`[generate-seo-html] Generated ${guides.length} HTML/Markdown guides, ${entries.length} script pages, directory, localized pages and sitemap.`);
 }
 
-main();
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();

@@ -4,12 +4,22 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { manualPages } from './manual/index.mjs';
+import { generateDirectory, generateScriptPage } from './generate-seo-html.mjs';
+import { readCharacterNames } from './catalog-characters.mjs';
+import { escapeHtml } from './site-page.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const docs = path.join(root, 'docs');
 const origin = 'https://botc.letshare.fun';
 const read = (file) => fs.readFileSync(path.join(docs, file), 'utf8');
-const manifest = JSON.parse(read('scripts/json/manifest.json')).scripts;
+const manifestData = JSON.parse(read('scripts/json/manifest.json'));
+const manifest = manifestData.scripts;
+const externalLinks = Array.isArray(manifestData.links) ? manifestData.links : [];
+const contactEmail = JSON.parse(fs.readFileSync(path.join(root, 'src/utils/contact.json'), 'utf8')).email;
+const safeHttps = value => {
+  try { const url = new URL(value); return url.protocol === 'https:' && !url.username && !url.password ? url.href : ''; }
+  catch { return ''; }
+};
 const sitemap = read('sitemap.xml');
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
 const expectedLocales = new Map([
@@ -86,6 +96,14 @@ for (const url of urls) {
     assert.ok(!seenJsonUrls.has(jsonUrl), `${jsonUrl} has one landing page`);
     seenJsonUrls.add(jsonUrl);
     assert.match(html, /角色列表/, `${url} contains the script's characters`);
+    assert.match(html, /剧本来源：/);
+    assert.match(html, /来源与免责声明/);
+    assert.match(html, /如有侵权，请联系/);
+    assert.ok(html.includes(`href="mailto:${escapeHtml(contactEmail)}"`), `${url} has the shared removal contact`);
+    assert.match(html, /unofficial community tool/);
+    if (entry.sourceUnverified) assert.ok(html.includes('项目存档 · 原始出处待核实'));
+    else if (entry.sourceName) assert.ok(html.includes(escapeHtml(entry.sourceName)));
+    if (safeHttps(entry.sourceUrl)) assert.ok(html.includes(`href="${escapeHtml(safeHttps(entry.sourceUrl))}"`), `${url} links to its source`);
     const source = JSON.parse(read(jsonUrl.slice(1)));
     const jinxCount = source.reduce((count, item) => count
       + Number(String(item.team).toLowerCase() === 'a jinxed' && !!item.ability && !!item.name)
@@ -97,6 +115,28 @@ for (const url of urls) {
 assert.equal(scriptUrls.length, manifest.length);
 const directory = read('scripts/index.html');
 for (const url of scriptUrls) assert.ok(directory.includes(`href="${new URL(url).pathname}"`), `directory links to ${url}`);
+assert.match(directory, /来源与免责声明/);
+assert.ok(directory.includes(`href="mailto:${escapeHtml(contactEmail)}"`));
+if (externalLinks.length) assert.match(directory, /外部剧本 · External scripts/);
+for (const entry of externalLinks) {
+  const source = safeHttps(entry.sourceUrl);
+  if (!source) continue;
+  assert.ok(directory.includes(`href="${escapeHtml(source)}"`), `directory links to ${entry.name}'s original source`);
+  assert.ok(directory.includes(escapeHtml(entry.name)) && directory.includes(escapeHtml(entry.author || '未知')));
+  assert.ok(!urls.includes(source), 'external sources do not become local sitemap pages');
+}
+const adversarialDirectory = generateDirectory([], [
+  { name: '<img src=x onerror=alert(1)>', author: 'Author <script>', sourceName: 'Source & archive', sourceUrl: 'https://example.org/path?one=1&two=2' },
+  { name: 'Unsafe source', author: 'Nobody', sourceName: 'Unsafe', sourceUrl: 'javascript:alert(1)' },
+  { name: 'Credential source', author: 'Nobody', sourceName: 'Unsafe', sourceUrl: 'https://user:pass@example.org/' },
+], contactEmail);
+assert.ok(adversarialDirectory.includes('&lt;img src=x onerror=alert(1)&gt;') && adversarialDirectory.includes('Author &lt;script&gt;'));
+assert.ok(adversarialDirectory.includes('Source &amp; archive') && adversarialDirectory.includes('https://example.org/path?one=1&amp;two=2'));
+assert.doesNotMatch(adversarialDirectory, /href="javascript:|Unsafe source|Credential source|<img src=x/i, 'unsafe source URLs and markup are not rendered');
+const adversarialEntry = { ...manifest[0], name: '<unsafe name>', sourceName: '<unsafe source>', sourceUrl: 'javascript:alert(1)', sourceUnverified: true };
+const adversarialPage = generateScriptPage(adversarialEntry, readCharacterNames(root), contactEmail);
+assert.ok(adversarialPage.includes('&lt;unsafe name&gt;') && adversarialPage.includes('项目存档 · 原始出处待核实'));
+assert.doesNotMatch(adversarialPage, /href="javascript:|<unsafe name>|<unsafe source>/i);
 const llms = read('llms.txt');
 for (const filename of ['llms-full.txt', 'features.json']) assert.ok(llms.includes(origin + '/' + filename));
 assert.match(startup, /href="\/examples\/"/);

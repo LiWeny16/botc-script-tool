@@ -1,4 +1,7 @@
+@import './jicao.css';
+
 @font-face {
+  font-display: swap;
   font-family: 'huangjin';
   src: url('/font/huangjin/huangjin.woff2') format('woff2');
   font-weight: normal;
@@ -7,6 +10,7 @@
 }
 
 @font-face {
+  font-display: swap;
   font-family: 'maokenshi';
   src: url('/font/maokenshi/maokenshi.woff2') format('woff2');
   font-weight: normal;
@@ -16,6 +20,7 @@
 
 /*
 @font-face {
+  font-display: swap;
   font-family: 'dinglie';
   src: url('/font/dinglie/dinglie.ttf') format('truetype');
   font-weight: normal;
@@ -24,12 +29,12 @@
 }
 
  */
+/* Chinese quotation marks should not pull in a Latin typeface. */
 @font-face {
-  font-family: 'jicao';
-  src: url('/font/jicao/HYJiFengTiU.woff2') format('woff2');
-  font-weight: normal;
-  font-style: normal;
-  unicode-range: U+4E00-9FFF, U+3400-4DBF, U+20000-2A6DF, U+2A700-2B73F, U+2B740-2B81F, U+2B820-2CEAF, U+F900-FAFF, U+2F800-2FA1F;
+  font-display: swap;
+  font-family: 'jicaoMarks';
+  src: url('/font/jicao/jicao-core.woff2') format('woff2');
+  unicode-range: U+00B7, U+2018-2019, U+201C-201D;
 }
 
 /* body {
@@ -37,24 +42,27 @@
 } */
 
 @font-face {
+  font-display: swap;
   font-family: 'Dumbledor';
-  src: url('/font/dumbledor/dum1.ttf') format('truetype');
+  src: url('/font/dumbledor/dum1.woff2') format('woff2');
   font-weight: normal;
   font-style: normal;
   unicode-range: U+0000-00FF, U+0100-017F, U+0180-024F, U+1E00-1EFF, U+2000-206F, U+2070-209F, U+20A0-20CF, U+2100-214F, U+2150-218F;
 }
 
 @font-face {
+  font-display: swap;
   font-family: 'Dumbledor';
-  src: url('/font/dumbledor/dum1ital.ttf') format('truetype');
+  src: url('/font/dumbledor/dum1ital.woff2') format('woff2');
   font-weight: normal;
   font-style: italic;
   unicode-range: U+0000-00FF, U+0100-017F, U+0180-024F, U+1E00-1EFF, U+2000-206F, U+2070-209F, U+20A0-20CF, U+2100-214F, U+2150-218F;
 }
 
 @font-face {
+  font-display: swap;
   font-family: 'Dumbledor';
-  src: url('/font/dumbledor/dum2.ttf') format('truetype');
+  src: url('/font/dumbledor/dum2.woff2') format('woff2');
   font-weight: bold;
   font-style: normal;
   unicode-range: U+0000-00FF, U+0100-017F, U+0180-024F, U+1E00-1EFF, U+2000-206F, U+2070-209F, U+20A0-20CF, U+2100-214F, U+2150-218F;
@@ -78,6 +86,48 @@
   color: #465f4c;
   background: #f6f1dc;
 }
+
+@media screen {
+  img[data-art-pending] {
+    background: var(--art-thumb, none) center / contain no-repeat;
+    filter: blur(4px);
+    opacity: .74;
+  }
+  .resource-progress {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 1800;
+    height: 3px;
+    pointer-events: none;
+    background: #c3b99b63;
+    animation: progress-appear 140ms 120ms both;
+  }
+  .resource-progress > div {
+    height: 100%;
+    background: linear-gradient(90deg, #173c33, #317861 80%, #c39955);
+    transform-origin: left;
+    transition: transform 220ms ease-out;
+  }
+  .resource-progress:not([aria-valuenow]) > div {
+    width: 32%;
+    animation: progress-wait 1.5s ease-in-out infinite;
+  }
+  .resource-progress[data-running=false] { opacity: 0; transition: opacity 125ms 195ms; animation: none; }
+  .resource-progress > span {
+    position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+    font: 500 12px/1.55 'Segoe UI', system-ui, sans-serif; font-variant-numeric: tabular-nums;
+    color: white; padding: 5px 12px; border-radius: 6px; background: #183b32f2;
+    box-shadow: 0 2px 8px #0002; width: max-content; max-width: 88vw; text-align: center;
+    animation: progress-appear 150ms 1650ms both;
+  }
+  @keyframes progress-wait { from { transform: translateX(-100%) } to { transform: translateX(315%) } }
+  @keyframes progress-appear { from { opacity: 0 } to { opacity: 1 } }
+  @media (prefers-reduced-motion: reduce) {
+    .resource-progress, .resource-progress > div { animation: none !important; transition: none }
+    .resource-progress:not([aria-valuenow]) > div { transform: none !important }
+  }
+}
+@media print { .resource-progress { display: none !important } }
 
 body {
   margin: 0;

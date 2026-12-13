@@ -306,6 +306,7 @@ const ScriptRenderer = observer(({
     };
 
     // 按语言选择展示标题：英文优先使用 titleEn；否则回退到第二页标题文本或主标题
+    const [failedTitle, setFailedTitle] = useState<string>();
     const displayedTitle = useMemo(() => {
         const titleEn = (script as any).titleEn as string | undefined;
         const base = script.secondPageTitleText || script.title;
@@ -612,7 +613,6 @@ const ScriptRenderer = observer(({
         : paperTexture;
     const cornerFlowers = uiConfigStore.cornerFlowers;
     const cornerClearance = cornerFlowers?.topClearance;
-    const headerArtworkInset = compact ? 0 : cornerClearance ?? 0;
     const railTexture = `url(${uiConfigStore.nightOrderBackgroundUrl})`;
     const railTrim = themePreset?.nightOrderTrim;
     const railBackground = (direction: 'left' | 'right') => railTrim
@@ -671,6 +671,12 @@ const ScriptRenderer = observer(({
     // Keep the draggable boundary attached to the header itself, not a margin below it.
     const configuredHeaderExtra = compact ? 0 : Math.max(0, Math.min(MAX_TITLE_CONTENT_GAP, uiConfigStore.config.titleContentGap || 0));
     const headerExtra = referenceHeader ? referenceHeaderGap(configuredHeaderExtra) : Math.round(configuredHeaderExtra);
+    // The first divider controls the entire gap. Fit the garland to the space
+    // above the credits instead of adding a second, non-draggable top inset.
+    const garlandWidth = cornerClearance ? {
+        xs: `${100 + headerExtra}px`,
+        md: `${(hasSpecialRules ? 220 : 280) + 2 * headerExtra}px`,
+    } : undefined;
     const inlineHeaderCredits = !hasSpecialRules && !compact && (!readOnly || exportMode) && (showDesignCredit || showAuthorCredit);
     const specialRuleTitleTopOffset = hasSpecialRules && !compact ? 20 : 0;
     const specialHeaderMinHeight = Math.max(uiConfigStore.titleHeight, 120, headerCreditsHeight + 16) + specialRuleTitleTopOffset;
@@ -687,10 +693,13 @@ const ScriptRenderer = observer(({
             gridArea: inlineHeaderCredits ? 'header' : undefined,
             justifySelf: inlineHeaderCredits ? 'start' : undefined,
             alignSelf: inlineHeaderCredits ? { xs: 'flex-start', md: 'end' } : undefined,
-            ml: inlineHeaderCredits ? { xs: 0, md: 2 } : 0,
-            mt: inlineHeaderCredits ? { xs: 0, md: '24px' } : headerArtworkInset,
+            ml: inlineHeaderCredits ? { xs: cornerClearance ? '15%' : 0, md: 2 } : 0,
+            mt: inlineHeaderCredits ? { xs: 0, md: '24px' } : 0,
+            // Special-rule credits sit directly beneath the floating add button.
+            // Move only this absolute layer, without reserving space on the page.
             top: inlineHeaderCredits ? 'auto' : hasSpecialRules && !compact
-                ? { xs: 12 + headerExtra / 2, md: `${Math.max(8, (headerRowHeight - headerCreditsHeight) / 2)}px` }
+                ? { xs: Math.max(cornerClearance ? 54 : 12, 12 + headerExtra / 2),
+                    md: `${Math.max(cornerClearance ? 54 : 8, (headerRowHeight - headerCreditsHeight) / 2)}px` }
                 : { xs: 12 + headerExtra / 2, sm: 16 + headerExtra / 2, md: 95 + headerExtra / 2 },
             left: inlineHeaderCredits ? 'auto' : hasSpecialRules && !compact ? 'auto' : { xs: 12, sm: 16, md: 140 },
             right: inlineHeaderCredits ? 'auto' : hasSpecialRules && !compact ? { xs: 12, sm: 16, md: '5%' } : 'auto',
@@ -720,8 +729,7 @@ const ScriptRenderer = observer(({
                     '&:hover, &:focus-within': { zIndex: 3 },
                     '&:hover > .layout-frame, &:focus-within > .layout-frame': { opacity: 1, visibility: 'visible' },
                 }}>
-                <Box
-                    component="img"
+                <CharacterImage
                     data-header-avatar-image
                     draggable={false}
                     src="/imgs/icons/fabled/onion.webp"
@@ -808,8 +816,7 @@ const ScriptRenderer = observer(({
                 },
             }}>
                 {script.authorImage ? (
-                    <Box
-                        component="img"
+                    <CharacterImage
                         data-header-avatar-image
                         draggable={false}
                         src={script.authorImage}
@@ -985,6 +992,7 @@ const ScriptRenderer = observer(({
                             position: 'absolute',
                             top: 0,
                             right: 0,
+                            width: garlandWidth,
                             maxWidth: cf?.topMaxWidth ?? { xs: '35%', sm: '20%', md: '20%' },
                             opacity: 1,
                             pointerEvents: 'none',
@@ -1001,6 +1009,7 @@ const ScriptRenderer = observer(({
                             top: 0,
                             left: 0,
                             transform: tlTransform,
+                            width: garlandWidth,
                             maxWidth: cf?.topMaxWidth ?? { xs: '25%', sm: '20%', md: '15%' },
                             opacity: 1,
                             pointerEvents: 'none',
@@ -1087,7 +1096,6 @@ const ScriptRenderer = observer(({
                                 : 0,
                             position: 'relative',
                             zIndex: 'auto',
-                            pt: headerArtworkInset,
                             px: { xs: 2, sm: 3, md: 4 },
                             pr: hasSpecialRules ? '64px' : undefined,
                             '@media print': hasSpecialRules && !compact ? { mt: 0, pr: 4 } : { pr: 4 },
@@ -1222,7 +1230,7 @@ const ScriptRenderer = observer(({
                                         kind={script.useTitleImage && script.titleImage ? 'titleImage' : 'title'}
                                         editLabel={t('ui.edit')} onEdit={() => onTitleEdit('main')}
                                         onOpenMenu={titleMenu.openAtElement} onContextMenu={titleMenu.openAtPoint} />}
-                                    {script.useTitleImage && script.titleImage ? (
+                                    {script.useTitleImage && script.titleImage && (!readOnly || failedTitle !== script.titleImage) ? (
                                         <Box
                                             data-title-image
                                             onDoubleClick={() => !readOnly && onTitleEdit?.('main')}
@@ -1240,6 +1248,7 @@ const ScriptRenderer = observer(({
                                             <CharacterImage
                                                 src={script.titleImage}
                                                 alt={displayedTitle}
+                                                {...(readOnly ? { onError: () => setFailedTitle(script.titleImage) } : {})}
                                                 sx={{
                                                     maxWidth: '100%',
                                                     maxHeight: {
@@ -1399,8 +1408,7 @@ const ScriptRenderer = observer(({
                                       alignItems: 'center',
                                       gap: 0.8,
                                     }}>
-                                      <Box
-                                        component="img"
+                                      <CharacterImage
                                         src="/imgs/icons/fabled/onion.webp"
                                         alt="Onion"
                                         sx={{

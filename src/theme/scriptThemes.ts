@@ -76,7 +76,7 @@ export const SCRIPT_THEME_PRESETS: Record<Exclude<ScriptThemeId, 'none'>, Script
       onNightOrderPage: true,
       replaceDefaultTowers: true,
     },
-    jinxBackground: 'rgba(226, 235, 222, 0.75)',
+    jinxBackground: '#D5D5D5',
     specialRuleTitleColor: '#762d37',
   },
 };

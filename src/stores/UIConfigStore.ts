@@ -7,6 +7,7 @@ import type { HeaderLayout, HeaderLayoutAdjustment, HeaderLayoutTarget } from '.
 import { DEFAULT_A4_SCALE, normalizeA4Scale } from '../utils/a4Layout';
 import { CHERRY_CORNER_FLOWERS, isScriptThemeId, SCRIPT_THEME_PRESETS, type ScriptThemeId } from '../theme/scriptThemes';
 import { siteText } from '../utils/siteText';
+import { normalizeJinxBackgroundColor } from '../utils/jinxBackgrounds';
 
 export const MIN_TITLE_CONTENT_GAP = 0;
 export const MAX_TITLE_CONTENT_GAP = 240;
@@ -63,6 +64,7 @@ export interface UIConfig {
 
   // Theme (overrides individual settings)
   theme: ScriptThemeId;
+  jinxColorsByTheme?: Partial<Record<ScriptThemeId, string>>;
 
   // Corner flower decoration
   cornerFlower: 'default' | 'cherry-blossom';
@@ -814,6 +816,25 @@ class UIConfigStore {
   get themePreset() {
     const { theme } = this.config;
     return theme === 'none' ? undefined : SCRIPT_THEME_PRESETS[theme];
+  }
+
+  get jinxColorOverride() {
+    return normalizeJinxBackgroundColor(this.config.jinxColorsByTheme?.[this.config.theme]);
+  }
+
+  get jinxPresetColor() {
+    return this.themePreset?.jinxBackground ?? '#EDE4D5';
+  }
+
+  setJinxColorOverride(color: string | null) {
+    const colors = { ...this.config.jinxColorsByTheme };
+    if (color === null) delete colors[this.config.theme];
+    else {
+      const normalized = normalizeJinxBackgroundColor(color);
+      if (!normalized) return;
+      colors[this.config.theme] = normalized;
+    }
+    this.updateConfig({ jinxColorsByTheme: colors });
   }
 
   get titleFlourishUrl() {

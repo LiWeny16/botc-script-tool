@@ -1,0 +1,113 @@
+{
+  "/scripts/json/custom/彩虹派对-左影&小完能大雷子v3.0.1.json": {
+    "sourceName": "钟楼剧本博物馆",
+    "sourceUrl": "https://wiki.biligame.com/jbzlbwgwjcygf/彩虹派对",
+    "referenceAuthor": "北京星爵爷（左影）&小完能大雷子",
+    "aliases": [
+      "彩虹派对"
+    ]
+  },
+  "/scripts/json/custom/放飞理想-Drus阿源.json": {
+    "sourceName": "钟楼剧本博物馆",
+    "sourceUrl": "https://wiki.biligame.com/jbzlbwgwjcygf/放飞理想",
+    "referenceAuthor": "阿源"
+  },
+  "/scripts/json/custom/飞越疯人院2-太一.json": {
+    "sourceName": "钟楼剧本博物馆",
+    "sourceUrl": "https://wiki.biligame.com/jbzlbwgwjcygf/飞越疯人院Ⅱ",
+    "referenceAuthor": "太一",
+    "aliases": [
+      "飞越疯人院Ⅱ"
+    ]
+  },
+  "/scripts/json/custom/疯哑急.json": {
+    "sourceName": "钟楼剧本博物馆",
+    "sourceUrl": "https://wiki.biligame.com/jbzlbwgwjcygf/疯哑急",
+    "referenceAuthor": "庸医",
+    "aliases": [
+      "疯哑急"
+    ]
+  },
+  "/scripts/json/custom/复活庆典-Zets.json": {
+    "sourceName": "钟楼剧本博物馆",
+    "sourceUrl": "https://wiki.biligame.com/jbzlbwgwjcygf/复活庆典",
+    "referenceAuthor": "Zets",
+    "aliases": [
+      "复活庆典"
+    ]
+  },
+  "/scripts/json/custom/开心快乐猴-祥东&小赤.json": {
+    "sourceName": "钟楼剧本博物馆",
+    "sourceUrl": "https://wiki.biligame.com/jbzlbwgwjcygf/开心快乐猴",
+    "referenceAuthor": "开心猴•祥东&开心猴"
+  },
+  "/scripts/json/custom/一夜鱼龙舞3.2.json": {
+    "sourceName": "钟楼剧本博物馆",
+    "sourceUrl": "https://wiki.biligame.com/jbzlbwgwjcygf/一夜鱼龙舞",
+    "referenceAuthor": "驯鹿&痴愚"
+  },
+  "/scripts/json/official/Secret Whispering.json": {
+    "aliases": ["Secret Whispering"],
+    "sourceName": "The Pandemonium Institute",
+    "sourceUrl": "https://bloodontheclocktower.com/pages/custom-scripts"
+  },
+  "/scripts/json/official/Supreme Pleasure.json": {
+    "aliases": ["Supreme Pleasure"],
+    "sourceName": "The Pandemonium Institute",
+    "sourceUrl": "https://bloodontheclocktower.com/pages/custom-scripts"
+  },
+  "/scripts/json/official_mix/裁缝vs暴乱-Sui染钟楼.json": {
+    "sourceName": "钟楼剧本博物馆",
+    "sourceUrl": "https://wiki.biligame.com/jbzlbwgwjcygf/裁缝与暴乱",
+    "referenceAuthor": "Sui",
+    "aliases": [
+      "裁缝与暴乱"
+    ]
+  },
+  "/scripts/json/official_mix/仇海溺行.json": {
+    "sourceName": "钟楼剧本博物馆",
+    "sourceUrl": "https://wiki.biligame.com/jbzlbwgwjcygf/仇海溺行",
+    "referenceAuthor": "Theo"
+  },
+  "/scripts/json/official_mix/大师之夜.json": {
+    "sourceName": "钟楼剧本博物馆",
+    "sourceUrl": "https://wiki.biligame.com/jbzlbwgwjcygf/大师之夜",
+    "referenceAuthor": "王鑫"
+  },
+  "/scripts/json/official_mix/灵异蜂蜜-星火乐.json": {
+    "sourceName": "钟楼剧本博物馆",
+    "sourceUrl": "https://wiki.biligame.com/jbzlbwgwjcygf/灵异蜂蜜",
+    "referenceAuthor": "星火乐"
+  },
+  "/scripts/json/official_mix/奇异人生-海雾&奇异人生推理馆.json": {
+    "sourceName": "钟楼剧本博物馆",
+    "sourceUrl": "https://wiki.biligame.com/jbzlbwgwjcygf/奇异人生",
+    "referenceAuthor": "海雾＆奇异人生推理馆"
+  },
+  "/scripts/json/official_mix/上帝缺席.json": {
+    "sourceName": "钟楼剧本博物馆",
+    "sourceUrl": "https://wiki.biligame.com/jbzlbwgwjcygf/上帝缺席",
+    "referenceAuthor": "MtyJ"
+  },
+  "/scripts/json/official_mix/说书人之怒.json": {
+    "sourceName": "钟楼剧本博物馆",
+    "sourceUrl": "https://wiki.biligame.com/jbzlbwgwjcygf/说书人之怒",
+    "referenceAuthor": "Richard"
+  },
+  "/scripts/json/official_mix/心理博弈XI-Habby.json": {
+    "sourceName": "钟楼剧本博物馆",
+    "sourceUrl": "https://wiki.biligame.com/jbzlbwgwjcygf/心理博弈XI",
+    "referenceAuthor": "Habby"
+  },
+  "/scripts/json/official_mix/夜半狂欢.json": {
+    "aliases": ["Midnight Carnival"],
+    "sourceName": "钟楼剧本博物馆",
+    "sourceUrl": "https://wiki.biligame.com/jbzlbwgwjcygf/夜半狂欢",
+    "referenceAuthor": "Zets"
+  },
+  "/scripts/json/official_mix/爪牙大乱斗.json": {
+    "sourceName": "钟楼剧本博物馆",
+    "sourceUrl": "https://wiki.biligame.com/jbzlbwgwjcygf/爪牙大乱斗",
+    "referenceAuthor": "Nicky"
+  }
+}

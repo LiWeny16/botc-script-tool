@@ -108,7 +108,7 @@ async function runSurface(lang, mode, context) {
   await section('repository', async () => {
     await ready(page, lang, '/repo');
     await page.getByText(ui['repo.title'], { exact: true }).first().waitFor();
-    await page.getByPlaceholder(ui['repo.searchPlaceholder']).fill('xyz-no-match');
+    await page.getByRole('searchbox').fill('xyz-no-match');
     await page.getByText(ui['repo.noResults'], { exact: true }).waitFor();
     await inspect(page, lang, `${mode}-repository`, page.locator('body'), mode === 'mobile');
   });

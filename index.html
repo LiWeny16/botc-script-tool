@@ -39,8 +39,22 @@
   <meta name="twitter:image" content="https://botc.letshare.fun/imgs/images/screenshots/promo-gpt.png" />
   <meta name="twitter:image:alt" content="免费血染钟楼剧本工具：板子生成器，支持 PDF 导出和自定义相克" />
   <!-- Keep the startup view independent of the application bundle and web fonts. -->
+  <script>
+    // Start installation alongside the main module, without delaying first paint.
+    if (window.isSecureContext && 'serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/art-cache-sw.js?v=__EARLY_ART_VERSION__', { scope: '/' }).catch(() => {});
+    }
+  </script>
   <style>
     body { margin: 0 }
+    .app-startup:not([data-error])::after {
+      content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 3px;
+      background: linear-gradient(90deg, #d7caaa 33%, #235b4b 50%, #d7caaa 67%) 100% / 300% 100%;
+      animation: ink 1.5s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce), print {
+      .app-startup::after { animation: none !important }
+    }
     .app-startup {
       --ink: #183b32;
       --gold: #ac813d;

@@ -46,6 +46,51 @@ try {
   await script.locator('[data-icon-ornament="odyssey"]').waitFor();
   const original = await color(rule);
   const text = await rule.innerText();
+  const drawer = page.locator('.MuiDrawer-paper');
+  const openSettings = () => page.getByRole('button', { name: /Adjust Export Settings/i }).click();
+  const closeSettings = async () => {
+    await page.keyboard.press('Escape');
+    await drawer.waitFor({ state: 'detached' });
+  };
+  const defaultColor = page.locator('[data-jinx-default] button');
+  await openSettings();
+  await drawer.getByRole('radio', { name: 'Christmas' }).check();
+  const gray = 'rgb(213, 213, 213)';
+  assert.equal(await color(rule), gray);
+  await defaultColor.click();
+  const colorField = page.getByRole('textbox', { name: 'HEX' });
+  assert.equal(await colorField.inputValue(), '#D5D5D5');
+  await btn('#364152').click();
+  await closeSettings();
+  assert.equal(await color(rule), 'rgb(54, 65, 82)');
+  assert.equal(await rule.locator('.MuiTypography-root').evaluate(el => getComputedStyle(el).color), 'rgb(255, 255, 255)');
+  assert.equal((await meta()).jinx_backgrounds, undefined, 'theme settings leave the script unchanged');
+  await edit('Village Idiot');
+  await tab('Jinx Management');
+  await defaultColor.click();
+  await btn('Default').click();
+  assert.equal(await color(dialog.locator('[data-jinx-target="boffin"]')), gray);
+  await close('Cancel');
+  assert.equal(await color(rule), 'rgb(54, 65, 82)');
+  await edit('Village Idiot');
+  await tab('Jinx Management');
+  await defaultColor.click();
+  await btn('#DCEBF7').click();
+  await close('Save');
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  assert.equal(await color(rule), 'rgb(220, 235, 247)');
+  const a4 = page.locator('[data-a4-guide-preview] iframe[data-a4-status="ready"]').first().contentFrame();
+  assert.equal(await color(a4.locator('[data-jinx-target="boffin"]').first()), 'rgb(220, 235, 247)');
+  await openSettings();
+  const twoPage = drawer.getByText('Enable Two-Page Mode', { exact: true }).locator('../..').locator('input');
+  await twoPage.check();
+  assert.equal(await color(page.locator('#script-preview-2 [data-jinx-pair]').first()), 'rgb(220, 235, 247)');
+  await twoPage.uncheck();
+  await drawer.getByRole('group', { name: 'Theme' }).getByRole('radio', { name: 'Default', exact: true }).check();
+  assert.equal(await color(rule), original);
+  await drawer.getByRole('radio', { name: 'Christmas' }).check();
+  assert.equal(await color(rule), 'rgb(220, 235, 247)');
+  await closeSettings();
   await edit('Village Idiot');
   await tab('Icon Ornament');
   for (const name of ['Odyssey', 'Moon & Stars', 'Laurel', 'Rose Window', 'Cloud Scrolls']) {
@@ -59,7 +104,7 @@ try {
   await btn('#DDEBD7').click();
   assert.equal(await color(dialog.locator('[data-jinx-target="boffin"]')), 'rgb(221, 235, 215)');
   await close('Cancel');
-  assert.equal(await color(rule), original);
+  assert.equal(await color(rule), 'rgb(220, 235, 247)');
   assert.equal(await script.locator('[data-icon-ornament]').count(), 1);
 
   await edit('Village Idiot');
@@ -88,8 +133,13 @@ try {
   assert.equal((await hex.inputValue()).toUpperCase(), '#162535');
   await btn('Default').click();
   await close('Save');
-  assert.equal(await color(rule), original);
+  assert.equal(await color(rule), 'rgb(220, 235, 247)', 'resetting the pair inherits the theme override');
   assert.equal((await meta()).jinx_backgrounds, undefined);
+  await openSettings();
+  await defaultColor.click();
+  await btn('Default').click();
+  await closeSettings();
+  assert.equal(await color(rule), gray);
 
   // The rich text toolbar shares its palette with the jinx editor.
   await edit('Demo');

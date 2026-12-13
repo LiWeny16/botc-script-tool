@@ -13,6 +13,8 @@ import { registerArtCache } from './utils/registerArtCache.ts'
 import { initWebVitals } from './utils/analytics.ts'
 import { configStore } from './stores/ConfigStore.ts'
 import { siteText } from './utils/siteText.ts'
+import { ResourceProgress, usePendingResource } from './components/ResourceProgress'
+import { SiteUpdate } from './components/SiteUpdate'
 
 const ScriptRepository = lazy(() => import('./pages/ScriptRepository.tsx'))
 const ScriptPreview = lazy(() => import('./pages/ScriptPreview.tsx'))
@@ -21,6 +23,7 @@ const AllCharacters = lazy(() => import('./pages/AllCharacters.tsx'))
 const ImageGen = lazy(() => import('./pages/ImageGen.tsx'))
 
 function RouteLoading() {
+  usePendingResource('page', true)
   const { t } = useTranslation()
   return <div role="status" className="route-loading">{t('common.loading')}</div>
 }
@@ -122,6 +125,8 @@ const mount = () => createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <I18nProvider>
       <HashRouter>
+        <ResourceProgress />
+        <SiteUpdate />
         <Suspense fallback={<RouteLoading />}>
           <DismissStartup />
           <Routes>

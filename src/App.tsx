@@ -32,6 +32,7 @@ import SpecialRuleEditDialog from './components/SpecialRuleEditDialog';
 import AddCustomRuleDialog from './components/AddCustomRuleDialog';
 import CustomJinxDialog from './components/CustomJinxDialog';
 import ScriptRenderer from './components/ScriptRenderer';
+import { usePendingResource } from './components/ResourceProgress';
 import TeamTitleEditor, { type TeamTitleEditorHandle } from './components/TeamTitleEditor';
 import { generateScript } from './utils/scriptGenerator';
 import { appTheme as theme } from './theme/appTheme';
@@ -256,6 +257,7 @@ const App = observer(() => {
   const [specialRuleEditDialogOpen, setSpecialRuleEditDialogOpen] = useState<boolean>(false);
   const [editingSpecialRule, setEditingSpecialRule] = useState<any>(null);
   const [isInitialized, setIsInitialized] = useState<boolean>(false);
+  usePendingResource('script', !isInitialized);
   const [addCustomRuleDialogOpen, setAddCustomRuleDialogOpen] = useState<boolean>(false);
   const [addCustomRuleInitialType, setAddCustomRuleInitialType] = useState<'special_rule' | undefined>();
   const [aboutDialogOpen, setAboutDialogOpen] = useState<boolean>(false);

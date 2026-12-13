@@ -2266,7 +2266,7 @@ class ScriptStore {
   // Get default example.json data
   async loadDefaultExample(): Promise<string> {
     try {
-      const response = await fetch('/scripts/自定义剧本/example.json');
+      const response = await fetch('/scripts/自定义剧本/example.json', { signal: AbortSignal.timeout(8000) });
       if (response.ok) {
         const data = await response.json();
         return JSON.stringify(data, null, 2);

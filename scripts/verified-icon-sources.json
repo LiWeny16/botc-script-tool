@@ -1,0 +1,1238 @@
+{
+  "/imgs/icons/demon/baojun.png": {
+    "sha": "a7b13dbf9e1daf3e14bcd552398bf699cfbe561ede966f32b33fb2097122eea2",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/baojun.png"
+    ]
+  },
+  "/imgs/icons/demon/dianyuzhang.png": {
+    "sha": "a8945472cc801230b1bdcf78c3cfb05c92f679dfa4cfbf921b01d02ec928c35b",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/dianyuzhang.png"
+    ]
+  },
+  "/imgs/icons/demon/fang_gu.png": {
+    "sha": "933426e54160a460c9dce7c878551346595a3de29fcb6e96e84e7cc7505301f0",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/fang_gu.png"
+    ]
+  },
+  "/imgs/icons/demon/guhuoniao.png": {
+    "sha": "ac7cdbe6d0bdc1d86a1dd3204daa258be5904f08e0920f5279b3f081d5388d04",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/guhuoniao.png"
+    ]
+  },
+  "/imgs/icons/demon/imp.png": {
+    "sha": "421dac4eccd8c9e059d52c93da544c5aae6baae8e07d988307de367e3075198f",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/imp.png"
+    ]
+  },
+  "/imgs/icons/demon/jianning.png": {
+    "sha": "37c34220c546317a9b76fa3d121804423f7d9c52d7482df4cc8e26525d441d0c",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/jianning.png"
+    ]
+  },
+  "/imgs/icons/demon/kazali.png": {
+    "sha": "6eb744e2eb3d93c9ebdac258a01e16e88dd15d0b1160595dbd9ff38a2b0bb517",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/kazali.png"
+    ]
+  },
+  "/imgs/icons/demon/legion.png": {
+    "sha": "902e9b964cd71921812581f98c568135fef151d2623b43be945cf0dc457f47ba",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/legion.png"
+    ]
+  },
+  "/imgs/icons/demon/leviathan.png": {
+    "sha": "8f380931e36792718b1c7406e105ef480514756307ab3ff2bfeac16c1830e7d8",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/leviathan.png"
+    ]
+  },
+  "/imgs/icons/demon/lil_monsta.png": {
+    "sha": "dd064dc99ecc9b8a0c03e15b4b5d1f1de60fd132a5a4c646bc19a1d47521da62",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/lil_monsta.png"
+    ]
+  },
+  "/imgs/icons/demon/lleech.png": {
+    "sha": "c0d750ea89ec908bb52e63e7cca64d9c055781ee1d95578c4541dc1fd6e8c4d7",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/lleech.png"
+    ]
+  },
+  "/imgs/icons/demon/lord_of_typhon.png": {
+    "sha": "1a9515c19f9aa6ab70aecc7fbf4775f34cdf3ca73816825554f0a2320011fe39",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/lord_of_typhon.png",
+      "https://wiki.bloodontheclocktower.com/images/c/cf/Icon_lordoftyphon.png"
+    ]
+  },
+  "/imgs/icons/demon/no_dashii.png": {
+    "sha": "b7f472c673483bcc172de96a85a7e5e7f158272d44e398e16a51d5cd52126270",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/no_dashii.png"
+    ]
+  },
+  "/imgs/icons/demon/ojo.png": {
+    "sha": "ce3f9a2c1efd934e4bd469192de49b4145bc5838cb76669349490a326cd8fe62",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/ojo.png"
+    ]
+  },
+  "/imgs/icons/demon/po.png": {
+    "sha": "be395f229fd70e691ff0450a12a8b15ac66db2444bb01b4d775ceb583b1bb393",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/po.png"
+    ]
+  },
+  "/imgs/icons/demon/pukka.png": {
+    "sha": "80125855e417fc61a3350eb1b22329a401869d4f20b0ea50a825133779393cda",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/pukka.png"
+    ]
+  },
+  "/imgs/icons/demon/qiongqi.png": {
+    "sha": "5af8d30269fd440130c9f3ff0e2e405579b3d18ee5cba08c2391dfdcf65131ce",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/qiongqi.png"
+    ]
+  },
+  "/imgs/icons/demon/riot.png": {
+    "sha": "d0ebc56efdd7516bf7f8aa907581b3fd4e65e110389052f48b84021873ce52b7",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/riot.png"
+    ]
+  },
+  "/imgs/icons/demon/shabaloth.png": {
+    "sha": "3a2ff21b61a94a3e91df5b4e6b3737b7c7eaa383648b08ade8087f8d420a8d0c",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/shabaloth.png"
+    ]
+  },
+  "/imgs/icons/demon/taotie.png": {
+    "sha": "6a34b85e869e32c8e114dbebcf04cc5dab800eca3ab4f4cabdba8d939c928e0a",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/taotie.png"
+    ]
+  },
+  "/imgs/icons/demon/taowu.png": {
+    "sha": "ed920d0f00cf0113f94bd77f36b2ab686440622dbc2105a0e03c5bfe118fb751",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/taowu.png"
+    ]
+  },
+  "/imgs/icons/demon/vigormortis.png": {
+    "sha": "b4eed1afb8027c16b8c5c32cc9790bd9ce0c10ea5d55be30cc39d73e734e8100",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/vigormortis.png"
+    ]
+  },
+  "/imgs/icons/demon/vortox.png": {
+    "sha": "e3d39be66568c6de033c1b36c7314c72d6b226dc40e2c94fe5dd4aa0153afb29",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/vortox.png"
+    ]
+  },
+  "/imgs/icons/demon/yaggababble.png": {
+    "sha": "6d79728e11dd0aaaef39cd4b664aba674ede88fc28bde9b22f142c5c3a406f88",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/yaggababble.png"
+    ]
+  },
+  "/imgs/icons/demon/yanluo.png": {
+    "sha": "4ce498e7ebfb09bd8b9ead2f205ecb09f854677a0c7fb6f9718e2314923f77e9",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/yanluo.png"
+    ]
+  },
+  "/imgs/icons/demon/zombuul.png": {
+    "sha": "4814fd9aa7535e2f50c9c7805d72d242fc894e12b81fc0e6d4e08cf140f959a5",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/zombuul.png"
+    ]
+  },
+  "/imgs/icons/fabled/djinn.png": {
+    "sha": "980dd5c0024860d40e1c666def929b7692df1ab2e977b73bbb7d997c11651881",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/djinn.png"
+    ]
+  },
+  "/imgs/icons/minion/assassin.png": {
+    "sha": "ca390fba623d9cb0e0dc2bdfe7fdd23201ddb97894f9f239c2513ef04ae920c7",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/assassin.png"
+    ]
+  },
+  "/imgs/icons/minion/baron.png": {
+    "sha": "d376cc4b5949831a87694f944cb991d057f8fbf1119d4b980d99b6874ac23120",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/baron.png"
+    ]
+  },
+  "/imgs/icons/minion/boffin.png": {
+    "sha": "b65e3655d9d77d36bd930498c955f510c20bc04229b43bac241738a2a5580d69",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/boffin.png",
+      "https://wiki.bloodontheclocktower.com/images/e/e0/Icon_boffin.png"
+    ]
+  },
+  "/imgs/icons/minion/boomdandy.png": {
+    "sha": "ffe3c4744f6724e5cfda173fe7e8c5ccc47743376ff0e4c3fb040335616e2b9b",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/boomdandy.png"
+    ]
+  },
+  "/imgs/icons/minion/cerenovus.png": {
+    "sha": "e346702b2f727fb427d45a2254e75e0690cd7f5c9ef8adfcbace042415a4b2d7",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/cerenovus.png"
+    ]
+  },
+  "/imgs/icons/minion/devils_advocate.png": {
+    "sha": "dfc04081b4cdd1b381fea74644c7deb94c5def18f45263e0cc30401aa0859f0a",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/devils_advocate.png"
+    ]
+  },
+  "/imgs/icons/minion/evil_twin.png": {
+    "sha": "e3b0fd58763a268602356eabdc28c40ccb25aea8e821c7e8697b83b50dde9afb",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/evil_twin.png"
+    ]
+  },
+  "/imgs/icons/minion/fearmonger.png": {
+    "sha": "a89441125d02b0307a5da5cab3609653c42c061edb9bd24e89a389bb8c32d2d5",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/fearmonger.png"
+    ]
+  },
+  "/imgs/icons/minion/ganshiren.png": {
+    "sha": "18d29cf3d6370cd9141155032b356988aa4450b9e664e98971a8a153d99eb4d2",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/ganshiren.png"
+    ]
+  },
+  "/imgs/icons/minion/goblin.png": {
+    "sha": "16156b65cefe14f4f0335beae44d2faad315bd22e74c121d2a1424b681e8e392",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/goblin.png"
+    ]
+  },
+  "/imgs/icons/minion/godfather.png": {
+    "sha": "d88e2ee04a6fda4fe44180024fd5b4527d90453862250aa5618461122b29eba6",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/godfather.png"
+    ]
+  },
+  "/imgs/icons/minion/gudiao.png": {
+    "sha": "68d080f78ab8dff34e6cd266c844bfcbc3d2a011eecf0eeae0d02bf7496ae1f2",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/gudiao.png"
+    ]
+  },
+  "/imgs/icons/minion/harpy.png": {
+    "sha": "37aada485ae4caea263ef8885fba477af60523fe180906ffee3d7aa1350014b1",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/harpy.png"
+    ]
+  },
+  "/imgs/icons/minion/huapi.png": {
+    "sha": "7bc95eab2d4e720ff7d4c430fd10bf3292d4186abb39d9e498ede5921ff716f6",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/huapi.png"
+    ]
+  },
+  "/imgs/icons/minion/humeiniang.png": {
+    "sha": "e46ab57694560a5115e8abf23c1f817481f560d996b9f4b6d78249f8d9881fcc",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/humeiniang.png"
+    ]
+  },
+  "/imgs/icons/minion/jinweijun.png": {
+    "sha": "e3063a0f5c3935f5468af3f9e9cdab933a7e59932049e00376b1938dfb0e6e71",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/jinweijun.png"
+    ]
+  },
+  "/imgs/icons/minion/marionette.png": {
+    "sha": "e52f26c9cfc3aba0163cc8ff27884f5962b386b3eb31574ef52bf5b2378237a2",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/marionette.png"
+    ]
+  },
+  "/imgs/icons/minion/mastermind.png": {
+    "sha": "119475c1a6c6d8e94f8f8d4a08eb787a64ef1043ca8b69b70d71dc0af075294a",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/mastermind.png"
+    ]
+  },
+  "/imgs/icons/minion/mengpo.png": {
+    "sha": "0ea4c59d6fc125ba0bfaeaf44c01d52a6a1e3580bd97213d79174fa9c25c6558",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/mengpo.png"
+    ]
+  },
+  "/imgs/icons/minion/mezepheles.png": {
+    "sha": "949a04bb221f8755800b06a3d43ac68ccc5fc6e30ea6b3f69cba7dc3a7b33f64",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/mezepheles.png"
+    ]
+  },
+  "/imgs/icons/minion/niangjiushi.png": {
+    "sha": "a05a9e15ba994d6980d8b9c94c22dfce9e1c6cc258ff3c0c2b3991fc986ccfdb",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/niangjiushi.png"
+    ]
+  },
+  "/imgs/icons/minion/organ_grinder.png": {
+    "sha": "8df29f98d4f8b5ecfb133ebbe14a88e55fbd5117415b6df8171ff9e7875bd592",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/organ_grinder.png"
+    ]
+  },
+  "/imgs/icons/minion/poisoner.png": {
+    "sha": "cc378ff424e056db6976ada47dad2b881ab3a8baad9f79406d79941a2b8e18f7",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/poisoner.png"
+    ]
+  },
+  "/imgs/icons/minion/psychopath.png": {
+    "sha": "63b87a853d231e73d12f28f476e9f314fe216252d3e39946a9350cff5dfa2c2e",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/psychopath.png"
+    ]
+  },
+  "/imgs/icons/minion/scarlet_woman.png": {
+    "sha": "c214ef6bc829aee4352554f285178648e55469a20b780cf5c904241717ee1489",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/scarlet_woman.png"
+    ]
+  },
+  "/imgs/icons/minion/spy.png": {
+    "sha": "ce83c675c17e6d107dd0ef1672906aceb00f060ee99decbde3154b3a8b637cc0",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/spy.png"
+    ]
+  },
+  "/imgs/icons/minion/summoner.png": {
+    "sha": "1f1fe81cc4ae03587101e887b864eefd120afd748694550fffdca23d719a4461",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/summoner.png"
+    ]
+  },
+  "/imgs/icons/minion/vizier.png": {
+    "sha": "9a13c77b646c815a97fb213c6cbdc2eb96a364b1c75932a301bca7722a72a21b",
+    "urls": [
+      "https://wiki.bloodontheclocktower.com/images/a/a4/Icon_vizier.png"
+    ]
+  },
+  "/imgs/icons/minion/widow.png": {
+    "sha": "6e68a4e49764036bea65d387940b660e099bf55bc267693e93c010268ac1a3d7",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/widow.png"
+    ]
+  },
+  "/imgs/icons/minion/witch.png": {
+    "sha": "a98053635e1cf3b5f33802e8f5db8aa3169eb19028c4b66f04b08459aac8d25a",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/witch.png"
+    ]
+  },
+  "/imgs/icons/minion/xaan.png": {
+    "sha": "61751dc256e8e6a9713e612879837a4faaa702504b00cb3df7e35d86c697003c",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/xaan.png"
+    ]
+  },
+  "/imgs/icons/minion/yangguren.png": {
+    "sha": "aa33048d299b48111212f7b5e2abafcb4ff49bcbdc1d57cec5e49f262a000de6",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/yangguren.png"
+    ]
+  },
+  "/imgs/icons/outsider/barber.png": {
+    "sha": "70de30e166408925e632b96c74267772c5663d692e137415c74ad7943f351337",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/barber.png"
+    ]
+  },
+  "/imgs/icons/outsider/butler.png": {
+    "sha": "1435c9388e5b4ba752a265611f72ef2bfe62cca02ece9640c7521727ef592928",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/butler.png"
+    ]
+  },
+  "/imgs/icons/outsider/damsel.png": {
+    "sha": "da3c8fef26832aedea6972f55e90a023f5d715933814bb7eb465b150379578a0",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/damsel.png"
+    ]
+  },
+  "/imgs/icons/outsider/drunk.png": {
+    "sha": "d7df920be28262ff7e94b3ff46d718639a2de05a2883f2bedd831a995963b56c",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/drunk.png"
+    ]
+  },
+  "/imgs/icons/outsider/golem.png": {
+    "sha": "d893b0182389efb7926d9a472325bb40d2c1d1b7340cd243819efc6d726b6678",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/golem.png"
+    ]
+  },
+  "/imgs/icons/outsider/goon.png": {
+    "sha": "8f7dea0d64b84a34c190bad4559dcb6b861d64b8c43354cba3256c189823f2a9",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/goon.png"
+    ]
+  },
+  "/imgs/icons/outsider/hatter.png": {
+    "sha": "8cae75ab5e09c15b0a2bc52477c6aa26f6fcca6de6d05f27de74269fa0ea4180",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/hatter.png"
+    ]
+  },
+  "/imgs/icons/outsider/heretic.png": {
+    "sha": "6adc3f0065dd48a4f8af2cb6511d79e7e4fb5535f3dbf9963ee6e879dc12f420",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/heretic.png"
+    ]
+  },
+  "/imgs/icons/outsider/jiubao.png": {
+    "sha": "310d8919e67957ef224805a0327816a319556e051a3b52d8fad8e01ac41166d2",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/jiubao.png"
+    ]
+  },
+  "/imgs/icons/outsider/klutz.png": {
+    "sha": "6008b1762812a9bdbdb42fa322ce22eb7e0994a18ff26e3aea6d3101395b4996",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/klutz.png"
+    ]
+  },
+  "/imgs/icons/outsider/lunatic.png": {
+    "sha": "4f0bbf9b4081c01f19c0a40b69167028f8d263d210b7adca45877b899d8d7678",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/lunatic.png"
+    ]
+  },
+  "/imgs/icons/outsider/moonchild.png": {
+    "sha": "140d186ef929a3d5229909d19e2b2afc1997cfdbdfd2462f1865b13424d7d285",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/moonchild.png"
+    ]
+  },
+  "/imgs/icons/outsider/mutant.png": {
+    "sha": "df924da149465bb4695abc063b81512e88e6d1bd8098b361039b7cb6c37ab15d",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/mutant.png"
+    ]
+  },
+  "/imgs/icons/outsider/nichen.png": {
+    "sha": "1711e0d6caf23503a7a33e14bc01add37a28b7a0b63163ecabcf1a73ba25613b",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/nichen.png"
+    ]
+  },
+  "/imgs/icons/outsider/ogre.png": {
+    "sha": "dfbbf7fc5b4a692e67dabfc6b751bc0ed998d42babf6f6acaf3a74854fab0f96",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/ogre.png"
+    ]
+  },
+  "/imgs/icons/outsider/plague_doctor.png": {
+    "sha": "85b38091c6079f63b89582c1493e0093c5522721e21d8f30c1d0d8c18c1bba10",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/plague_doctor.png"
+    ]
+  },
+  "/imgs/icons/outsider/politician.png": {
+    "sha": "408be61a6b1bd8e46085e45ae3b464bd5b33a06efa097b832145e086c87123f1",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/politician.png"
+    ]
+  },
+  "/imgs/icons/outsider/puzzlemaster.png": {
+    "sha": "2f8fccb1231060852b07351a95370dc984e47e6534192d35528edf813b896b05",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/puzzlemaster.png"
+    ]
+  },
+  "/imgs/icons/outsider/recluse.png": {
+    "sha": "89eb6e6479135758adc29b86d05b3b144c2073996338b81947e04f81d753ed7b",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/recluse.png"
+    ]
+  },
+  "/imgs/icons/outsider/rulianshi.png": {
+    "sha": "103f88685008795e7b4ba250d368e571b6476e1eae9c923d56fa77b98b12a946",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/rulianshi.png"
+    ]
+  },
+  "/imgs/icons/outsider/saint.png": {
+    "sha": "ce39a70491e90cae917d0943a37570e79870ec8346f1946211e3c73c2f6b61d3",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/saint.png"
+    ]
+  },
+  "/imgs/icons/outsider/shaxing.png": {
+    "sha": "0eab43a249f2ae39e8c2709edcee65d69e837e240469c911e395f0ee6dfdb010",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/shaxing.png"
+    ]
+  },
+  "/imgs/icons/outsider/shijie.png": {
+    "sha": "b72438c76fa0b18dbcc7dec510b54405eeaf3be0e1496233d33866eb4573e57f",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/shijie.png"
+    ]
+  },
+  "/imgs/icons/outsider/shusheng.png": {
+    "sha": "d34445c63ca477e2ce6ff2819e663129b399199f3a7adc98a811df238833388b",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/shusheng.png"
+    ]
+  },
+  "/imgs/icons/outsider/shutong.png": {
+    "sha": "5ef394164efcb92acf982037b3a434d11175ffff8a9669e5869812ac118ee6a3",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/shutong.png"
+    ]
+  },
+  "/imgs/icons/outsider/snitch.png": {
+    "sha": "55d375fb6b9d9ef60e066184d0c955f4f9064f2fb3aef58162d5d1b4d2180944",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/snitch.png"
+    ]
+  },
+  "/imgs/icons/outsider/sweetheart.png": {
+    "sha": "07b67bc05e1b32bdc88b38e67fb111ce27715793fa89daa628be3cbf6a8a66ed",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/sweetheart.png"
+    ]
+  },
+  "/imgs/icons/outsider/tinker.png": {
+    "sha": "ecfcc222edd757ba67d4097c621b095fc955eb52599d2f9d0d9dba3956e9e7a3",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/tinker.png"
+    ]
+  },
+  "/imgs/icons/outsider/zealot.png": {
+    "sha": "0bf6f56ce8995249345fb19590aa73dd0fa1dbb8f4669aa8df85a6f078c5c41f",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/zealot.png",
+      "https://wiki.bloodontheclocktower.com/images/1/16/Icon_zealot.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/acrobat.png": {
+    "sha": "6ced83e171e5962c894a7e8a936b903cf5738d7ce949a9f4d5d078dd96816c9b",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/acrobat.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/alchemist.png": {
+    "sha": "9e443004d3e3739b47d97823cfbf0b5b3e88d95291d25b13641377951a402c75",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/alchemist.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/alsaahir.png": {
+    "sha": "947a5b66299a20a5d1751ca7b8aee6dbbb3a9eae983d8981a9065bbc486ea240",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/alsaahir.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/amnesiac.png": {
+    "sha": "358c7141e22549ac1ec9ae64cd9d7439379cf9429228688ebacc97d5acb4ed56",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/amnesiac.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/artist.png": {
+    "sha": "9483f0ad68e4c283949c0025eb094385a040f22cbcc22c48db16095caf5cb427",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/artist.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/atheist.png": {
+    "sha": "bd924de5c30caa34526ff0fdb4b129af0ee3668f6699ccfe9990450cf2395638",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/atheist.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/balloonist.png": {
+    "sha": "6866bc96145c189d1c1beb112f7263a805375c1d70619033180413a1bf7f5bb3",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/balloonist.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/banshee.png": {
+    "sha": "c44654f59f2ecc066a790e0e3b23f7a56d2cea2ff2b7610f0208ea477cc12b2c",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/banshee.png",
+      "https://wiki.bloodontheclocktower.com/images/6/63/Icon_banshee.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/banxian.png": {
+    "sha": "7a21298fd0cf505c06aaff3fd3fa9047578733ab51c5eae3d154f2e7cd4248fa",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/banxian.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/bianlianshi.png": {
+    "sha": "49bf8c1eb280d7e0221b53b4b516fd1747d2594bbffb7d4ecc5ce7a2e55ae374",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/bianlianshi.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/bingbi.png": {
+    "sha": "1fc82711cf7b1fef5dcacbc8ec10057a437cbbfef108ae5c9d16edae24808372",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/bingbi.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/bounty_hunter.png": {
+    "sha": "5260c1eba7cc90e0bca59b65c650fe58b230aa77eb2b0e052397cf1ac67e22fc",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/bounty_hunter.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/cannibal.png": {
+    "sha": "9bcfccecca5737048a6d91b9cea91136e7e1a05dfecf3a917215cfbda15a2119",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/cannibal.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/chambermaid.png": {
+    "sha": "e3e89f7a695b8b43134dae0853375b189d088009e1da88d642a881c743b3588f",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/chambermaid.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/chef.png": {
+    "sha": "0711a8f048e86c7452529c4bd7fda95a9e6fb68c70a9ec79477178d93ffc5e28",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/chef.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/choirboy.png": {
+    "sha": "e5af784444863cbe6aac958ea915226a05d95f55db4414f4041fba3f76bd7ed6",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/choirboy.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/chongfei.png": {
+    "sha": "559cfca1556126725378937919eec4ccf503c706384cb5eedf0e0e31f767087a",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/chongfei.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/clockmaker.png": {
+    "sha": "ee80c0d73ab0af9f2c559bc8735f60625faaeada294b5d0daf382ae7173a4f31",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/clockmaker.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/courtier.png": {
+    "sha": "9829c991bb752dbab9e4f0c7f48b90adfaa57c8589cc03dcc2211d712abac417",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/courtier.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/cult_leader.png": {
+    "sha": "385516f815b901812cea44ac66874b7c623f970be58e3e12bfb2300bf389730f",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/cult_leader.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/dagengren.png": {
+    "sha": "52c09a7e24d89a63cd64e2dd2e1dcbe7108ec954876a620e0041c431f8c76495",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/dagengren.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/daoke.png": {
+    "sha": "aad509a5b5313fe39af5c49d2d0137266f4d4d47f79405b08fd8399cfa7d859c",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/daoke.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/daoshi.png": {
+    "sha": "449d829e758abff17d39ab2610c510e935204bd2a930a4e2eae7a54fd835a234",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/daoshi.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/dianxiaoer.png": {
+    "sha": "a76a01d5183d31c4b0cae90504f3a39eedb7162e2b7de3db6408f69e99902e5b",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/dianxiaoer.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/dreamer.png": {
+    "sha": "fd4b137588321bd7c791ef0bc47e110d00100228f26435f34d07311a457ee666",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/dreamer.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/empath.png": {
+    "sha": "097687c18c9c11fdbe54144e8ffc6a4c28ab6896e943442158ff8a29c1e1a0b9",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/empath.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/engineer.png": {
+    "sha": "418581ba33b790490020ced1de913abe4160c4b28402ae8373f5498b57e825cf",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/engineer.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/exorcist.png": {
+    "sha": "db86a5174e3b47dfeb12aa0e0fdb22ff07272e69404e4dbd82400180a3fec286",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/exorcist.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/fangshi.png": {
+    "sha": "342b0d1efae5cdffaddbbf1aaad41ab728bdc805a8425e4c630b5fe2f1204c63",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/fangshi.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/farmer.png": {
+    "sha": "90e1007574150f4a9b6fcb0e1e38050d8d1ef65b4acfdba93512609d463a8232",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/farmer.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/fengshuishi.png": {
+    "sha": "cbe38dafca230f5393a7e828186d9747aaddd75280ed6c367ea9c916eec37d65",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/fengshuishi.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/fisherman.png": {
+    "sha": "29e006f88fc621e06e98f806e00fad5308365f4043e4b0c6187eb94f32bc70a9",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/fisherman.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/flowergirl.png": {
+    "sha": "092fd02662d242fa3754b5e700c1d9c2e081ba440fd5e986b15447f28fd23ef5",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/flowergirl.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/fool.png": {
+    "sha": "21ed882aff43fd4675a921f5d697449003edb877fc657a070d862206cc2de76b",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/fool.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/fortune_teller.png": {
+    "sha": "d086f1be5d2501f3474de654acdbc06437c3b39c9bc293ee541c4a91517cf544",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/fortune_teller.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/gambler.png": {
+    "sha": "fbfc8715ba9862fa9e9e43e707a6980c3ab260b4671cecd0ea2364d77222885a",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/gambler.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/geling.png": {
+    "sha": "b2301a8692c0042c242d08019335938d55862d9e2574832ba9ec3ed11a854c2b",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/geling.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/general.png": {
+    "sha": "9a2c02517f5c89485d7930ba3123aeea272f3e0feaf69722a739ad7ea63f2cdf",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/general.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/gossip.png": {
+    "sha": "24046f35d8d26e20ff8dda636f0245ad01bd3942ab59af23be1fc4d5d5586b58",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/gossip.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/grandmother.png": {
+    "sha": "c7b39ed8e6f6f32e456c65d5499f6435819f294a623be402c433a7089b0b775c",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/grandmother.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/heshang.png": {
+    "sha": "52b0854d375d9d011528c757f5e7ef5ff560540dd1f0cd26d71c85c01ccef882",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/heshang.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/high_priestess.png": {
+    "sha": "54ffdc1f94ef6b2501dde6ba6c9fd4054fb65ac78b6425a7b3a8d6de7d535c8f",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/high_priestess.png",
+      "https://wiki.bloodontheclocktower.com/images/6/63/Icon_highpriestess.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/huntsman.png": {
+    "sha": "ad9e5e8195cbdcc6c903fd115aacb04701bffc13e702df6b28480d99381f6bee",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/huntsman.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/innkeeper.png": {
+    "sha": "00a976247483d6d308de9d3b2135e8396d3ce8e13eed2307f0195f22bfc5ef74",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/innkeeper.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/investigator.png": {
+    "sha": "b12f409e5078c0b70d68770280b3785217cd544b867f1a1e730c163094e234c6",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/investigator.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/jinyiwei.png": {
+    "sha": "05a88bd45cb86a38d048778c45b1ebab645d73be8f9a5abce087b0d54692d3ee",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/jinyiwei.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/juggler.png": {
+    "sha": "f20d73e4f841d81b78045c728e1885d950721a4061669827705e23dfaa7d29c1",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/juggler.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/king.png": {
+    "sha": "02dafb1f4acab67dcfa6bacf7d2493e28fffaada8e65efb0c4cca3fbfb1b7c3f",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/king.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/knight.png": {
+    "sha": "8f27bc6a2a628ebb2b8b7a5b608d3af1fa5c4e431fe531e91c74d14f9082a02f",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/knight.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/langzhong.png": {
+    "sha": "883d5207fb765b675e686b8d3471d4d6ddd47e303442e61fd1ca469e678eed58",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/langzhong.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/librarian.png": {
+    "sha": "bcf907e4783f276d4727fdf2143b164ae4f7da26d1afb71af083d4ba2b721663",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/librarian.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/limao.png": {
+    "sha": "e943b1df653fe641bcb7fdedb73ec81fe5fffd91bf26d63a259c1fb53b8b1fad",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/limao.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/lycanthrope.png": {
+    "sha": "da2aef6622b2d71597f8b30b922c6db435adbfa69bfe1c9b75b6e3050eba556b",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/lycanthrope.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/magician.png": {
+    "sha": "aae48b7b43648ebedfe0a43a6784ee2a07241f04ccba3e2fcfc456c60aecd116",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/magician.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/mathematician.png": {
+    "sha": "b8c9263901d2706da8382a00c8acc3063909c2dc33206a430b4231e11abca0d5",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/mathematician.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/mayor.png": {
+    "sha": "d39dd880177a0ad6519d1dbde3790a327760685a4b77e1a7c85a462028ff6013",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/mayor.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/minstrel.png": {
+    "sha": "22b7944ad0e7233669d9c31aa4cac84f0e35f84d13ef240bb49d64fa38902533",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/minstrel.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/monk.png": {
+    "sha": "af3026847b801308883e2b25337065b1f690e9a7b0042fd5a5ef33a19e7e6295",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/monk.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/nightwatchman.png": {
+    "sha": "f87859539c310a67c482bba9bffd83edbd279690e827aebfa6efb42efc794a71",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/nightwatchman.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/noble.png": {
+    "sha": "5beb322da43c6498a1863f2e87e03d2c368a17eeaf1d8c6521ff0e9fb77af223",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/noble.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/oracle.png": {
+    "sha": "4564c139c7903ce4a91db425f3e7faeb08cb59ab0a2530f7108b8704836280c9",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/oracle.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/pacifist.png": {
+    "sha": "5dea9d98d3b47c9cc7a565c6a9040619595b253931dbd76b7febba9412ad0571",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/pacifist.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/philosopher.png": {
+    "sha": "15695cc8b4f408df289f557afe1c20da9b2ee99a66220f195c7a3e64224d90e1",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/philosopher.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/pixie.png": {
+    "sha": "b7c86513d5c836d1f2356fb0c326fe526d371d35e1f755fc47f02c6365bd0560",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/pixie.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/poppy_grower.png": {
+    "sha": "81b1e08a39e22531e9499dfa9833541118e051185584637ba03c4f1af24f2984",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/poppy_grower.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/preacher.png": {
+    "sha": "47d0c6e53408d33f4ec972d99d8d5a83c39b2ed2437f6edc84efbabb0bcd3ed3",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/preacher.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/professor.png": {
+    "sha": "2ffa360a16a6364588851caded062f31a86ff5079e82c31dac345363d2be8444",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/professor.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/qianke.png": {
+    "sha": "abe46f9f89b4950a92a683dfb16f17c3381d75cddcd097649a3358f22cc87789",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/qianke.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/qintianjian.png": {
+    "sha": "e17ca37a9fc73cc4fad4fc29a3c40f3e9e2a460422579075618587d1a86941c7",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/qintianjian.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/ranfangfangzhu.png": {
+    "sha": "d629a0a6db5d53af8c9623d1a93ca7eb4b403483d5dd1eded6b1657d7c8112d2",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/ranfangfangzhu.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/ravenkeeper.png": {
+    "sha": "dc6a9124f4c837fd5426287eaf2975469369d4023393fccefcfc13fa7cac93f0",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/ravenkeeper.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/sage.png": {
+    "sha": "67df9552e41f78e75c7245fdb610faf26860b93d21b95fa10ab3cc99631697bd",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/sage.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/sailor.png": {
+    "sha": "9e04cbcabc79692d473173716283b8d7dccb01cc5052b4560ddaf30d2682182b",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/sailor.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/savant.png": {
+    "sha": "a695e94df60a13bb399670f7bb03031b3eb91a1ef3bfd1581fdd1418a5ac0180",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/savant.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/seamstress.png": {
+    "sha": "71571a1ed9459ee0ec7cfce2a82400d4e4ab45c8a9a31d3b147c265d4387f6f1",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/seamstress.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/shiguan.png": {
+    "sha": "7a35c799527db67988f920dfa64a02e671baa927eb54b1cf8cc1a076e346e214",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/shiguan.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/shugenja.png": {
+    "sha": "f8afac9588346899aac346374d85aa6c6f5ef5170ee89a1cab1253de832fa057",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/shugenja.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/slayer.png": {
+    "sha": "14db956d00a7d36ad136e5c4412fe08d46cac9b916aa483f90f3e214eec2bee6",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/slayer.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/snake_charmer.png": {
+    "sha": "2a417d06a5a8540c28d0b74c7d38c7fd09c9bc8527cfd4f139a1de64e11d946b",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/snake_charmer.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/soldier.png": {
+    "sha": "71c34aa64e6ca132fa2233d0ff610852eeb27a995d27e2d206b16d616bd9cfd4",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/soldier.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/steward.png": {
+    "sha": "79708fb6bee43f9432c11479d18781978c073606cb9e64479913ecf30e479d55",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/steward.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/tea_lady.png": {
+    "sha": "3c2a4926828d179ef8286cb6c8e9103b7e2c323c47ad4d5f2255bfe3f68dddea",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/tea_lady.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/tixingguan.png": {
+    "sha": "e7095cf16c53f00d38c924af2c966971b80e9a06ff1b800d982cf4db6dc1a5e6",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/tixingguan.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/town_crier.png": {
+    "sha": "0f70873ea59ff295b447e2a58fb75817a6b700c9c0b75c494517f405486a69c5",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/town_crier.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/undertaker.png": {
+    "sha": "fb03f34ec14f85ab82900c208d8ea051bedb63ce2f0097679ecc03a70c983673",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/undertaker.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/village_idiot.png": {
+    "sha": "0983c64bfde15f636e27cafd4c21a49847b40f7983bc09e1159c0947c02bbda4",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/village_idiot.png",
+      "https://wiki.bloodontheclocktower.com/images/d/da/Icon_villageidiot.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/virgin.png": {
+    "sha": "5acd320c76ad3bc73c5c7893c7c2fc2826c7e42ee42d528cc23ce0e4adc8be61",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/virgin.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/washerwoman.png": {
+    "sha": "3bf6bf9f4e6a65bae066db217db942142d568a3a417f931e7347308202e31c34",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/washerwoman.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/wudaozhe.png": {
+    "sha": "7933b7d382c186b704b493a5f96924bcfec94e1f6b42facbd7ecb74c3a6cd2ee",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/wudaozhe.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/xionghaizi.png": {
+    "sha": "4fe2ec63be479262eddc0b1be42c53b7c896c8eab8f5601149bbd28a41a19740",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/xionghaizi.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/xizi.png": {
+    "sha": "f32963135f8a5fdee60f51c8c46a1fc74e0cdbe29943bd555765e18780fcfee0",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/xizi.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/xuncha.png": {
+    "sha": "d93176c0750033fb7f44de1b05516e938d5dd4be6982af830eb15ff1e4bc3037",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/xuncha.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/yanshi.png": {
+    "sha": "f3f01bf9ffc15d50362c9fa36a8796677e8921eb90fdb6432a938569243d285d",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/yanshi.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/yinluren.png": {
+    "sha": "101ba23046310afb281b44fb8ab3f5f1fc6a6481587724d6206886004ce1d268",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/yinluren.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/yinyangshi.png": {
+    "sha": "ca277ebb5284117c620222ae709c918d191453529a07ca5bcd2b5693409bd805",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/yinyangshi.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/yishi.png": {
+    "sha": "1eabc0f9e63d28b229bc15cfd811ea3c724c5d4d3e544ec901f9045be7ea9d41",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/yishi.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/yongjiang.png": {
+    "sha": "e88cec19690a6658e00ce7cd3fa299634d98db5c95306d58f7611d4664b803dc",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/yongjiang.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/zhen.png": {
+    "sha": "9476738b0f0a3567543943c9067907a15fabd591a2653c782e0831ca95e426bc",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/zhen.png"
+    ]
+  },
+  "/imgs/icons/townsfolk/zhifu.png": {
+    "sha": "10ee47345b7c99800ae7d07954d01b34f108877310e43c1d3c4ffdeaee9f11f9",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/zhifu.png"
+    ]
+  },
+  "/imgs/icons/traveler/apprentice.png": {
+    "sha": "d5dec484a779935dd0e371cb4e653ecc490e95500ced19156e54d286bbe5b681",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/apprentice.png"
+    ]
+  },
+  "/imgs/icons/traveler/barista.png": {
+    "sha": "40204c644581df73de91dae6f4ccff125cff2bea1c890f0e6ad92f3d43e19a54",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/barista.png"
+    ]
+  },
+  "/imgs/icons/traveler/beggar.png": {
+    "sha": "c2c94cb3e918e39c56f3fef96c97223acb693576d024e2fc00903d891ceeaab1",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/beggar.png"
+    ]
+  },
+  "/imgs/icons/traveler/bishop.png": {
+    "sha": "4cf253b7903ce571f6ad126cb74ab390da0f7ce420a64b25e8494e2dde247248",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/bishop.png"
+    ]
+  },
+  "/imgs/icons/traveler/bone_collector.png": {
+    "sha": "2d8b162d24c9cb6367dc05228c83d80ed47686fd543e3d0c42914679e69eca96",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/bone_collector.png"
+    ]
+  },
+  "/imgs/icons/traveler/bureaucrat.png": {
+    "sha": "43cc353bd853b2e4488ece42e064c3a61f2abda980e8041667755bbebae9c46a",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/bureaucrat.png"
+    ]
+  },
+  "/imgs/icons/traveler/butcher.png": {
+    "sha": "69732695a011f59b7de7d6074f72ffed9864c65695d42e8e6a427eeff3f57b46",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/butcher.png"
+    ]
+  },
+  "/imgs/icons/traveler/deviant.png": {
+    "sha": "84b28e2fa8c72a0e9111838d8ebf1fbae05c6a79a74c8d497c6c25717f78edfc",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/deviant.png"
+    ]
+  },
+  "/imgs/icons/traveler/gangster.png": {
+    "sha": "7437a9adceb2c3c5bbbe8fd006a9f2d3e8489a9853c60f8741664b716400d02d",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/gangster.png"
+    ]
+  },
+  "/imgs/icons/traveler/gnome.png": {
+    "sha": "56767178981723f163119596ff840c2165ad06b7bd33bc78382bf76fc97caa61",
+    "urls": [
+      "https://wiki.bloodontheclocktower.com/images/e/e0/Icon_gnome.png"
+    ]
+  },
+  "/imgs/icons/traveler/gunslinger.png": {
+    "sha": "143153e5db12778cabab1b27765a8554dd5acb935109e3ac276895b3a12b9768",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/gunslinger.png"
+    ]
+  },
+  "/imgs/icons/traveler/harlot.png": {
+    "sha": "950f6792442fd9feaa58a20368683f297882e089cfa2af2477c2402f80b3a371",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/harlot.png"
+    ]
+  },
+  "/imgs/icons/traveler/jiaohuazi.png": {
+    "sha": "89159a83317e9bcaff7e744462873b8fb46b0f07550d5929ac881b31c37b990d",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/jiaohuazi.png"
+    ]
+  },
+  "/imgs/icons/traveler/judge.png": {
+    "sha": "fd4398e0a34f4ac5229b3d580b9e0fbf354ca7b7ed4e99006fd9296eed6964f8",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/judge.png"
+    ]
+  },
+  "/imgs/icons/traveler/matron.png": {
+    "sha": "04b1b6a1f802009388b21fd29a50a7d13d6640ed31f4caa82945db8e28435e9a",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/matron.png"
+    ]
+  },
+  "/imgs/icons/traveler/scapegoat.png": {
+    "sha": "e94f94afed7a8765ca06aa1c65e766912da5081802daf0c263688b8b102b4db1",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/scapegoat.png"
+    ]
+  },
+  "/imgs/icons/traveler/thief.png": {
+    "sha": "90e73c912953b7d60b1312e99a377b3c66b7d3aa7fbe2f489e93420f6bc2d6c3",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/thief.png"
+    ]
+  },
+  "/imgs/icons/traveler/voudon.png": {
+    "sha": "047c0a71cbaaf7024efa2e09bef3aeff26fa5f60564a3ab44ff37b730be3ee9f",
+    "urls": [
+      "https://oss.gstonegames.com/data_file/clocktower/web/icons/voudon.png"
+    ]
+  }
+}

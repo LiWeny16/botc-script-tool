@@ -1,4 +1,4 @@
-/* Private, bounded IndexedDB cache for bundled artwork and public proxy images. */
+/* Private, bounded IndexedDB cache for artwork, bundled fonts and public proxy images. */
 const DB_NAME = 'botc-art-assets-v1';
 const STORE = 'images';
 const MAX_BYTES = 128 * 1024 * 1024;
@@ -13,16 +13,19 @@ let warming = 0;
 const warmQueue = [];
 const warmingIcons = new Map();
 
-const manifest = fetch(new URL('art-cache-manifest.json', self.registration.scope), { cache: 'no-store' })
+const embedded = /*__ART_MANIFEST__*/null;
+const manifest = embedded ? Promise.resolve(embedded.assets) :
+  fetch(new URL('art-cache-manifest.json', self.registration.scope), { cache: 'no-store', signal: AbortSignal.timeout(4000) })
   .then(response => response.ok ? response.json() : null)
   .then(value => value?.version === expectedVersion && value.assets ? value.assets : null)
   .catch(() => null);
 
 const db = new Promise(resolve => {
+  const timer = setTimeout(() => resolve(null), 1800);
   try {
     const request = indexedDB.open(DB_NAME, 1);
     request.onupgradeneeded = () => request.result.createObjectStore(STORE, { keyPath: 'key' });
-    request.onsuccess = () => resolve(request.result);
+    request.onsuccess = () => { clearTimeout(timer); resolve(request.result); };
     request.onerror = request.onblocked = () => resolve(null);
   } catch { resolve(null); }
 });
@@ -120,9 +123,13 @@ function warmIcon(url) {
   return work;
 }
 
-async function handle(request) {
+const bundledPath = url => url.origin === self.location.origin && !url.search &&
+  /^\/(?:imgs|font|scripts\/(?:covers|role-art))\//.test(url.pathname);
+const pending = new Map();
+
+async function handle(request, backfill = false) {
   const url = new URL(request.url);
-  const bundled = url.origin === self.location.origin && url.pathname.startsWith('/imgs/') && !url.search;
+  const bundled = bundledPath(url);
   const target = publicProxyTarget(request, url);
   const icon = isCanonicalIcon(url) && (request.destination === 'image' || (request.mode === 'cors' && request.credentials === 'omit'));
   const remote = Boolean(target || icon);
@@ -142,20 +149,42 @@ async function handle(request) {
   }
   // The URL is stable between releases. Do not repopulate a new revision from
   // the browser's older HTTP cache before the CDN has revalidated the file.
-  const response = bundled ? await fetch(request, { cache: 'reload' }) : await fetch(request);
+  const response = bundled ? await fetch(request, { cache: backfill ? 'force-cache' : 'no-cache' }) : await fetch(request);
   const type = response.headers.get('content-type') || '';
   const length = Number(response.headers.get('content-length'));
-  if (!response.ok || !type.startsWith('image/') || length > MAX_IMAGE_BYTES || /no-store/i.test(response.headers.get('cache-control') || '')) {
+  const font = bundled && url.pathname.startsWith('/font/') && /^(font\/|application\/(font|octet-stream|x-font))/.test(type);
+  if (response.status !== 200 || !(type.startsWith('image/') || font) || length > MAX_IMAGE_BYTES || /no-store/i.test(response.headers.get('cache-control') || '')) {
     return { response };
   }
-  const save = response.clone().blob().then(blob => {
+  const save = response.clone().blob().then(async blob => {
     if (!blob.size || blob.size > MAX_IMAGE_BYTES) return;
+    // Never persist stale CDN bytes or an HTML fallback under a new revision.
+    if (bundled && /^[a-f0-9]{16}$/.test(revision)) {
+      const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', await blob.arrayBuffer()));
+      if (Array.from(hash.slice(0, 8), byte => byte.toString(16).padStart(2, '0')).join('') !== revision) return;
+    }
     return put({ key, kind: bundled ? 'bundled' : 'remote', revision, type, blob, size: blob.size, savedAt: Date.now() });
   }).catch(() => {});
   return { response, save };
 }
 
-self.addEventListener('install', event => event.waitUntil(self.skipWaiting()));
+// The editor and the hidden A4 layout can request the same icon concurrently.
+// Retain a cloneable response only until the IndexedDB transaction is complete.
+function local(request, backfill = false) {
+  const key = request.url;
+  if (!pending.has(key)) {
+    const result = handle(request, backfill);
+    pending.set(key, result);
+    result.then(value => value.save).catch(() => {}).finally(() => pending.delete(key));
+  }
+  return pending.get(key).then(({ response, save }) => ({ response: response.clone(), save }));
+}
+
+self.addEventListener('install', event => {
+  if (embedded && embedded.version !== expectedVersion) {
+    event.waitUntil(Promise.reject(new Error('Asset release mismatch')));
+  } else event.waitUntil(self.skipWaiting());
+});
 self.addEventListener('activate', event => event.waitUntil((async () => {
   await self.clients.claim();
   // Remove only this application's obsolete Cache Storage versions; other
@@ -165,11 +194,29 @@ self.addEventListener('activate', event => event.waitUntil((async () => {
   if (assets) await prune(assets);
 })()));
 self.addEventListener('fetch', event => {
-  if (event.request.method !== 'GET') return;
+  if (event.request.method !== 'GET' || event.request.headers.has('Range')) return;
   const url = new URL(event.request.url);
-  if (!(url.origin === self.location.origin && url.pathname.startsWith('/imgs/')) &&
+  if (!bundledPath(url) &&
       !publicProxyTarget(event.request, url) && !isCanonicalIcon(url)) return;
-  const result = handle(event.request);
+  const result = bundledPath(url) ? local(event.request) : handle(event.request);
   event.respondWith(result.then(value => value.response));
   event.waitUntil(result.then(value => value.save).catch(() => {}));
+});
+
+self.addEventListener('message', event => {
+  if (event.data?.type !== 'botc-cache-used' || !Array.isArray(event.data.paths)) return;
+  event.waitUntil((async () => {
+    const assets = await manifest;
+    if (!assets) return;
+    const paths = [...new Set(event.data.paths)].filter(path => typeof path === 'string' && Object.hasOwn(assets, path));
+    await Promise.all(Array.from({ length: 3 }, async () => {
+      while (paths.length) {
+        const url = new URL(paths.pop(), self.location.origin);
+        try {
+          const result = await local(new Request(url.href), true);
+          await result.save;
+        } catch { /* A later visit can retry. */ }
+      }
+    }));
+  })());
 });

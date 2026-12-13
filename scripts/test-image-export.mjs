@@ -9,7 +9,10 @@ const server = await createServer({ server: { host: '127.0.0.1', port: 0 }, logL
 await server.listen();
 const browser = await chromium.launch();
 const icon = await sharp({ create: { width: 32, height: 32, channels: 4, background: '#00ff00' } }).png().toBuffer();
-const sample = JSON.stringify([{ id: '_meta', name: 'Custom Your Script!', author: 'Onion' }, 'noble']);
+// Verified icons such as Noble now have a local original. Use a genuine
+// remote-only character as well so the proxy and replacement paths run.
+const sample = JSON.stringify([{ id: '_meta', name: 'Custom Your Script!', author: 'Onion' }, 'noble',
+  { id: 'remote_test', name: 'Remote Test', team: 'townsfolk', ability: 'Test', image: 'https://oss.gstonegames.com/data_file/clocktower/web/icons/export_test.png' }]);
 const errors = [];
 
 async function openScript(width, proxyAvailable = true, json = sample) {

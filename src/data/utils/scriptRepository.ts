@@ -14,9 +14,9 @@ export interface ScriptData {
 // 仅保留官方三剧本（从 public/scripts/json/official 下读取固定文件）
 const OFFICIAL_DIR = '/scripts/json/official';
 const OFFICIAL_FILES: Array<{ file: string; name: string }> = [
-  { file: 'tb.json', name: 'Trouble Brewing' },
-  { file: 'Sects&Violets.json', name: 'Sects & Violets' },
-  { file: 'BMR.json', name: 'Bad Moon Rising' },
+  { file: 'Trouble Brewing.json', name: 'Trouble Brewing' },
+  { file: 'Sects & Violets.json', name: 'Sects & Violets' },
+  { file: 'Bad Moon Rising.json', name: 'Bad Moon Rising' },
 ];
 
 export const SCRIPT_MAP: Record<string, string> = OFFICIAL_FILES.reduce((acc, item) => {
@@ -53,16 +53,16 @@ export function getScriptJsonUrl(name: string): string | undefined {
 }
 
 // 从URL加载剧本JSON
-export async function loadScriptJson(url: string): Promise<string> {
+export async function loadScriptJson(url: string, signal?: AbortSignal): Promise<string> {
   try {
-    const response = await fetch(url);
+    const response = await fetch(url, { signal });
     if (!response.ok) {
       throw new Error(`HTTP ${response.status}: ${response.statusText}`);
     }
     const jsonData = await response.json();
     return JSON.stringify(jsonData, null, 2);
   } catch (error) {
-    console.error('加载剧本JSON失败:', error);
+    if (!signal?.aborted) console.error('加载剧本JSON失败:', error);
     throw error;
   }
 }
