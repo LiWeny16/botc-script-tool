@@ -10,7 +10,7 @@ import { scriptStore } from '../stores/ScriptStore';
 import { uiConfigStore } from '../stores/UIConfigStore';
 import type { UIConfig } from '../stores/UIConfigStore';
 import type { Script } from '../types';
-import { a4PageFits, a4PageRoots, a4Viewport, A4_LIVE_FRAME_CSS, A4_OUTPUT_HEIGHT, A4_OUTPUT_WIDTH, normalizeA4Scale } from '../utils/a4Layout';
+import { a4PageFits, a4PageRoots, a4RenderUrl, a4Viewport, A4_LIVE_FRAME_CSS, A4_OUTPUT_HEIGHT, A4_OUTPUT_WIDTH, normalizeA4Scale } from '../utils/a4Layout';
 import { isAdditionalLanguage, type Language } from '../utils/languages';
 import { localePacks } from '../utils/i18n/localePacks';
 import A4ScaleControl from './A4ScaleControl';
@@ -144,7 +144,7 @@ const A4LayoutGuide = observer(function A4LayoutGuide({ language, previewFrameRe
         border: '2px solid', borderColor: !checking && selectedFits === false ? '#b3261e' : '#9b927e', boxShadow: '0 2px 8px rgba(0,0,0,.12)',
         '&:focus-visible': { outline: '2px solid #607963', outlineOffset: 3 } }}>
         <iframe ref={frameRef} title={copy.title} aria-hidden="true" sandbox="allow-scripts allow-same-origin" tabIndex={-1}
-          src={`${import.meta.env.BASE_URL}export-render.html`}
+          src={a4RenderUrl()}
           style={{ position: 'absolute', top: 0, left: 0, width: viewport.width, height: viewport.height, border: 0,
             transformOrigin: 'top left', transform: `scale(${PREVIEW_WIDTH / viewport.width})`, pointerEvents: 'none' }} />
         {checking && !timeout && <Box role="status" aria-label={copy.checking} sx={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center',

@@ -2,7 +2,7 @@ import { useCallback, useLayoutEffect, useState } from 'react';
 import { reaction, toJS } from 'mobx';
 import type { Script } from '../types';
 import type { A4Viewport } from '../utils/a4Layout';
-import { A4_LIVE_FRAME_CSS } from '../utils/a4Layout';
+import { a4RenderUrl, A4_LIVE_FRAME_CSS } from '../utils/a4Layout';
 import { scriptStore } from '../stores/ScriptStore';
 import { uiConfigStore } from '../stores/UIConfigStore';
 import { configStore } from '../stores/ConfigStore';
@@ -43,7 +43,7 @@ export default function A4PreviewSourceFrame({ script, viewport, onFrame }: {
     window.addEventListener('message', receive);
     const stop = reaction(() => ({ script: toJS(script ?? scriptStore.script), uiConfig: toJS(uiConfigStore.config), appConfig: toJS(configStore.config) }),
       value => { pending = value; requestId++; frame.dataset.a4Status = 'pending'; schedule(); }, { fireImmediately: true });
-    frame.src = new URL(`${import.meta.env.BASE_URL}export-render.html`, location.origin).href;
+    frame.src = a4RenderUrl();
     return () => { stop(); window.clearTimeout(timer); window.removeEventListener('message', receive); };
   }, [frame, script]);
   return <iframe ref={ref} title={t('site.preview.renderLayout')} aria-hidden="true" sandbox="allow-scripts allow-same-origin" tabIndex={-1}

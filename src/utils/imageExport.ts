@@ -5,7 +5,7 @@ import { configStore } from '../stores/ConfigStore';
 import { scriptStore } from '../stores/ScriptStore';
 import { uiConfigStore } from '../stores/UIConfigStore';
 import type { Script } from '../types';
-import { a4PageFits, a4PageRoots, a4Viewport, A4_OUTPUT_HEIGHT, A4_OUTPUT_WIDTH, hideEmptyAuthorPlaceholder, type A4Viewport } from './a4Layout';
+import { a4PageFits, a4PageRoots, a4RenderUrl, a4Viewport, A4_OUTPUT_HEIGHT, A4_OUTPUT_WIDTH, hideEmptyAuthorPlaceholder, type A4Viewport } from './a4Layout';
 
 const OUTPUT_WIDTH = A4_OUTPUT_WIDTH;
 const OUTPUT_HEIGHT = A4_OUTPUT_HEIGHT;
@@ -199,7 +199,7 @@ async function createRenderFrame(signal: AbortSignal, initial: PageViewport, scr
   frame.title = 'A4 render layout'; frame.setAttribute('aria-hidden', 'true');
   frame.setAttribute('sandbox', 'allow-scripts allow-same-origin');
   Object.assign(frame.style, { position: 'fixed', left: '-20000px', top: '0', width: `${initial.width}px`, height: `${initial.height}px`, border: '0', pointerEvents: 'none' });
-  frame.src = new URL(`${import.meta.env.BASE_URL}export-render.html`, location.origin).href;
+  frame.src = a4RenderUrl();
   return new Promise((resolve, reject) => {
     let sent = false;
     const cleanup = () => { clearTimeout(timeout); window.removeEventListener('message', receive); signal.removeEventListener('abort', cancel); };

@@ -1,3 +1,12 @@
+declare const __APP_RELEASE__: { build: string };
+
+// An unversioned frame can stay in the CDN cache after the editor updates.
+export function a4RenderUrl(): string {
+  const url = new URL(`${import.meta.env.BASE_URL}export-render.html`, location.origin);
+  url.searchParams.set('_build', __APP_RELEASE__.build);
+  return url.href;
+}
+
 // The 54% reference is the browser's print scale on 96 CSS pixels per inch.
 export const DEFAULT_A4_SCALE = 54;
 export const MIN_A4_SCALE = 25;

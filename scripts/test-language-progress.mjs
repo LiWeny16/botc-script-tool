@@ -67,6 +67,9 @@ try {
   });
   await page.goto(base + '#/?lang=en', { waitUntil: 'domcontentloaded' });
   await ready('en', 'The Seventh Chair', 30000);
+  const release = await (await page.request.get(base + 'version.json')).json();
+  const previewUrl = await page.locator('[data-a4-guide-preview] iframe').getAttribute('src');
+  assert.equal(new URL(previewUrl, base).searchParams.get('_build'), release.build, 'A4 preview must use the editor build');
   const progress = page.locator('.resource-progress');
   await progress.waitFor({ state: 'detached' });
   await choose('日本語');
