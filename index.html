@@ -37,8 +37,22 @@
   <meta name="twitter:image" content="https://botc.letshare.fun/imgs/images/screenshots/promo-gpt.png" />
   <meta name="twitter:image:alt" content="Blood on the Clocktower script editing and preview interface" />
   <!-- Keep the startup view independent of the application bundle and web fonts. -->
+  <script>
+    // Start installation alongside the main module, without delaying first paint.
+    if (window.isSecureContext && 'serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/art-cache-sw.js?v=1c475ab460730957', { scope: '/' }).catch(() => {});
+    }
+  </script>
   <style>
     body { margin: 0 }
+    .app-startup:not([data-error])::after {
+      content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 3px;
+      background: linear-gradient(90deg, #d7caaa 33%, #235b4b 50%, #d7caaa 67%) 100% / 300% 100%;
+      animation: ink 1.5s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce), print {
+      .app-startup::after { animation: none !important }
+    }
     .app-startup {
       --ink: #183b32;
       --gold: #ac813d;
@@ -113,36 +127,35 @@
       .app-startup .hand, .app-startup [role="status"]::before { animation: none }
     }
   </style>
-  <script type="module" crossorigin src="/assets/main-DcA04N90.js"></script>
+  <script type="module" crossorigin src="/assets/main-n3giV24Y.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-C_JxhDyB.js">
-  <link rel="modulepreload" crossorigin href="/assets/src-DQclnVvp.js">
+  <link rel="modulepreload" crossorigin href="/assets/src-D1-4AmoO.js">
   <link rel="modulepreload" crossorigin href="/assets/dnd-vendor-C0rXw_YN.js">
-  <link rel="modulepreload" crossorigin href="/assets/mui-vendor-CTSds7g2.js">
-  <link rel="modulepreload" crossorigin href="/assets/react-vendor-D6hCclQz.js">
-  <link rel="modulepreload" crossorigin href="/assets/state-vendor-DwPQsXf6.js">
+  <link rel="modulepreload" crossorigin href="/assets/mui-vendor-BFPp_MMv.js">
+  <link rel="modulepreload" crossorigin href="/assets/react-vendor-CcxyLhir.js">
+  <link rel="modulepreload" crossorigin href="/assets/state-vendor-D-7fibdu.js">
   <link rel="modulepreload" crossorigin href="/assets/languages-BoqwG66U.js">
   <link rel="modulepreload" crossorigin href="/assets/localePacks-DQH14adG.js">
-  <link rel="modulepreload" crossorigin href="/assets/i18n-Bfxt7DFU.js">
+  <link rel="modulepreload" crossorigin href="/assets/i18n-mYMmlzku.js">
   <link rel="modulepreload" crossorigin href="/assets/characterIdMapping-BM6dQ-Jd.js">
-  <link rel="modulepreload" crossorigin href="/assets/ConfigStore-T_4VYiO2.js">
-  <link rel="modulepreload" crossorigin href="/assets/siteText-BfkrYI2d.js">
+  <link rel="modulepreload" crossorigin href="/assets/ConfigStore-CwqyrfmY.js">
+  <link rel="modulepreload" crossorigin href="/assets/siteText-jq45cEGW.js">
   <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-CEKO5EVM.js">
   <link rel="modulepreload" crossorigin href="/assets/book-open-BrnvLhJL.js">
-  <link rel="modulepreload" crossorigin href="/assets/i18n-C6XYvJSt.js">
-  <link rel="modulepreload" crossorigin href="/assets/colors-CV2KsDIo.js">
-  <link rel="modulepreload" crossorigin href="/assets/gameLocale-CHFM08jL.js">
-  <link rel="modulepreload" crossorigin href="/assets/canonicalCharacters-CtQyOboU.js">
-  <link rel="modulepreload" crossorigin href="/assets/scriptRepository-C2YJae46.js">
-  <link rel="modulepreload" crossorigin href="/assets/scriptGenerator-DwJFIjLi.js">
-  <link rel="modulepreload" crossorigin href="/assets/ScriptStore-DBykoHsk.js">
-  <link rel="modulepreload" crossorigin href="/assets/supabase-BxfbaMEy.js">
-  <link rel="modulepreload" crossorigin href="/assets/agentApiConfig-BsYoezG6.js">
-  <link rel="modulepreload" crossorigin href="/assets/alert-CU_5fkc7.js">
-  <link rel="modulepreload" crossorigin href="/assets/AuthStore-BNUBrDLF.js">
-  <link rel="modulepreload" crossorigin href="/assets/cloudScripts-DwNlupqh.js">
+  <link rel="modulepreload" crossorigin href="/assets/i18n-DEleINXn.js">
+  <link rel="modulepreload" crossorigin href="/assets/gameLocale-RFZ81Jgl.js">
+  <link rel="modulepreload" crossorigin href="/assets/canonicalCharacters-CkBwmy_e.js">
+  <link rel="modulepreload" crossorigin href="/assets/scriptRepository-H3QLoPe3.js">
+  <link rel="modulepreload" crossorigin href="/assets/scriptGenerator-Cna_pBqA.js">
+  <link rel="modulepreload" crossorigin href="/assets/ScriptStore-Bh3lImky.js">
+  <link rel="modulepreload" crossorigin href="/assets/supabase-5yhVECVh.js">
+  <link rel="modulepreload" crossorigin href="/assets/agentApiConfig-dtPYV7DO.js">
+  <link rel="modulepreload" crossorigin href="/assets/imagePathMap-CRiaAm4M.js">
+  <link rel="modulepreload" crossorigin href="/assets/AuthStore-CxoX-bPg.js">
+  <link rel="modulepreload" crossorigin href="/assets/cloudScripts-CeyeqfPv.js">
   <link rel="modulepreload" crossorigin href="/assets/markdown-it-CVZcFcEA.js">
-  <link rel="modulepreload" crossorigin href="/assets/ScriptRenderer-CS-6Cxs8.js">
-  <link rel="stylesheet" crossorigin href="/assets/src-BNKd0CLX.css">
+  <link rel="modulepreload" crossorigin href="/assets/ScriptRenderer-BTWHfGLc.js">
+  <link rel="stylesheet" crossorigin href="/assets/src-dh_GP4sM.css">
   <link rel="stylesheet" crossorigin href="/assets/react-vendor-DLioOiRN.css">
   <link rel="stylesheet" crossorigin href="/assets/main-DQ8rI66K.css">
   <link rel="alternate" hreflang="zh-CN" href="https://botc.letshare.fun/zh-cn/" />
