@@ -25,6 +25,43 @@ export function usePendingResource(kind: Kind, pending: boolean) {
   }, [kind, pending]);
 }
 
+function observeFonts() {
+  const tracked = new WeakSet<FontFace>();
+  const active = new Set<() => void>();
+  const scan = () => {
+    document.fonts.forEach(face => {
+      if (face.status !== 'loading' || tracked.has(face)) return;
+      tracked.add(face);
+      const finish = beginResource('fonts');
+      const end = () => {
+        if (!active.delete(end)) return;
+        clearTimeout(timer);
+        finish();
+      };
+      // font-display: swap keeps the editor usable. Slow faces can finish
+      // in the background without holding up the whole page's progress.
+      const timer = window.setTimeout(end, 1500);
+      active.add(end);
+      void face.loaded.then(end, end);
+    });
+  };
+  let frame = 0;
+  const locale = new MutationObserver(() => {
+    active.forEach(end => end());
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(scan);
+  });
+  locale.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  document.fonts.addEventListener('loading', scan);
+  scan();
+  return () => {
+    locale.disconnect();
+    cancelAnimationFrame(frame);
+    document.fonts.removeEventListener('loading', scan);
+    active.forEach(end => end());
+  };
+}
+
 function observeDocument() {
   const pending = new Map<HTMLImageElement, { src: string; end: () => void }>();
   const follow = (image: HTMLImageElement) => {
@@ -63,24 +100,13 @@ function observeDocument() {
   document.addEventListener('load', settle, true);
   document.addEventListener('error', settle, true);
   Array.from(document.images).forEach(follow);
-  let endFonts: (() => void) | undefined;
-  const fonts = () => {
-    if (document.fonts.status === 'loading') {
-      if (!endFonts) endFonts = beginResource('fonts');
-    } else {
-      endFonts?.();
-      endFonts = undefined;
-    }
-  };
-  for (const type of ['loading', 'loadingdone', 'loadingerror']) document.fonts.addEventListener(type, fonts);
-  fonts();
+  const stopFonts = observeFonts();
   return () => {
     observe.disconnect();
     pending.forEach(task => task.end());
     document.removeEventListener('load', settle, true);
     document.removeEventListener('error', settle, true);
-    for (const type of ['loading', 'loadingdone', 'loadingerror']) document.fonts.removeEventListener(type, fonts);
-    endFonts?.();
+    stopFonts();
   };
 }
 
@@ -94,6 +120,7 @@ export const ResourceProgress = observer(function ResourceProgress() {
   const { t } = useTranslation();
   const [state, setState] = useState(snapshot);
   usePendingResource('language', Boolean(configStore.languageLoading));
+  usePendingResource('language', Boolean(configStore.languageLoading) && !configStore.languagePartReady);
   useEffect(() => {
     let frame = 0;
     let reset = 0;
@@ -127,10 +154,10 @@ export const ResourceProgress = observer(function ResourceProgress() {
   const percentage = Math.floor(state.done / state.total * 100);
   return (
     <div className="resource-progress" role="progressbar" data-running={state.active.length > 0}
-      aria-label={t('site.progress.title')} aria-valuetext={details || undefined}
-      aria-valuenow={state.done ? percentage : undefined}>
+      aria-label={t('site.progress.title')} aria-valuetext={[details, percentage + '%'].filter(Boolean).join(' · ')}
+      aria-valuenow={percentage}>
       <div style={{ transform: `scaleX(${state.done / state.total})` }} />
-      {details && <span>{details}</span>}
+      {details && <span>{details} <b dir="ltr">{percentage}%</b></span>}
     </div>
   );
 });

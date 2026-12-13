@@ -116,7 +116,7 @@ const loaded: Partial<Record<AdditionalLanguage, boolean>> = {};
 const pending: Partial<Record<AdditionalLanguage, Promise<void>>> = {};
 
 async function fetchJson<T>(url: URL): Promise<T> {
-  const response = await fetch(url);
+  const response = await fetch(url, { signal: AbortSignal.timeout(12000) });
   if (!response.ok) throw new Error(`Failed to load language data (${response.status}): ${url}`);
   return response.json() as Promise<T>;
 }

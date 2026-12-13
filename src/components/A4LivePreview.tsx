@@ -33,7 +33,7 @@ export default function A4LivePreview({ sourceFrame, viewport, language, initial
   const [index, setIndex] = useState(initialPage);
   const [markup, setMarkup] = useState<string | null>(null);
   const [sourceReady, setSourceReady] = useState(false);
-  const { timeout, reload } = usePreviewTimeout(!sourceReady);
+  const { timeout, reload } = usePreviewTimeout(!sourceReady, language);
   const { t } = useTranslation();
   const [info, setInfo] = useState<{ count: number; fits: boolean[] }>({ count: 0, fits: [] });
   const [zoom, setZoom] = useState(100);

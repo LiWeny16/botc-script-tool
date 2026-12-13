@@ -389,7 +389,7 @@ async function collectFontCss(documents: Document[], signal: AbortSignal): Promi
 /** Render a detached, non-interactive copy; the editable page is never modified. */
 export async function exportScriptImages(options: ExportOptions): Promise<ImageExportResult> {
   throwIfAborted(options.signal);
-  await waitFor(document.fonts.ready, options.signal, 'loading fonts');
+  // The isolated render frame waits for its own fonts, independent of earlier editor languages.
   const viewport = a4Viewport(options.scale ?? uiConfigStore.config.a4ExportScale);
   const renderedFrame = await createRenderFrame(options.signal, viewport, options.script);
   const frames: HTMLIFrameElement[] = [];

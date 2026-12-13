@@ -14,6 +14,7 @@ import { appTheme } from './theme/appTheme';
 import ScriptRenderer from './components/ScriptRenderer';
 import './index.css';
 import { FullResolutionArt } from './utils/displayArt';
+import { a4PageRoots } from './utils/a4Layout';
 
 interface ExportSnapshot { script: Script; uiConfig: UIConfig; appConfig: AppConfig }
 
@@ -61,17 +62,29 @@ export function ExportRenderHost() {
   useEffect(() => {
     if (!render) return;
     let cancelled = false;
+    const live = render.requestId !== undefined;
+    const report = () => {
+      if (!cancelled) window.parent.postMessage({ type: 'botc-export-rendered', requestId: render.requestId }, location.origin);
+    };
+    let frame = 0;
+    const refresh = () => {
+      if (cancelled || frame) return;
+      frame = requestAnimationFrame(() => { frame = 0; report(); });
+    };
+    const resize = live ? new ResizeObserver(refresh) : null;
     void (async () => {
       // The live preview can show the layout immediately while images load.
       await nextFrame(); await nextFrame();
-      if (!cancelled) window.parent.postMessage({ type: 'botc-export-layout', requestId: render.requestId }, location.origin);
-      await document.fonts.ready;
+      if (cancelled) return;
+      window.parent.postMessage({ type: 'botc-export-layout', requestId: render.requestId }, location.origin);
+      // The preview reuses its document, so fonts.ready includes earlier languages.
+      // Only a dedicated export frame needs to block on final typography.
+      if (!live) await document.fonts.ready;
       // Wait for image dimensions and React's fallback images before measuring.
       if (cancelled) return;
       const images = Array.from(document.images);
       // Only images with unknown dimensions can change a live layout.
       // Actual export waits for a full decode of original-resolution images.
-      const live = render.requestId !== undefined;
       const required = live ? images.filter(image => !image.complete && (!image.width || !image.height)) : images;
       let timer = 0;
       await Promise.race([
@@ -80,9 +93,21 @@ export function ExportRenderHost() {
       ]);
       window.clearTimeout(timer);
       await nextFrame(); await nextFrame(); await nextFrame();
-      if (!cancelled) window.parent.postMessage({ type: 'botc-export-rendered', requestId: render.requestId }, location.origin);
+      if (cancelled) return;
+      report();
+      if (resize) {
+        a4PageRoots(document).forEach(page => resize.observe(page));
+        document.fonts.addEventListener('loadingdone', refresh);
+        document.fonts.addEventListener('loadingerror', refresh);
+      }
     })();
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(frame);
+      resize?.disconnect();
+      document.fonts.removeEventListener('loadingdone', refresh);
+      document.fonts.removeEventListener('loadingerror', refresh);
+    };
   }, [render]);
 
   return <ThemeProvider theme={appTheme}><CssBaseline /><I18nProvider>

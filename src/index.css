@@ -108,9 +108,13 @@
     transform-origin: left;
     transition: transform 220ms ease-out;
   }
-  .resource-progress:not([aria-valuenow]) > div {
-    width: 32%;
-    animation: progress-wait 1.5s ease-in-out infinite;
+  .resource-progress[data-running=true]::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent, #d8ac5d, transparent) no-repeat;
+    background-size: 23% 100%;
+    animation: progress-wait 1.45s linear infinite;
   }
   .resource-progress[data-running=false] { opacity: 0; transition: opacity 125ms 195ms; animation: none; }
   .resource-progress > span {
@@ -118,13 +122,14 @@
     font: 500 12px/1.55 'Segoe UI', system-ui, sans-serif; font-variant-numeric: tabular-nums;
     color: white; padding: 5px 12px; border-radius: 6px; background: #183b32f2;
     box-shadow: 0 2px 8px #0002; width: max-content; max-width: 88vw; text-align: center;
-    animation: progress-appear 150ms 1650ms both;
+    animation: progress-appear 150ms 340ms both;
   }
-  @keyframes progress-wait { from { transform: translateX(-100%) } to { transform: translateX(315%) } }
+  .resource-progress b { margin-inline-start: 6px; color: #ffe3a6; font-weight: 650; }
+  @keyframes progress-wait { from { background-position: -30% 0 } to { background-position: 130% 0 } }
   @keyframes progress-appear { from { opacity: 0 } to { opacity: 1 } }
   @media (prefers-reduced-motion: reduce) {
-    .resource-progress, .resource-progress > div { animation: none !important; transition: none }
-    .resource-progress:not([aria-valuenow]) > div { transform: none !important }
+    .resource-progress, .resource-progress > div, .resource-progress > span { animation: none !important; transition: none }
+    .resource-progress[data-running=true]::after { content: none }
   }
 }
 @media print { .resource-progress { display: none !important } }

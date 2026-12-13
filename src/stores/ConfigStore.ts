@@ -22,6 +22,7 @@ const STORAGE_KEY = 'botc-app-config';
 class ConfigStore {
   config: AppConfig = { ...DEFAULT_CONFIG };
   languageLoading: Language | null = null;
+  languagePartReady = false;
   languageError: Language | null = null;
   private languageRequestId = 0;
 
@@ -119,6 +120,7 @@ class ConfigStore {
   setLanguage(language: Language) {
     const requestId = ++this.languageRequestId;
     this.languageError = null;
+    this.languagePartReady = false;
     const commit = () => {
       this.config.language = language;
       this.languageLoading = null;
@@ -132,10 +134,22 @@ class ConfigStore {
     }
 
     this.languageLoading = language;
-    void Promise.all([
-      import('../data/gameLocale').then(({ preloadGameLocale }) => preloadGameLocale(language)),
-      import('../utils/i18n/index').then(({ preloadUiLocale }) => preloadUiLocale(language)),
-    ])
+    const partReady = () => {
+      if (requestId === this.languageRequestId && this.languageLoading === language) {
+        runInAction(() => { this.languagePartReady = true; });
+      }
+    };
+    // A stalled dynamic import must not keep the initial mount or a switch waiting forever.
+    let timer = 0;
+    const deadline = new Promise<never>((_, reject) => {
+      timer = window.setTimeout(() => reject(new Error('Language load timed out')), 15000);
+    });
+    const packs = Promise.all([
+      import('../data/gameLocale').then(({ preloadGameLocale }) => preloadGameLocale(language)).then(partReady),
+      import('../utils/i18n/index').then(({ preloadUiLocale }) => preloadUiLocale(language)).then(partReady),
+    ]);
+    void Promise.race([packs, deadline])
+      .finally(() => window.clearTimeout(timer))
       .then(() => {
         if (requestId !== this.languageRequestId) return;
         runInAction(commit);
