@@ -1,12 +1,14 @@
-# Blood on the Clocktower Script Tool
+# BOTC Script Tool
 
-> A free browser-based editor for creating, formatting and printing Blood on the Clocktower scripts.
+> An independent Blood on the Clocktower editor by Onion. Import script JSON, edit homebrew characters and jinxes, arrange night order and print player and Storyteller sheets.
 
 - [Open the editor](https://botc.letshare.fun/)
 - [中文使用说明](https://botc.letshare.fun/zh-cn/)
 - [Guía en español](https://botc.letshare.fun/es/)
-- [Script directory](https://botc.letshare.fun/scripts/)
+- [Script directory](https://botc.letshare.fun/scripts/) · [Script metadata and source JSON paths](https://botc.letshare.fun/scripts/json/manifest.json)
 - [Source code](https://github.com/LiWeny16/botc-script-tool)
+- [Feature limits, formats, examples and localized documentation URLs](https://botc.letshare.fun/features.json)
+- [Full documentation in English, Chinese and Spanish](https://botc.letshare.fun/llms-full.txt)
 
 ## Features
 
@@ -15,7 +17,61 @@
 - Adjust one- or two-page layouts, backgrounds, fonts and images
 - Export images and JSON, or use the browser to print and save a PDF
 
-The core editor can be used without an account. Optional cloud features require sign-in.
+The browser editor requires JavaScript. Editing and export are free without an account. Cloud saves and creating share links require sign-in. The optional AI Storyteller uses a provider key and may incur charges.
+
+## Documentation
+
+- [Docs](https://botc.letshare.fun/docs/) ([Markdown](https://botc.letshare.fun/docs/index.md))
+- [Make your first script](https://botc.letshare.fun/docs/quick-start/) ([Markdown](https://botc.letshare.fun/docs/quick-start.md))
+- [Import JSON and sync files](https://botc.letshare.fun/docs/import-json/) ([Markdown](https://botc.letshare.fun/docs/import-json.md))
+- [Find and adapt a script](https://botc.letshare.fun/docs/repository/) ([Markdown](https://botc.letshare.fun/docs/repository.md))
+- [Characters and homebrew](https://botc.letshare.fun/docs/characters/) ([Markdown](https://botc.letshare.fun/docs/characters.md))
+- [Custom jinxes and rules](https://botc.letshare.fun/docs/custom-jinx/) ([Markdown](https://botc.letshare.fun/docs/custom-jinx.md))
+- [Night order and reminders](https://botc.letshare.fun/docs/night-order/) ([Markdown](https://botc.letshare.fun/docs/night-order.md))
+- [Arrange the canvas](https://botc.letshare.fun/docs/layout/) ([Markdown](https://botc.letshare.fun/docs/layout.md))
+- [Themes, fonts and backgrounds](https://botc.letshare.fun/docs/themes/) ([Markdown](https://botc.letshare.fun/docs/themes.md))
+- [Which JSON should I export?](https://botc.letshare.fun/docs/export-json/) ([Markdown](https://botc.letshare.fun/docs/export-json.md))
+- [Print A4, PDF and images](https://botc.letshare.fun/docs/print-pdf/) ([Markdown](https://botc.letshare.fun/docs/print-pdf.md))
+- [Cloud scripts and sharing](https://botc.letshare.fun/docs/cloud/) ([Markdown](https://botc.letshare.fun/docs/cloud.md))
+- [AI Storyteller](https://botc.letshare.fun/docs/assistant/) ([Markdown](https://botc.letshare.fun/docs/assistant.md))
+- [Troubleshooting](https://botc.letshare.fun/docs/faq/) ([Markdown](https://botc.letshare.fun/docs/faq.md))
+- [Which BOTC script maker should I use?](https://botc.letshare.fun/docs/choose-a-tool/) ([Markdown](https://botc.letshare.fun/docs/choose-a-tool.md))
+- [From BOTC JSON to a printable A4 script](https://botc.letshare.fun/examples/) ([Markdown](https://botc.letshare.fun/docs/examples.md))
+- [Make a homebrew script for playtesting](https://botc.letshare.fun/docs/homebrew/) ([Markdown](https://botc.letshare.fun/docs/homebrew.md))
+- [使用文档](https://botc.letshare.fun/docs/zh-cn/) ([Markdown](https://botc.letshare.fun/docs/zh-cn/index.md))
+- [制作第一份剧本](https://botc.letshare.fun/docs/zh-cn/quick-start/) ([Markdown](https://botc.letshare.fun/docs/zh-cn/quick-start.md))
+- [导入 JSON 与文件同步](https://botc.letshare.fun/docs/zh-cn/import-json/) ([Markdown](https://botc.letshare.fun/docs/zh-cn/import-json.md))
+- [浏览和改编剧本](https://botc.letshare.fun/docs/zh-cn/repository/) ([Markdown](https://botc.letshare.fun/docs/zh-cn/repository.md))
+- [角色库与自制角色](https://botc.letshare.fun/docs/zh-cn/characters/) ([Markdown](https://botc.letshare.fun/docs/zh-cn/characters.md))
+- [自定义相克与特殊规则](https://botc.letshare.fun/docs/zh-cn/custom-jinx/) ([Markdown](https://botc.letshare.fun/docs/zh-cn/custom-jinx.md))
+- [夜间顺序与说书人表](https://botc.letshare.fun/docs/zh-cn/night-order/) ([Markdown](https://botc.letshare.fun/docs/zh-cn/night-order.md))
+- [画布与双页排版](https://botc.letshare.fun/docs/zh-cn/layout/) ([Markdown](https://botc.letshare.fun/docs/zh-cn/layout.md))
+- [背景、主题与字体](https://botc.letshare.fun/docs/zh-cn/themes/) ([Markdown](https://botc.letshare.fun/docs/zh-cn/themes.md))
+- [选择 JSON 导出格式](https://botc.letshare.fun/docs/zh-cn/export-json/) ([Markdown](https://botc.letshare.fun/docs/zh-cn/export-json.md))
+- [A4 打印、PDF 与图片](https://botc.letshare.fun/docs/zh-cn/print-pdf/) ([Markdown](https://botc.letshare.fun/docs/zh-cn/print-pdf.md))
+- [云存储与分享](https://botc.letshare.fun/docs/zh-cn/cloud/) ([Markdown](https://botc.letshare.fun/docs/zh-cn/cloud.md))
+- [AI 说书人](https://botc.letshare.fun/docs/zh-cn/assistant/) ([Markdown](https://botc.letshare.fun/docs/zh-cn/assistant.md))
+- [常见问题与恢复](https://botc.letshare.fun/docs/zh-cn/faq/) ([Markdown](https://botc.letshare.fun/docs/zh-cn/faq.md))
+- [血染钟楼剧本生成器怎么选？](https://botc.letshare.fun/docs/zh-cn/choose-a-tool/) ([Markdown](https://botc.letshare.fun/docs/zh-cn/choose-a-tool.md))
+- [从剧本 JSON 到 A4 彩色打印稿](https://botc.letshare.fun/examples/zh-cn/) ([Markdown](https://botc.letshare.fun/docs/zh-cn/examples.md))
+- [怎么做一份能测试的自制剧本？](https://botc.letshare.fun/docs/zh-cn/homebrew/) ([Markdown](https://botc.letshare.fun/docs/zh-cn/homebrew.md))
+- [Guías](https://botc.letshare.fun/docs/es/) ([Markdown](https://botc.letshare.fun/docs/es/index.md))
+- [Tu primer guion](https://botc.letshare.fun/docs/es/quick-start/) ([Markdown](https://botc.letshare.fun/docs/es/quick-start.md))
+- [Importar y sincronizar JSON](https://botc.letshare.fun/docs/es/import-json/) ([Markdown](https://botc.letshare.fun/docs/es/import-json.md))
+- [Buscar y adaptar guiones](https://botc.letshare.fun/docs/es/repository/) ([Markdown](https://botc.letshare.fun/docs/es/repository.md))
+- [Personajes e iconos](https://botc.letshare.fun/docs/es/characters/) ([Markdown](https://botc.letshare.fun/docs/es/characters.md))
+- [Interacciones y reglas](https://botc.letshare.fun/docs/es/custom-jinx/) ([Markdown](https://botc.letshare.fun/docs/es/custom-jinx.md))
+- [Orden nocturno](https://botc.letshare.fun/docs/es/night-order/) ([Markdown](https://botc.letshare.fun/docs/es/night-order.md))
+- [Composición y páginas](https://botc.letshare.fun/docs/es/layout/) ([Markdown](https://botc.letshare.fun/docs/es/layout.md))
+- [Temas, fondos y fuentes](https://botc.letshare.fun/docs/es/themes/) ([Markdown](https://botc.letshare.fun/docs/es/themes.md))
+- [Formatos de JSON](https://botc.letshare.fun/docs/es/export-json/) ([Markdown](https://botc.letshare.fun/docs/es/export-json.md))
+- [Imprimir y guardar PDF](https://botc.letshare.fun/docs/es/print-pdf/) ([Markdown](https://botc.letshare.fun/docs/es/print-pdf.md))
+- [Nube y enlaces](https://botc.letshare.fun/docs/es/cloud/) ([Markdown](https://botc.letshare.fun/docs/es/cloud.md))
+- [Narrador con IA](https://botc.letshare.fun/docs/es/assistant/) ([Markdown](https://botc.letshare.fun/docs/es/assistant.md))
+- [Resolver problemas](https://botc.letshare.fun/docs/es/faq/) ([Markdown](https://botc.letshare.fun/docs/es/faq.md))
+- [¿Qué editor de guiones de BOTC elijo?](https://botc.letshare.fun/docs/es/choose-a-tool/) ([Markdown](https://botc.letshare.fun/docs/es/choose-a-tool.md))
+- [Del JSON de BOTC al guion impreso en A4](https://botc.letshare.fun/examples/es/) ([Markdown](https://botc.letshare.fun/docs/es/examples.md))
+- [Prueba un guion con personajes propios](https://botc.letshare.fun/docs/es/homebrew/) ([Markdown](https://botc.letshare.fun/docs/es/homebrew.md))
 
 ## Script directory
 

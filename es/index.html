@@ -4,23 +4,24 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Herramienta de guiones Blood on the Clocktower — Crear y editar</title>
-  <meta name="description" content="Crea y maqueta guiones de Blood on the Clocktower. Importa JSON, edita personajes y jinxes, ordena las noches y exporta imágenes o imprime en PDF." />
+  <meta name="description" content="BOTC Script Tool es un editor de la comunidad de Blood on the Clocktower creado por Onion. Importa JSON, edita interacciones e imprime en A4 sin registrarte." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://botc.letshare.fun/es/" />
+  <link rel="describedby" type="application/json" href="/features.json" />
   <link rel="alternate" hreflang="zh-CN" href="https://botc.letshare.fun/zh-cn/" />
   <link rel="alternate" hreflang="en" href="https://botc.letshare.fun/" />
   <link rel="alternate" hreflang="es" href="https://botc.letshare.fun/es/" />
   <link rel="alternate" hreflang="x-default" href="https://botc.letshare.fun/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Herramienta de guiones Blood on the Clocktower — Crear y editar" />
-  <meta property="og:description" content="Crea y maqueta guiones de Blood on the Clocktower. Importa JSON, edita personajes y jinxes, ordena las noches y exporta imágenes o imprime en PDF." />
+  <meta property="og:description" content="BOTC Script Tool es un editor de la comunidad de Blood on the Clocktower creado por Onion. Importa JSON, edita interacciones e imprime en A4 sin registrarte." />
   <meta property="og:url" content="https://botc.letshare.fun/es/" />
   <meta property="og:image" content="https://botc.letshare.fun/imgs/images/screenshots/promo-gpt.png" />
   <meta property="og:image:width" content="1731" />
   <meta property="og:image:height" content="909" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Herramienta de guiones Blood on the Clocktower — Crear y editar" />
-  <meta name="twitter:description" content="Crea y maqueta guiones de Blood on the Clocktower. Importa JSON, edita personajes y jinxes, ordena las noches y exporta imágenes o imprime en PDF." />
+  <meta name="twitter:description" content="BOTC Script Tool es un editor de la comunidad de Blood on the Clocktower creado por Onion. Importa JSON, edita interacciones e imprime en A4 sin registrarte." />
   <meta name="twitter:image" content="https://botc.letshare.fun/imgs/images/screenshots/promo-gpt.png" />
   <link rel="icon" href="/32x32.ico" />
   <style>
@@ -53,9 +54,20 @@
       "@type": "WebApplication",
       "@id": "https://botc.letshare.fun/#webapp",
       "name": "Herramienta de guiones Blood on the Clocktower",
-      "description": "Crea y maqueta guiones de Blood on the Clocktower. Importa JSON, edita personajes y jinxes, ordena las noches y exporta imágenes o imprime en PDF.",
+      "alternateName": "BOTC Script Tool",
+      "author": {
+        "@type": "Person",
+        "name": "Onion"
+      },
+      "sameAs": "https://github.com/LiWeny16/botc-script-tool",
+      "subjectOf": {
+        "@type": "CollectionPage",
+        "url": "https://botc.letshare.fun/docs/es/"
+      },
+      "description": "BOTC Script Tool es un editor de la comunidad de Blood on the Clocktower creado por Onion. Importa JSON, edita interacciones e imprime en A4 sin registrarte.",
       "url": "https://botc.letshare.fun/",
-      "applicationCategory": "GameApplication",
+      "applicationCategory": "DesignApplication",
+      "browserRequirements": "JavaScript",
       "operatingSystem": "Web",
       "inLanguage": "es",
       "availableLanguage": [
@@ -96,12 +108,14 @@
 <body>
 <header><nav aria-label="Idiomas">
   <a href="/">BOTC Script Tool</a><a href="/scripts/">Ver el directorio de guiones</a>
+  <a href="/docs/es/">Guías</a>
   <a href="/zh-cn/" lang="zh-CN">中文</a><a href="/" lang="en">English</a><a href="/es/" lang="es">Español</a>
 </nav></header>
 <main>
   <h1>Herramienta de guiones Blood on the Clocktower</h1>
-  <p class="lead">Crea y maqueta guiones de Blood on the Clocktower. Importa JSON, edita personajes y jinxes, ordena las noches y exporta imágenes o imprime en PDF.</p>
+  <p class="lead">BOTC Script Tool es un editor de la comunidad de Blood on the Clocktower creado por Onion. Importa JSON, edita interacciones e imprime en A4 sin registrarte.</p>
   <div class="actions"><a class="button" href="/?lang=es">Abrir la herramienta</a><a href="/scripts/">Ver el directorio de guiones</a></div>
+  <p><a href="/docs/es/choose-a-tool/">Elegir un editor</a> · <a href="/examples/es/">Ver el JSON y las hojas impresas</a></p>
   <section><h2>Funciones</h2><ul><li>Importa JSON compatible o elige un guion del directorio</li><li>Edita personajes, reglas especiales, jinxes y orden nocturno</li><li>Ajusta el diseño de una o dos páginas, fondos, fuentes e imágenes</li><li>Exporta imágenes y JSON, o imprime y guarda un PDF desde el navegador</li></ul></section>
   <section><h2>Cómo empezar</h2><ol><li><strong>Importa un guion</strong> — Pega o sube un JSON, o elige un guion del directorio.</li><li><strong>Edita el contenido</strong> — Ajusta personajes, reglas especiales, jinxes y orden nocturno.</li><li><strong>Organiza el diseño</strong> — Elige el diseño, el fondo y las fuentes, y revisa la vista previa.</li><li><strong>Exporta o imprime</strong> — Exporta una imagen o un JSON, o guarda un PDF desde el diálogo de impresión.</li></ol></section>
   <section><h2>Preguntas frecuentes</h2><h3>¿La herramienta es gratuita?</h3><p>La edición, vista previa y exportación básicas son gratuitas y no requieren cuenta. Algunas funciones opcionales en la nube requieren iniciar sesión.</p><h3>¿Cómo importo un guion de Blood on the Clocktower?</h3><p>Pega o sube un JSON compatible, o elige un guion del directorio para verlo.</p><h3>¿Cómo guardo o imprimo un guion?</h3><p>Exporta una imagen o un JSON, o usa el diálogo de impresión del navegador para imprimir o guardar como PDF.</p><h3>¿Puedo personalizar personajes y jinxes?</h3><p>Sí. Puedes editar personajes y jinxes, ordenar las acciones nocturnas y ajustar el diseño.</p></section>

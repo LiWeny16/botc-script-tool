@@ -8,10 +8,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#1976d2" />
   <link rel="manifest" href="/manifest.json" />
+  <link rel="help" href="/docs/"  />
+  <link rel="describedby" type="application/json" href="/features.json"  />
 
   <!-- 基础SEO标签 -->
-  <title>Blood on the Clocktower Script Tool — Create, Edit &amp; Print</title>
-  <meta name="description" content="Create and format Blood on the Clocktower scripts. Import JSON, edit characters and jinxes, arrange night order, and export images or print to PDF." />
+  <title>Blood on the Clocktower Script Maker — Homebrew &amp; A4 PDF</title>
+  <meta name="description" content="BOTC Script Tool by Onion is a free community editor for Blood on the Clocktower. Import JSON, edit jinxes and night order, then print A4 PDFs without signing in." />
   <meta name="keywords" content="Blood on the Clocktower, BOTC script tool, script generator, jinx editor" />
   <meta name="author" content="Onion" />
   <meta name="msvalidate.01" content="411D1135BD0F14F46E1AE89FE6D56B0B" />
@@ -20,8 +22,8 @@
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Blood on the Clocktower Script Tool — Create, Edit &amp; Print" />
-  <meta property="og:description" content="Create and format Blood on the Clocktower scripts. Import JSON, edit characters and jinxes, arrange night order, and export images or print to PDF." />
+  <meta property="og:title" content="Blood on the Clocktower Script Maker — Homebrew &amp; A4 PDF" />
+  <meta property="og:description" content="BOTC Script Tool by Onion is a free community editor for Blood on the Clocktower. Import JSON, edit jinxes and night order, then print A4 PDFs without signing in." />
   <meta property="og:url" content="https://botc.letshare.fun/" />
   <meta property="og:locale" content="en_US" />
       <meta property="og:image" content="https://botc.letshare.fun/imgs/images/screenshots/promo-gpt.png" />
@@ -30,112 +32,124 @@
   <meta property="og:image:alt" content="Blood on the Clocktower script editing and preview interface" />
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Blood on the Clocktower Script Tool — Create, Edit &amp; Print" />
-  <meta name="twitter:description" content="Create and format Blood on the Clocktower scripts. Import JSON, edit characters and jinxes, arrange night order, and export images or print to PDF." />
+  <meta name="twitter:title" content="Blood on the Clocktower Script Maker — Homebrew &amp; A4 PDF" />
+  <meta name="twitter:description" content="BOTC Script Tool by Onion is a free community editor for Blood on the Clocktower. Import JSON, edit jinxes and night order, then print A4 PDFs without signing in." />
   <meta name="twitter:image" content="https://botc.letshare.fun/imgs/images/screenshots/promo-gpt.png" />
   <meta name="twitter:image:alt" content="Blood on the Clocktower script editing and preview interface" />
-  <script type="module" crossorigin src="/assets/main-BJLMuFH3.js"></script>
-  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-CNC7AqOf.js">
-  <link rel="modulepreload" crossorigin href="/assets/dnd-vendor-DJU_b-Vh.js">
-  <link rel="modulepreload" crossorigin href="/assets/mui-vendor-XHWft8VJ.js">
-  <link rel="modulepreload" crossorigin href="/assets/react-vendor-DWvIcaa0.js">
-  <link rel="modulepreload" crossorigin href="/assets/state-vendor-wiZsoVFV.js">
-  <link rel="modulepreload" crossorigin href="/assets/vendor-C7cDE9nf.js">
-  <link rel="modulepreload" crossorigin href="/assets/scriptGenerator-NNdAR4DK.js">
-  <link rel="modulepreload" crossorigin href="/assets/appTheme-2Uxpcwxl.js">
-  <link rel="modulepreload" crossorigin href="/assets/cloudScripts-yFlTjHK7.js">
+  <!-- Keep the startup view independent of the application bundle and web fonts. -->
+  <style>
+    body { margin: 0 }
+    .app-startup {
+      --ink: #183b32;
+      --gold: #ac813d;
+      /* The editor reserves a scrollbar gutter on body after its CSS loads. */
+      position: fixed;
+      inset: 0 auto auto 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      overflow: auto;
+      z-index: 1600;
+      display: grid;
+      grid-template-rows: 1fr auto 1fr;
+      justify-items: center;
+      padding: 24px;
+      box-sizing: border-box;
+      text-align: center;
+      color: var(--ink);
+      background: radial-gradient(ellipse at 50% 42%, #fffdf6 0%, #faf6eb 57%, #f2ebd9 100%);
+      font: 14px/1.5 system-ui, "Microsoft YaHei", sans-serif;
+    }
+    .app-startup section { grid-row: 2; min-width: 0 }
+    .app-startup svg { display: block; width: min(308px, 76vw, 44vh); height: auto; margin: 0 auto }
+    .app-startup h1 {
+      margin: 22px 0 0;
+      font: 600 clamp(2.45rem, 7vw, 3.6rem)/1.15 Georgia, "Times New Roman", "Songti SC", SimSun, serif;
+      overflow-wrap: anywhere;
+      text-wrap: balance;
+    }
+    .app-startup small {
+      display: block;
+      margin-bottom: 9px;
+      text-transform: uppercase;
+      font: 600 clamp(10px, 2.6vw, 13px)/1.6 Georgia, "Times New Roman", serif;
+      color: #82622f;
+      letter-spacing: .19em;
+    }
+    .app-startup:lang(zh) small { font: 600 1rem/1.6 "Songti SC", SimSun, serif; letter-spacing: .35em }
+    .app-startup p { margin: 12px auto 0; max-width: 26rem; color: #545f55; text-wrap: balance }
+    .app-startup [role="status"]::before {
+      content: "";
+      display: block;
+      width: 152px;
+      height: 2px;
+      margin: 29px auto 14px;
+      background: linear-gradient(90deg, #e4d6b9 33%, #ac813d 50%, #e4d6b9 67%) 100% / 300% 100%;
+      animation: ink 1.8s ease-in-out infinite;
+    }
+    .app-startup nav {
+      grid-row: 3;
+      align-self: end;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0 clamp(6px, 2vw, 14px);
+      margin-top: 20px;
+    }
+    .app-startup a { display: inline-flex; align-items: center; min-height: 44px; color: #465f4c; text-decoration: none }
+    .app-startup a:hover, .app-startup a:focus-visible { text-decoration: underline; text-underline-offset: 4px }
+    .app-startup nav i { width: 4px; height: 4px; background: #b5925d; transform: rotate(45deg) }
+    @media (max-width: 520px) {
+      .app-startup nav { display: grid; grid-template-columns: repeat(2, auto); gap: 0 24px }
+      .app-startup nav i { display: none }
+      .app-startup a { justify-content: center }
+    }
+    .app-startup .hand { transform-origin: 160px 97px; animation: hands 8s linear infinite }
+    .app-startup[data-error] .hand, .app-startup[data-error] [role="status"]::before { animation: none }
+    @keyframes hands { to { transform: rotate(360deg) } }
+    @keyframes ink { to { background-position: 0% } }
+    @media (prefers-reduced-motion: reduce) {
+      .app-startup .hand, .app-startup [role="status"]::before { animation: none }
+    }
+  </style>
+  <script type="module" crossorigin src="/assets/main-DcA04N90.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-C_JxhDyB.js">
+  <link rel="modulepreload" crossorigin href="/assets/src-DQclnVvp.js">
+  <link rel="modulepreload" crossorigin href="/assets/dnd-vendor-C0rXw_YN.js">
+  <link rel="modulepreload" crossorigin href="/assets/mui-vendor-CTSds7g2.js">
+  <link rel="modulepreload" crossorigin href="/assets/react-vendor-D6hCclQz.js">
+  <link rel="modulepreload" crossorigin href="/assets/state-vendor-DwPQsXf6.js">
+  <link rel="modulepreload" crossorigin href="/assets/languages-BoqwG66U.js">
+  <link rel="modulepreload" crossorigin href="/assets/localePacks-DQH14adG.js">
+  <link rel="modulepreload" crossorigin href="/assets/i18n-Bfxt7DFU.js">
+  <link rel="modulepreload" crossorigin href="/assets/characterIdMapping-BM6dQ-Jd.js">
+  <link rel="modulepreload" crossorigin href="/assets/ConfigStore-T_4VYiO2.js">
+  <link rel="modulepreload" crossorigin href="/assets/siteText-BfkrYI2d.js">
+  <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-CEKO5EVM.js">
+  <link rel="modulepreload" crossorigin href="/assets/book-open-BrnvLhJL.js">
+  <link rel="modulepreload" crossorigin href="/assets/i18n-C6XYvJSt.js">
+  <link rel="modulepreload" crossorigin href="/assets/colors-CV2KsDIo.js">
+  <link rel="modulepreload" crossorigin href="/assets/gameLocale-CHFM08jL.js">
+  <link rel="modulepreload" crossorigin href="/assets/canonicalCharacters-CtQyOboU.js">
+  <link rel="modulepreload" crossorigin href="/assets/scriptRepository-C2YJae46.js">
+  <link rel="modulepreload" crossorigin href="/assets/scriptGenerator-DwJFIjLi.js">
+  <link rel="modulepreload" crossorigin href="/assets/ScriptStore-DBykoHsk.js">
+  <link rel="modulepreload" crossorigin href="/assets/supabase-BxfbaMEy.js">
+  <link rel="modulepreload" crossorigin href="/assets/agentApiConfig-BsYoezG6.js">
+  <link rel="modulepreload" crossorigin href="/assets/alert-CU_5fkc7.js">
+  <link rel="modulepreload" crossorigin href="/assets/AuthStore-BNUBrDLF.js">
+  <link rel="modulepreload" crossorigin href="/assets/cloudScripts-DwNlupqh.js">
+  <link rel="modulepreload" crossorigin href="/assets/markdown-it-CVZcFcEA.js">
+  <link rel="modulepreload" crossorigin href="/assets/ScriptRenderer-CS-6Cxs8.js">
+  <link rel="stylesheet" crossorigin href="/assets/src-BNKd0CLX.css">
   <link rel="stylesheet" crossorigin href="/assets/react-vendor-DLioOiRN.css">
-  <link rel="stylesheet" crossorigin href="/assets/appTheme-DAvlrpxR.css">
-  <link rel="stylesheet" crossorigin href="/assets/main-BFaZRsfB.css">
+  <link rel="stylesheet" crossorigin href="/assets/main-DQ8rI66K.css">
   <link rel="alternate" hreflang="zh-CN" href="https://botc.letshare.fun/zh-cn/" />
   <link rel="alternate" hreflang="en" href="https://botc.letshare.fun/" />
   <link rel="alternate" hreflang="es" href="https://botc.letshare.fun/es/" />
   <link rel="alternate" hreflang="x-default" href="https://botc.letshare.fun/" />
   <link rel="canonical" href="https://botc.letshare.fun/" />
-<style id="app-startup-styles">
-    body { margin: 0; }
-    .app-startup {
-      box-sizing: border-box;
-      display: grid;
-      place-items: center;
-      min-height: 100vh;
-      min-height: 100svh;
-      padding: 24px;
-      color: #2c2416;
-      background: radial-gradient(ellipse at top, #fffaf0, #f6f1dc 75%);
-      font: 1rem/1.65 "Source Han Serif", "Source Han Serif SC", "Microsoft YaHei", Georgia, serif;
-    }
-    .app-startup__card {
-      box-sizing: border-box;
-      width: min(100%, 36rem);
-      padding: clamp(24px, 5vw, 48px);
-      border: 1px solid #d9c8a8;
-      border-radius: 8px;
-      background: #fffbf2;
-      box-shadow: 0 16px 40px rgba(67, 49, 25, 0.09), 0 2px 8px rgba(67, 49, 25, 0.05);
-      text-align: center;
-    }
-    .app-startup__icon {
-      display: block;
-      margin: 0 auto 16px;
-    }
-    .app-startup h1 {
-      margin: 0;
-      font-size: clamp(1.65rem, 5vw, 2.5rem);
-      line-height: 1.2;
-      text-wrap: balance;
-    }
-    .app-startup__description {
-      margin: 16px 0 0;
-      color: #3d3226;
-      text-wrap: pretty;
-    }
-    .app-startup__status {
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      margin: 24px 0 0;
-      font-size: 0.9rem;
-      color: #465f4c;
-    }
-    .app-startup__status:not([hidden]) { display: flex; }
-    .app-startup__spinner {
-      box-sizing: border-box;
-      flex: none;
-      width: 16px;
-      height: 16px;
-      border: 2px solid #ddcfb3;
-      border-right-color: #816539;
-      border-radius: 50%;
-      animation: app-startup-spin 0.9s linear infinite;
-    }
-    .app-startup__links {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 0 16px;
-      margin-top: 16px;
-      padding-top: 8px;
-      border-top: 1px solid #e7dac2;
-    }
-    .app-startup__links a {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      padding-inline: 4px;
-      color: #075780;
-      text-underline-offset: 0.2em;
-    }
-    .app-startup__links a:focus-visible {
-      outline: 2px solid #607963;
-      outline-offset: 2px;
-      border-radius: 4px;
-    }
-    @keyframes app-startup-spin { to { transform: rotate(1turn); } }
-    @media (prefers-reduced-motion: reduce) {
-      .app-startup__spinner { animation: none; }
-    }
-  </style>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -144,9 +158,20 @@
       "@type": "WebApplication",
       "@id": "https://botc.letshare.fun/#webapp",
       "name": "Blood on the Clocktower Script Tool",
-      "description": "Create and format Blood on the Clocktower scripts. Import JSON, edit characters and jinxes, arrange night order, and export images or print to PDF.",
+      "alternateName": "BOTC Script Tool",
+      "author": {
+        "@type": "Person",
+        "name": "Onion"
+      },
+      "sameAs": "https://github.com/LiWeny16/botc-script-tool",
+      "subjectOf": {
+        "@type": "CollectionPage",
+        "url": "https://botc.letshare.fun/docs/"
+      },
+      "description": "BOTC Script Tool by Onion is a free community editor for Blood on the Clocktower. Import JSON, edit jinxes and night order, then print A4 PDFs without signing in.",
       "url": "https://botc.letshare.fun/",
-      "applicationCategory": "GameApplication",
+      "applicationCategory": "DesignApplication",
+      "browserRequirements": "JavaScript",
       "operatingSystem": "Web",
       "inLanguage": "en",
       "availableLanguage": [
@@ -186,35 +211,112 @@
 </head>
 
 <body>
-  <div id="root">
-    <main class="app-startup">
-      <div class="app-startup__card">
-        <img class="app-startup__icon" src="/32x32.ico" width="32" height="32" alt="" />
-        <h1>Blood on the Clocktower Script Tool</h1>
-        <p class="app-startup__description">Create and format Blood on the Clocktower scripts. Import JSON, edit characters and jinxes, arrange night order, and export images or print to PDF.</p>
-        <p id="app-startup-status" class="app-startup__status" role="status" hidden>
-          <span class="app-startup__spinner" aria-hidden="true"></span>
-          <span>Loading the editor…</span>
-        </p>
-        <noscript><p class="app-startup__status">Enable JavaScript to use the editor.</p></noscript>
-        <nav class="app-startup__links" aria-label="Resources">
-          <a href="/scripts/">Script directory</a>
-          <a href="/zh-cn/" lang="zh-CN">中文</a>
-          <a href="/es/" lang="es">Español</a>
-        </nav>
-      </div>
-    </main>
-    <script id="app-startup-script">
-      {
-        const status = document.getElementById('app-startup-status');
-        status.hidden = false;
-        const entry = document.querySelector('script[type="module"][src]');
-        entry?.addEventListener('error', () => {
-          status.textContent = 'The editor could not load. Refresh the page to try again.';
-        }, { once: true });
+  <div id="root"></div>
+  <main class="app-startup" lang="en">
+    <section>
+      <svg viewBox="0 0 320 173" fill="currentColor" aria-hidden="true">
+        <defs>
+          <path id="star" d="M0-6Q.8-.7 5 0Q.8.7 0 6Q-.8.7-5 0Q-.8-.7 0-6" />
+          <path id="fir" d="M0 0 -6 19 -3 17 -9 29 -5 27 -12 39 -2 36 -2 45 2 45 2 36 12 39 5 27 9 29 3 17 6 19Z" />
+          <path id="spire" d="M0 0 1 11 5 23 3 23 3 39 -3 39 -3 23 -5 23 -1 11Z" />
+        </defs>
+        <g fill="var(--gold)">
+          <circle cx="160" cy="95" r="68" fill="#f4e7c7"/>
+          <g fill="none" stroke="currentColor" color="#bf9b60">
+            <path d="M88 123A77 77 0 1 1 232 123"/>
+            <path stroke-dasharray="1 4" d="M82 115A81 81 0 1 1 238 115"/>
+          </g>
+          <path d="M119 58a14 14 0 1 0 13 20A15 15 0 0 1 119 58" />
+          <use href="#star" x="59" y="75"/><use href="#star" x="101" y="24"/>
+          <use href="#star" x="191" y="51"/><use href="#star" x="268" y="102"/>
+          <use href="#star" x="231" y="37"/><use href="#star" x="94" y="92"/>
+          <circle cx="65" cy="98" r="1.5"/><circle cx="253" cy="72" r="1.5"/>
+          <circle cx="204" cy="80" r="1.5"/><circle cx="78" cy="49" r="1.5"/>
+        </g>
+        <path fill="#a2aa93" d="M57 155q32-45 65-40l36 16 61-31 46 55z"/>
+        <g fill="#677d68">
+          <use href="#fir" x="84" y="104"/><use href="#fir" x="70" y="114"/>
+          <use href="#fir" x="212" y="89"/><use href="#fir" x="228" y="105"/>
+          <use href="#fir" x="243" y="111"/>
+        </g>
+        <path d="M140 153V80h-5l11-12 11-30 3-31 3 31 11 30 11 12h-5v73z"/>
+        <circle cx="160" cy="9" r="3" fill="var(--gold)"/>
+        <path d="M154 23h12m-23 53h34m-38 40h42m-42 3h42m-21-77v28" stroke="#bf9b60" fill="none"/>
+        <use href="#spire" x="140" y="56"/><use href="#spire" x="180" y="56"/>
+        <circle cx="160" cy="97" r="15" fill="#fdf3d7" stroke="#bf9b60" stroke-width="2"/>
+        <path d="M160 84v3m0 20v3m-13-13h3m20 0h3M160 97l-6-5" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path class="hand" d="m160 97 7-8" stroke="currentColor" stroke-width="1.8"/>
+        <circle cx="160" cy="97" r="2"/>
+        <path d="M48 155q9-9 32-10l15-14v-8l4-1v5l10-10 17 17h-4v7l21-4 36-2 15-21 9 12v-7h4v12l6 7h-3v5l12-10 15 12 20 3 15 7Z"/>
+        <use href="#fir" x="58" y="110"/><use href="#fir" x="78" y="109"/>
+        <use href="#fir" x="255" y="107"/><use href="#fir" x="236" y="110"/>
+        <path fill="#f5d796" d="M149 139v-12q3-8 6 0v12zm16 0v-12q3-8 6 0v12zm-65-2h4v6h-4zm11 0h4v6h-4zm81-4h4v6h-4zm7 3h4v6h-4zm22 7h4v5h-4z"/>
+        <path d="M13 155h294M83 160h68m18 0h68m-122 5h27m36 0h27" stroke="#ac813d"/>
+        <use href="#star" x="160" y="163" fill="#ac813d"/>
+      </svg>
+      <h1><small>Blood on the Clocktower</small> <span>Script Tool</span></h1>
+      <p role="status" hidden>Loading…</p>
+      <noscript>
+        <p>BOTC Script Tool is an independent Blood on the Clocktower editor by Onion. Import JSON, customize character icons and jinxes, arrange night order and print separate A4 player and Storyteller sheets.</p>
+        <p>Editing and export are free without an account. Enable JavaScript to use the editor. These guides and downloads work without it.</p>
+        <p><a href="/docs/choose-a-tool/">Compare script tools</a> · <a href="/examples/">Sample JSON, PNG and PDF</a> · <a href="/docs/homebrew/">Build a homebrew script</a></p>
+      </noscript>
+    </section>
+    <nav aria-label="Resources">
+      <a href="/scripts/">Script directory</a><i></i>
+      <a href="/docs/">Docs</a><i></i>
+      <a href="/zh-cn/" lang="zh-CN">中文</a><i></i>
+      <a href="/es/" lang="es">Español</a>
+    </nav>
+  </main>
+  <script>
+    // Only the startup copy is needed before modules arrive. Match ConfigStore's priority.
+    {
+      const copy = {
+        en: ['Script Tool', 'Loading…', 'Script directory', 'Couldn’t load the editor. Please refresh the page.'],
+        cn: ['剧本工具', '正在加载…', '剧本目录', '编辑器加载失败，请刷新页面重试。'],
+        es: ['Editor de guiones', 'Cargando…', 'Directorio de guiones', 'No se pudo cargar el editor. Actualiza la página.'],
+        de: ['Skript-Editor', 'Wird geladen…', 'Skriptverzeichnis', 'Der Editor konnte nicht geladen werden. Bitte lade die Seite neu.'],
+        ja: ['スクリプトエディター', '読み込み中…', 'スクリプト一覧', 'エディターを読み込めませんでした。ページを再読み込みしてください。'],
+        fr: ['Éditeur de scripts', 'Chargement…', 'Répertoire de scripts', 'Impossible de charger l’éditeur. Veuillez actualiser la page.'],
+        ko: ['스크립트 편집기', '불러오는 중…', '스크립트 목록', '편집기를 불러오지 못했습니다. 페이지를 새로고침해 주세요.'],
+        ru: ['Редактор скриптов', 'Загрузка…', 'Библиотека скриптов', 'Не удалось загрузить редактор. Обновите страницу.'],
+        pl: ['Edytor scenariuszy', 'Ładowanie…', 'Katalog scenariuszy', 'Nie udało się załadować edytora. Odśwież stronę.'],
+        th: ['เครื่องมือสร้างสคริปต์', 'กำลังโหลด…', 'คลังสคริปต์', 'โหลดเครื่องมือแก้ไขไม่ได้ กรุณารีเฟรชหน้า'],
+        vi: ['Trình tạo kịch bản', 'Đang tải…', 'Kho kịch bản', 'Không tải được trình chỉnh sửa. Hãy tải lại trang.'],
+      };
+      let saved;
+      try { saved = JSON.parse(localStorage.getItem('botc-app-config'))?.language; } catch {}
+      const browser = navigator.language.toLowerCase().split(/[-_]/)[0];
+      const lang = [new URLSearchParams(location.search).get('lang'),
+        new URLSearchParams(location.hash.split('?')[1]).get('lang'), saved, browser === 'zh' ? 'cn' : browser]
+        .find(code => typeof code === 'string' && Object.hasOwn(copy, code)) || 'en';
+      const [title, loading, directory, failed] = copy[lang];
+      const startup = document.querySelector('.app-startup');
+      startup.lang = lang === 'cn' ? 'zh-CN' : lang;
+      if (lang === 'cn') startup.querySelector('small').textContent = '血染钟楼';
+      const currentLink = startup.querySelector('a[lang="' + startup.lang + '"]');
+      if (currentLink) {
+        currentLink.href = '/?lang=en';
+        currentLink.lang = 'en';
+        currentLink.textContent = 'English';
       }
-    </script>
-  </div>
+      startup.querySelector('h1 span').textContent = title;
+      startup.querySelector('a').textContent = directory;
+      const docs = startup.querySelector('a[href="/docs/"]');
+      if (lang === 'cn' || lang === 'es') {
+        docs.href = lang === 'cn' ? '/docs/zh-cn/' : '/docs/es/';
+        docs.textContent = lang === 'cn' ? '使用文档' : 'Guías';
+      }
+      const status = startup.querySelector('[role=status]');
+      status.textContent = loading;
+      status.hidden = false;
+      document.querySelector('script[type="module"][src$=".js"],script[src^="/src/main.tsx"]')?.addEventListener('error', () => {
+        startup.dataset.error = '';
+        status.textContent = failed;
+      }, { once: true });
+    }
+  </script>
 </body>
 
 </html>

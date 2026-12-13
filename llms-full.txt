@@ -1,12 +1,14 @@
-# Blood on the Clocktower Script Tool
+# BOTC Script Tool
 
-> A free browser-based editor for creating, formatting and printing Blood on the Clocktower scripts.
+> An independent Blood on the Clocktower editor by Onion. Import script JSON, edit homebrew characters and jinxes, arrange night order and print player and Storyteller sheets.
 
 - [Open the editor](https://botc.letshare.fun/)
 - [中文使用说明](https://botc.letshare.fun/zh-cn/)
 - [Guía en español](https://botc.letshare.fun/es/)
-- [Script directory](https://botc.letshare.fun/scripts/)
+- [Script directory](https://botc.letshare.fun/scripts/) · [Script metadata and source JSON paths](https://botc.letshare.fun/scripts/json/manifest.json)
 - [Source code](https://github.com/LiWeny16/botc-script-tool)
+- [Feature limits, formats, examples and localized documentation URLs](https://botc.letshare.fun/features.json)
+- [Short index](https://botc.letshare.fun/llms.txt)
 
 ## Features
 
@@ -15,7 +17,7 @@
 - Adjust one- or two-page layouts, backgrounds, fonts and images
 - Export images and JSON, or use the browser to print and save a PDF
 
-The core editor can be used without an account. Optional cloud features require sign-in.
+The browser editor requires JavaScript. Editing and export are free without an account. Cloud saves and creating share links require sign-in. The optional AI Storyteller uses a provider key and may incur charges.
 
 ## Frequently asked questions
 
@@ -35,6 +37,1070 @@ Export an image or JSON, or use the browser print dialog to select a printer or 
 
 Yes. You can edit characters and jinxes, reorder night actions, and adjust the page layout.
 
+## Documentation
+
+## Blood on the Clocktower Script Tool
+
+[BOTC Script Tool · Docs](https://botc.letshare.fun/docs/)
+
+BOTC Script Tool is a community editor by Onion. Import JSON, edit homebrew jinxes and night order, then print separate player and Storyteller sheets. Editing and export are free without an account.
+
+- [Make your first script](https://botc.letshare.fun/docs/quick-start/) — Use seven sample characters to learn how to turn JSON into a printable script sheet.
+- [Import JSON and sync files](https://botc.letshare.fun/docs/import-json/) — Paste a script, drop a local file or keep edits in sync with a file on your computer.
+- [Find and adapt a script](https://botc.letshare.fun/docs/repository/) — Browse the script repository, edit a copy or print a reference sheet of all characters.
+- [Characters and homebrew](https://botc.letshare.fun/docs/characters/) — Pick characters, upload custom icons and edit abilities, teams, IDs and reminders.
+- [Custom jinxes and rules](https://botc.letshare.fun/docs/custom-jinx/) — Describe a two-character interaction, add a global scroll or explain states in the footer.
+- [Night order and reminders](https://botc.letshare.fun/docs/night-order/) — Arrange the first night and other nights separately and print a Storyteller reference.
+- [Arrange the canvas](https://botc.letshare.fun/docs/layout/) — Position titles, credits, scrolls and images and divide a long script across two pages.
+- [Themes, fonts and backgrounds](https://botc.letshare.fun/docs/themes/) — Change the paper, night rails, typefaces and card spacing without editing script JSON.
+- [Which JSON should I export?](https://botc.letshare.fun/docs/export-json/) — Choose a format for continued editing, localized character text or language switching.
+- [Print A4, PDF and images](https://botc.letshare.fun/docs/print-pdf/) — Check page breaks and scale, then save a PDF, a single PNG or a ZIP of all pages.
+- [Cloud scripts and sharing](https://botc.letshare.fun/docs/cloud/) — Save and reopen scripts across devices or create a link for someone to preview your work.
+- [AI Storyteller](https://botc.letshare.fun/docs/assistant/) — Connect a model, ask about rules with screenshots and review proposed edits before applying them.
+- [Troubleshooting](https://botc.letshare.fun/docs/faq/) — Resolve unexpected characters, missing pictures, extra pages and lost layout settings.
+- [Which BOTC script maker should I use?](https://botc.letshare.fun/docs/choose-a-tool/) — For a list of official characters, start with The Pandemonium Institute’s Script Tool. For custom art, editable jinxes or separate print layouts, try Onion’s independent BOTC Script Tool. You can move between them with JSON.
+- [From BOTC JSON to a printable A4 script](https://botc.letshare.fun/examples/) — Ravenswood is a seven-character layout exercise. Compare the input with a player handout and a separate Storyteller night sheet exported from BOTC Script Tool. The sample files are in English.
+- [Make a homebrew script for playtesting](https://botc.letshare.fun/docs/homebrew/) — Use BOTC Script Tool to add a character, describe an interaction and check what the Storyteller sees at night. This walkthrough uses a fictional test character and a house rule.
+
+## Make your first script
+
+[BOTC Script Tool · Docs](https://botc.letshare.fun/docs/quick-start/)
+
+Use seven sample characters to learn how to turn JSON into a printable script sheet.
+
+### Copy the example
+
+[Open the editor](https://botc.letshare.fun/?lang=en). Export any work in progress first. Replace the contents of Script JSON with the example below. This small selection is for practicing layout.
+
+~~~json
+[
+  { "id": "_meta", "name": "Ravenswood", "author": "Alex" },
+  "washerwoman", "chef", "empath", "monk",
+  "butler", "poisoner", "imp"
+]
+~~~
+
+[Compare the input with the printable PDF and PNG](https://botc.letshare.fun/examples/)
+
+### Generate the sheet
+
+Click **Generate Script**. Scroll down to Ravenswood and check for four Townsfolk, one Outsider, one Minion and one Demon. Double-click the title, enter your own name for the script and save.
+
+[![The sample JSON and the Generate Script button](https://botc.letshare.fun/manual/en-editor.png)](https://botc.letshare.fun/manual/en-editor.png)
+
+### Keep two files
+
+Choose **Export JSON → Original JSON** for future edits. Then choose **Export PDF**, review the pages and save as PDF in the print dialog. For a group chat, [download images directly](https://botc.letshare.fun/docs/print-pdf/).
+
+## Import JSON and sync files
+
+[BOTC Script Tool · Docs](https://botc.letshare.fun/docs/import-json/)
+
+Paste a script, drop a local file or keep edits in sync with a file on your computer.
+
+### Import once
+
+Drag a .json file over the input panel or use **Upload JSON → Simple Upload**. When pasting, include the outer square brackets but leave out any Markdown fences. Check the input and click **Generate Script**.
+
+[![Simple Upload and File Sync options](https://botc.letshare.fun/manual/en-upload.png)](https://botc.letshare.fun/manual/en-upload.png)
+
+### Edit a local file
+
+In a supported browser, choose **Upload JSON → File Sync** and grant read and write access to a working copy. Check for the sync banner. Changes can write back to the file and outside edits can reach the editor. Press Ctrl+S to save. Stop syncing in the banner before switching scripts.
+
+### Fix invalid input
+
+The outer value must be an array. Use double quotes for strings and remove trailing commas. Click **Format** to check nesting. Give each homebrew character a distinct ID, then generate again. [Try the sample](https://botc.letshare.fun/docs/quick-start/).
+
+## Find and adapt a script
+
+[BOTC Script Tool · Docs](https://botc.letshare.fun/docs/repository/)
+
+Browse the script repository, edit a copy or print a reference sheet of all characters.
+
+### Search one category
+
+Open the [script repository](https://botc.letshare.fun/?lang=en#/repo). Choose an official, mixed or custom category. Search by Chinese or English name or author. Try Trouble Brewing in the official category. If a script is missing, change categories.
+
+### Start from a preview
+
+Open a card to preview the sheet. The top controls switch two-page mode, download JSON or print. To make changes, download the JSON, return to the editor and use **Upload JSON**. Give your copy a new title.
+
+### Oops! All Amnesiacs
+
+Open the [character reference](https://botc.letshare.fun/?lang=en#/all-characters), expand the team summary and switch languages to compare names. The print icon prints the reference. To add a character to a script, use the library in the editor.
+
+## Characters and homebrew
+
+[BOTC Script Tool · Docs](https://botc.letshare.fun/docs/characters/)
+
+Pick characters, upload custom icons and edit abilities, teams, IDs and reminders.
+
+### Add or replace
+
+Once a script is visible, open the character library with **+** at bottom right. Filter by team, search by name or ability and add your selection. Drag cards within a team to reorder. Open the card menu to replace or delete a character or copy its JSON.
+
+### Create a character
+
+Choose the custom character option in the library. Double-click the card to edit name, team and ability. Give it a unique ID such as my_archivist. Press Enter after each reminder token. Set the [night order](https://botc.letshare.fun/docs/night-order/), save and check the card.
+Click a team heading, enter its display title and press Enter to save it for this script. In the character editor, format the ability with bold text, color or lists and check the preview.
+
+[![Ability, ID, reminder and jinx tabs in the character editor](https://botc.letshare.fun/manual/en-character.png)](https://botc.letshare.fun/manual/en-character.png)
+
+### Change an icon
+
+Enter an image URL or click or drop an image up to 2 MB in the character editor. If editing is disabled, turn off the official ID only parsing switch below the input. That option is for looking up translated official characters.
+
+## Custom jinxes and rules
+
+[BOTC Script Tool · Docs](https://botc.letshare.fun/docs/custom-jinx/)
+
+Describe a two-character interaction, add a global scroll or explain states in the footer.
+
+### Add a jinx
+
+Include both characters in the script. Choose **Add Special Rule → Add Custom Jinx** and confirm. Pick two different characters. Write the trigger, who is affected and the outcome in at least one language, then save.
+
+[![Choose between a scroll, state rule and custom jinx](https://botc.letshare.fun/manual/en-rules.png)](https://botc.letshare.fun/manual/en-rules.png)
+
+### Check existing interactions
+
+Open a character to review its jinxes and edit or remove custom entries. Use the duplicate jinx switch to show each interaction on just one card. In two-page mode, also check the jinx section on page two.
+
+### Add a scroll or explanation
+
+Choose **Special Rule** for a global condition and fill in the title and text or start with a template. Choose **State Rule** to explain conditions such as poisoning. Double-click text on the sheet to revise it and drag its border to make space.
+
+## Night order and reminders
+
+[BOTC Script Tool · Docs](https://botc.letshare.fun/docs/night-order/)
+
+Arrange the first night and other nights separately and print a Storyteller reference.
+
+### Move an action
+
+Drag a character icon within a night rail. For a precise position, double-click its card and change its first night or other night number. A value of 0 means no action on that track. Save and check the icons.
+
+### Write reminders
+
+For a first-night-only action, enter a positive position and a first night reminder and set other nights to 0. For recurring actions, fill in both tracks. All nights after the first share a track, so there is no separate night three setting.
+
+### Add the Storyteller sheet
+
+Enable the Storyteller night order sheet below the editor. Adjust its appearance in export settings and review both columns on the extra page. This switch works independently of two-page mode. Exclude it from player copies.
+
+## Arrange the canvas
+
+[BOTC Script Tool · Docs](https://botc.letshare.fun/docs/layout/)
+
+Position titles, credits, scrolls and images and divide a long script across two pages.
+
+### Move and resize
+
+Double-click the title to change its text, subtitle, image or player count. Double-click the author line for credits. Drag content to move it or drag the dashed edges and corners to resize. Increase the header height if a scroll overlaps the first card.
+
+### Add or restore objects
+
+Use **+** at the top or bottom of the canvas for that area's images, rules and explanations. Right-click or open the more menu. Reset layout restores geometry. Delete removes eligible objects. Restore hidden credit portraits from the top add menu.
+
+### Split a long script
+
+Enable two-page mode to move jinxes, Fabled and Travelers to page two. Check its title, state explanation and footer artwork. Turn it off for a single player sheet and check the A4 preview again.
+
+## Themes, fonts and backgrounds
+
+[BOTC Script Tool · Docs](https://botc.letshare.fun/docs/themes/)
+
+Change the paper, night rails, typefaces and card spacing without editing script JSON.
+
+### Find a setting
+
+Open **Adjust Export Settings**. Search for a control or pin the panel while editing. Choose a theme such as Sakura or Christmas under background settings. Check text contrast on both the paper and the night rails.
+
+### Use your own artwork
+
+Switch to custom upload to choose main and night backgrounds. Under font settings, manage custom fonts, enter a name and add a TTF, OTF, WOFF or WOFF2 file up to 15 MB. Select it and check line breaks.
+
+### Fit a long ability
+
+Adjust icon size, card spacing and text spacing before reducing the A4 scale. Keep your source images and fonts when changing devices. Back up the script before resetting all settings. Use the individual layout reset for a misplaced object.
+
+## Which JSON should I export?
+
+[BOTC Script Tool · Docs](https://botc.letshare.fun/docs/export-json/)
+
+Choose a format for continued editing, localized character text or language switching.
+
+### Preserve your edits
+
+Use **Export JSON → Original JSON** or copy the original JSON to the clipboard. This uses the current editor data and strips HTML tags on export. Keep a separate copy of the initial file if you need the exact original.
+
+[![The three script JSON export options](https://botc.letshare.fun/manual/en-export.png)](https://botc.letshare.fun/manual/en-export.png)
+
+### Include translated descriptions
+
+Switch to the target language and choose **Full JSON**. Recognized characters receive official data in that language. Unrecognized homebrew entries retain their data. Back up edited official abilities first.
+
+### Let players switch languages
+
+Choose the official IDs option. Recognized official characters become IDs and others keep detailed entries. Try importing in a different language. Include a [PDF or image](https://botc.letshare.fun/docs/print-pdf/) to share the exact appearance.
+
+## Print A4, PDF and images
+
+[BOTC Script Tool · Docs](https://botc.letshare.fun/docs/print-pdf/)
+
+Check page breaks and scale, then save a PDF, a single PNG or a ZIP of all pages.
+
+### Check the A4 preview
+
+Review each page, especially the title, last character and footer. Reduce the export scale or activate two-page mode if content overflows. Replace any missing images when prompted and retry.
+The magnifier only changes the preview. To resize the printed content, set **A4 export scale** between 25% and 85% (default 54%). Each output page is 2480 × 3508 pixels. Restricted public image URLs may be sent to an image proxy.
+
+[![A4 page preview, export scale and print controls](https://botc.letshare.fun/manual/en-print.png)](https://botc.letshare.fun/manual/en-print.png)
+
+### Print or save as PDF
+
+1. Click **Export PDF**, check the preview and choose **Print / save PDF**. Allow the print window to open.
+2. Choose a printer or Save as PDF. Select A4 portrait, no margins and 100% scale in the browser. This scale is separate from the editor setting.
+3. Check the page range. Exclude the Storyteller reference from player copies.
+
+### Download an image
+
+Use **Export Image**. Select a page to download its PNG. For multiple pages, download all as ZIP and extract the numbered files before sharing.
+
+## Cloud scripts and sharing
+
+[BOTC Script Tool · Docs](https://botc.letshare.fun/docs/cloud/)
+
+Save and reopen scripts across devices or create a link for someone to preview your work.
+
+### Save and load
+
+Editing and export are available without signing in. Sign in with GitHub and press Ctrl+S in the editor to save to the cloud. Open **Cloud**, search by title and back up current work before loading another script. Download a copy before deleting a saved entry.
+
+### Send a link
+
+Choose **Share Script**, sign in and create a link. Anyone with the link can preview, download JSON or print. Review names and custom text before sharing. Create a fresh link after making changes.
+
+### Work locally
+
+For a local workflow, sign out and use Simple Upload and Export JSON. File Sync writes to the selected local file. Cloud saves and sharing upload script data. AI requests send submitted content to your provider.
+
+## AI Storyteller
+
+[BOTC Script Tool · Docs](https://botc.letshare.fun/docs/assistant/)
+
+Connect a model, ask about rules with screenshots and review proposed edits before applying them.
+
+### Connect a model
+
+Click the book at bottom left and open the API configuration. Choose the provider and model and enter its API key. Check the Base URL for a custom service. A connection test may cost money. Keys are saved in this browser by default. Uploading settings replaces the cloud backup.
+
+### Ask about a rule
+
+In Ask mode, name both characters or ask a specific question such as “Must the Drunk always get false information?” Follow the source links to check the answer. Paste or drop a screenshot with an image-capable model. Messages and images go to the selected provider. Keep keys out of screenshots.
+
+### Review changes
+
+Switch to Edit and try “List the jinxes on this script without making changes.” Request a specific edit next. Inspect the parameters, then approve or reject. You can stop generation, retry an answer or clear local chat history.
+
+## Troubleshooting
+
+[BOTC Script Tool · Docs](https://botc.letshare.fun/docs/faq/)
+
+Resolve unexpected characters, missing pictures, extra pages and lost layout settings.
+
+### Why did a character change?
+
+Check duplicate IDs, especially for renamed official characters. Disable official ID only parsing for custom abilities. [Check the JSON](https://botc.letshare.fun/docs/import-json/) before importing again. Switching languages does not translate custom text.
+
+### Why did a page or image go missing?
+
+Check the two-page and Storyteller switches independently. Reduce the A4 scale if the last line overflows. If an image link works in another tab but fails during export, upload a local file and retry. [Review print settings](https://botc.letshare.fun/docs/print-pdf/).
+
+### How do I start over?
+
+[Export Original JSON](https://botc.letshare.fun/docs/export-json/) and stop file sync first. Clear starts a fresh script. Reset All Settings also clears script data and custom resources. To recover, import your backup and check the fonts and backgrounds.
+
+## Which BOTC script maker should I use?
+
+[BOTC Script Tool · Docs](https://botc.letshare.fun/docs/choose-a-tool/)
+
+For a list of official characters, start with The Pandemonium Institute’s Script Tool. For custom art, editable jinxes or separate print layouts, try Onion’s independent BOTC Script Tool. You can move between them with JSON.
+
+### Choose by task
+
+| What you want to do | Where to start |
+| --- | --- |
+| Pick official characters and send the list | Use the [official Script Tool](https://script.bloodontheclocktower.com/) to choose characters, download JSON or copy a script link. |
+| Give players a color A4 handout | Open the same JSON in [BOTC Script Tool](https://botc.letshare.fun/?lang=en). Set the background, type and spacing. [Inspect the sample PDF](https://botc.letshare.fun/examples/). |
+| Test a homebrew interaction | Add both characters, [write their jinx](https://botc.letshare.fun/docs/custom-jinx/) and add a reminder for the Storyteller. |
+| Print a private night sheet | [Set first night and other nights separately](https://botc.letshare.fun/docs/night-order/). Print just the reference page for the Storyteller. |
+
+### Bring an official script into the editor
+
+1. In the official tool, select **Download JSON**. Keep this copy as your starting point.
+2. In BOTC Script Tool, use **Upload JSON → Simple Upload**. Select the file, then click **Generate Script**. Confirm the title and character count.
+3. [Customize the layout](https://botc.letshare.fun/docs/themes/) and save a PDF for printing. For further edits, keep [Original JSON](https://botc.letshare.fun/docs/export-json/) and any custom fonts or images.
+
+The [official JSON schema](https://github.com/ThePandemoniumInstitute/botc-release/blob/main/script-schema.json) explains how character IDs work. A JSON file can describe a script without preserving your page design. If two editors display different text or art, compare the exported PDF with your working copy.
+
+### What can I use without an account?
+
+Editing, preview, PNG, JSON and printing are free without signing in. [Cloud saves and share links](https://botc.letshare.fun/docs/cloud/) require sign-in. The optional [AI Storyteller](https://botc.letshare.fun/docs/assistant/) sends requests to your chosen provider, which may charge for them.
+
+## From BOTC JSON to a printable A4 script
+
+[BOTC Script Tool · Docs](https://botc.letshare.fun/examples/)
+
+Ravenswood is a seven-character layout exercise. Compare the input with a player handout and a separate Storyteller night sheet exported from BOTC Script Tool. The sample files are in English.
+
+### Get the example files
+
+[Script JSON](https://botc.letshare.fun/examples/ravenswood.json) · [Player PNG, 6.3 MB](https://botc.letshare.fun/examples/ravenswood.png) · [Two-page PDF, 11.2 MB](https://botc.letshare.fun/examples/ravenswood.pdf)
+
+[![Ravenswood with four Townsfolk, one Outsider, one Minion and one Demon on the left and two night order columns on the right](https://botc.letshare.fun/manual/ravenswood.png)](https://botc.letshare.fun/manual/ravenswood.png)
+
+The player PNG is 2480 × 3508 pixels. Page 1 of the PDF is for players. Page 2 lists first night and other nights for the Storyteller. For example, the Washerwoman appears only in the first column and the Monk only in the second.
+
+### Reproduce the printout
+
+1. [Preview Ravenswood](https://botc.letshare.fun/?lang=en#/repo/preview?json=%2Fexamples%2Fravenswood.json) or paste the [sample JSON](https://botc.letshare.fun/docs/quick-start/) in the English editor. Keep the default theme and check that all seven characters appear.
+2. Keep two-page layout off, enable the [Storyteller sheet](https://botc.letshare.fun/docs/night-order/) and set A4 export scale to **75%** for this short example. Leave the browser print scale at **100%**.
+3. Open [Export PDF](https://botc.letshare.fun/docs/print-pdf/) and check both pages. Select only page 1 when printing player copies. If you add roles, recheck the last line and reduce the editor scale if needed.
+
+### What changes when I edit the JSON?
+
+Change the name in the metadata and generate again. The title changes on the sheet. An official ID such as “chef” is resolved in the editor language. To keep your custom artwork and fonts looking the same for everyone, share the rendered PDF or PNG alongside the JSON.
+
+## Make a homebrew script for playtesting
+
+[BOTC Script Tool · Docs](https://botc.letshare.fun/docs/homebrew/)
+
+Use BOTC Script Tool to add a character, describe an interaction and check what the Storyteller sees at night. This walkthrough uses a fictional test character and a house rule.
+
+### Add the Archivist
+
+Start with a copy of [Ravenswood](https://botc.letshare.fun/examples/). In the [character library](https://botc.letshare.fun/docs/characters/), add a Townsfolk character called Archivist with the unique ID my_archivist. Try this ability “You start knowing how many Townsfolk are in play.” Upload your own icon up to 2 MB.
+
+### Test a custom jinx
+
+The sample already includes the Chef. Choose **Add Special Rule → Add Custom Jinx**, select Archivist and Chef, and enter “If both are in play, the Archivist learns the number of Outsiders instead.” Label it as a playtest rule. [Review the pair](https://botc.letshare.fun/docs/custom-jinx/) and check whether the text appears twice on the sheet.
+
+### Run a first-night check
+
+Set a positive first night position for the Archivist and set other nights to 0. Write a reminder to check whether the Chef is in play before showing a number. In the [night sheet](https://botc.letshare.fun/docs/night-order/), check that the Archivist appears only on the first night.
+
+[Export Original JSON](https://botc.letshare.fun/docs/export-json/) and reopen the copy to check the custom ID and jinx before sharing. Print one player copy and look for clipped text before printing a full set.
+
+## 血染钟楼剧本工具
+
+[BOTC Script Tool · 使用文档](https://botc.letshare.fun/docs/zh-cn/)
+
+用 Onion 开发的社区工具 BOTC Script Tool 美化剧本。导入 JSON，编辑相克和夜序，分别打印玩家剧本与说书人表。核心编辑和导出免费，无需登录。
+
+- [制作第一份剧本](https://botc.letshare.fun/docs/zh-cn/quick-start/) — 用七个角色试做一张练习页，学会从粘贴 JSON 到导出 PDF 的完整流程。
+- [导入 JSON 与文件同步](https://botc.letshare.fun/docs/zh-cn/import-json/) — 选择粘贴、拖放、简单上传或双向文件同步，处理导入时的格式错误。
+- [浏览和改编剧本](https://botc.letshare.fun/docs/zh-cn/repository/) — 在剧本仓库查找现成剧本，下载后改编，也可以打印完整角色参考表。
+- [角色库与自制角色](https://botc.letshare.fun/docs/zh-cn/characters/) — 添加、替换和排序角色，上传自制图标，设置能力、提醒标记和角色 ID。
+- [自定义相克与特殊规则](https://botc.letshare.fun/docs/zh-cn/custom-jinx/) — 为两个角色编写相克，给全局规则加卷轴，或在页脚解释中毒和醉酒。
+- [夜间顺序与说书人表](https://botc.letshare.fun/docs/zh-cn/night-order/) — 分别安排首夜和其他夜晚的行动，给说书人准备可打印的唤醒提示。
+- [画布与双页排版](https://botc.letshare.fun/docs/zh-cn/layout/) — 移动标题、署名、卷轴和页脚图片，安排第二页并恢复误改的布局。
+- [背景、主题与字体](https://botc.letshare.fun/docs/zh-cn/themes/) — 选择预设主题或自定义背景，统一字体、角色图标和卡片间距。
+- [选择 JSON 导出格式](https://botc.letshare.fun/docs/zh-cn/export-json/) — 按继续编辑、固定当前语言或跨语言分享三种用途选择导出方式。
+- [A4 打印、PDF 与图片](https://botc.letshare.fun/docs/zh-cn/print-pdf/) — 检查分页和缩放，把剧本保存成 PDF、单页 PNG 或多页 ZIP。
+- [云存储与分享](https://botc.letshare.fun/docs/zh-cn/cloud/) — 保存和加载云端剧本，创建可预览的分享链接，区分本地文件和云端副本。
+- [AI 说书人](https://botc.letshare.fun/docs/zh-cn/assistant/) — 配置模型，查证规则，上传截图提问，并在应用修改前核对参数。
+- [常见问题与恢复](https://botc.letshare.fun/docs/zh-cn/faq/) — 排查角色无法编辑、预览溢出、缺图以及文件保存问题。
+- [血染钟楼剧本生成器怎么选？](https://botc.letshare.fun/docs/zh-cn/choose-a-tool/) — 只想挑选官方角色、分享角色列表，可以从官方工具开始。要做彩色 A4 板子、编辑自定义相克或调整夜序，可以把 JSON 导入 Onion 开发的社区工具 BOTC Script Tool。
+- [从剧本 JSON 到 A4 彩色打印稿](https://botc.letshare.fun/examples/zh-cn/) — 用七个角色的 Ravenswood 练习剧本，对照原始 JSON、玩家剧本和说书人夜序表。样张由 BOTC Script Tool 英文版导出，适合练习排版。
+- [怎么做一份能测试的自制剧本？](https://botc.letshare.fun/docs/zh-cn/homebrew/) — 用 BOTC Script Tool 添加自制角色、编写相克，再核对说书人的夜间提醒。这里的「档案员」和相克都是测试用的自创规则。
+
+## 制作第一份剧本
+
+[BOTC Script Tool · 使用文档](https://botc.letshare.fun/docs/zh-cn/quick-start/)
+
+用七个角色试做一张练习页，学会从粘贴 JSON 到导出 PDF 的完整流程。
+
+### 复制练习剧本
+
+打开[剧本编辑器](https://botc.letshare.fun/?lang=cn)。如果里面已有作品，先导出一份 JSON 备份，再把下方示例粘贴到「剧本 JSON」框，替换原内容。练习用的这七个角色只用来演示排版。
+
+~~~json
+[
+  { "id": "_meta", "name": "Ravenswood", "author": "Alex" },
+  "washerwoman", "chef", "empath", "monk",
+  "butler", "poisoner", "imp"
+]
+~~~
+
+[对照 JSON、PDF 和 PNG 样张](https://botc.letshare.fun/examples/zh-cn/)
+
+### 生成并检查
+
+点击 **生成剧本**，往下找到标题为 Ravenswood 的版面。你应该看到四名镇民、一名外来者、一名爪牙和一名恶魔。双击标题，把它改成自己的剧本名并保存。
+
+[![粘贴示例后，生成剧本按钮位于输入框下方](https://botc.letshare.fun/manual/cn-editor.png)](https://botc.letshare.fun/manual/cn-editor.png)
+
+### 留下两份文件
+
+先点 **导出 JSON**，选择原始 JSON，保留可继续编辑的剧本。再点 **导出PDF**，检查每一页，选择打印并在系统窗口中另存为 PDF。若只想发到群聊，可以[直接下载图片](https://botc.letshare.fun/docs/zh-cn/print-pdf/)。
+
+## 导入 JSON 与文件同步
+
+[BOTC Script Tool · 使用文档](https://botc.letshare.fun/docs/zh-cn/import-json/)
+
+选择粘贴、拖放、简单上传或双向文件同步，处理导入时的格式错误。
+
+### 一次性导入
+
+可以直接把 .json 文件拖到输入区域，也可点 **上传 JSON → 简单上传** 选择本地文件。复制文本时请从左方括号复制到右方括号，不要带聊天消息里的代码围栏。检查输入后点击 **生成剧本**。
+
+[![简单上传和文件同步的选择窗口](https://botc.letshare.fun/manual/cn-upload.png)](https://botc.letshare.fun/manual/cn-upload.png)
+
+### 持续编辑同一个文件
+
+在支持的浏览器里，点 **上传 JSON → 文件同步**，选择一个副本并授予读写权限。看到同步横幅后，修改会写回本地文件，外部修改也能同步进来。用 Ctrl+S 保存，在横幅中停止同步后再换剧本。只想读文件时请选简单上传。
+
+### 修复 JSON
+
+根节点要是数组。用英文双引号包住文本，删除末项后的逗号。用 **格式化** 核对层级。收到重复或缺失 ID 的提示时，为自制角色逐个设置不同的 ID，再生成一次。[复制有效示例](https://botc.letshare.fun/docs/zh-cn/quick-start/)。
+
+## 浏览和改编剧本
+
+[BOTC Script Tool · 使用文档](https://botc.letshare.fun/docs/zh-cn/repository/)
+
+在剧本仓库查找现成剧本，下载后改编，也可以打印完整角色参考表。
+
+### 按类别查找
+
+进入[剧本仓库](https://botc.letshare.fun/?lang=cn#/repo)，先选择官方剧本、官混剧本或自定义剧本，再输入中文名、英文名或作者。搜索只在当前分类内生效。可以用「暗流涌动」试一下。
+
+### 从预览开始改编
+
+点击剧本卡片。预览顶部可切换双页、打印或导出 JSON。要改内容，先下载 JSON，再回到编辑器，用 **上传 JSON** 导入文件。先改剧本名，方便和原作区分。
+
+### 全员谜语人
+
+打开[全员谜语人角色表](https://botc.letshare.fun/?lang=cn#/all-characters)，展开阵营汇总，切换语言对照角色名。用顶部打印按钮打印参考表。要给当前剧本添加角色，请回编辑器打开角色库。
+
+## 角色库与自制角色
+
+[BOTC Script Tool · 使用文档](https://botc.letshare.fun/docs/zh-cn/characters/)
+
+添加、替换和排序角色，上传自制图标，设置能力、提醒标记和角色 ID。
+
+### 选入或替换角色
+
+生成剧本后，点右下角 **＋** 打开角色库。按阵营筛选，搜索名称或能力，选中角色后添加到剧本。拖动同一阵营内的角色调整顺序。打开角色卡的操作菜单，可更换、删除角色或复制单个角色的 JSON。
+
+### 创建自制角色
+
+在角色库选择 **新建自定义角色**。双击卡片编辑名称、阵营和能力，给它一个独立的 ID，例如 my_archivist。填写提醒标记后回车确认。安排[首夜与其他夜晚](https://botc.letshare.fun/docs/zh-cn/night-order/)，保存并检查预览。
+单击阵营标题，例如「善良阵营·镇民」，输入要在这份剧本上显示的标题，按回车保存。编辑角色时可以用加粗、颜色和列表突出能力重点，在右侧预览效果。
+
+[![角色编辑器中的能力、角色 ID、夜序和相克选项](https://botc.letshare.fun/manual/cn-character.png)](https://botc.letshare.fun/manual/cn-character.png)
+
+### 上传图标和排查问题
+
+在角色编辑窗口填图片链接，或点击、拖放一张不超过 2 MB 的图片。如果无法编辑，关闭输入区下方的 **只以官方ID解析**。该模式适合切换官方角色语言，会限制自定义修改。
+
+## 自定义相克与特殊规则
+
+[BOTC Script Tool · 使用文档](https://botc.letshare.fun/docs/zh-cn/custom-jinx/)
+
+为两个角色编写相克，给全局规则加卷轴，或在页脚解释中毒和醉酒。
+
+### 添加两名角色的相克
+
+先将两个角色放入剧本，点击 **添加特殊规则 → 添加自定义相克关系 → 确定**。分别选择角色 A 和 B，至少填一种语言的说明。写清触发条件、受影响的角色和结果，再保存。
+
+[![添加规则窗口里的特殊规则、状态规则和相克入口](https://botc.letshare.fun/manual/cn-rules.png)](https://botc.letshare.fun/manual/cn-rules.png)
+
+### 核对已有相克
+
+在角色编辑窗口查看相克关系，按需要修改或删除自定义条目。若想避免在双方卡片上重复显示，启用 **单边隐藏相克规则**。切换双页模式时检查第二页的相克区域。
+
+### 全局规则和状态说明
+
+在同一窗口选 **特殊规则**，从模板开始或填写卷轴标题和内容。选择 **状态规则** 可以编辑解释文字。双击版面上的文本重新编辑，拖动边框给长段落留出空间。
+
+## 夜间顺序与说书人表
+
+[BOTC Script Tool · 使用文档](https://botc.letshare.fun/docs/zh-cn/night-order/)
+
+分别安排首夜和其他夜晚的行动，给说书人准备可打印的唤醒提示。
+
+### 调整行动位置
+
+在剧本两侧的夜序栏内拖动角色图标。需要精确位置时，双击角色卡，修改 **首夜顺序** 或 **其他夜晚顺序**。数值设为 0 表示该夜不行动。保存后检查图标顺序。
+
+### 填写夜间提醒
+
+例如只在首夜唤醒的角色，给首夜填正数和提醒，其他夜晚填 0。需要每晚行动的角色分别设置两栏。「其他夜晚」共用一套顺序，不能只改第三夜。
+
+### 单独打印说书人表
+
+打开 **Storyteller 夜间顺序表**。在 PDF 导出设置里调整该表样式，导出预览中翻到新增页检查两列提示。它和双页模式独立，给玩家发文件前请单独检查页码。
+
+## 画布与双页排版
+
+[BOTC Script Tool · 使用文档](https://botc.letshare.fun/docs/zh-cn/layout/)
+
+移动标题、署名、卷轴和页脚图片，安排第二页并恢复误改的布局。
+
+### 调整标题和署名
+
+双击标题修改文本、副标题、图片或人数。双击作者行修改署名。拖动内容移动对象，拖动虚线边框或角点缩放。标题区太挤时，先调整页眉高度，再移动卷轴。
+
+### 添加、隐藏与恢复
+
+用画布顶部和底部的 **＋** 添加对应区域的图片、规则或说明。悬停后点更多按钮，或右键打开菜单。**重置布局** 恢复位置与尺寸。删除会移除可删对象。隐藏的署名头像可以在顶部添加菜单中恢复。
+
+### 把长剧本分成两页
+
+启用 **双页模式**，把相克、传奇角色和旅行者移到第二页。检查第二页标题、状态说明及底部插图的位置。只需要一张玩家页时，关闭双页后再看 A4 预览。
+
+## 背景、主题与字体
+
+[BOTC Script Tool · 使用文档](https://botc.letshare.fun/docs/zh-cn/themes/)
+
+选择预设主题或自定义背景，统一字体、角色图标和卡片间距。
+
+### 使用设置面板
+
+点 **PDF导出设置** 打开 UI 设置。输入关键词搜索设置项，固定面板后可以边调边看。先在背景设置中选主题，例如樱花或圣诞，再检查主区域和夜序栏的对比度。
+
+### 换背景和字体
+
+选择自定义上传，分别设置主背景与夜序背景。进入字体设置管理自定义字体，填写名称并添加 TTF、OTF、WOFF 或 WOFF2 文件。单个文件最大 15 MB。选择新字体后重新检查换行。
+
+### 让长能力放得下
+
+先调角色图标大小、卡片间距和文字区域，再调整 A4 缩放。更换设备时保留原始图片和字体文件。重置所有设置前备份剧本，局部错位优先用对象的重置布局。
+
+## 选择 JSON 导出格式
+
+[BOTC Script Tool · 使用文档](https://botc.letshare.fun/docs/zh-cn/export-json/)
+
+按继续编辑、固定当前语言或跨语言分享三种用途选择导出方式。
+
+### 保存自定义内容
+
+点击 **导出 JSON → 原始JSON**，或用 **复制原始 JSON** 粘贴到其他工具。它基于当前编辑数据，导出时会清理 HTML 标记。需要保留最初收到的文件时，请另存原件。
+
+[![原始 JSON、完整 JSON 和仅官方 ID 三种选择](https://botc.letshare.fun/manual/cn-export.png)](https://botc.letshare.fun/manual/cn-export.png)
+
+### 固定官方角色的语言
+
+先切换到目标语言，再选 **完整JSON**。可识别的官方角色会补齐当前语言的数据，未识别的自制角色保留原内容。如果改过官方角色的能力，先备份原始 JSON。
+
+### 让接收者切换语言
+
+选择 **仅官方ID**。匹配到的官方角色会精简为 ID，其他角色保留详细信息。用另一种语言重新导入检查效果。想保留版面外观时，另外发一份 [PDF 或图片](https://botc.letshare.fun/docs/zh-cn/print-pdf/)。
+
+## A4 打印、PDF 与图片
+
+[BOTC Script Tool · 使用文档](https://botc.letshare.fun/docs/zh-cn/print-pdf/)
+
+检查分页和缩放，把剧本保存成 PDF、单页 PNG 或多页 ZIP。
+
+### 预览并调整缩放
+
+找到 **A4 布局预览**，逐页确认标题、最后一行角色和页脚都在纸张范围内。超出时降低导出缩放，或开启双页模式。若系统报告缺图，按提示替换资源，再重试。
+预览区的放大镜只改变屏幕显示。要改变成品大小，在 **A4 导出缩放** 中输入 25% 到 85% 的数值，默认 54%。每页输出为 2480 × 3508 像素。受限的公开图片链接可能通过图片代理读取。
+
+[![A4 预览、导出缩放和打印按钮](https://botc.letshare.fun/manual/cn-print.png)](https://botc.letshare.fun/manual/cn-print.png)
+
+### 打印或保存 PDF
+
+1. 点 **导出PDF**，检查预览，点 **打印 / 另存 PDF**。允许本站打开打印窗口。
+2. 在浏览器中选择打印机或另存为 PDF，使用 A4 纵向、无边距和 100% 缩放。编辑器的比例和系统打印比例分别设置。
+3. 确认页码。开启说书人表时，给玩家的文件只选玩家页。
+
+### 发到群聊
+
+点 **导出图片**，切到目标页后下载当前页 PNG。多页剧本可选择下载全部，解压 ZIP 后按页码发送。若只需图片，无需先转换 PDF。
+
+## 云存储与分享
+
+[BOTC Script Tool · 使用文档](https://botc.letshare.fun/docs/zh-cn/cloud/)
+
+保存和加载云端剧本，创建可预览的分享链接，区分本地文件和云端副本。
+
+### 保存与加载
+
+核心编辑和导出无需账号。使用 GitHub 登录后，在编辑器按 Ctrl+S 可将剧本保存到云端。打开 **云存储** 搜索名称，选中剧本前请先备份正在编辑的内容。删除云端记录前先下载需要保留的 JSON。
+
+### 给朋友发送链接
+
+点 **分享剧本**，登录后创建分享链接并复制。拿到链接的人可以预览、下载 JSON 或打印。先检查作者和剧本里的自定义内容，修改后重新生成链接再发送。
+
+### 保持本地工作流
+
+只想在本地工作时，退出登录，使用简单上传和导出 JSON。文件同步会写入所选本地文件。云端保存和分享会上传剧本，AI 服务也会接收你提交的内容。
+
+## AI 说书人
+
+[BOTC Script Tool · 使用文档](https://botc.letshare.fun/docs/zh-cn/assistant/)
+
+配置模型，查证规则，上传截图提问，并在应用修改前核对参数。
+
+### 连接模型
+
+点左下角的书本按钮，打开 **API 配置**。选择服务商、模型，填写对应的 API Key。自定义服务还需核对 Base URL。测试连接可能产生费用。密钥默认保存在本浏览器，主动上传配置会覆盖云端备份。
+
+### 问答和图片
+
+选择 **问答**，输入完整的角色名和问题，例如「酒鬼得到的信息一定是错的吗？」查看回答附带的原文链接。可粘贴或拖入截图，使用支持图片的模型。对话和图片会发给所选服务商，别附上密钥。
+
+### 确认剧本改动
+
+切到 **编辑**，先试「列出当前剧本中的相克，先不要改动」。再提出具体修改。展开参数，核实角色、页码和数值后允许或拒绝。可停止生成、重新回答或清空本机对话。
+
+## 常见问题与恢复
+
+[BOTC Script Tool · 使用文档](https://botc.letshare.fun/docs/zh-cn/faq/)
+
+排查角色无法编辑、预览溢出、缺图以及文件保存问题。
+
+### 为什么生成后角色不对？
+
+检查是否用了重复 ID，尤其是给官方角色改名后。需要自定义能力时关闭只以官方 ID 解析。重新导入前先[检查格式](https://botc.letshare.fun/docs/zh-cn/import-json/)，切换语言时留意自定义文本不会自动翻译。
+
+### 为什么 PDF 多了一页或缺图？
+
+先看双页和说书人表两个开关。若末行仍溢出，降低 A4 导出缩放。图片链接在别处能打开但导出失败时，改用本地图片上传，按缺图提示替换后重试。[查看打印步骤](https://botc.letshare.fun/docs/zh-cn/print-pdf/)。
+
+### 如何安全地重新开始？
+
+先[导出原始 JSON](https://botc.letshare.fun/docs/zh-cn/export-json/)，停止文件同步。清空用于重新开始剧本，重置所有设置还会清除剧本数据与自定义资源。要恢复作品，用备份文件重新导入，并检查字体和背景。
+
+## 血染钟楼剧本生成器怎么选？
+
+[BOTC Script Tool · 使用文档](https://botc.letshare.fun/docs/zh-cn/choose-a-tool/)
+
+只想挑选官方角色、分享角色列表，可以从官方工具开始。要做彩色 A4 板子、编辑自定义相克或调整夜序，可以把 JSON 导入 Onion 开发的社区工具 BOTC Script Tool。
+
+### 按用途选择
+
+| 想做什么 | 从哪里开始 |
+| --- | --- |
+| 用官方角色组板并分享 | 打开[官方剧本工具](https://script.bloodontheclocktower.com/)，选好角色，下载 JSON 或复制剧本链接。 |
+| 把现有板子美化成彩色 PDF | 用[血染钟楼剧本工具](https://botc.letshare.fun/?lang=cn)打开同一份 JSON，设置背景、字体与行距。[看打印样张](https://botc.letshare.fun/examples/zh-cn/)。 |
+| 测试自制角色之间的互动 | 把两个角色放入剧本，[添加自定义相克](https://botc.letshare.fun/docs/zh-cn/custom-jinx/)，再写给说书人的提醒。 |
+| 给说书人单独打印夜序表 | [分别设置首夜与其他夜晚](https://botc.letshare.fun/docs/zh-cn/night-order/)，打印时只选说书人那一页。 |
+
+### 如何接着编辑官方工具里的剧本？
+
+1. 在官方工具点 **Download JSON**，另存一份原稿。
+2. 在 BOTC Script Tool 点 **上传 JSON → 简单上传**，选择文件并点 **生成剧本**。核对标题和角色数量。
+3. [调整版面与字体](https://botc.letshare.fun/docs/zh-cn/themes/)，打印时保存 PDF。后续要修改，保留[原始 JSON](https://botc.letshare.fun/docs/zh-cn/export-json/) 和自己上传的字体、图片。
+
+[官方 JSON 格式说明](https://github.com/ThePandemoniumInstitute/botc-release/blob/main/script-schema.json)列出了角色 ID 的写法。一份角色列表可以对应多种排版，换工具后要重新核对自定义文字和图像。分发给玩家时附上定稿的 PDF。
+
+### 哪些功能免费且免登录？
+
+本地编辑、预览、导出 PNG、JSON 和打印都免费，无需注册。[云存储和创建分享链接](https://botc.letshare.fun/docs/zh-cn/cloud/)需要登录。可选的 [AI 说书人](https://botc.letshare.fun/docs/zh-cn/assistant/)会向你选择的服务商发送请求，可能产生费用。
+
+## 从剧本 JSON 到 A4 彩色打印稿
+
+[BOTC Script Tool · 使用文档](https://botc.letshare.fun/examples/zh-cn/)
+
+用七个角色的 Ravenswood 练习剧本，对照原始 JSON、玩家剧本和说书人夜序表。样张由 BOTC Script Tool 英文版导出，适合练习排版。
+
+### 下载示例文件
+
+[剧本 JSON](https://botc.letshare.fun/examples/ravenswood.json) · [玩家版 PNG，6.3 MB](https://botc.letshare.fun/examples/ravenswood.png) · [两页 PDF，11.2 MB](https://botc.letshare.fun/examples/ravenswood.pdf)
+
+[![左边的 Ravenswood 玩家页有四名镇民、一名外来者、一名爪牙和一名恶魔，右边是说书人夜序表](https://botc.letshare.fun/manual/ravenswood.png)](https://botc.letshare.fun/manual/ravenswood.png)
+
+玩家版 PNG 为 2480 × 3508 像素。PDF 第一页发给玩家，第二页留给说书人。观察第二页的两栏，洗衣妇只出现在首夜，僧侣只出现在其他夜晚。
+
+### 怎么得到同样的两页？
+
+1. [在线预览中文版](https://botc.letshare.fun/?lang=cn#/repo/preview?json=%2Fexamples%2Fravenswood.json)，或把[示例 JSON](https://botc.letshare.fun/docs/zh-cn/quick-start/) 粘贴到编辑器。要复现英文样张，选择 English，保留默认主题，检查七个角色是否齐全。
+2. 关闭双页模式，开启[说书人夜序表](https://botc.letshare.fun/docs/zh-cn/night-order/)。这份短剧本的 **A4 导出缩放** 用 75%，浏览器的打印比例保持 100%。
+3. 点[导出 PDF](https://botc.letshare.fun/docs/zh-cn/print-pdf/)，核对两页内容。印给玩家时只选第 1 页。添加角色后若末行被裁掉，调低编辑器里的缩放。
+
+### 修改 JSON 后会发生什么？
+
+改一下元数据中的剧本名，再生成一次，查看页眉的变化。像「chef」这样的官方 ID 会按编辑器语言显示为对应角色名。要保留字体和插画效果，可以把定稿 PDF 或 PNG 和 JSON 一起发给朋友。
+
+## 怎么做一份能测试的自制剧本？
+
+[BOTC Script Tool · 使用文档](https://botc.letshare.fun/docs/zh-cn/homebrew/)
+
+用 BOTC Script Tool 添加自制角色、编写相克，再核对说书人的夜间提醒。这里的「档案员」和相克都是测试用的自创规则。
+
+### 新建档案员
+
+用 [Ravenswood](https://botc.letshare.fun/examples/zh-cn/) 的副本练习。在[角色库](https://botc.letshare.fun/docs/zh-cn/characters/)新建一名镇民，取名「档案员」，ID 填 my_archivist。能力写成「你会在首个夜晚得知场上有多少名镇民」。可上传一张不超过 2 MB 的自制图标。
+
+### 让档案员与厨师产生相克
+
+示例中已经有厨师。点 **添加特殊规则 → 添加自定义相克关系**，选档案员与厨师，写入「如果两个角色都在场，档案员改为得知场上的外来者数量」。注明这是测试规则。[检查相克](https://botc.letshare.fun/docs/zh-cn/custom-jinx/)，看看两张卡片上是否重复显示说明。
+
+### 核对首夜提醒
+
+给档案员的首夜顺序填一个正数，其他夜晚填 0。首夜提醒写「先确认厨师是否在场，再展示数字」。打开[说书人表](https://botc.letshare.fun/docs/zh-cn/night-order/)，档案员应该只出现在首夜一栏。
+
+[导出原始 JSON](https://botc.letshare.fun/docs/zh-cn/export-json/)，重新打开副本，核对自制 ID 和相克说明。先试印一份玩家页，确认长句没有被裁掉，再印全桌的份数。
+
+## Guiones de Blood on the Clocktower
+
+[BOTC Script Tool · Guías](https://botc.letshare.fun/docs/es/)
+
+BOTC Script Tool es un editor de la comunidad creado por Onion. Importa JSON, edita interacciones y orden nocturno e imprime hojas para jugadores y narrador. Editar y exportar es gratis y no requiere cuenta.
+
+- [Tu primer guion](https://botc.letshare.fun/docs/es/quick-start/) — Practica con siete personajes y convierte un ejemplo JSON en una hoja lista para imprimir.
+- [Importar y sincronizar JSON](https://botc.letshare.fun/docs/es/import-json/) — Pega texto, carga un archivo o sincroniza los cambios con una copia local.
+- [Buscar y adaptar guiones](https://botc.letshare.fun/docs/es/repository/) — Encuentra un guion en el repositorio, edita una copia o imprime la lista de personajes.
+- [Personajes e iconos](https://botc.letshare.fun/docs/es/characters/) — Añade o sustituye personajes, sube iconos y edita habilidades y recordatorios.
+- [Interacciones y reglas](https://botc.letshare.fun/docs/es/custom-jinx/) — Explica una interacción entre dos personajes, una regla global o un estado.
+- [Orden nocturno](https://botc.letshare.fun/docs/es/night-order/) — Configura por separado la primera noche y las demás y prepara la hoja del narrador.
+- [Composición y páginas](https://botc.letshare.fun/docs/es/layout/) — Mueve títulos, créditos, pergaminos e imágenes y distribuye un guion largo en dos páginas.
+- [Temas, fondos y fuentes](https://botc.letshare.fun/docs/es/themes/) — Personaliza el papel, las columnas nocturnas, los tipos de letra y los espacios.
+- [Formatos de JSON](https://botc.letshare.fun/docs/es/export-json/) — Elige entre seguir editando, fijar el idioma actual o permitir que otros cambien de idioma.
+- [Imprimir y guardar PDF](https://botc.letshare.fun/docs/es/print-pdf/) — Comprueba la escala A4 y descarga un PDF, un PNG o un ZIP con todas las páginas.
+- [Nube y enlaces](https://botc.letshare.fun/docs/es/cloud/) — Guarda y abre guiones en otros dispositivos o comparte una vista previa.
+- [Narrador con IA](https://botc.letshare.fun/docs/es/assistant/) — Configura un modelo, consulta reglas con capturas y revisa los cambios propuestos.
+- [Resolver problemas](https://botc.letshare.fun/docs/es/faq/) — Corrige personajes inesperados, imágenes ausentes, páginas adicionales y errores al guardar.
+- [¿Qué editor de guiones de BOTC elijo?](https://botc.letshare.fun/docs/es/choose-a-tool/) — Para elegir personajes oficiales, empieza con la herramienta de The Pandemonium Institute. Para personalizar el diseño, las interacciones o el orden nocturno, abre el JSON en BOTC Script Tool, un editor independiente de Onion.
+- [Del JSON de BOTC al guion impreso en A4](https://botc.letshare.fun/examples/es/) — Ravenswood es un ejemplo de maquetación con siete personajes. Compara el JSON con la hoja de jugadores y el orden nocturno del narrador. Los archivos se generaron con BOTC Script Tool en inglés.
+- [Prueba un guion con personajes propios](https://botc.letshare.fun/docs/es/homebrew/) — Con BOTC Script Tool puedes crear un personaje, describir una interacción y revisar las instrucciones del narrador. El Archivero y la regla de esta guía se inventaron para la prueba.
+
+## Tu primer guion
+
+[BOTC Script Tool · Guías](https://botc.letshare.fun/docs/es/quick-start/)
+
+Practica con siete personajes y convierte un ejemplo JSON en una hoja lista para imprimir.
+
+### Copia el ejemplo
+
+[Abre el editor](https://botc.letshare.fun/?lang=es). Si ya tienes un guion, expórtalo primero. Sustituye el contenido del campo JSON por el ejemplo. Esta selección sirve para practicar la maquetación.
+
+~~~json
+[
+  { "id": "_meta", "name": "Ravenswood", "author": "Alex" },
+  "washerwoman", "chef", "empath", "monk",
+  "butler", "poisoner", "imp"
+]
+~~~
+
+[Compara el JSON con el PDF y el PNG](https://botc.letshare.fun/examples/es/)
+
+### Genera la hoja
+
+Pulsa **Generar guion** y busca Ravenswood debajo del editor. Verás cuatro Aldeanos, un Forastero, un Esbirro y un Demonio. Haz doble clic en el título, escribe otro nombre y guarda.
+
+[![Ejemplo de JSON y botón Generar guion](https://botc.letshare.fun/manual/es-editor.png)](https://botc.letshare.fun/manual/es-editor.png)
+
+### Conserva dos archivos
+
+Elige **Exportar JSON → JSON original** para futuras ediciones. Pulsa **Exportar PDF**, revisa las páginas y guarda como PDF al imprimir. Para compartir en un chat, [descarga una imagen](https://botc.letshare.fun/docs/es/print-pdf/).
+
+## Importar y sincronizar JSON
+
+[BOTC Script Tool · Guías](https://botc.letshare.fun/docs/es/import-json/)
+
+Pega texto, carga un archivo o sincroniza los cambios con una copia local.
+
+### Importar una vez
+
+Arrastra un archivo .json al editor o elige **Subir JSON → Subida sencilla**. Al pegar texto, incluye los corchetes exteriores y omite las marcas de bloque de código. Revisa el contenido y pulsa **Generar guion**.
+
+[![Carga sencilla y sincronización de archivos](https://botc.letshare.fun/manual/es-upload.png)](https://botc.letshare.fun/manual/es-upload.png)
+
+### Editar un archivo local
+
+En un navegador compatible elige **Subir JSON → Sincronización de archivos**. Permite la lectura y escritura de una copia. Con el aviso de sincronización activo, los cambios pueden escribirse en el archivo y el editor recibe cambios externos. Guarda con Ctrl+S. Detén la sincronización antes de cambiar de guion.
+
+### Corregir el formato
+
+Usa una lista entre corchetes, comillas dobles y ninguna coma tras el último elemento. Pulsa **Formatear**. Asigna un ID distinto a cada personaje propio y vuelve a generar. [Prueba el ejemplo](https://botc.letshare.fun/docs/es/quick-start/).
+
+## Buscar y adaptar guiones
+
+[BOTC Script Tool · Guías](https://botc.letshare.fun/docs/es/repository/)
+
+Encuentra un guion en el repositorio, edita una copia o imprime la lista de personajes.
+
+### Buscar por categoría
+
+En el [repositorio](https://botc.letshare.fun/?lang=es#/repo) elige guiones oficiales, mixtos o personalizados. Busca por nombre en inglés o chino o por autor. Prueba Trouble Brewing entre los oficiales. Si no aparece un guion, cambia de categoría.
+
+### Trabajar con una copia
+
+Abre la tarjeta. Arriba puedes activar dos páginas, imprimir o descargar el JSON. Para editar, descarga el JSON, vuelve al editor y usa **Subir JSON**. Cambia el título para distinguir la copia.
+
+### Consultar todos los personajes
+
+Abre la [lista de personajes](https://botc.letshare.fun/?lang=es#/all-characters), despliega el resumen por equipo y cambia de idioma para comparar nombres. Imprime desde la barra superior. Para añadir personajes al guion, usa la biblioteca del editor.
+
+## Personajes e iconos
+
+[BOTC Script Tool · Guías](https://botc.letshare.fun/docs/es/characters/)
+
+Añade o sustituye personajes, sube iconos y edita habilidades y recordatorios.
+
+### Elegir personajes
+
+Tras generar el guion, pulsa **+** abajo a la derecha. Filtra por equipo, busca por nombre o habilidad y añade la selección. Arrastra las tarjetas dentro del equipo para ordenarlas. El menú de cada tarjeta permite sustituir, eliminar o copiar su JSON.
+
+### Crear un personaje
+
+En la biblioteca elige crear un personaje personalizado. Haz doble clic en la tarjeta y escribe nombre, equipo, habilidad y un ID único como my_archivist. Pulsa Intro tras cada recordatorio. Ajusta el [orden nocturno](https://botc.letshare.fun/docs/es/night-order/) y guarda.
+Pulsa el título de un equipo, escribe el texto que quieras mostrar y pulsa Intro. En el editor del personaje, usa negrita, colores o listas para destacar partes de la habilidad y revisa la vista previa.
+
+[![Habilidad, ID, recordatorios e interacciones en el editor](https://botc.letshare.fun/manual/es-character.png)](https://botc.letshare.fun/manual/es-character.png)
+
+### Cambiar el icono
+
+Introduce una URL de imagen o arrastra una imagen de hasta 2 MB al editor del personaje. Si no puedes editarlo, desactiva la opción de interpretar solo los ID oficiales debajo del campo JSON.
+
+## Interacciones y reglas
+
+[BOTC Script Tool · Guías](https://botc.letshare.fun/docs/es/custom-jinx/)
+
+Explica una interacción entre dos personajes, una regla global o un estado.
+
+### Añadir una interacción
+
+Incluye ambos personajes en el guion. Pulsa **Añadir regla especial**, selecciona la interacción personalizada y confirma. Elige dos personajes distintos. Describe la condición, a quién afecta y el resultado en al menos un idioma. Guarda los cambios.
+
+[![Opciones de regla especial, estado e interacción](https://botc.letshare.fun/manual/es-rules.png)](https://botc.letshare.fun/manual/es-rules.png)
+
+### Revisar los jinxes
+
+Abre el editor del personaje para revisar, editar o borrar interacciones personalizadas. Activa la opción de ocultar duplicados para mostrar la regla en una sola tarjeta. En el modo de dos páginas, comprueba también la segunda hoja.
+
+### Explicar una regla general
+
+Elige **Regla especial** para añadir un pergamino con título y texto o usar una plantilla. Elige **Regla de estado** para explicar efectos como el veneno. Haz doble clic en el texto para editarlo y arrastra el borde para darle espacio.
+
+## Orden nocturno
+
+[BOTC Script Tool · Guías](https://botc.letshare.fun/docs/es/night-order/)
+
+Configura por separado la primera noche y las demás y prepara la hoja del narrador.
+
+### Cambiar la posición
+
+Arrastra el icono del personaje en la columna nocturna. Para una posición precisa, haz doble clic en su tarjeta y ajusta el número de la primera noche o de las demás. El valor 0 indica que no actúa en esa columna. Guarda y comprueba el orden.
+
+### Escribir recordatorios
+
+Si solo actúa la primera noche, usa una posición positiva y un recordatorio para esa noche y 0 para el resto. Para acciones recurrentes, completa ambas columnas. Las noches posteriores comparten una secuencia.
+
+### Hoja del narrador
+
+Activa la hoja del orden nocturno bajo el editor. Ajusta el diseño en los ajustes de exportación y revisa las dos columnas de la hoja adicional. Funciona independientemente del modo de dos páginas. Exclúyela de las copias para jugadores.
+
+## Composición y páginas
+
+[BOTC Script Tool · Guías](https://botc.letshare.fun/docs/es/layout/)
+
+Mueve títulos, créditos, pergaminos e imágenes y distribuye un guion largo en dos páginas.
+
+### Mover y redimensionar
+
+Haz doble clic en el título para cambiar el texto, subtítulo, imagen o número de jugadores. Edita el autor del mismo modo. Arrastra el contenido para moverlo o los bordes y esquinas para cambiar el tamaño. Aumenta la altura de la cabecera si tapa la primera tarjeta.
+
+### Añadir o recuperar elementos
+
+Usa **+** arriba o abajo para añadir imágenes, reglas o explicaciones. Abre el menú contextual con el botón derecho o el botón de más opciones. Restablece la posición y el tamaño sin borrar el contenido. Recupera los retratos ocultos desde el menú superior.
+
+### Usar dos páginas
+
+Activa el modo de dos páginas para pasar las interacciones, los Fabulosos y los Viajeros a la segunda hoja. Revisa el título y el pie de página. Para una sola hoja, desactiva el modo y comprueba la vista previa A4.
+
+## Temas, fondos y fuentes
+
+[BOTC Script Tool · Guías](https://botc.letshare.fun/docs/es/themes/)
+
+Personaliza el papel, las columnas nocturnas, los tipos de letra y los espacios.
+
+### Buscar un ajuste
+
+Abre **Ajustes de exportación PDF**. Busca un ajuste o fija el panel para comprobar los cambios. Elige un tema de fondo, como Sakura o Navidad. Comprueba el contraste del texto en el papel y las columnas laterales.
+
+### Usar tus recursos
+
+Elige la carga personalizada y cambia el fondo principal o nocturno. En los ajustes de fuentes, añade una fuente personalizada con nombre y un archivo TTF, OTF, WOFF o WOFF2 de hasta 15 MB. Selecciónala y revisa los saltos de línea.
+
+### Ajustar habilidades largas
+
+Ajusta el tamaño del icono, la separación de tarjetas y el espacio del texto antes de reducir la escala A4. Guarda las imágenes y fuentes originales si cambias de dispositivo. Haz una copia del guion antes de restablecer todos los ajustes.
+
+## Formatos de JSON
+
+[BOTC Script Tool · Guías](https://botc.letshare.fun/docs/es/export-json/)
+
+Elige entre seguir editando, fijar el idioma actual o permitir que otros cambien de idioma.
+
+### Conservar los cambios
+
+Elige **Exportar JSON → JSON original** o copia el JSON original al portapapeles. La exportación utiliza los datos actuales y elimina las etiquetas HTML. Conserva el archivo inicial por separado si necesitas una copia exacta.
+
+[![Opciones de exportación JSON](https://botc.letshare.fun/manual/es-export.png)](https://botc.letshare.fun/manual/es-export.png)
+
+### Incluir las descripciones
+
+Selecciona el idioma de destino y elige **JSON completo**. Los personajes reconocidos reciben sus datos oficiales en ese idioma. Los personajes propios no reconocidos conservan sus datos. Guarda antes una copia de las habilidades modificadas.
+
+### Cambiar de idioma después
+
+Elige la opción de solo ID oficiales. Los personajes reconocidos se reducen a sus ID y los demás mantienen sus datos. Prueba a importar en otro idioma. Para conservar el aspecto, adjunta un [PDF o una imagen](https://botc.letshare.fun/docs/es/print-pdf/).
+
+## Imprimir y guardar PDF
+
+[BOTC Script Tool · Guías](https://botc.letshare.fun/docs/es/print-pdf/)
+
+Comprueba la escala A4 y descarga un PDF, un PNG o un ZIP con todas las páginas.
+
+### Vista previa A4
+
+Revisa el título, el último personaje y el pie de cada página. Reduce la escala de exportación o activa dos páginas si el contenido se sale. Si faltan imágenes, sustitúyelas y vuelve a intentarlo.
+La lupa solo cambia la vista previa. Para cambiar el resultado, ajusta la escala de exportación A4 entre el 25 % y el 85 % (54 % por defecto). Cada página mide 2480 × 3508 píxeles. Las URL públicas restringidas pueden enviarse a un proxy de imágenes.
+
+[![Vista previa A4, escala de exportación e impresión](https://botc.letshare.fun/manual/es-print.png)](https://botc.letshare.fun/manual/es-print.png)
+
+### Imprimir o guardar
+
+1. Pulsa **Exportar PDF**, revisa las páginas y elige imprimir o guardar como PDF. Permite la ventana de impresión.
+2. Elige impresora o Guardar como PDF. Selecciona A4 vertical, sin márgenes y escala del 100 % en el navegador. Esta escala es independiente de la del editor.
+3. Revisa el intervalo de páginas y excluye la hoja del narrador de las copias para jugadores.
+
+### Descargar imágenes
+
+Pulsa **Exportar imagen**. Selecciona la página y descarga el PNG. Para varias páginas, descarga todo en ZIP y extrae los archivos numerados antes de enviarlos.
+
+## Nube y enlaces
+
+[BOTC Script Tool · Guías](https://botc.letshare.fun/docs/es/cloud/)
+
+Guarda y abre guiones en otros dispositivos o comparte una vista previa.
+
+### Guardar y cargar
+
+Puedes editar y exportar sin cuenta. Inicia sesión con GitHub y pulsa Ctrl+S en el editor para guardar en la nube. Abre **Nube** y busca el título. Guarda el trabajo actual antes de abrir otro guion. Descarga una copia antes de borrar una entrada.
+
+### Enviar un enlace
+
+Elige **Compartir guion**, inicia sesión y crea un enlace. Quien lo reciba podrá ver el guion, descargar el JSON o imprimir. Revisa nombres y textos antes de compartir y crea otro enlace si haces cambios.
+
+### Trabajar en local
+
+Cierra la sesión y usa la subida sencilla y la exportación JSON. La sincronización escribe en el archivo elegido. Al guardar en la nube o compartir se suben los datos del guion. Las consultas de IA envían contenido al proveedor.
+
+## Narrador con IA
+
+[BOTC Script Tool · Guías](https://botc.letshare.fun/docs/es/assistant/)
+
+Configura un modelo, consulta reglas con capturas y revisa los cambios propuestos.
+
+### Conectar el modelo
+
+Pulsa el libro abajo a la izquierda y abre la configuración de API. Elige proveedor y modelo, introduce la clave y comprueba la URL base si usas un servicio propio. La prueba puede tener coste. La clave se guarda en este navegador. Subir la configuración sustituye la copia en la nube.
+
+### Preguntar por una regla
+
+En el modo de preguntas, indica los personajes y formula una duda concreta. Comprueba las fuentes enlazadas. Pega o arrastra una captura si el modelo admite imágenes. El proveedor recibirá mensajes e imágenes. Evita incluir claves en capturas.
+
+### Revisar cambios
+
+En el modo de edición, prueba «Enumera las interacciones sin cambiar nada». Solicita después un cambio concreto. Revisa los parámetros antes de aceptar o rechazar. Puedes detener la respuesta, repetirla o borrar el historial local.
+
+## Resolver problemas
+
+[BOTC Script Tool · Guías](https://botc.letshare.fun/docs/es/faq/)
+
+Corrige personajes inesperados, imágenes ausentes, páginas adicionales y errores al guardar.
+
+### ¿Por qué cambió un personaje?
+
+Comprueba si hay ID duplicados, sobre todo tras cambiar nombres oficiales. Desactiva la lectura exclusiva de ID oficiales para personalizar habilidades. [Revisa el JSON](https://botc.letshare.fun/docs/es/import-json/) antes de importarlo. Cambiar de idioma no traduce los textos propios.
+
+### ¿Por qué falta una imagen o sobra una página?
+
+Revisa por separado los controles de dos páginas y de la hoja del narrador. Reduce la escala A4 si se corta el final. Si falla una imagen externa, sube un archivo local y vuelve a intentarlo. [Ver ajustes de impresión](https://botc.letshare.fun/docs/es/print-pdf/).
+
+### ¿Cómo empezar de nuevo?
+
+[Exporta el JSON original](https://botc.letshare.fun/docs/es/export-json/) y detén la sincronización. Limpiar permite empezar otro guion. Restablecer todos los ajustes borra también datos y recursos personalizados. Importa la copia para recuperar el trabajo y revisa fuentes y fondos.
+
+## ¿Qué editor de guiones de BOTC elijo?
+
+[BOTC Script Tool · Guías](https://botc.letshare.fun/docs/es/choose-a-tool/)
+
+Para elegir personajes oficiales, empieza con la herramienta de The Pandemonium Institute. Para personalizar el diseño, las interacciones o el orden nocturno, abre el JSON en BOTC Script Tool, un editor independiente de Onion.
+
+### Elige según tu objetivo
+
+| Objetivo | Primer paso |
+| --- | --- |
+| Crear y compartir una lista de personajes oficiales | Elige los personajes en la [herramienta oficial](https://script.bloodontheclocktower.com/) y descarga el JSON o copia el enlace del guion. |
+| Imprimir a color en A4 | Abre el mismo JSON en [BOTC Script Tool](https://botc.letshare.fun/?lang=es). Ajusta el fondo, las fuentes y el espaciado. [Consulta la muestra](https://botc.letshare.fun/examples/es/). |
+| Probar una interacción entre personajes propios | Añade ambos personajes, [escribe la interacción](https://botc.letshare.fun/docs/es/custom-jinx/) y crea un recordatorio para el narrador. |
+| Imprimir una hoja privada para el narrador | [Configura la primera noche y las demás](https://botc.letshare.fun/docs/es/night-order/) e imprime solo la página del narrador. |
+
+### Importa el guion de la herramienta oficial
+
+1. Pulsa **Download JSON** en la herramienta oficial. Guarda una copia del original.
+2. En BOTC Script Tool, sube el JSON con la opción de carga simple. Pulsa **Generar guion** y comprueba el título y la cantidad de personajes.
+3. [Ajusta el diseño](https://botc.letshare.fun/docs/es/themes/) y guarda el PDF para imprimir. Para seguir editando, conserva el [JSON original](https://botc.letshare.fun/docs/es/export-json/), tus imágenes y tus fuentes.
+
+El [esquema JSON oficial](https://github.com/ThePandemoniumInstitute/botc-release/blob/main/script-schema.json) explica los ID de personajes. El mismo JSON admite distintos diseños. Al cambiar de editor, comprueba los textos y las ilustraciones. Para conservar la presentación, comparte también el PDF.
+
+### ¿Qué puedo hacer gratis y sin cuenta?
+
+Editar, previsualizar, descargar PNG y JSON e imprimir es gratis y no requiere cuenta. [Guardar en la nube y crear enlaces](https://botc.letshare.fun/docs/es/cloud/) requiere iniciar sesión. El [narrador con IA](https://botc.letshare.fun/docs/es/assistant/) envía consultas al proveedor que elijas y puede generar costes.
+
+## Del JSON de BOTC al guion impreso en A4
+
+[BOTC Script Tool · Guías](https://botc.letshare.fun/examples/es/)
+
+Ravenswood es un ejemplo de maquetación con siete personajes. Compara el JSON con la hoja de jugadores y el orden nocturno del narrador. Los archivos se generaron con BOTC Script Tool en inglés.
+
+### Descarga los archivos
+
+[Guion JSON](https://botc.letshare.fun/examples/ravenswood.json) · [PNG para jugadores, 6,3 MB](https://botc.letshare.fun/examples/ravenswood.png) · [PDF de dos páginas, 11,2 MB](https://botc.letshare.fun/examples/ravenswood.pdf)
+
+[![Ravenswood con cuatro Aldeanos, un Forastero, un Esbirro y un Demonio a la izquierda y las dos columnas del orden nocturno a la derecha](https://botc.letshare.fun/manual/ravenswood.png)](https://botc.letshare.fun/manual/ravenswood.png)
+
+El PNG mide 2480 × 3508 píxeles. La primera página del PDF es para los jugadores y la segunda para el narrador. En la segunda, Washerwoman aparece solo en la primera noche y Monk solo en las demás.
+
+### Reproduce el resultado
+
+1. [Abre la vista previa en español](https://botc.letshare.fun/?lang=es#/repo/preview?json=%2Fexamples%2Fravenswood.json) o pega el [JSON de ejemplo](https://botc.letshare.fun/docs/es/quick-start/) en el editor. Para reproducir la muestra en inglés, elige English y conserva el tema inicial. Comprueba que aparezcan los siete personajes.
+2. Desactiva el modo de dos páginas y activa la [hoja del narrador](https://botc.letshare.fun/docs/es/night-order/). Usa una escala A4 del **75 %** para este guion corto y una escala del **100 %** al imprimir en el navegador.
+3. Abre [Exportar PDF](https://botc.letshare.fun/docs/es/print-pdf/) y revisa ambas páginas. Para los jugadores imprime solo la primera. Si añades personajes y se corta la última línea, reduce la escala del editor.
+
+### ¿Qué cambia al editar el JSON?
+
+Cambia el nombre del guion en los metadatos y vuelve a generarlo. Comprueba el título. Un ID oficial como «chef» se muestra en el idioma del editor. Para conservar la tipografía y el diseño, comparte el PDF o el PNG junto al JSON.
+
+## Prueba un guion con personajes propios
+
+[BOTC Script Tool · Guías](https://botc.letshare.fun/docs/es/homebrew/)
+
+Con BOTC Script Tool puedes crear un personaje, describir una interacción y revisar las instrucciones del narrador. El Archivero y la regla de esta guía se inventaron para la prueba.
+
+### Añade al Archivero
+
+Usa una copia de [Ravenswood](https://botc.letshare.fun/examples/es/). En la [biblioteca](https://botc.letshare.fun/docs/es/characters/), crea un Aldeano llamado Archivero con el ID my_archivist. Escribe la habilidad «Empiezas sabiendo cuántos Aldeanos hay en juego». Puedes subir un icono propio de hasta 2 MB.
+
+### Prueba una interacción
+
+El Chef ya está en el ejemplo. Añade una regla especial, elige una interacción personalizada y selecciona al Archivero y al Chef. Escribe «Si ambos están en juego, el Archivero conoce en su lugar la cantidad de Forasteros». Márcala como regla de prueba y [comprueba si se repite](https://botc.letshare.fun/docs/es/custom-jinx/) en ambas tarjetas.
+
+### Revisa la primera noche
+
+Asigna al Archivero un valor positivo para la primera noche y 0 para las demás. Añade el recordatorio «Comprueba si el Chef está en juego antes de mostrar el número». En la [hoja del narrador](https://botc.letshare.fun/docs/es/night-order/) debe aparecer solo la primera noche.
+
+[Exporta el JSON original](https://botc.letshare.fun/docs/es/export-json/) y abre la copia para verificar el ID y la interacción. Imprime una hoja de prueba para comprobar que no se corta el texto.
+
 ## Script directory
 
 - [一夜鱼龙舞](https://botc.letshare.fun/scripts/custom-script-c8d7cb91.html) — 驯鹿&痴愚: 凤箫声动,玉壶光转,一夜鱼龙舞。
@@ -42,7 +1108,7 @@ Yes. You can edit characters and jinxes, reorder night actions, and adjust the p
 - [开心快乐猴](https://botc.letshare.fun/scripts/custom-script-ce2d3b8f.html) (Happy Happy Monkey) — 开心猴·祥东&开心猴·小赤
 - [彩虹派对V3](https://botc.letshare.fun/scripts/custom-lgbt-s-party-v3-add11000.html) (LGBT's Party V3) — 左影 & 小完能大雷子: 彩虹派对V3.0.1
 - [放飞理想](https://botc.letshare.fun/scripts/custom-script-781d9d6f.html) (Dream Now!) — 阿源
-- [疯 哑 急](https://botc.letshare.fun/scripts/custom-script-6215b2d2.html) — 庸医: 正经介绍一下，24年一月的老剧本，有不少人都听闻过玩过，当时我是STV原教旨信徒。之前设计的理念就是，没有毒醉干扰的情况下仅靠认识覆盖和疯狂构建一个有逻辑，有信息，又无比让人印象深刻的这个概念，之前尝试了很多卫星角色但效果均不理想，到官方实验性角色更新鹰身女妖，山雨华灯变脸师等更多疯狂角色的出现时，逐渐完善了这个剧本，设计初衷是坚持使用纯官方角色，遵循stv的设计理念，风格多变，信息多且杂乱，逻辑线收束，强阵营对抗，剧本随不同配置玩法体验各不相同，随机发出角色，事情就是平衡的，当他们变得不平衡时，那是因为一个阵营打得很好。这正是它应该的样子，过程经历了一年多的几次修改，双盲发牌测试百余次，最后敲定了这个最终版，我认为一个说书人创作的剧本就应当见本如见人，疯哑急有我浓厚的个人风格，给玩家带来一个独特的，新奇的体验，疯狂却又合理，某些角色组合在一起虽然是一个问题，但往往会创造出有趣的游戏，经验表明，最有趣和最令人难忘的正是这些，享受过程的一切，在游戏中表现的疯狂，出于某些原因的哑口无言，信息上的交锋，阵营间的对抗，逻辑线总会收束，混乱中归于秩序，在两套魔典当中选择，急得不可开交，邪恶急不…
+- [疯 哑 急](https://botc.letshare.fun/scripts/custom-script-6215b2d2.html) — 庸医: 正经介绍一下，24年一月的老剧本，有不少人都听闻过玩过，当时我是STV原教旨信徒。之前设计的理念就是，没有毒醉干扰的情况下仅靠认识覆盖和疯狂构建一个有逻辑，有信息，又无比让人印象深刻的这个概念，之前尝试了很多卫星角色但效果均不理想，到官方…
 - [飞跃疯人院2](https://botc.letshare.fun/scripts/custom-crazy-house-2-171b97fa.html) (Crazy House 2) — 太一
 - [黯月初升](https://botc.letshare.fun/scripts/official-script-6b271d57.html) (Bad Moon Rising) — Official
 - [窃窃私语](https://botc.letshare.fun/scripts/official-script-a901197e.html) (Secret Whispering) — Official

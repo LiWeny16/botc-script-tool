@@ -1,0 +1,446 @@
+{
+  "name": "BOTC Script Tool",
+  "author": "Onion",
+  "affiliation": "Independent community project",
+  "url": "https://botc.letshare.fun/",
+  "source": "https://github.com/LiWeny16/botc-script-tool",
+  "editor": {
+    "javascriptRequired": true,
+    "freeWithoutAccount": [
+      "edit",
+      "preview",
+      "export",
+      "print"
+    ]
+  },
+  "documentation": {
+    "javascriptRequired": false,
+    "index": "https://botc.letshare.fun/llms.txt",
+    "full": "https://botc.letshare.fun/llms-full.txt"
+  },
+  "example": {
+    "title": "Ravenswood",
+    "purpose": "Seven-character layout exercise",
+    "exportLanguage": "en",
+    "input": "https://botc.letshare.fun/examples/ravenswood.json",
+    "playerSheet": "https://botc.letshare.fun/examples/ravenswood.png",
+    "pdf": "https://botc.letshare.fun/examples/ravenswood.pdf",
+    "pdfPages": [
+      "players",
+      "Storyteller"
+    ],
+    "scalePercent": 75,
+    "preview": "https://botc.letshare.fun/?lang=en#/repo/preview?json=%2Fexamples%2Fravenswood.json"
+  },
+  "features": {
+    "import-json": {
+      "input": "JSON array of character IDs or objects, optional _meta",
+      "fileSync": "Requires browser support and file permission"
+    },
+    "repository": {
+      "directory": "https://botc.letshare.fun/scripts/",
+      "manifest": "https://botc.letshare.fun/scripts/json/manifest.json"
+    },
+    "characters": {
+      "maxIconMB": 2
+    },
+    "custom-jinx": {
+      "requiredCharacters": 2
+    },
+    "night-order": {
+      "tracks": [
+        "firstNight",
+        "otherNight"
+      ],
+      "noAction": 0
+    },
+    "layout": {
+      "separateStorytellerSheet": true
+    },
+    "themes": {
+      "maxFontMB": 15,
+      "fontFormats": [
+        "TTF",
+        "OTF",
+        "WOFF",
+        "WOFF2"
+      ]
+    },
+    "export-json": {
+      "formats": [
+        "original",
+        "localized full",
+        "official IDs"
+      ]
+    },
+    "print-pdf": {
+      "formats": [
+        "PDF via browser print dialog",
+        "PNG per page",
+        "ZIP of PNGs"
+      ],
+      "page": "A4 portrait",
+      "imagePixels": [
+        2480,
+        3508
+      ],
+      "scalePercent": {
+        "min": 25,
+        "default": 54,
+        "max": 85
+      }
+    },
+    "cloud": {
+      "signInRequired": true,
+      "uploadsScript": true,
+      "sharedLink": "Anyone with the link can preview and download"
+    },
+    "assistant": {
+      "providerKeyRequired": true,
+      "providerMayCharge": true,
+      "data": "Messages and attachments go to the selected provider"
+    }
+  },
+  "topics": {
+    "index": {
+      "en": {
+        "title": "Docs",
+        "summary": "BOTC Script Tool is a community editor by Onion. Import JSON, edit homebrew jinxes and night order, then print separate player and Storyteller sheets. Editing and export are free without an account.",
+        "url": "https://botc.letshare.fun/docs/",
+        "markdown": "https://botc.letshare.fun/docs/index.md"
+      },
+      "zh-CN": {
+        "title": "使用文档",
+        "summary": "用 Onion 开发的社区工具 BOTC Script Tool 美化剧本。导入 JSON，编辑相克和夜序，分别打印玩家剧本与说书人表。核心编辑和导出免费，无需登录。",
+        "url": "https://botc.letshare.fun/docs/zh-cn/",
+        "markdown": "https://botc.letshare.fun/docs/zh-cn/index.md"
+      },
+      "es": {
+        "title": "Guías",
+        "summary": "BOTC Script Tool es un editor de la comunidad creado por Onion. Importa JSON, edita interacciones y orden nocturno e imprime hojas para jugadores y narrador. Editar y exportar es gratis y no requiere cuenta.",
+        "url": "https://botc.letshare.fun/docs/es/",
+        "markdown": "https://botc.letshare.fun/docs/es/index.md"
+      }
+    },
+    "quick-start": {
+      "en": {
+        "title": "Make your first script",
+        "summary": "Use seven sample characters to learn how to turn JSON into a printable script sheet.",
+        "url": "https://botc.letshare.fun/docs/quick-start/",
+        "markdown": "https://botc.letshare.fun/docs/quick-start.md"
+      },
+      "zh-CN": {
+        "title": "制作第一份剧本",
+        "summary": "用七个角色试做一张练习页，学会从粘贴 JSON 到导出 PDF 的完整流程。",
+        "url": "https://botc.letshare.fun/docs/zh-cn/quick-start/",
+        "markdown": "https://botc.letshare.fun/docs/zh-cn/quick-start.md"
+      },
+      "es": {
+        "title": "Tu primer guion",
+        "summary": "Practica con siete personajes y convierte un ejemplo JSON en una hoja lista para imprimir.",
+        "url": "https://botc.letshare.fun/docs/es/quick-start/",
+        "markdown": "https://botc.letshare.fun/docs/es/quick-start.md"
+      }
+    },
+    "import-json": {
+      "en": {
+        "title": "Import JSON and sync files",
+        "summary": "Paste a script, drop a local file or keep edits in sync with a file on your computer.",
+        "url": "https://botc.letshare.fun/docs/import-json/",
+        "markdown": "https://botc.letshare.fun/docs/import-json.md"
+      },
+      "zh-CN": {
+        "title": "导入 JSON 与文件同步",
+        "summary": "选择粘贴、拖放、简单上传或双向文件同步，处理导入时的格式错误。",
+        "url": "https://botc.letshare.fun/docs/zh-cn/import-json/",
+        "markdown": "https://botc.letshare.fun/docs/zh-cn/import-json.md"
+      },
+      "es": {
+        "title": "Importar y sincronizar JSON",
+        "summary": "Pega texto, carga un archivo o sincroniza los cambios con una copia local.",
+        "url": "https://botc.letshare.fun/docs/es/import-json/",
+        "markdown": "https://botc.letshare.fun/docs/es/import-json.md"
+      }
+    },
+    "repository": {
+      "en": {
+        "title": "Find and adapt a script",
+        "summary": "Browse the script repository, edit a copy or print a reference sheet of all characters.",
+        "url": "https://botc.letshare.fun/docs/repository/",
+        "markdown": "https://botc.letshare.fun/docs/repository.md"
+      },
+      "zh-CN": {
+        "title": "浏览和改编剧本",
+        "summary": "在剧本仓库查找现成剧本，下载后改编，也可以打印完整角色参考表。",
+        "url": "https://botc.letshare.fun/docs/zh-cn/repository/",
+        "markdown": "https://botc.letshare.fun/docs/zh-cn/repository.md"
+      },
+      "es": {
+        "title": "Buscar y adaptar guiones",
+        "summary": "Encuentra un guion en el repositorio, edita una copia o imprime la lista de personajes.",
+        "url": "https://botc.letshare.fun/docs/es/repository/",
+        "markdown": "https://botc.letshare.fun/docs/es/repository.md"
+      }
+    },
+    "characters": {
+      "en": {
+        "title": "Characters and homebrew",
+        "summary": "Pick characters, upload custom icons and edit abilities, teams, IDs and reminders.",
+        "url": "https://botc.letshare.fun/docs/characters/",
+        "markdown": "https://botc.letshare.fun/docs/characters.md"
+      },
+      "zh-CN": {
+        "title": "角色库与自制角色",
+        "summary": "添加、替换和排序角色，上传自制图标，设置能力、提醒标记和角色 ID。",
+        "url": "https://botc.letshare.fun/docs/zh-cn/characters/",
+        "markdown": "https://botc.letshare.fun/docs/zh-cn/characters.md"
+      },
+      "es": {
+        "title": "Personajes e iconos",
+        "summary": "Añade o sustituye personajes, sube iconos y edita habilidades y recordatorios.",
+        "url": "https://botc.letshare.fun/docs/es/characters/",
+        "markdown": "https://botc.letshare.fun/docs/es/characters.md"
+      }
+    },
+    "custom-jinx": {
+      "en": {
+        "title": "Custom jinxes and rules",
+        "summary": "Describe a two-character interaction, add a global scroll or explain states in the footer.",
+        "url": "https://botc.letshare.fun/docs/custom-jinx/",
+        "markdown": "https://botc.letshare.fun/docs/custom-jinx.md"
+      },
+      "zh-CN": {
+        "title": "自定义相克与特殊规则",
+        "summary": "为两个角色编写相克，给全局规则加卷轴，或在页脚解释中毒和醉酒。",
+        "url": "https://botc.letshare.fun/docs/zh-cn/custom-jinx/",
+        "markdown": "https://botc.letshare.fun/docs/zh-cn/custom-jinx.md"
+      },
+      "es": {
+        "title": "Interacciones y reglas",
+        "summary": "Explica una interacción entre dos personajes, una regla global o un estado.",
+        "url": "https://botc.letshare.fun/docs/es/custom-jinx/",
+        "markdown": "https://botc.letshare.fun/docs/es/custom-jinx.md"
+      }
+    },
+    "night-order": {
+      "en": {
+        "title": "Night order and reminders",
+        "summary": "Arrange the first night and other nights separately and print a Storyteller reference.",
+        "url": "https://botc.letshare.fun/docs/night-order/",
+        "markdown": "https://botc.letshare.fun/docs/night-order.md"
+      },
+      "zh-CN": {
+        "title": "夜间顺序与说书人表",
+        "summary": "分别安排首夜和其他夜晚的行动，给说书人准备可打印的唤醒提示。",
+        "url": "https://botc.letshare.fun/docs/zh-cn/night-order/",
+        "markdown": "https://botc.letshare.fun/docs/zh-cn/night-order.md"
+      },
+      "es": {
+        "title": "Orden nocturno",
+        "summary": "Configura por separado la primera noche y las demás y prepara la hoja del narrador.",
+        "url": "https://botc.letshare.fun/docs/es/night-order/",
+        "markdown": "https://botc.letshare.fun/docs/es/night-order.md"
+      }
+    },
+    "layout": {
+      "en": {
+        "title": "Arrange the canvas",
+        "summary": "Position titles, credits, scrolls and images and divide a long script across two pages.",
+        "url": "https://botc.letshare.fun/docs/layout/",
+        "markdown": "https://botc.letshare.fun/docs/layout.md"
+      },
+      "zh-CN": {
+        "title": "画布与双页排版",
+        "summary": "移动标题、署名、卷轴和页脚图片，安排第二页并恢复误改的布局。",
+        "url": "https://botc.letshare.fun/docs/zh-cn/layout/",
+        "markdown": "https://botc.letshare.fun/docs/zh-cn/layout.md"
+      },
+      "es": {
+        "title": "Composición y páginas",
+        "summary": "Mueve títulos, créditos, pergaminos e imágenes y distribuye un guion largo en dos páginas.",
+        "url": "https://botc.letshare.fun/docs/es/layout/",
+        "markdown": "https://botc.letshare.fun/docs/es/layout.md"
+      }
+    },
+    "themes": {
+      "en": {
+        "title": "Themes, fonts and backgrounds",
+        "summary": "Change the paper, night rails, typefaces and card spacing without editing script JSON.",
+        "url": "https://botc.letshare.fun/docs/themes/",
+        "markdown": "https://botc.letshare.fun/docs/themes.md"
+      },
+      "zh-CN": {
+        "title": "背景、主题与字体",
+        "summary": "选择预设主题或自定义背景，统一字体、角色图标和卡片间距。",
+        "url": "https://botc.letshare.fun/docs/zh-cn/themes/",
+        "markdown": "https://botc.letshare.fun/docs/zh-cn/themes.md"
+      },
+      "es": {
+        "title": "Temas, fondos y fuentes",
+        "summary": "Personaliza el papel, las columnas nocturnas, los tipos de letra y los espacios.",
+        "url": "https://botc.letshare.fun/docs/es/themes/",
+        "markdown": "https://botc.letshare.fun/docs/es/themes.md"
+      }
+    },
+    "export-json": {
+      "en": {
+        "title": "Which JSON should I export?",
+        "summary": "Choose a format for continued editing, localized character text or language switching.",
+        "url": "https://botc.letshare.fun/docs/export-json/",
+        "markdown": "https://botc.letshare.fun/docs/export-json.md"
+      },
+      "zh-CN": {
+        "title": "选择 JSON 导出格式",
+        "summary": "按继续编辑、固定当前语言或跨语言分享三种用途选择导出方式。",
+        "url": "https://botc.letshare.fun/docs/zh-cn/export-json/",
+        "markdown": "https://botc.letshare.fun/docs/zh-cn/export-json.md"
+      },
+      "es": {
+        "title": "Formatos de JSON",
+        "summary": "Elige entre seguir editando, fijar el idioma actual o permitir que otros cambien de idioma.",
+        "url": "https://botc.letshare.fun/docs/es/export-json/",
+        "markdown": "https://botc.letshare.fun/docs/es/export-json.md"
+      }
+    },
+    "print-pdf": {
+      "en": {
+        "title": "Print A4, PDF and images",
+        "summary": "Check page breaks and scale, then save a PDF, a single PNG or a ZIP of all pages.",
+        "url": "https://botc.letshare.fun/docs/print-pdf/",
+        "markdown": "https://botc.letshare.fun/docs/print-pdf.md"
+      },
+      "zh-CN": {
+        "title": "A4 打印、PDF 与图片",
+        "summary": "检查分页和缩放，把剧本保存成 PDF、单页 PNG 或多页 ZIP。",
+        "url": "https://botc.letshare.fun/docs/zh-cn/print-pdf/",
+        "markdown": "https://botc.letshare.fun/docs/zh-cn/print-pdf.md"
+      },
+      "es": {
+        "title": "Imprimir y guardar PDF",
+        "summary": "Comprueba la escala A4 y descarga un PDF, un PNG o un ZIP con todas las páginas.",
+        "url": "https://botc.letshare.fun/docs/es/print-pdf/",
+        "markdown": "https://botc.letshare.fun/docs/es/print-pdf.md"
+      }
+    },
+    "cloud": {
+      "en": {
+        "title": "Cloud scripts and sharing",
+        "summary": "Save and reopen scripts across devices or create a link for someone to preview your work.",
+        "url": "https://botc.letshare.fun/docs/cloud/",
+        "markdown": "https://botc.letshare.fun/docs/cloud.md"
+      },
+      "zh-CN": {
+        "title": "云存储与分享",
+        "summary": "保存和加载云端剧本，创建可预览的分享链接，区分本地文件和云端副本。",
+        "url": "https://botc.letshare.fun/docs/zh-cn/cloud/",
+        "markdown": "https://botc.letshare.fun/docs/zh-cn/cloud.md"
+      },
+      "es": {
+        "title": "Nube y enlaces",
+        "summary": "Guarda y abre guiones en otros dispositivos o comparte una vista previa.",
+        "url": "https://botc.letshare.fun/docs/es/cloud/",
+        "markdown": "https://botc.letshare.fun/docs/es/cloud.md"
+      }
+    },
+    "assistant": {
+      "en": {
+        "title": "AI Storyteller",
+        "summary": "Connect a model, ask about rules with screenshots and review proposed edits before applying them.",
+        "url": "https://botc.letshare.fun/docs/assistant/",
+        "markdown": "https://botc.letshare.fun/docs/assistant.md"
+      },
+      "zh-CN": {
+        "title": "AI 说书人",
+        "summary": "配置模型，查证规则，上传截图提问，并在应用修改前核对参数。",
+        "url": "https://botc.letshare.fun/docs/zh-cn/assistant/",
+        "markdown": "https://botc.letshare.fun/docs/zh-cn/assistant.md"
+      },
+      "es": {
+        "title": "Narrador con IA",
+        "summary": "Configura un modelo, consulta reglas con capturas y revisa los cambios propuestos.",
+        "url": "https://botc.letshare.fun/docs/es/assistant/",
+        "markdown": "https://botc.letshare.fun/docs/es/assistant.md"
+      }
+    },
+    "faq": {
+      "en": {
+        "title": "Troubleshooting",
+        "summary": "Resolve unexpected characters, missing pictures, extra pages and lost layout settings.",
+        "url": "https://botc.letshare.fun/docs/faq/",
+        "markdown": "https://botc.letshare.fun/docs/faq.md"
+      },
+      "zh-CN": {
+        "title": "常见问题与恢复",
+        "summary": "排查角色无法编辑、预览溢出、缺图以及文件保存问题。",
+        "url": "https://botc.letshare.fun/docs/zh-cn/faq/",
+        "markdown": "https://botc.letshare.fun/docs/zh-cn/faq.md"
+      },
+      "es": {
+        "title": "Resolver problemas",
+        "summary": "Corrige personajes inesperados, imágenes ausentes, páginas adicionales y errores al guardar.",
+        "url": "https://botc.letshare.fun/docs/es/faq/",
+        "markdown": "https://botc.letshare.fun/docs/es/faq.md"
+      }
+    },
+    "choose-a-tool": {
+      "en": {
+        "title": "Which BOTC script maker should I use?",
+        "summary": "For a list of official characters, start with The Pandemonium Institute’s Script Tool. For custom art, editable jinxes or separate print layouts, try Onion’s independent BOTC Script Tool. You can move between them with JSON.",
+        "url": "https://botc.letshare.fun/docs/choose-a-tool/",
+        "markdown": "https://botc.letshare.fun/docs/choose-a-tool.md"
+      },
+      "zh-CN": {
+        "title": "血染钟楼剧本生成器怎么选？",
+        "summary": "只想挑选官方角色、分享角色列表，可以从官方工具开始。要做彩色 A4 板子、编辑自定义相克或调整夜序，可以把 JSON 导入 Onion 开发的社区工具 BOTC Script Tool。",
+        "url": "https://botc.letshare.fun/docs/zh-cn/choose-a-tool/",
+        "markdown": "https://botc.letshare.fun/docs/zh-cn/choose-a-tool.md"
+      },
+      "es": {
+        "title": "¿Qué editor de guiones de BOTC elijo?",
+        "summary": "Para elegir personajes oficiales, empieza con la herramienta de The Pandemonium Institute. Para personalizar el diseño, las interacciones o el orden nocturno, abre el JSON en BOTC Script Tool, un editor independiente de Onion.",
+        "url": "https://botc.letshare.fun/docs/es/choose-a-tool/",
+        "markdown": "https://botc.letshare.fun/docs/es/choose-a-tool.md"
+      }
+    },
+    "examples": {
+      "en": {
+        "title": "From BOTC JSON to a printable A4 script",
+        "summary": "Ravenswood is a seven-character layout exercise. Compare the input with a player handout and a separate Storyteller night sheet exported from BOTC Script Tool. The sample files are in English.",
+        "url": "https://botc.letshare.fun/examples/",
+        "markdown": "https://botc.letshare.fun/docs/examples.md"
+      },
+      "zh-CN": {
+        "title": "从剧本 JSON 到 A4 彩色打印稿",
+        "summary": "用七个角色的 Ravenswood 练习剧本，对照原始 JSON、玩家剧本和说书人夜序表。样张由 BOTC Script Tool 英文版导出，适合练习排版。",
+        "url": "https://botc.letshare.fun/examples/zh-cn/",
+        "markdown": "https://botc.letshare.fun/docs/zh-cn/examples.md"
+      },
+      "es": {
+        "title": "Del JSON de BOTC al guion impreso en A4",
+        "summary": "Ravenswood es un ejemplo de maquetación con siete personajes. Compara el JSON con la hoja de jugadores y el orden nocturno del narrador. Los archivos se generaron con BOTC Script Tool en inglés.",
+        "url": "https://botc.letshare.fun/examples/es/",
+        "markdown": "https://botc.letshare.fun/docs/es/examples.md"
+      }
+    },
+    "homebrew": {
+      "en": {
+        "title": "Make a homebrew script for playtesting",
+        "summary": "Use BOTC Script Tool to add a character, describe an interaction and check what the Storyteller sees at night. This walkthrough uses a fictional test character and a house rule.",
+        "url": "https://botc.letshare.fun/docs/homebrew/",
+        "markdown": "https://botc.letshare.fun/docs/homebrew.md"
+      },
+      "zh-CN": {
+        "title": "怎么做一份能测试的自制剧本？",
+        "summary": "用 BOTC Script Tool 添加自制角色、编写相克，再核对说书人的夜间提醒。这里的「档案员」和相克都是测试用的自创规则。",
+        "url": "https://botc.letshare.fun/docs/zh-cn/homebrew/",
+        "markdown": "https://botc.letshare.fun/docs/zh-cn/homebrew.md"
+      },
+      "es": {
+        "title": "Prueba un guion con personajes propios",
+        "summary": "Con BOTC Script Tool puedes crear un personaje, describir una interacción y revisar las instrucciones del narrador. El Archivero y la regla de esta guía se inventaron para la prueba.",
+        "url": "https://botc.letshare.fun/docs/es/homebrew/",
+        "markdown": "https://botc.letshare.fun/docs/es/homebrew.md"
+      }
+    }
+  }
+}

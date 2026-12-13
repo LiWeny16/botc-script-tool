@@ -24,6 +24,363 @@
   <url>
     <loc>https://botc.letshare.fun/scripts/</loc>
   </url>
+  <url>
+    <loc>https://botc.letshare.fun/docs/zh-cn/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://botc.letshare.fun/docs/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://botc.letshare.fun/docs/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://botc.letshare.fun/docs/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://botc.letshare.fun/docs/"/>
+  </url>
+  <url>
+    <loc>https://botc.letshare.fun/docs/zh-cn/quick-start/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://botc.letshare.fun/docs/zh-cn/quick-start/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://botc.letshare.fun/docs/quick-start/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://botc.letshare.fun/docs/es/quick-start/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://botc.letshare.fun/docs/quick-start/"/>
+  </url>
+  <url>
+    <loc>https://botc.letshare.fun/docs/zh-cn/import-json/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://botc.letshare.fun/docs/zh-cn/import-json/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://botc.letshare.fun/docs/import-json/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://botc.letshare.fun/docs/es/import-json/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://botc.letshare.fun/docs/import-json/"/>
+  </url>
+  <url>
+    <loc>https://botc.letshare.fun/docs/zh-cn/repository/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://botc.letshare.fun/docs/zh-cn/repository/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://botc.letshare.fun/docs/repository/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://botc.letshare.fun/docs/es/repository/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://botc.letshare.fun/docs/repository/"/>
+  </url>
+  <url>
+    <loc>https://botc.letshare.fun/docs/zh-cn/characters/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://botc.letshare.fun/docs/zh-cn/characters/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://botc.letshare.fun/docs/characters/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://botc.letshare.fun/docs/es/characters/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://botc.letshare.fun/docs/characters/"/>
+  </url>
+  <url>
+    <loc>https://botc.letshare.fun/docs/zh-cn/custom-jinx/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://botc.letshare.fun/docs/zh-cn/custom-jinx/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://botc.letshare.fun/docs/custom-jinx/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://botc.letshare.fun/docs/es/custom-jinx/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://botc.letshare.fun/docs/custom-jinx/"/>
+  </url>
+  <url>
+    <loc>https://botc.letshare.fun/docs/zh-cn/night-order/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://botc.letshare.fun/docs/zh-cn/night-order/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://botc.letshare.fun/docs/night-order/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://botc.letshare.fun/docs/es/night-order/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://botc.letshare.fun/docs/night-order/"/>
+  </url>
+  <url>
+    <loc>https://botc.letshare.fun/docs/zh-cn/layout/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://botc.letshare.fun/docs/zh-cn/layout/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://botc.letshare.fun/docs/layout/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://botc.letshare.fun/docs/es/layout/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://botc.letshare.fun/docs/layout/"/>
+  </url>
+  <url>
+    <loc>https://botc.letshare.fun/docs/zh-cn/themes/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://botc.letshare.fun/docs/zh-cn/themes/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://botc.letshare.fun/docs/themes/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://botc.letshare.fun/docs/es/themes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://botc.letshare.fun/docs/themes/"/>
+  </url>
+  <url>
+    <loc>https://botc.letshare.fun/docs/zh-cn/export-json/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://botc.letshare.fun/docs/zh-cn/export-json/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://botc.letshare.fun/docs/export-json/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://botc.letshare.fun/docs/es/export-json/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://botc.letshare.fun/docs/export-json/"/>
+  </url>
+  <url>
+    <loc>https://botc.letshare.fun/docs/zh-cn/print-pdf/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://botc.letshare.fun/docs/zh-cn/print-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://botc.letshare.fun/docs/print-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://botc.letshare.fun/docs/es/print-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://botc.letshare.fun/docs/print-pdf/"/>
+  </url>
+  <url>
+    <loc>https://botc.letshare.fun/docs/zh-cn/cloud/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://botc.letshare.fun/docs/zh-cn/cloud/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://botc.letshare.fun/docs/cloud/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://botc.letshare.fun/docs/es/cloud/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://botc.letshare.fun/docs/cloud/"/>
+  </url>
+  <url>
+    <loc>https://botc.letshare.fun/docs/zh-cn/assistant/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://botc.letshare.fun/docs/zh-cn/assistant/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://botc.letshare.fun/docs/assistant/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://botc.letshare.fun/docs/es/assistant/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://botc.letshare.fun/docs/assistant/"/>
+  </url>
+  <url>
+    <loc>https://botc.letshare.fun/docs/zh-cn/faq/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://botc.letshare.fun/docs/zh-cn/faq/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://botc.letshare.fun/docs/faq/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://botc.letshare.fun/docs/es/faq/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://botc.letshare.fun/docs/faq/"/>
+  </url>
+  <url>
+    <loc>https://botc.letshare.fun/docs/zh-cn/choose-a-tool/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://botc.letshare.fun/docs/zh-cn/choose-a-tool/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://botc.letshare.fun/docs/choose-a-tool/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://botc.letshare.fun/docs/es/choose-a-tool/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://botc.letshare.fun/docs/choose-a-tool/"/>
+  </url>
+  <url>
+    <loc>https://botc.letshare.fun/examples/zh-cn/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://botc.letshare.fun/examples/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://botc.letshare.fun/examples/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://botc.letshare.fun/examples/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://botc.letshare.fun/examples/"/>
+  </url>
+  <url>
+    <loc>https://botc.letshare.fun/docs/zh-cn/homebrew/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://botc.letshare.fun/docs/zh-cn/homebrew/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://botc.letshare.fun/docs/homebrew/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://botc.letshare.fun/docs/es/homebrew/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://botc.letshare.fun/docs/homebrew/"/>
+  </url>
+  <url>
+    <loc>https://botc.letshare.fun/docs/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://botc.letshare.fun/docs/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://botc.letshare.fun/docs/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://botc.letshare.fun/docs/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://botc.letshare.fun/docs/"/>
+  </url>
+  <url>
+    <loc>https://botc.letshare.fun/docs/quick-start/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://botc.letshare.fun/docs/zh-cn/quick-start/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://botc.letshare.fun/docs/quick-start/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://botc.letshare.fun/docs/es/quick-start/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://botc.letshare.fun/docs/quick-start/"/>
+  </url>
+  <url>
+    <loc>https://botc.letshare.fun/docs/import-json/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://botc.letshare.fun/docs/zh-cn/import-json/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://botc.letshare.fun/docs/import-json/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://botc.letshare.fun/docs/es/import-json/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://botc.letshare.fun/docs/import-json/"/>
+  </url>
+  <url>
+    <loc>https://botc.letshare.fun/docs/repository/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://botc.letshare.fun/docs/zh-cn/repository/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://botc.letshare.fun/docs/repository/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://botc.letshare.fun/docs/es/repository/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://botc.letshare.fun/docs/repository/"/>
+  </url>
+  <url>
+    <loc>https://botc.letshare.fun/docs/characters/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://botc.letshare.fun/docs/zh-cn/characters/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://botc.letshare.fun/docs/characters/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://botc.letshare.fun/docs/es/characters/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://botc.letshare.fun/docs/characters/"/>
+  </url>
+  <url>
+    <loc>https://botc.letshare.fun/docs/custom-jinx/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://botc.letshare.fun/docs/zh-cn/custom-jinx/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://botc.letshare.fun/docs/custom-jinx/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://botc.letshare.fun/docs/es/custom-jinx/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://botc.letshare.fun/docs/custom-jinx/"/>
+  </url>
+  <url>
+    <loc>https://botc.letshare.fun/docs/night-order/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://botc.letshare.fun/docs/zh-cn/night-order/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://botc.letshare.fun/docs/night-order/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://botc.letshare.fun/docs/es/night-order/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://botc.letshare.fun/docs/night-order/"/>
+  </url>
+  <url>
+    <loc>https://botc.letshare.fun/docs/layout/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://botc.letshare.fun/docs/zh-cn/layout/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://botc.letshare.fun/docs/layout/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://botc.letshare.fun/docs/es/layout/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://botc.letshare.fun/docs/layout/"/>
+  </url>
+  <url>
+    <loc>https://botc.letshare.fun/docs/themes/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://botc.letshare.fun/docs/zh-cn/themes/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://botc.letshare.fun/docs/themes/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://botc.letshare.fun/docs/es/themes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://botc.letshare.fun/docs/themes/"/>
+  </url>
+  <url>
+    <loc>https://botc.letshare.fun/docs/export-json/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://botc.letshare.fun/docs/zh-cn/export-json/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://botc.letshare.fun/docs/export-json/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://botc.letshare.fun/docs/es/export-json/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://botc.letshare.fun/docs/export-json/"/>
+  </url>
+  <url>
+    <loc>https://botc.letshare.fun/docs/print-pdf/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://botc.letshare.fun/docs/zh-cn/print-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://botc.letshare.fun/docs/print-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://botc.letshare.fun/docs/es/print-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://botc.letshare.fun/docs/print-pdf/"/>
+  </url>
+  <url>
+    <loc>https://botc.letshare.fun/docs/cloud/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://botc.letshare.fun/docs/zh-cn/cloud/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://botc.letshare.fun/docs/cloud/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://botc.letshare.fun/docs/es/cloud/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://botc.letshare.fun/docs/cloud/"/>
+  </url>
+  <url>
+    <loc>https://botc.letshare.fun/docs/assistant/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://botc.letshare.fun/docs/zh-cn/assistant/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://botc.letshare.fun/docs/assistant/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://botc.letshare.fun/docs/es/assistant/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://botc.letshare.fun/docs/assistant/"/>
+  </url>
+  <url>
+    <loc>https://botc.letshare.fun/docs/faq/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://botc.letshare.fun/docs/zh-cn/faq/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://botc.letshare.fun/docs/faq/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://botc.letshare.fun/docs/es/faq/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://botc.letshare.fun/docs/faq/"/>
+  </url>
+  <url>
+    <loc>https://botc.letshare.fun/docs/choose-a-tool/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://botc.letshare.fun/docs/zh-cn/choose-a-tool/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://botc.letshare.fun/docs/choose-a-tool/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://botc.letshare.fun/docs/es/choose-a-tool/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://botc.letshare.fun/docs/choose-a-tool/"/>
+  </url>
+  <url>
+    <loc>https://botc.letshare.fun/examples/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://botc.letshare.fun/examples/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://botc.letshare.fun/examples/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://botc.letshare.fun/examples/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://botc.letshare.fun/examples/"/>
+  </url>
+  <url>
+    <loc>https://botc.letshare.fun/docs/homebrew/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://botc.letshare.fun/docs/zh-cn/homebrew/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://botc.letshare.fun/docs/homebrew/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://botc.letshare.fun/docs/es/homebrew/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://botc.letshare.fun/docs/homebrew/"/>
+  </url>
+  <url>
+    <loc>https://botc.letshare.fun/docs/es/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://botc.letshare.fun/docs/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://botc.letshare.fun/docs/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://botc.letshare.fun/docs/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://botc.letshare.fun/docs/"/>
+  </url>
+  <url>
+    <loc>https://botc.letshare.fun/docs/es/quick-start/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://botc.letshare.fun/docs/zh-cn/quick-start/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://botc.letshare.fun/docs/quick-start/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://botc.letshare.fun/docs/es/quick-start/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://botc.letshare.fun/docs/quick-start/"/>
+  </url>
+  <url>
+    <loc>https://botc.letshare.fun/docs/es/import-json/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://botc.letshare.fun/docs/zh-cn/import-json/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://botc.letshare.fun/docs/import-json/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://botc.letshare.fun/docs/es/import-json/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://botc.letshare.fun/docs/import-json/"/>
+  </url>
+  <url>
+    <loc>https://botc.letshare.fun/docs/es/repository/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://botc.letshare.fun/docs/zh-cn/repository/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://botc.letshare.fun/docs/repository/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://botc.letshare.fun/docs/es/repository/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://botc.letshare.fun/docs/repository/"/>
+  </url>
+  <url>
+    <loc>https://botc.letshare.fun/docs/es/characters/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://botc.letshare.fun/docs/zh-cn/characters/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://botc.letshare.fun/docs/characters/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://botc.letshare.fun/docs/es/characters/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://botc.letshare.fun/docs/characters/"/>
+  </url>
+  <url>
+    <loc>https://botc.letshare.fun/docs/es/custom-jinx/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://botc.letshare.fun/docs/zh-cn/custom-jinx/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://botc.letshare.fun/docs/custom-jinx/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://botc.letshare.fun/docs/es/custom-jinx/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://botc.letshare.fun/docs/custom-jinx/"/>
+  </url>
+  <url>
+    <loc>https://botc.letshare.fun/docs/es/night-order/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://botc.letshare.fun/docs/zh-cn/night-order/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://botc.letshare.fun/docs/night-order/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://botc.letshare.fun/docs/es/night-order/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://botc.letshare.fun/docs/night-order/"/>
+  </url>
+  <url>
+    <loc>https://botc.letshare.fun/docs/es/layout/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://botc.letshare.fun/docs/zh-cn/layout/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://botc.letshare.fun/docs/layout/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://botc.letshare.fun/docs/es/layout/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://botc.letshare.fun/docs/layout/"/>
+  </url>
+  <url>
+    <loc>https://botc.letshare.fun/docs/es/themes/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://botc.letshare.fun/docs/zh-cn/themes/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://botc.letshare.fun/docs/themes/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://botc.letshare.fun/docs/es/themes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://botc.letshare.fun/docs/themes/"/>
+  </url>
+  <url>
+    <loc>https://botc.letshare.fun/docs/es/export-json/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://botc.letshare.fun/docs/zh-cn/export-json/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://botc.letshare.fun/docs/export-json/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://botc.letshare.fun/docs/es/export-json/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://botc.letshare.fun/docs/export-json/"/>
+  </url>
+  <url>
+    <loc>https://botc.letshare.fun/docs/es/print-pdf/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://botc.letshare.fun/docs/zh-cn/print-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://botc.letshare.fun/docs/print-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://botc.letshare.fun/docs/es/print-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://botc.letshare.fun/docs/print-pdf/"/>
+  </url>
+  <url>
+    <loc>https://botc.letshare.fun/docs/es/cloud/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://botc.letshare.fun/docs/zh-cn/cloud/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://botc.letshare.fun/docs/cloud/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://botc.letshare.fun/docs/es/cloud/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://botc.letshare.fun/docs/cloud/"/>
+  </url>
+  <url>
+    <loc>https://botc.letshare.fun/docs/es/assistant/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://botc.letshare.fun/docs/zh-cn/assistant/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://botc.letshare.fun/docs/assistant/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://botc.letshare.fun/docs/es/assistant/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://botc.letshare.fun/docs/assistant/"/>
+  </url>
+  <url>
+    <loc>https://botc.letshare.fun/docs/es/faq/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://botc.letshare.fun/docs/zh-cn/faq/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://botc.letshare.fun/docs/faq/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://botc.letshare.fun/docs/es/faq/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://botc.letshare.fun/docs/faq/"/>
+  </url>
+  <url>
+    <loc>https://botc.letshare.fun/docs/es/choose-a-tool/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://botc.letshare.fun/docs/zh-cn/choose-a-tool/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://botc.letshare.fun/docs/choose-a-tool/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://botc.letshare.fun/docs/es/choose-a-tool/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://botc.letshare.fun/docs/choose-a-tool/"/>
+  </url>
+  <url>
+    <loc>https://botc.letshare.fun/examples/es/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://botc.letshare.fun/examples/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://botc.letshare.fun/examples/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://botc.letshare.fun/examples/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://botc.letshare.fun/examples/"/>
+  </url>
+  <url>
+    <loc>https://botc.letshare.fun/docs/es/homebrew/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://botc.letshare.fun/docs/zh-cn/homebrew/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://botc.letshare.fun/docs/homebrew/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://botc.letshare.fun/docs/es/homebrew/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://botc.letshare.fun/docs/homebrew/"/>
+  </url>
   <url><loc>https://botc.letshare.fun/scripts/custom-script-c8d7cb91.html</loc></url>
   <url><loc>https://botc.letshare.fun/scripts/custom-v3-0-d2482f19.html</loc></url>
   <url><loc>https://botc.letshare.fun/scripts/custom-script-ce2d3b8f.html</loc></url>

@@ -1,0 +1,182 @@
+/* Documentation shares the editor's parchment, fir ink, brass and cranberry. */
+:root {
+  --ink: #2c2416;
+  --fir: #183b32;
+  --wine: #762d37;
+  --secondary: #665e52;
+  --line: #e4dece;
+  --paper: #fffefa;
+  --bar: 72px;
+  --rail: 252px;
+  --gutter: clamp(24px, 4vw, 64px);
+  font: 16px/1.7 "Segoe UI", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  scroll-padding-top: calc(var(--bar) + 24px);
+}
+* { box-sizing: border-box }
+body, h1, h2, p { margin: 0 }
+body:has(dialog[open]) { overflow: hidden }
+a { text-decoration: none; color: inherit }
+a, button, summary { touch-action: manipulation; cursor: pointer }
+button, input { color: inherit; font: inherit; border: 0; padding: 0; background: none }
+a, button { transition: background-color .14s, color .14s, border-color .14s }
+button:active, .primary:active { transform: scale(.96) }
+svg { flex: none }
+:focus-visible { outline: 3px solid #0078ba; outline-offset: 2px }
+h1, h2 { line-height: 1.3; color: var(--fir); text-wrap: balance }
+h1, .topics h2, article h2, .brand span { font-family: Georgia, "Source Han Serif SC", "Songti SC", SimSun, serif }
+h1 { font-size: clamp(2rem, 3vw, 2.7rem) }
+header { position: sticky; inset-block-start: 0; z-index: 4; border-bottom: 1px solid var(--line); background: var(--paper) }
+.bar, .frame { max-width: 1440px; margin: auto; padding-inline: var(--gutter) }
+.bar, .brand, .primary, #find, summary, #nav a, .crumb, aside strong, .adjacent a, .field, pre button {
+  display: flex; align-items: center; gap: 9px;
+}
+.bar { height: var(--bar); gap: 24px }
+.brand { color: var(--fir); white-space: nowrap; width: var(--rail); font-size: 21px; font-weight: bold }
+.brand b { font: 600 15px/1.4 "Segoe UI", "Microsoft YaHei", sans-serif; border-left: 1px solid #c6baa2; padding-left: 12px; margin-left: 3px }
+#find { min-height: 40px; width: min(32vw, 410px); margin-right: auto; border: 1px solid var(--line); border-radius: 7px; padding: 6px 10px 6px 14px; color: var(--secondary); font-size: 14px; background: #faf9f4 }
+#find:hover, .tile:hover, .adjacent a:hover { border-color: #a58d68; background: #fbf8ed }
+kbd { margin-left: auto; border: 1px solid var(--line); border-radius: 4px; font: 12px/1.6 "Segoe UI", sans-serif; padding: 0 6px; background: white }
+.primary { display: inline-flex; justify-content: center; padding: 8px 16px; min-height: 40px; border-radius: 6px; font-weight: 600; font-size: 14px; background: var(--fir); color: white; white-space: nowrap }
+.primary:hover { background: #325b4e }
+.languages { position: relative; font-size: 14px; color: var(--fir) }
+summary { list-style: none; min-height: 40px }
+summary::-webkit-details-marker { display: none }
+.languages div { position: absolute; top: 100%; right: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 6px 24px #38271215; width: 152px; padding: 5px }
+.languages a { display: block; padding: 9px 14px; border-radius: 5px }
+.languages a:hover, #nav a:hover, #results a:hover, #results a:focus-visible { background: #f5f1e7; color: var(--fir) }
+#menu, .local { display: none }
+.frame { display: grid; grid-template-columns: var(--rail) minmax(0, 1fr); gap: var(--gutter) }
+#nav, aside { position: sticky; align-self: start; top: calc(var(--bar) + 1px); max-height: calc(100dvh - var(--bar) - 1px); overflow: auto; scrollbar-width: thin }
+#nav { border-right: 1px solid var(--line); min-height: calc(100dvh - var(--bar) - 1px); padding: 28px 20px 28px 0; font-size: 14px; color: #514b40 }
+#nav a { min-height: 38px; padding: 6px 10px; border-radius: 6px; line-height: 1.4 }
+#nav svg { color: #607963 }
+#nav h2 { padding: 22px 10px 7px; color: var(--wine); font-size: 13px }
+#nav a[aria-current], .languages a[aria-current] { color: var(--fir); background: #e8efe6; box-shadow: inset 3px 0 #607963; font-weight: 700 }
+.repo { margin-top: 22px; border: 1px solid var(--line) }
+.repo svg:last-child { margin-left: auto }
+main { min-width: 0; padding-block: 38px 90px }
+.hero {
+  position: relative; isolation: isolate; overflow: hidden; border: 1px solid #deceaa; border-radius: 12px;
+  background: linear-gradient(120deg, #fcf9ee 10%, #f6eed6 70%, #f4e7c4);
+  padding: clamp(24px, 3.5vw, 52px);
+}
+.hero::before {
+  content: ""; position: absolute; z-index: -1; inset: 0 -3% 0 12%;
+  background: url("/imgs/images/background/back_town.webp") left bottom / 100% auto no-repeat;
+  mask-image: linear-gradient(75deg, transparent 34%, #0001 50%, #000 65%);
+}
+.hero div { max-width: 58% }
+.hero p { margin: 14px 0 22px; font-size: 16px; color: #554d3d; text-wrap: pretty }
+.hero .primary { background: var(--wine); min-height: 43px; padding-inline: 18px }
+.hero .primary:hover { background: #59212b }
+.hero-links, .resources { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 20px }
+.hero-links a:not(.primary), .resources a { color: #075780; text-decoration: underline; text-underline-offset: 4px; padding: 9px 0 }
+.hero-links a:not(.primary) { font-size: 15px; font-weight: 600 }
+.resources { padding-top: 16px; margin-top: 40px; border-top: 1px solid var(--line); font-size: 14px }
+.topics { margin-top: 34px }
+.topics h2 { font-size: 23px; margin-bottom: 16px; display: flex; align-items: center; gap: 18px }
+.topics h2::after { content: ""; height: 1px; flex: 1; background: var(--line) }
+.tiles { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px }
+.tile { display: flex; align-items: flex-start; gap: 15px; padding: 20px; border: 1px solid var(--line); border-radius: 9px; background: #fff }
+.symbol { display: grid; place-items: center; flex: none; width: 37px; height: 37px; border-radius: 8px; background: #ecf1e9; color: #355641 }
+.topics:nth-child(odd) .symbol { background: #f7eee8; color: var(--wine) }
+.tile strong { color: var(--fir); font-size: 17px; line-height: 1.45 }
+.tile span span { display: block; font-size: 14px; line-height: 1.65; margin-top: 5px; color: var(--secondary) }
+.tile > svg { margin: 5px 0 0 auto; color: #948671 }
+@media (min-width: 681px) {
+  .tiles:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0,1fr)) }
+  .tiles:has(> :nth-child(3):last-child) .tile { display: grid; grid-template-columns: 1fr auto; gap: 12px }
+  .tiles:has(> :nth-child(3):last-child) .tile span:nth-child(2) { grid-column: 1/-1 }
+  .tiles:has(> :nth-child(3):last-child) .tile > svg { grid-area: 1 / 2; margin-top: 10px }
+}
+.reading { display: grid; grid-template-columns: minmax(0,1fr) 190px; gap: var(--gutter) }
+article { overflow-wrap: anywhere; max-width: 78ch; line-height: 1.85 }
+.crumb { color: var(--wine); font-size: 14px; margin-bottom: 22px }
+.lead { font-size: 18px; color: var(--secondary); margin-top: 16px; padding-bottom: 26px; border-bottom: 1px solid var(--line) }
+article section { margin-top: 34px }
+article h2 { font-size: 24px; margin-bottom: 14px }
+article h2 a:hover::after { content: " #"; color: #a58d68 }
+article p a, article li a, .crumb a:hover { text-decoration: underline; text-underline-offset: 4px; color: #075780 }
+article p + p, article li + li { margin-top: 14px }
+article ol { padding-left: 1.4em }
+article li::marker { color: var(--wine); font-weight: 700 }
+article img { display: block; max-width: min(100%, 560px); height: auto; border: 1px solid var(--line); border-radius: 8px; margin: 24px auto; background: white }
+article img[src$="-editor.png"] { max-width: 100% }
+article img[src$="/ravenswood.png"] { width: 100%; max-width: 100% }
+article table { margin: 20px 0; border-collapse: collapse; font-size: 15px; line-height: 1.6; width: 100%; table-layout: fixed }
+article th, article td { padding: 12px; text-align: left; vertical-align: top; border: 1px solid var(--line) }
+article th { color: var(--fir); background: #ecf1e9 }
+article td a { color: #075780; text-decoration: underline; text-underline-offset: 3px }
+article p a[download] { font-weight: 600 }
+article a:has(img) { display: block; cursor: zoom-in }
+details[open] summary svg:last-child { transform: rotate(180deg) }
+pre { position: relative; padding: 50px 20px 20px; background: #183b32; color: #fff7de; border-radius: 8px; white-space: pre-wrap; overflow-wrap: anywhere; font: 14px/1.7 Consolas, monospace }
+pre button { position: absolute; top: 7px; right: 10px; min-height: 36px; padding: 4px 10px; border-radius: 5px; font: 13px "Segoe UI", sans-serif; background: #ffffff15 }
+aside { padding-top: 7px; top: calc(var(--bar) + 39px); font-size: 14px }
+aside strong { margin-bottom: 12px }
+aside a, .local a { display: block; padding: 7px 12px; border-left: 1px solid var(--line); color: var(--secondary) }
+aside a:hover, aside a[aria-current], .local a:hover { color: var(--wine); border-color: var(--wine); background: #faf6ef }
+.adjacent { display: flex; gap: 10px; margin-top: 44px }
+.adjacent a { flex: 1; justify-content: space-between; border-radius: 8px; padding: 15px; border: 1px solid var(--line); color: var(--fir); font-size: 15px; font-weight: 600 }
+.adjacent a + a { text-align: right }
+.adjacent small { display: block; color: var(--secondary); font-weight: 400 }
+dialog { padding: 0; border: 0; background: var(--paper); color: var(--ink); width: min(620px,92vw); border-radius: 12px; margin: min(14vh,120px) auto 0; box-shadow: 0 22px 90px #1b241e38 }
+dialog::backdrop { background: rgba(18,24,35,.42) }
+.field { padding: 10px 18px; border-bottom: 1px solid var(--line); color: var(--fir) }
+.field input { flex: 1; min-width: 0; outline: 0; font-size: 17px }
+.field button, #menu { min-height: 40px; min-width: 40px; place-items: center }
+#results { max-height: 58dvh; overflow: auto; padding: 12px }
+#results a { display: block; padding: 9px 13px; border-radius: 6px }
+#results small { display: block; color: var(--secondary) }
+@media (max-width: 1180px) {
+  :root { --rail: 224px; --gutter: 28px }
+  .reading { display: block }
+  aside { display: none }
+  .local { display: block; color: var(--wine); margin-top: 12px }
+  .tile { padding: 16px; gap: 10px }
+  .hero div { max-width: 65% }
+  .hero::before { right: -6%; mask-image: linear-gradient(80deg,transparent 43%,#000 65%) }
+}
+@media (max-width: 920px) {
+  :root { --bar: 62px; --gutter: 20px }
+  .frame { display: block }
+  .bar { gap: 14px }
+  #menu { display: grid; margin-left: -9px }
+  .brand { width: auto; margin-right: auto }
+  #nav { display: none; position: fixed; inset: calc(var(--bar) + 1px) auto 0 0; padding: 18px; width: min(330px,90vw); background: var(--paper); z-index: 3; box-shadow: 12px 24px 50px #2c241622; overscroll-behavior: contain }
+  #nav.open { display: block }
+  #nav a { min-height: 43px }
+  main { padding-top: 24px }
+  article { margin: auto }
+  .languages span, kbd { display: none }
+  #find { margin: 0; width: auto }
+}
+@media (max-width: 680px) {
+  :root { --gutter: 16px }
+  .bar { gap: 7px }
+  .brand { gap: 6px; font-size: 18px }
+  .brand b, #find span, .languages summary svg:last-child, .editor svg { display: none }
+  .languages summary, #find { justify-content: center; width: 36px; min-height: 40px; padding: 0; border: 0; background: none }
+  .editor { font-size: 13px; padding: 7px 10px }
+  .hero { padding: 25px 21px 90px }
+  .hero div { max-width: none }
+  article th, article td { padding: 8px; font-size: 14px }
+  h1 { font-size: 28px }
+  .hero p { font-size: 15px; margin: 12px 0 17px }
+  .hero::before { inset: 0; background-size: max(100%, 400px) 108px; background-position: 80% bottom; mask-image: none }
+  .tiles { grid-template-columns: 1fr; gap: 10px }
+  .topics { margin-top: 26px }
+  .tile > svg { align-self: center }
+  .adjacent a { padding: 10px; font-size: 13px }
+  .lead { font-size: 16px }
+  pre { padding-inline: 12px; font-size: 12px }
+}
+@media print {
+  header, #nav, aside, .local, .adjacent, pre button, .resources { display: none }
+  .reading, .frame { display: block }
+  article { max-width: none }
+  pre { color: black; padding: 0 }
+  section, img { break-inside: avoid }
+}
