@@ -15,22 +15,27 @@ export const OG_IMAGE_HEIGHT = 909;
 
 export const META = {
   cn: {
-    title: '血染钟楼剧本工具 — 板子生成、美化与打印',
-    description: 'BOTC Script Tool 是 Onion 开发的血染钟楼社区剧本编辑器。免费导入 JSON、自制角色、编辑相克与夜序，导出 PNG 或打印 A4 彩色 PDF，无需登录。',
+    title: '聪花血染剧本工具 | 血染钟楼制板、汉化与 A4 打印',
+    description: '聪花血染剧本工具（BOTC Script Tool）是大聪花（Onion）开发的血染钟楼社区编辑器。导入 JSON，切换官方角色语言，换图标、写相克、排夜序，分开打印玩家页和说书人表。编辑和打印免费，无需登录。',
     keywords: '血染钟楼,剧本工具,板子生成器,剧本美化,自定义相克',
-    appTitle: '血染钟楼剧本工具',
-    ogImageAlt: '血染钟楼剧本工具的剧本编辑与预览界面',
+    appTitle: '聪花血染剧本工具',
+    ogImageAlt: '聪花血染剧本工具的血染钟楼剧本编辑与预览界面',
     featureList: [
       '导入兼容的剧本 JSON，或从剧本目录中选择剧本',
-      '编辑角色、特殊规则、相克关系和夜间顺序',
-      '调整单页或双页排版、背景、字体和图片',
-      '导出图片与 JSON，或通过浏览器打印和保存 PDF',
+      '按官方角色 ID 切换名称和能力的语言，自制文字可手动编辑',
+      '上传自制图标，编写相克，分别设置首夜和其他夜晚的行动顺序',
+      '分别打印玩家剧本和说书人夜序表',
+      '换背景和字体，调整卡片间距，预览单页或双页排版',
+      '导出 2480 × 3508 像素的单页 PNG，或通过浏览器打印并保存 A4 PDF',
     ],
     faq: [
       { question: '这个剧本工具免费吗？', answer: '核心剧本编辑、预览和导出功能免费，使用时无需注册；部分云端功能需要登录。' },
       { question: '如何导入血染钟楼剧本？', answer: '可以粘贴或上传兼容的剧本 JSON，也可以从剧本目录选择剧本进行预览。' },
       { question: '如何保存或打印剧本？', answer: '可以导出剧本图片或 JSON；选择打印后，可在浏览器的打印对话框中选择打印机或另存为 PDF。' },
-      { question: '能自定义角色和相克关系吗？', answer: '可以编辑角色和相克关系，也可以调整夜间行动顺序与页面布局。' },
+      { question: '聪花和官方剧本工具有什么关系？', answer: '聪花是独立的社区工具。可以把官方工具导出的 JSON 带到这里继续编辑，换背景、改字体，再打印成彩色板子。' },
+      { question: '能在同一个编辑器里换图标、写相克和调首夜顺序吗？', answer: '可以。在角色编辑窗口上传图标、设置首夜顺序。把两个角色都放进剧本，再从「添加特殊规则」中选择「添加自定义相克关系」。' },
+      { question: '英文血染钟楼板子怎么转成中文？', answer: '先备份原稿，导入 JSON 后切换到简体中文。核对按 ID 匹配的官方角色，再导出完整 JSON。未识别的自制角色保留原文，需要手动翻译。' },
+      { question: '怎么只打印玩家页？', answer: '在 A4 预览里确认每一页的内容。导出 PDF 时，在浏览器打印窗口只选玩家页的页码。说书人的夜序表另印一份。' },
     ],
     howToSteps: [
       { name: '导入剧本', text: '粘贴或上传剧本 JSON，或从剧本目录选择。' },
@@ -42,14 +47,16 @@ export const META = {
     ogAlternate: ['en_US', 'es_ES'],
   },
   en: {
-    title: 'Blood on the Clocktower Script Maker — Homebrew & A4 PDF',
-    description: 'BOTC Script Tool by Onion is a free community editor for Blood on the Clocktower. Import JSON, edit jinxes and night order, then print A4 PDFs without signing in.',
+    title: 'BOTC Script Tool by Onion | Blood on the Clocktower Homebrew & A4 PDF',
+    description: 'Import Blood on the Clocktower JSON, switch languages, edit homebrew icons and jinxes, and print separate A4 player and Storyteller sheets with BOTC Script Tool by Onion.',
     keywords: 'Blood on the Clocktower, BOTC script tool, script generator, jinx editor',
-    appTitle: 'Blood on the Clocktower Script Tool',
+    appTitle: 'BOTC Script Tool by Onion',
     ogImageAlt: 'Blood on the Clocktower script editing and preview interface',
     featureList: [
       'Import compatible script JSON or choose a script from the directory',
-      'Edit characters, special rules, jinxes and night order',
+      'Load translated names and abilities by official character ID and edit custom text manually',
+      'Upload homebrew icons, write jinxes and set first-night and other-night order',
+      'Print player handouts separately from the Storyteller night sheet',
       'Adjust one- or two-page layouts, backgrounds, fonts and images',
       'Export images and JSON, or use the browser to print and save a PDF',
     ],
@@ -58,6 +65,7 @@ export const META = {
       { question: 'How do I import a Blood on the Clocktower script?', answer: 'Paste or upload compatible script JSON, or choose a script from the directory to preview it.' },
       { question: 'How do I save or print a script?', answer: 'Export an image or JSON, or use the browser print dialog to select a printer or save as PDF.' },
       { question: 'Can I customize characters and jinxes?', answer: 'Yes. You can edit characters and jinxes, reorder night actions, and adjust the page layout.' },
+      { question: 'Does switching languages translate homebrew characters?', answer: 'Recognized official IDs load localized character data. Unrecognized homebrew entries keep their original text. Edit those entries before exporting Full JSON.' },
     ],
     howToSteps: [
       { name: 'Import a script', text: 'Paste or upload script JSON, or choose a script from the directory.' },
@@ -76,7 +84,9 @@ export const META = {
     ogImageAlt: 'Interfaz de edición y vista previa de guiones Blood on the Clocktower',
     featureList: [
       'Importa JSON compatible o elige un guion del directorio',
-      'Edita personajes, reglas especiales, jinxes y orden nocturno',
+      'Cambia el idioma de los personajes oficiales por ID y edita a mano los textos propios',
+      'Sube iconos, edita interacciones y ajusta el orden de la primera noche y las siguientes',
+      'Imprime por separado las hojas de los jugadores y la del narrador',
       'Ajusta el diseño de una o dos páginas, fondos, fuentes e imágenes',
       'Exporta imágenes y JSON, o imprime y guarda un PDF desde el navegador',
     ],
@@ -105,9 +115,9 @@ function buildStructuredData(lang) {
       {
         '@type': 'WebApplication',
         '@id': `${SITE_URL}/#webapp`,
-        name: m.appTitle,
-        alternateName: 'BOTC Script Tool',
-        author: { '@type': 'Person', name: 'Onion' },
+        name: 'BOTC Script Tool',
+        alternateName: [META.cn.appTitle, META.en.appTitle],
+        author: { '@type': 'Person', name: 'Onion', alternateName: '大聪花' },
         sameAs: 'https://github.com/LiWeny16/botc-script-tool',
         subjectOf: { '@type': 'CollectionPage', url: `${SITE_URL}/docs/${lang === 'en' ? '' : lang === 'cn' ? 'zh-cn/' : 'es/'}` },
         description: m.description,
@@ -121,7 +131,8 @@ function buildStructuredData(lang) {
         featureList: m.featureList,
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       },
-      { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, name: m.appTitle, url: `${SITE_URL}/` },
+      { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, name: 'BOTC Script Tool',
+        alternateName: [META.cn.appTitle, META.en.appTitle], url: `${SITE_URL}/` },
     ],
   };
 }

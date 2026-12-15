@@ -1,9 +1,18 @@
-// Run against the local editor to refresh the downloadable English example.
+// Run against the local editor. Optional argument: en (default), cn or es.
 import assert from 'node:assert/strict';
 import { readFile, readdir, writeFile } from 'node:fs/promises';
 import { chromium } from 'playwright';
 
 const base = new URL(process.env.BASE_URL || 'http://127.0.0.1:4173/');
+const language = process.argv[2] || 'en';
+const labels = {
+  en: ['Script JSON', 'Generate Script', 'Export PDF', 'Print / save PDF', 'Washerwoman'],
+  cn: ['剧本 JSON', '生成剧本', '导出PDF', '打印 / 另存 PDF', '洗衣妇'],
+  es: ['JSON del guion', 'Generar guion', 'Exportar PDF', 'Imprimir / guardar PDF', 'Lavandera'],
+};
+assert.ok(Object.hasOwn(labels, language), 'Expected en, cn or es');
+const [inputLabel, generate, exportPdf, print, role] = labels[language];
+const name = { en: 'ravenswood', cn: 'ravenswood-zh-cn', es: 'ravenswood-es' }[language];
 const assets = new URL('../public/examples/', import.meta.url);
 const input = await readFile(new URL('ravenswood.json', assets), 'utf8');
 const icons = new URL('../public/imgs/icons/', import.meta.url);
@@ -25,19 +34,20 @@ try {
     window.print = () => { document.documentElement.dataset.printReady = 'true'; };
   });
   const page = await context.newPage();
-  await page.goto(new URL('/?lang=en', base).href);
-  await page.getByRole('textbox', { name: 'Script JSON' }).fill(input);
-  await page.getByRole('button', { name: 'Generate Script' }).click();
+  await page.goto(new URL('/?lang=' + language, base).href);
+  await page.getByRole('textbox', { name: inputLabel }).fill(input);
+  await page.getByRole('button', { name: generate, exact: true }).click();
+  await page.locator('#script-preview').getByText(role, { exact: true }).first().waitFor();
   await page.locator('[data-a4-page-status="fit"]').first().waitFor();
   const scale = page.locator('[data-a4-scale-control] input[type=number]').first();
   await scale.fill('75');
   await scale.blur();
-  await page.getByRole('button', { name: 'Export PDF', exact: true }).click();
+  await page.getByRole('button', { name: exportPdf, exact: true }).click();
   const dialog = page.getByRole('dialog');
   await dialog.locator('[data-export-preview="1"]').waitFor();
   assert.equal(await dialog.locator('[data-a4-scale-control] input[type=number]').inputValue(), '75');
   const action = page.waitForEvent('popup');
-  await dialog.getByRole('button', { name: 'Print / save PDF' }).click();
+  await dialog.getByRole('button', { name: print }).click();
   const popup = await action;
   await popup.waitForFunction(() => document.documentElement.dataset.printReady, null, { timeout: 90000 });
   assert.equal(await popup.locator('.print-page img').count(), 2);
@@ -56,15 +66,17 @@ try {
     document.body.replaceChildren(proof);
   });
   const preview = await popup.locator('#proof').screenshot();
-  const download = page.waitForEvent('download', { timeout: 90000 });
-  await dialog.getByRole('tab', { name: 'Images' }).click();
-  await dialog.getByRole('button', { name: 'Download image', exact: true }).click();
-  const png = await readFile(await (await download).path());
-  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [2480, 3508]);
-  await writeFile(new URL('ravenswood.png', assets), png);
-  await writeFile(new URL('ravenswood.pdf', assets), pdf);
-  await writeFile(new URL('../manual/ravenswood.png', assets), preview);
-  console.log('Exported Ravenswood, one player PNG and two A4 PDF pages.');
+  if (language === 'en') {
+    const download = page.waitForEvent('download', { timeout: 90000 });
+    await dialog.getByRole('tab', { name: 'Images' }).click();
+    await dialog.getByRole('button', { name: 'Download image', exact: true }).click();
+    const png = await readFile(await (await download).path());
+    assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [2480, 3508]);
+    await writeFile(new URL('ravenswood.png', assets), png);
+  }
+  await writeFile(new URL(name + '.pdf', assets), pdf);
+  await writeFile(new URL('../manual/' + name + '.png', assets), preview);
+  console.log('Exported', name, 'preview and two A4 PDF pages.');
 } finally {
   await browser.close();
 }

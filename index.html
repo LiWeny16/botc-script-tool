@@ -12,9 +12,9 @@
   <link rel="describedby" type="application/json" href="/features.json" vite-ignore />
 
   <!-- 基础SEO标签 -->
-  <title>免费血染钟楼剧本工具 — 板子生成器 | PDF导出 | 自定义相克</title>
-  <meta name="description" content="免费血染钟楼剧本制作工具：导入官方JSON，自定义角色与相克关系，上传自制图标，双页排版，一键导出彩图PDF。无需注册，打开即用。" />
-  <meta name="keywords" content="血染钟楼剧本生成器,血染钟楼剧本美化,血染钟楼自创板子,血染钟楼自制DIY,染钟楼谜团剧本工具,BOTC剧本工具,血染钟楼彩图PDF导出,血染钟楼官方工具替代品,自定义相克关系编辑,血染钟楼自制角色图标,自定义夜间顺序,血染钟楼自定义背景,剧本排版美化" />
+  <title>聪花血染剧本工具 | 血染钟楼制板、汉化与 A4 打印</title>
+  <meta name="description" content="聪花血染剧本工具由大聪花（Onion）开发。导入血染钟楼剧本 JSON，编辑自制角色、相克和夜序，分别打印玩家页和说书人表。" />
+  <meta name="keywords" content="血染钟楼,剧本工具,板子生成器,剧本美化,自定义相克" />
   <meta name="author" content="Onion" />
   <meta name="msvalidate.01" content="411D1135BD0F14F46E1AE89FE6D56B0B" />
   <meta name="baidu-site-verification" content="codeva-rZb7y64wgZ" />
@@ -22,22 +22,22 @@
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="免费血染钟楼剧本工具 — 板子生成器 | PDF导出 | 自定义相克" />
-  <meta property="og:description" content="免费血染钟楼剧本制作工具：导入官方JSON，自定义角色与相克关系，上传自制图标，双页排版，一键导出彩图PDF。无需注册，打开即用。" />
-  <meta property="og:url" content="https://botc.letshare.fun/zh-CN/" />
+  <meta property="og:title" content="聪花血染剧本工具 | 血染钟楼制板、汉化与 A4 打印" />
+  <meta property="og:description" content="聪花血染剧本工具由大聪花（Onion）开发。导入血染钟楼剧本 JSON，编辑自制角色、相克和夜序，分别打印玩家页和说书人表。" />
+  <meta property="og:url" content="https://botc.letshare.fun/zh-cn/" />
   <meta property="og:locale" content="zh_CN" />
   <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:locale:alternate" content="es_ES" />
   <meta property="og:image" content="https://botc.letshare.fun/imgs/images/screenshots/promo-gpt.png" />
   <meta property="og:image:width" content="1731" />
   <meta property="og:image:height" content="909" />
-  <meta property="og:image:alt" content="免费血染钟楼剧本工具：板子生成器，支持 PDF 导出和自定义相克" />
+  <meta property="og:image:alt" content="聪花血染剧本工具的血染钟楼剧本编辑与预览界面" />
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="免费血染钟楼剧本工具 — 板子生成器 | PDF导出 | 自定义相克" />
-  <meta name="twitter:description" content="免费血染钟楼剧本制作工具：导入官方JSON，自定义角色与相克关系，上传自制图标，双页排版，一键导出彩图PDF。无需注册，打开即用。" />
+  <meta name="twitter:title" content="聪花血染剧本工具 | 血染钟楼制板、汉化与 A4 打印" />
+  <meta name="twitter:description" content="聪花血染剧本工具由大聪花（Onion）开发。导入血染钟楼剧本 JSON，编辑自制角色、相克和夜序，分别打印玩家页和说书人表。" />
   <meta name="twitter:image" content="https://botc.letshare.fun/imgs/images/screenshots/promo-gpt.png" />
-  <meta name="twitter:image:alt" content="免费血染钟楼剧本工具：板子生成器，支持 PDF 导出和自定义相克" />
+  <meta name="twitter:image:alt" content="聪花血染剧本工具的血染钟楼剧本编辑与预览界面" />
   <!-- Keep the startup view independent of the application bundle and web fonts. -->
   <script>
     // Start installation alongside the main module, without delaying first paint.
@@ -181,7 +181,7 @@
       <noscript>
         <p>BOTC Script Tool is an independent Blood on the Clocktower editor by Onion. Import JSON, customize character icons and jinxes, arrange night order and print separate A4 player and Storyteller sheets.</p>
         <p>Editing and export are free without an account. Enable JavaScript to use the editor. These guides and downloads work without it.</p>
-        <p><a href="/docs/choose-a-tool/">Compare script tools</a> · <a href="/examples/">Sample JSON, PNG and PDF</a> · <a href="/docs/homebrew/">Build a homebrew script</a></p>
+        <p><a href="/docs/choose-a-tool/">Compare script tools</a> · <a href="/examples/">Sample JSON, PNG and PDF</a> · <a href="/docs/homebrew/">Build a homebrew script</a> · <a href="/docs/translate-script/">Translate a BOTC script</a> · <a href="/docs/faq/">FAQ</a></p>
       </noscript>
     </section>
     <nav aria-label="Resources">
@@ -196,7 +196,7 @@
     {
       const copy = {
         en: ['Script Tool', 'Loading…', 'Script directory', 'Couldn’t load the editor. Please refresh the page.'],
-        cn: ['剧本工具', '正在加载…', '剧本目录', '编辑器加载失败，请刷新页面重试。'],
+        cn: ['聪花血染剧本工具', '正在加载…', '剧本目录', '编辑器加载失败，请刷新页面重试。'],
         es: ['Editor de guiones', 'Cargando…', 'Directorio de guiones', 'No se pudo cargar el editor. Actualiza la página.'],
         de: ['Skript-Editor', 'Wird geladen…', 'Skriptverzeichnis', 'Der Editor konnte nicht geladen werden. Bitte lade die Seite neu.'],
         ja: ['スクリプトエディター', '読み込み中…', 'スクリプト一覧', 'エディターを読み込めませんでした。ページを再読み込みしてください。'],

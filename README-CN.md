@@ -1,231 +1,133 @@
-<!-- BOTC Script Tool — github.com/LiWeny16/botc-script-tool — botc.letshare.fun -->
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="public/imgs/images/sources/logo1.png">
-    <img alt="BOTC 剧本工具 — 免费血染钟楼板子美化器" src="public/imgs/images/sources/logo1.png" height="80">
-  </picture>
-</p>
-
-<h1 align="center">BOTC 剧本工具</h1>
+<h1 align="center">聪花血染剧本工具</h1>
 
 <p align="center">
-  <strong>免费血染钟楼（染·钟楼谜团）板子美化器 & 自定义剧本生成器</strong><br>
-  Onion 开发的社区工具 · 自制角色与相克 · 编排夜序 · 打印 A4 彩色 PDF
+  <strong>导入一份血染钟楼 JSON，分开打印玩家剧本和说书人夜序表。</strong><br>
+  按官方角色 ID 把英文板子转成中文，给自制角色换图标、写相克、排首夜。编辑和导出免费，无需登录。
 </p>
 
 <p align="center">
-  <a href="https://botc.letshare.fun"><img src="https://img.shields.io/badge/🚀_在线使用-botc.letshare.fun-4c1?style=for-the-badge&logo=vercel" alt="在线使用"></a>
-  <a href="https://github.com/LiWeny16/botc-script-tool/stargazers"><img src="https://img.shields.io/github/stars/LiWeny16/botc-script-tool?style=for-the-badge&logo=github" alt="GitHub 星标"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/开源协议-AGPL--3.0-blue?style=for-the-badge&logo=gnu" alt="AGPL-3.0"></a>
-  <a href="https://botc.letshare.fun"><img src="https://img.shields.io/badge/价格-永久免费-success?style=for-the-badge&logo=handshake" alt="100% 免费"></a>
-</p>
-
-<p align="center">
+  <strong><a href="https://botc.letshare.fun/?lang=cn">打开中文编辑器 · botc.letshare.fun</a></strong> ·
+  <a href="https://botc.letshare.fun/?lang=cn#/repo/preview?json=%2Fexamples%2Fravenswood.json">在线预览示例</a> ·
   <a href="https://botc.letshare.fun/docs/zh-cn/">使用文档</a> ·
-  <a href="README.md">English README</a> ·
-  <a href="#-为什么做这个工具">为什么做</a> ·
-  <a href="#-功能特性">功能</a> ·
-  <a href="#-与官方工具对比">对比</a> ·
-  <a href="#-常见问题">FAQ</a> ·
-  <a href="#-技术栈">技术栈</a>
+  <a href="README.md">English</a> ·
+  <a href="https://botc.letshare.fun/docs/es/">Español</a>
 </p>
-
----
-
-## 📸 界面预览
 
 <p align="center">
-  <img src="public/imgs/images/screenshots/promo.png" alt="BOTC 剧本工具主界面 — 双页排版、角色面板、夜间行动顺序、自定义背景" width="100%">
-  <br><em>主编缉界面 — 双页排版：左侧城镇广场 + 右侧夜间行动顺序</em>
+  <a href="https://botc.letshare.fun/?lang=cn#/repo/preview?json=%2Fexamples%2Fravenswood.json"><img src="public/manual/ravenswood-zh-cn.png" width="720" alt="Ravenswood 中文 A4 样张，左边列出七个角色及能力，右边分别列出首夜和其他夜晚的行动提醒"></a>
+  <br><em>Ravenswood 中文样张 · 左边发给玩家，右边由说书人保留</em>
 </p>
 
-<details>
-<summary>📸 更多截图</summary>
-<br>
 <p align="center">
-  <img src="public/imgs/images/screenshots/promo2.png" alt="BOTC 剧本工具剧本仓库 — 按官方/官方混编/自定义分类浏览 21+ 个社区剧本" width="100%">
-  <br><em>剧本仓库 — 收录 21+ 个社区剧本，按分类检索</em>
+  <a href="public/examples/ravenswood.json">查看源 JSON</a> ·
+  <a href="https://botc.letshare.fun/examples/zh-cn/">复现这份排版</a> ·
+  <a href="https://botc.letshare.fun/examples/ravenswood-zh-cn.pdf">中文双页 PDF（11.2 MB）</a> ·
+  <a href="https://botc.letshare.fun/docs/zh-cn/translate-script/">汉化教程与三语样张</a>
 </p>
-<br>
-<p align="center">
-  <img src="public/imgs/images/screenshots/promo3.png" alt="BOTC 剧本工具角色编辑对话框 — 支持上传自定义图标、编辑技能描述、管理相克关系" width="100%">
-  <br><em>角色编辑器 — 上传自定义图标、编辑技能、管理相克关系</em>
-</p>
-</details>
 
----
+[快速上手](#快速上手) · [自制角色](#自制角色) · [导出格式](#导出格式) · [常见问题](#常见问题) · [本地开发](#本地开发) · [参与贡献](#参与贡献)
 
-## 💡 为什么做这个工具
+## 快速上手
 
-可以直接从[练习剧本](https://botc.letshare.fun/docs/zh-cn/quick-start/)开始，也可以导入[官方工具](https://script.bloodontheclocktower.com/)生成的 JSON。编辑角色、编写相克和安排夜序后，给玩家打印剧本，给说书人单独准备夜间顺序表。
+[**聪花血染剧本工具**](https://botc.letshare.fun/zh-cn/) 是大聪花（Onion）开发的血染钟楼社区编辑器，英文名为 **BOTC Script Tool by Onion**。如果你在[官方剧本工具](https://script.bloodontheclocktower.com/)里选好了角色，可以下载 JSON，保留原稿，再导入聪花继续排版。
 
----
+1. **生成剧本。** 上传 JSON，或者把下面的七角色练习剧本粘贴到「剧本 JSON」框，点击「生成剧本」。
 
-## ⚡ 功能特性
+   ```json
+   [{"id":"_meta","name":"Ravenswood","author":"Alex"},"washerwoman","chef","empath","monk","butler","poisoner","imp"]
+   ```
 
-### 核心工作流
+2. **调整版面。** 选择[背景、字体和卡片间距](https://botc.letshare.fun/docs/zh-cn/themes/)。要复现上方样张，使用默认主题，关闭双页模式，单独开启[说书人夜序表](https://botc.letshare.fun/docs/zh-cn/night-order/)。
+3. **分开打印。** 点击「导出PDF」。这份短剧本的 A4 导出缩放设为 **75%**。点「打印 / 另存 PDF」，在浏览器里选 A4 纵向、无边距、缩放 **100%**。第 1 页按玩家人数打印，第 2 页只给说书人。换成长剧本时重新核对页码。
 
-| 功能 | 说明 |
-|:---|:---|
-| **JSON 导入/导出** | 粘贴或上传兼容的剧本 JSON。可以导出原始 JSON、当前语言完整 JSON、仅官方 ID JSON |
-| **角色管理** | 拖拽添加、删除、替换角色。浏览全版本角色库（官方三剧本 + 实验性 + 华灯 + 自制） |
-| **自定义角色图标** | 输入图片链接，或上传不超过 2 MB 的本地图片 |
-| **相克编辑器** | 添加、编辑、删除任意两角色间的相克关系。100+ 条官方相克预载 |
-| **夜间顺序自定义** | 拖动图标调整夜间行动顺序，按需生成说书人表 |
-| **特殊规则** | 添加中/英/西三语自定义规则，内置常见规则模板 |
+[浏览剧本库](https://botc.letshare.fun/scripts/) · [导入 JSON 与文件同步](https://botc.letshare.fun/docs/zh-cn/import-json/) · [排查打印缺图和溢出](https://botc.letshare.fun/docs/zh-cn/print-pdf/)
 
-### 排版美化
+## 自制角色
 
-| 功能 | 说明 |
-|:---|:---|
-| **双页排版** | 相克、传奇角色和旅行者放在第二页，说书人夜间顺序表单独开启 |
-| **自定义背景** | 上传背景图或选用内置纹样 |
-| **字体选择** | 标题、角色名、正文分别可设字体 |
-| **配色方案** | 自定义各阵营颜色（镇民蓝、外来者青、爪牙橙、恶魔红） |
-| **标题图片** | 上传自定义标题图或使用文字标题（可调字号） |
-| **装饰边框** | 开关卷轴边框和四角花纹 |
+用[「档案员」练习 JSON](public/examples/archivist.json) 试做一条相克。这份八角色练习文件在 Ravenswood 的基础上加入了自制镇民 Archivist，暂用图书管理员的图标。档案员和相克都是练习用的自创规则。
 
-### 导出与分享
+| 想做什么 | 怎么操作 |
+| --- | --- |
+| 换成自己的图标 | 双击 Archivist，拖入一张不超过 2 MB 的图片，或[填写图片链接](https://botc.letshare.fun/docs/zh-cn/characters/)。 |
+| 给两个角色写相克 | 文件已包含档案员与厨师的相克，可直接修改。要[新建相克](https://botc.letshare.fun/docs/zh-cn/custom-jinx/)，先把两个角色都加进剧本，再点「添加特殊规则 → 添加自定义相克关系」。 |
+| 调整首夜顺序 | 拖动夜序栏图标，或在角色编辑器里填顺序。档案员只在首夜行动，所以「其他夜晚顺序」填 **0**。 |
+| 把英文板子转成中文 | 切换到简体中文，确认 Chef 显示为「厨师」。自制角色 Archivist 仍保留英文，需手动翻译名称、能力、首夜提醒和相克说明。 |
 
-| 格式 | 用途 |
-|:---|:---|
-| **彩图 PDF** | A4 纵向，打印级品质，单页或双页 |
-| **图片** | 直接下载单页 PNG 或包含所有页面的 ZIP |
-| **原始 JSON** | 保留当前编辑数据，用于后续修改。导出会去除 HTML 标签 |
-| **当前语言完整 JSON** | 保留自定义角色数据，支持中英西三语 |
-| **仅官方 ID JSON** | 语言无关格式，适合多语言切换 |
-
-### 使用体验
-
-- **多语言界面** — 在编辑器中选择语言。使用文档提供简体中文、英文和西班牙语。
-- **21+ 剧本仓库** — 官方、官方混编、社区自定义剧本，按分类检索
-- **深色/浅色主题** — 一键切换，默认跟随系统
-- **账号与数据** — 无需登录即可编辑、预览和导出。[云存储和分享](https://botc.letshare.fun/docs/zh-cn/cloud/)会上传剧本，使用 [AI 说书人](https://botc.letshare.fun/docs/zh-cn/assistant/)时，请求会发送给所选服务商。
-- **移动端适配** — 响应式设计，手机和平板可用。触摸友好的拖拽操作
-- **键盘快捷键** — Ctrl+S 保存，Ctrl+Z 撤销等
-
----
-
-## 🆚 与官方工具对比
-
-在[官方工具](https://script.bloodontheclocktower.com/)里挑选官方角色、复制剧本链接或下载 JSON。需要排版或测试自制规则时，把这份 JSON 导入 BOTC Script Tool。
-
-| 需求 | 在 BOTC Script Tool 中操作 |
-|:---|:---|
-| 为玩家排版 | [对照真实的 JSON、PNG 和 PDF](https://botc.letshare.fun/examples/zh-cn/)，选择主题和字体。 |
-| 测试自制角色 | [用档案员做一次练习](https://botc.letshare.fun/docs/zh-cn/homebrew/)，核对自定义相克与首夜提醒。 |
-| 准备说书材料 | [安排夜序](https://botc.letshare.fun/docs/zh-cn/night-order/)，单独打印说书人表。 |
-| 在不同工具间切换 | [选择合适的 JSON](https://botc.letshare.fun/docs/zh-cn/export-json/)，用 PDF 保留定稿版面。 |
-
-[选工具指南](https://botc.letshare.fun/docs/zh-cn/choose-a-tool/) · [官方 JSON 格式说明](https://github.com/ThePandemoniumInstitute/botc-release/blob/main/script-schema.json)
-
----
-
-## 📊 数据一览
-
-| 指标 | 数值 |
-|:---|:---|
-| **社区剧本** 收录量 | 21+ |
-| **使用文档语言** | 中文、英文、西班牙语 |
-| **导出方式** | PDF、PNG、ZIP 和三种 JSON |
-| **预载官方相克** | 100+ 条 |
-| **安装要求** | 玩家用浏览器即可操作 |
-
----
-
-## ❓ 常见问题
+[在线预览档案员和厨师的相克](https://botc.letshare.fun/?lang=cn#/repo/preview?json=%2Fexamples%2Farchivist.json) · [完整自制角色教程](https://botc.letshare.fun/docs/zh-cn/homebrew/) · [聪花和官方工具怎么选](https://botc.letshare.fun/docs/zh-cn/choose-a-tool/)
 
 <details>
-<summary><strong>如何排版并打印剧本？</strong></summary>
+<summary>查看角色编辑器与 A4 打印设置</summary>
 
-选择背景、字体和单页或双页模式，在 A4 预览里核对每一页，然后通过浏览器打印或保存 PDF。详见[打印教程](https://botc.letshare.fun/docs/zh-cn/print-pdf/)。
+![编辑角色名称、能力与图标](public/manual/cn-character.png)
+
+![核对 A4 导出缩放和打印页码](public/manual/cn-print.png)
+
 </details>
 
-<details>
-<summary><strong>能自定义夜间行动顺序吗？</strong></summary>
-<br>
-可以。拖动图标，或在角色编辑器里分别填写首夜与其他夜晚的顺序及提醒。[查看夜间顺序教程](https://botc.letshare.fun/docs/zh-cn/night-order/)
-</details>
+## 导出格式
 
-<details>
-<summary><strong>能上传自定义角色图标吗？</strong></summary>
-<br>
-可以。在[角色编辑器](https://botc.letshare.fun/docs/zh-cn/characters/)里上传不超过 2 MB 的图片，也可粘贴图片链接。
-</details>
+| 需求 | 选择 |
+| --- | --- |
+| 发给玩家，保持定稿版式 | 通过浏览器另存 **PDF**，下载单页 **PNG**（2480 × 3508 像素），或下载包含全部页面的 **ZIP**。 |
+| 下次接着编辑 | **原始 JSON** 保存当前剧本，导出时会清理 HTML 标签。需要原封不动的输入文件时，请另存原稿。 |
+| 带上中文角色资料 | 切换到简体中文，再导出 **完整 JSON**。工具会按 ID 加载官方角色资料。手动改过官方能力时，先备份。 |
+| 让朋友自己切换语言 | 选择 **仅官方 ID**，可识别的官方角色只保留 ID，自制角色保留详细资料。 |
 
-<details>
-<summary><strong>能自定义相克关系吗？</strong></summary>
-<br>
-可以。把两个角色加入剧本，再点添加特殊规则，选择[添加自定义相克关系](https://botc.letshare.fun/docs/zh-cn/custom-jinx/)。
-</details>
+[三种 JSON 的区别](https://botc.letshare.fun/docs/zh-cn/export-json/) · [官方 JSON 格式说明](https://github.com/ThePandemoniumInstitute/botc-release/blob/main/script-schema.json)
 
-<details>
-<summary><strong>真的免费吗？需要注册账号吗？</strong></summary>
-<br>
-核心编辑和导出免费。云存储和分享链接需要登录。选用 AI 说书人时，模型服务商可能收取费用。
-</details>
+## 常见问题
 
-<details>
-<summary><strong>血染钟楼自创板子怎么做？染·钟楼谜团 DIY 剧本从哪开始？</strong></summary>
-<br>
-在角色库选好角色，添加相克和特殊规则，检查夜间顺序后导出 JSON 和打印版。[从示例开始](https://botc.letshare.fun/docs/zh-cn/quick-start/)
-</details>
+**为什么改不了角色图标或能力？**
 
----
+关闭输入区下方的「只以官方ID解析」。这个选项适合按 ID 读取官方资料，开启时会限制自定义编辑。
 
-## 🏗️ 技术栈
+**开了双页模式，为什么没看到夜序表？**
 
-| 类别 | 技术 |
-|:---|:---|
-| 框架 | React 19 + TypeScript |
-| 状态管理 | MobX 6 |
-| UI 库 | MUI 7 + Emotion + framer-motion |
-| 路由 | react-router-dom v7（Hash 模式，适配 GitHub Pages） |
-| 拖拽 | @dnd-kit |
-| 构建 | Vite 7 (rolldown) |
-| 分析 | Google Analytics 4 + Web Vitals |
-| 缓存 | Service Worker（图标、背景、vendor chunks） |
-| SEO/GEO | 构建后静态生成、JSON-LD、llms.txt、多语言 hreflang |
-| 部署 | GitHub Pages（自定义域名） |
+双页模式把相克、传奇角色和旅行者移到第二页。说书人夜序表有单独的开关，开启后再检查 A4 预览。
 
----
+**为什么同一份 JSON 在朋友电脑上看起来不一样？**
 
-## Agent 可读文档
+两台设备的字体、背景和本地设置可能不同。给朋友发 JSON 方便修改，同时附上 PDF 或 PNG 供打印。
 
-[功能和限制（JSON）](https://botc.letshare.fun/features.json) · [文档索引](https://botc.letshare.fun/llms.txt) · [三语全文](https://botc.letshare.fun/llms-full.txt) · [快速上手（Markdown）](https://botc.letshare.fun/docs/zh-cn/quick-start.md)
+**什么时候需要账号？**
 
-每一篇文档都提供静态 HTML 和 Markdown。引用教程时可以直接链接到对应的 HTML 章节。
+本地编辑、预览和导出无需登录。[云存储和分享链接](https://botc.letshare.fun/docs/zh-cn/cloud/)需要登录，并会上传剧本。拿到分享链接的人可以预览和下载。可选的 [AI 说书人](https://botc.letshare.fun/docs/zh-cn/assistant/)会把请求发送给你选择的服务商，可能产生费用。
 
-## 🚀 开发
+[更多常见问题与恢复方法](https://botc.letshare.fun/docs/zh-cn/faq/)
 
-```bash
-# 安装依赖
-yarn
+## 本地开发
 
-# 启动开发服务器
-yarn dev
+项目使用 React 19、TypeScript、MobX、MUI 和 Vite 8。建议使用与 CI 一致的 Node.js 22 和 pnpm。
 
-# 构建生产版本（输出到 docs/）
-yarn build
+```sh
+pnpm install --frozen-lockfile
+pnpm dev
 ```
 
-### 构建流程
+在仓库根目录执行以下命令，检查代码、生产构建和静态页面。
 
+```sh
+pnpm lint --max-warnings 200
+pnpm build
+node scripts/test-seo-output.mjs
 ```
-prebuild (generate-manifest.mjs)
-  → tsc -b
-  → vite build
-  → postbuild (generate-seo-html.mjs: 静态生成、sitemap、llms.txt)
-```
 
----
+构建会生成剧本索引、编译编辑器，并把静态网站写入 `docs/`。[部署流程](.github/workflows/deploy.yml)从 `main` 分支发布到 GitHub Pages。提交贡献时请排除构建产物。
 
-## 📄 开源协议
+### 文档与数据
 
-[AGPL-3.0](LICENSE) — 自由开源。欢迎社区贡献。
+[功能与限制（JSON）](https://botc.letshare.fun/features.json) · [文档索引](https://botc.letshare.fun/llms.txt) · [三语全文](https://botc.letshare.fun/llms-full.txt) · [快速上手（Markdown）](https://botc.letshare.fun/docs/zh-cn/quick-start.md)
 
----
+修改[教程源文件](scripts/manual/)后，构建会生成静态 HTML 和 Markdown。分享教程时建议直接链接到对应的 HTML 页面。要重新生成中文 PDF 和预览图，启动本地编辑器，在 PowerShell 中设置 `$env:BASE_URL='http://127.0.0.1:5173'`，再运行 `node scripts/export-docs-example.mjs cn`。英文和西班牙文分别用 `en` 和 `es`。
 
-<p align="center">
-  <sub>官方 BOTC 角色的美术作品和设计属于 <a href="https://bloodontheclocktower.com/">The Pandemonium Institute</a>。</sub>
-</p>
+## 参与贡献
+
+[反馈问题](https://github.com/LiWeny16/botc-script-tool/issues)时请提供浏览器、界面语言、复现步骤和可公开的最小示例。有使用建议可以[发起讨论](https://github.com/LiWeny16/botc-script-tool/discussions)。
+
+请从功能分支提交 PR，一次聚焦一项改动，提交前解决冲突。提交信息沿用现有格式，例如 `📝 docs: clarify print settings`。修改排版时请附截图，并说明验证过哪些场景。
+
+## 开源协议与致谢
+
+源代码采用 [AGPL-3.0](LICENSE) 协议。血染钟楼原作、角色美术和游戏设计归 [The Pandemonium Institute](https://bloodontheclocktower.com/) 所有。
+
+角色与相克资料参考 [bra1n/townsquare](https://github.com/bra1n/townsquare)、[Blood on the Clocktower Wiki](https://wiki.bloodontheclocktower.com/) 和[集石钟楼百科](https://clocktower-wiki.gstonegames.com/)。

@@ -1,5 +1,6 @@
 // BASE_URL=http://127.0.0.1:4173/ node scripts/test-docs.mjs (Vite preview or dev server)
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { chromium } from 'playwright';
 
 const base = new URL(process.env.BASE_URL || 'http://127.0.0.1:4173/');
@@ -20,7 +21,7 @@ try {
     await page.setViewportSize({ width: 1366, height: 900 });
     await page.goto(new URL(root, base).href);
     const paths = await page.locator('.tile').evaluateAll(links => links.map(a => a.href));
-    assert.equal(paths.length, 16);
+    assert.equal(paths.length, 17);
     await page.locator('.hero a.primary').click();
     await page.locator('pre button').click();
     assert.ok(JSON.parse(await page.evaluate(() => window.copiedExample)).includes('imp'));
@@ -75,6 +76,31 @@ try {
     }
     console.log(`Passed ${lang} navigation, copy, search, headings, images and mobile layout.`);
   }
+  const exercise = await context.newPage();
+  exercise.setDefaultTimeout(15000);
+  await exercise.goto(new URL('/docs/homebrew/', base).href);
+  const file = exercise.waitForEvent('download');
+  await exercise.locator('article a[download][href="/examples/archivist.json"]').click();
+  const json = await readFile(await (await file).path(), 'utf8');
+  const archivist = JSON.parse(json).find(role => role.id === 'my_archivist');
+  assert.ok(archivist.firstNight > 0 && archivist.otherNight === 0);
+  await exercise.locator('article a[href*="/repo/preview?json="]').click();
+  await exercise.locator('#script-preview').getByText(archivist.jinxes[0].reason).first().waitFor();
+  await exercise.goto(new URL('/?lang=en', base).href);
+  await exercise.getByRole('textbox', { name: 'Script JSON', exact: true }).fill(json);
+  await exercise.getByRole('button', { name: 'Generate Script', exact: true }).click();
+  const preview = exercise.locator('#script-preview');
+  await preview.getByText('Chef', { exact: true }).first().waitFor();
+  await exercise.locator('#language-switcher').click();
+  await exercise.getByRole('menuitem', { name: 'Simplified Chinese', exact: true }).click();
+  await preview.getByText('厨师', { exact: true }).first().waitFor();
+  for (const text of [archivist.name, archivist.ability]) {
+    await preview.getByText(text, { exact: true }).first().waitFor();
+  }
+  // The rule is rendered with a localized label in the same text node.
+  await preview.getByText(archivist.jinxes[0].reason).first().waitFor();
+  console.log('Verified Archivist download, import, Chinese localization and custom jinx.');
+  await exercise.close();
   const reader = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
   await reader.route('**/*', route => {
     const url = new URL(route.request().url());

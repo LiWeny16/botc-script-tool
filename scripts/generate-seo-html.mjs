@@ -155,6 +155,7 @@ function generateLanguagePage(lang) {
   <p class="lead">${escapeHtml(m.description)}</p>
   <div class="actions"><a class="button" href="/?lang=${lang}">${c.open}</a><a href="/scripts/">${c.directory}</a></div>
   <p><a href="${c.guide}choose-a-tool/">${c.choose}</a> · <a href="${c.examples}">${c.sample}</a></p>
+  ${lang === 'cn' ? '<p><a href="/docs/zh-cn/translate-script/">英文板子转中文</a> · <a href="/docs/zh-cn/homebrew/">自制角色教程</a> · <a href="/docs/zh-cn/faq/">常见问题</a></p>' : '<p><a href="/docs/es/translate-script/">Traducir un guion</a> · <a href="/docs/es/homebrew/">Personajes propios</a> · <a href="/docs/es/faq/">Preguntas frecuentes</a></p>'}
   <section><h2>${c.features}</h2><ul>${m.featureList.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul></section>
   <section><h2>${c.how}</h2><ol>${m.howToSteps.map((step) => `<li><strong>${escapeHtml(step.name)}</strong> — ${escapeHtml(step.text)}</li>`).join('')}</ol></section>
   <section><h2>${c.faq}</h2>${m.faq.map((item) => `<h3>${escapeHtml(item.question)}</h3><p>${escapeHtml(item.answer)}</p>`).join('')}</section>

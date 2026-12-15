@@ -1,5 +1,5 @@
 export const cn = {
-  'app.title': '血染钟楼剧本生成器',
+  'app.title': '聪花血染剧本工具',
   'app.scriptRepository': '剧本仓库',
   'app.allCharacters': '全员谜语人 · Oops! All Amnesiacs',
   'app.emptyState': '请在上方输入剧本 JSON 并点击"生成剧本"按钮',
@@ -7,10 +7,10 @@ export const cn = {
   'allChars.subtitle': '213个血染钟楼官方角色总览',
   'allChars.description': '特殊玩法：全员谜语人。说书人从此参考池中挑选角色构成实际剧本，玩家在游戏中逐步推理自身能力。',
   'allChars.totalCount': '个角色',
-  'seo.title': '免费血染钟楼剧本工具 — 板子美化器与自定义剧本生成器',
-  'seo.description': '免费血染钟楼剧本工具。导入官方 JSON、自定义角色和相克关系、选择双页排版，一键导出打印级 PDF 或图片。无需注册，打开即用。',
+  'seo.title': '聪花血染剧本工具 | 血染钟楼制板、汉化与 A4 打印',
+  'seo.description': '大聪花（Onion）开发的血染钟楼社区编辑器。导入 JSON，编辑角色与相克，分别打印玩家页和说书人夜序表。',
   'seo.keywords': '血染钟楼板子美化器,血染钟楼自定义剧本工具,血染钟楼剧本生成器,BOTC剧本工具,BOTC板子美化器,相克关系怎么定制,自定义相克关系,血染钟楼JSON,Blood on the Clocktower',
-  'seo.appTitle': 'BOTC剧本工具',
+  'seo.appTitle': '聪花血染剧本工具',
   'decorative.page2Text': '相克规则 · 传奇角色 · 旅行者',
   'credits.designTitle': '美术设计',
   'credits.designers': '大聪花',
@@ -18,7 +18,7 @@ export const cn = {
 } as const;
 
 export const en = {
-  'app.title': 'Blood on the Clocktower Script Generator',
+  'app.title': 'BOTC Script Tool by Onion',
   'app.scriptRepository': 'Script Repo',
   'app.allCharacters': 'Oops! All Amnesiacs',
   'app.emptyState': 'Please enter script JSON above and click "Generate Script" button',
@@ -26,10 +26,10 @@ export const en = {
   'allChars.subtitle': '213 official Blood on the Clocktower characters',
   'allChars.description': 'Everyone is an Amnesiac. The Storyteller picks characters from this reference pool to build the real script, and players deduce their own abilities during play.',
   'allChars.totalCount': 'characters',
-  'seo.title': 'Free BOTC Script Tool — Blood on the Clocktower Layout Beautifier & Script Generator',
-  'seo.description': 'Free BOTC script generator and layout beautifier for Blood on the Clocktower. Import official JSON, edit characters, custom jinxes and special rules, then export PDF, image workflow and multilingual JSON.',
+  'seo.title': 'BOTC Script Tool by Onion | Blood on the Clocktower Homebrew & A4 PDF',
+  'seo.description': 'Import Blood on the Clocktower JSON, switch languages, edit homebrew icons and jinxes, and print separate A4 player and Storyteller sheets with BOTC Script Tool by Onion.',
   'seo.keywords': 'Blood on the Clocktower script generator,BOTC script tool,BOTC layout beautifier,Clocktower script maker,custom BOTC script,custom jinx relationships,how to customize BOTC jinx,script JSON,board game tool',
-  'seo.appTitle': 'BOTC Script Tool',
+  'seo.appTitle': 'BOTC Script Tool by Onion',
   'decorative.page2Text': 'Jinx Rules · Fabled · Travelers',
   'credits.designTitle': 'Design',
   'credits.designers': 'Onion',

@@ -41,13 +41,27 @@ assert.equal(pdf.match(/\/Type\s*\/Page\b/g)?.length, features.example.pdfPages.
 assert.equal(sampleJson[0].name, features.example.title);
 assert.equal(sampleJson.length, 8);
 for (const slug of Object.keys(features.features)) assert.ok(features.topics[slug], slug);
-assert.equal(guides.length, 51);
-assert.equal(Object.keys(features.topics).length, 17);
+assert.equal(guides.length, 54);
+assert.equal(Object.keys(features.topics).length, 18);
+for (const url of Object.values(features.example.localizedPdfs)) {
+  const sample = fs.readFileSync(path.join(docs, new URL(url).pathname.slice(1)), 'latin1');
+  assert.ok(sample.startsWith('%PDF-'));
+  assert.equal(sample.match(/\/Type\s*\/Page\b/g)?.length, 2);
+}
 const titles = new Set();
 const descriptions = new Set();
 assert.equal(urls.length, manifest.length + 4 + guides.length, 'sitemap includes directory, locale pages, guides and every script');
 for (const guide of guides) assert.ok(urls.includes(origin + guide.path), `sitemap includes ${guide.path}`);
 const startup = read('index.html');
+for (const [file, lang, home] of [['README.md', 'en', startup], ['README-CN.md', 'zh-CN', read('zh-cn/index.html')]]) {
+  const readme = fs.readFileSync(path.join(root, file), 'utf8');
+  const name = features.alternateName.find(alias => home.includes(`<title>${alias} |`));
+  assert.ok(name && readme.includes(`<h1 align="center">${name}</h1>`), `${file} matches the site name`);
+  for (const slug of ['translate-script', 'homebrew']) {
+    const url = features.topics[slug][lang].url;
+    assert.ok(readme.includes(url) && home.includes(`href="${new URL(url).pathname}"`), url);
+  }
+}
 assert.equal(startup.match(/<main class="app-startup"/g)?.length, 1);
 assert.match(startup, /<noscript>[\s\S]+Enable JavaScript[\s\S]+<\/noscript>/);
 assert.match(startup, /href="\/scripts\/"/);
@@ -170,6 +184,12 @@ for (const guide of guides) {
     assert.ok(urls.includes(alternate) && html.includes(`hreflang="${lang}" href="${alternate}"`), `Bad alternate on ${url}`);
   }
   if (topic) assert.match(html, /<article>[\s\S]+<h2 id="section-1">/);
+  if (topic === 'translate-script') {
+    for (const url of [features.example.pdf, ...Object.values(features.example.localizedPdfs)]) {
+      assert.ok(html.includes(`href="${new URL(url).pathname}" download`), url);
+    }
+    assert.ok(markdown.includes(features.features.homebrew.practiceJson));
+  }
   if (topic === 'quick-start') {
     const sample = html.match(/<code class="language-json">([\s\S]+?)<\/code>/)[1];
     assert.deepEqual(JSON.parse(sample.replaceAll('&quot;', '"')), sampleJson);

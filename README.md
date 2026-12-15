@@ -1,302 +1,133 @@
-<!-- BOTC Script Tool — github.com/LiWeny16/botc-script-tool — botc.letshare.fun -->
+<h1 align="center">BOTC Script Tool by Onion</h1>
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="public/imgs/images/sources/logo1.png">
-    <img alt="BOTC Script Tool — Blood on the Clocktower layout beautifier, custom script generator, jinx editor, and night order customizer" src="public/imgs/images/sources/logo1.png" height="80">
-  </picture>
-</p>
-
-<h1 align="center">BOTC Script Tool</h1>
-
-<p align="center">
-  <strong>Blood on the Clocktower Layout Beautifier — Custom Script Generator — Jinx Editor — Night Order Customizer</strong><br>
-  An independent Blood on the Clocktower editor by Onion. Edit homebrew characters, jinxes and night order. Print separate A4 player and Storyteller sheets without signing in.
+  Turn a <strong>Blood on the Clocktower</strong> script into a printable player handout and a separate Storyteller night sheet.<br>
+  Import JSON, switch languages for official characters and edit homebrew icons, jinxes and night order. Editing and export are free without an account.
 </p>
 
 <p align="center">
-  <a href="https://botc.letshare.fun"><img src="https://img.shields.io/badge/Live_Demo-botc.letshare.fun-4c1?style=for-the-badge&logo=vercel" alt="Open BOTC Script Tool"></a>
-  <a href="https://github.com/LiWeny16/botc-script-tool/stargazers"><img src="https://img.shields.io/github/stars/LiWeny16/botc-script-tool?style=for-the-badge&logo=github" alt="Star on GitHub"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL_3.0-blue?style=for-the-badge&logo=gnu" alt="AGPL-3.0 License"></a>
-  <a href="https://botc.letshare.fun"><img src="https://img.shields.io/badge/price-FREE-success?style=for-the-badge" alt="100% Free"></a>
-</p>
-
-<p align="center">
+  <strong><a href="https://botc.letshare.fun/?lang=en">Open the editor · botc.letshare.fun</a></strong> ·
+  <a href="https://botc.letshare.fun/?lang=en#/repo/preview?json=%2Fexamples%2Fravenswood.json">Preview a script</a> ·
   <a href="https://botc.letshare.fun/docs/">User guide</a> ·
-  <a href="https://botc.letshare.fun/docs/zh-cn/">使用文档</a> ·
-  <a href="https://botc.letshare.fun/docs/es/">Guías</a> ·
-  <a href="README-CN.md">中文 README</a> ·
-  <a href="#why-this-tool-exists">Why</a> ·
-  <a href="#features">Features</a> ·
-  <a href="#how-it-compares">Comparisons</a> ·
-  <a href="#faq">FAQ</a> ·
-  <a href="#tech-stack">Tech Stack</a> ·
-  <a href="#contributing">Contributing</a>
+  <a href="README-CN.md">简体中文</a> ·
+  <a href="https://botc.letshare.fun/docs/es/">Español</a>
 </p>
-
----
-
-## Why This Tool Exists
-
-Build a script from the [working example](https://botc.letshare.fun/docs/quick-start/) or import a file from the [official script tool](https://script.bloodontheclocktower.com/). Add custom icons and rules, arrange the night order, then prepare separate player and Storyteller sheets.
-
-[Sample JSON, PNG and PDF](https://botc.letshare.fun/examples/) · [Import JSON](https://botc.letshare.fun/docs/import-json/) · [Create characters](https://botc.letshare.fun/docs/characters/) · [Edit jinxes](https://botc.letshare.fun/docs/custom-jinx/) · [Print A4](https://botc.letshare.fun/docs/print-pdf/)
-
----
-
-## Screenshots
 
 <p align="center">
-  <img src="public/imgs/images/screenshots/promo.png" alt="BOTC Script Tool main editor: two-page layout with town square, character panels, and night order for Blood on the Clocktower custom scripts" width="100%">
-  <br><em>Main editor — Two-page layout: town square (left) + night order (right) with custom backgrounds, fonts, and team colors</em>
+  <a href="https://botc.letshare.fun/examples/"><img src="public/manual/ravenswood.png" width="720" alt="Ravenswood printed on two A4 sheets. The left page lists the seven characters and their abilities. The right page shows first-night and other-night reminders."></a>
+  <br><em>Ravenswood · Player handout on the left, Storyteller reference on the right</em>
 </p>
+
+<p align="center">
+  <a href="public/examples/ravenswood.json">Source JSON</a> ·
+  <a href="https://botc.letshare.fun/examples/ravenswood.pdf">Two-page PDF (11.2 MB)</a> ·
+  <a href="https://botc.letshare.fun/examples/ravenswood.png">Player PNG (6.3 MB)</a> ·
+  <a href="https://botc.letshare.fun/docs/translate-script/">Compare English, Chinese and Spanish sheets</a>
+</p>
+
+[Quick start](#quick-start) · [Homebrew](#homebrew) · [Export formats](#export-formats) · [FAQ](#faq) · [Development](#development) · [Contributing](#contributing)
+
+## Quick start
+
+[**BOTC Script Tool**](https://botc.letshare.fun/) is an independent community editor by Onion, also called **聪花血染剧本工具** in Chinese. If you already have a script in the [official Script Tool](https://script.bloodontheclocktower.com/), download its JSON and keep a copy before editing.
+
+1. **Load a script.** Upload the JSON or paste it into **Script JSON** and click **Generate Script**. For a seven-character practice sheet, paste this array.
+
+   ```json
+   [{"id":"_meta","name":"Ravenswood","author":"Alex"},"washerwoman","chef","empath","monk","butler","poisoner","imp"]
+   ```
+
+2. **Set up the pages.** Pick a [background and fonts](https://botc.letshare.fun/docs/themes/), then adjust card spacing. To match the sample, use the default theme, leave two-page layout off and enable the [Storyteller sheet](https://botc.letshare.fun/docs/night-order/).
+3. **Print separate copies.** Choose **Export PDF**. For this short example, set the editor's A4 scale to **75%**. Choose **Print / save PDF** and use A4 portrait, no margins and **100%** browser scale. Print page 1 for players and keep page 2 for the Storyteller. Check page ranges again for longer scripts.
+
+[Browse scripts](https://botc.letshare.fun/scripts/) · [Import and sync JSON](https://botc.letshare.fun/docs/import-json/) · [Troubleshoot printing](https://botc.letshare.fun/docs/print-pdf/)
+
+## Homebrew
+
+Try the [Archivist practice JSON](public/examples/archivist.json) to see how a custom character interacts with the Chef. This eight-character exercise includes a test rule and uses the Librarian icon as a placeholder.
+
+| What to try | Where to edit |
+| --- | --- |
+| Replace the icon | Double-click the Archivist and [drop in an image](https://botc.letshare.fun/docs/characters/) up to 2 MB, or paste an image URL. |
+| Change the jinx | Edit the existing Chef interaction. To [create a new jinx](https://botc.letshare.fun/docs/custom-jinx/), add both characters first and choose **Add Special Rule → Add Custom Jinx**. |
+| Check night order | Drag icons to reorder actions or set positions in the character editor. The Archivist should wake on the first night only. A position of **0** skips that night. |
+| Prepare another language | Switch languages to load official character text by ID. The Archivist keeps its custom text. Translate the ability, reminder and jinx yourself. |
+
+[Preview the Archivist–Chef jinx](https://botc.letshare.fun/?lang=en#/repo/preview?json=%2Fexamples%2Farchivist.json) · [Follow the full playtest](https://botc.letshare.fun/docs/homebrew/) · [Compare editors](https://botc.letshare.fun/docs/choose-a-tool/)
 
 <details>
-<summary>More screenshots</summary>
-<br>
-<p align="center">
-  <img src="public/imgs/images/screenshots/promo2.png" alt="BOTC Script Tool script repository: 21+ community Blood on the Clocktower custom scripts organized by Official, Official Mix, and Custom categories" width="100%">
-  <br><em>Script Repository — 21+ community scripts, searchable by category and language</em>
-</p>
-<br>
-<p align="center">
-  <img src="public/imgs/images/screenshots/promo3.png" alt="BOTC Script Tool character editor: upload custom homebrew character icons, edit ability text, manage jinx relationships for Blood on the Clocktower" width="100%">
-  <br><em>Character Editor — Upload custom homebrew icons, edit multilingual ability text, manage jinxes</em>
-</p>
+<summary>See the character editor and A4 print controls</summary>
+
+![Editing a character's name, ability and icon](public/manual/en-character.png)
+
+![A4 preview with export scale and page controls](public/manual/en-print.png)
+
 </details>
 
----
+## Export formats
 
-## Features
+| Goal | Choose |
+| --- | --- |
+| Print or share the exact layout | **PDF** through the browser print dialog, **PNG** for one page (2480 × 3508 px), or **ZIP** for all PNGs. |
+| Keep editing | **Original JSON** contains the current script with HTML tags stripped. Keep the imported file for an untouched backup. |
+| Include translated official text | **Full JSON** uses the selected language for recognized official roles. Back up edited official abilities first. |
+| Let other players switch languages | **Official IDs** stores recognized roles as IDs and retains detailed entries for custom characters. |
 
-### Script Composition & Editing
-
-| Feature | Description |
-|:---|:---|
-| **JSON Import** | Upload compatible script JSON or paste an array of official IDs and character objects |
-| **Character Library** | Browse all characters across every edition — Trouble Brewing, Bad Moon Rising, Sects & Violets, Experimental, Fabled, Travelers, Loric, and custom homebrew |
-| **Drag-and-Drop Editor** | Add, remove, and reorder characters across Townsfolk, Outsider, Minion, Demon, Traveler, Fabled, and Loric teams |
-| **Custom Character Icons** | Choose a local image up to 2 MB or enter an image URL. |
-| **Multilingual Character Names** | Switch languages for recognized official characters. Custom text keeps its original language. |
-
-### Jinx Editor & Special Rules
-
-| Feature | Description |
-|:---|:---|
-| **Jinx Relationship Editor** | Add, edit or remove custom jinxes between two characters |
-| **100+ Official Jinxes Pre-loaded** | Check current rulings against the [BOTC Wiki](https://wiki.bloodontheclocktower.com/) and [集石 Clocktower](https://clocktower.gstonegames.com/) |
-| **Custom Jinx Rules** | Create entirely custom jinx rules for homebrew characters or experimental combinations |
-| **Special Rule Templates** | Built-in templates for common special rules — madness, poisoning, character-specific interactions — with multilingual titles and descriptions |
-
-### Night Order Customizer
-
-| Feature | Description |
-|:---|:---|
-| **Drag-and-Drop Reorder** | Rearrange the night action sequence by dragging character icons. Set precise positions in the character editor. |
-| **First Night & Other Night** | Separate night order editing for first-night actions (Minion Info, Demon Info, etc.) and subsequent nights |
-| **Auto-Generated from JSON** | Night order is automatically derived from your script JSON, then fully customizable |
-
-### Layout Beautification
-
-| Feature | Description |
-|:---|:---|
-| **Two-Page Layout** | Move jinxes, Fabled and Travelers to the second page. Enable the Storyteller night order sheet separately. |
-| **Custom Background Images** | Upload your own background textures, patterns, or artwork — parchment, stone, fabric, or custom designs |
-| **Font Selection** | Choose from multiple fonts for title, character names, ability text, and footer — separately configurable |
-| **Team Color Schemes** | Customize colors for each team: Townsfolk (blue), Outsider (teal), Minion (orange), Demon (red), Traveler (purple), Fabled (gold), Loric (green) |
-| **Decorative Frames** | Toggle ornamental corner flourishes, scroll borders, and vintage paper textures |
-| **Title Customization** | Upload a custom title image or use styled text with adjustable font size, weight, and spacing |
-
-### Export Formats
-
-| Format | Use Case |
-|:---|:---|
-| **Print-Ready PDF** | A4 portrait, single or two-page layout, full-color with backgrounds and custom fonts |
-| **PNG or ZIP** | [Download the current page or all pages](https://botc.letshare.fun/docs/print-pdf/) directly from the editor. |
-| **Original JSON** | Keep the current editor data for further edits. Export strips HTML tags. |
-| **Localized Full JSON** | Full JSON preserving custom character data, names, and ability text in your chosen language |
-| **Official-ID-Only JSON** | Language-agnostic format using official character IDs — perfect for multilingual script sharing |
-
-### User Experience
-
-- **Multilingual interface** — Choose a language in the editor. The user guide is available in English, Simplified Chinese and Spanish.
-- **Script Repository** — 21+ community scripts (Official, Official Mix, Custom), searchable by name, author, or category
-- **Account and data use** — Editing, previews and export work without an account. [Cloud saves and share links](https://botc.letshare.fun/docs/cloud/) upload script data. The optional [AI Storyteller](https://botc.letshare.fun/docs/assistant/) sends requests to the provider you choose.
-- **Dark/Light Theme** — Toggle between modes, or follow system preference automatically
-- **Mobile-Friendly** — Responsive design works on phones and tablets. Touch-friendly drag-and-drop
-- **Keyboard Shortcuts** — Ctrl+S to save, Ctrl+Z to undo, and more
-
----
-
-## How It Compares
-
-Use the [official Script Tool](https://script.bloodontheclocktower.com/) to select official characters, copy a script link or download the list as JSON. To style that list or test homebrew rules, import the JSON here.
-
-| Task | Try it in BOTC Script Tool |
-|:---|:---|
-| Prepare a color player sheet | [Download a real A4 export](https://botc.letshare.fun/examples/) or use your own theme and fonts. |
-| Test custom characters | [Follow a playtest](https://botc.letshare.fun/docs/homebrew/) with a custom jinx and a first-night reminder. |
-| Run the game | [Order night actions](https://botc.letshare.fun/docs/night-order/) and print the Storyteller reference separately. |
-| Move between editors | [Choose a JSON format](https://botc.letshare.fun/docs/export-json/). Keep a PDF to preserve the exact layout. |
-
-[Choosing a script maker](https://botc.letshare.fun/docs/choose-a-tool/) · [Official JSON schema](https://github.com/ThePandemoniumInstitute/botc-release/blob/main/script-schema.json)
-
----
-
-## By the Numbers
-
-| Metric | Value |
-|:---|:---|
-| Community scripts in repository | 21+ |
-| User guide languages | English, 简体中文, Español |
-| Export options | PDF, PNG, ZIP and three JSON variants |
-| Official jinxes pre-loaded | 100+ |
-| Official characters supported | 100+ |
-| Installation for players | Browser only |
-
----
+[Choosing a JSON format](https://botc.letshare.fun/docs/export-json/) · [Official script schema](https://github.com/ThePandemoniumInstitute/botc-release/blob/main/script-schema.json)
 
 ## FAQ
 
-<details>
-<summary><strong>How do I make a printable script?</strong></summary>
+**Why can't I edit an icon or ability?**
 
-Choose a theme and fonts, preview each A4 page and use the browser print dialog to save a PDF. See the [printing guide](https://botc.letshare.fun/docs/print-pdf/).
-</details>
+Turn off official ID only parsing below the input. That mode looks up official data and limits custom editing.
 
-<details>
-<summary><strong>Can I edit jinx relationships in a BOTC script tool?</strong></summary>
+**Does two-page layout add the night sheet?**
 
-Yes. Add both characters to the script, open Add Special Rule and choose [Add Custom Jinx](https://botc.letshare.fun/docs/custom-jinx/).
-</details>
+The settings are separate. Two-page layout moves jinxes, Fabled and Travelers to a second page. Enable the Storyteller sheet to print night actions.
 
-<details>
-<summary><strong>Can I customize night order?</strong></summary>
+**Why does my friend's copy look different?**
 
-Yes. Drag the icons or set positions and reminders in the character editor. [Night order and Storyteller sheet](https://botc.letshare.fun/docs/night-order/)
-</details>
+Fonts, backgrounds and local settings can differ. Send the JSON for editing and include a PDF or PNG to show the intended layout.
 
-<details>
-<summary><strong>How do I upload custom homebrew character icons?</strong></summary>
+**When do I need an account?**
 
-Open the [character editor](https://botc.letshare.fun/docs/characters/) and choose an image up to 2 MB or enter a URL.
-</details>
+Local editing, preview and export work without signing in. [Cloud saves and share links](https://botc.letshare.fun/docs/cloud/) require sign-in and upload script data. Anyone with a share link can preview and download the script. The optional [AI Storyteller](https://botc.letshare.fun/docs/assistant/) sends requests to your chosen provider, which may charge you.
 
-<details>
-<summary><strong>Is this free? Do I need to sign up?</strong></summary>
-
-Core editing and export are free. Cloud saves and share links require sign-in. The AI provider you choose may charge for requests.
-</details>
-
-<details>
-<summary><strong>What export formats does this tool support?</strong></summary>
-
-Download PNG files individually or in a ZIP, save as PDF via print or choose one of [three JSON formats](https://botc.letshare.fun/docs/export-json/).
-</details>
-
-<details>
-<summary><strong>What makes this different from other BOTC custom script generators?</strong></summary>
-
-The browser editor combines a searchable script library with custom icons, jinx editing, night order and printable layouts. [Explore the guides](https://botc.letshare.fun/docs/).
-</details>
-
-<details>
-<summary><strong>Where does the character data come from?</strong></summary>
-
-English role data is sourced from [bra1n/townsquare](https://github.com/bra1n/townsquare) (the open-source Blood on the Clocktower Town Square project). English and Spanish jinx data is sourced from the [official BOTC Wiki](https://wiki.bloodontheclocktower.com/). Chinese role text and jinx data is sourced from [集石 (Gstone) Clocktower](https://clocktower.gstonegames.com/). All character artwork and original game design belongs to The Pandemonium Institute.
-</details>
-
----
-
-## Tech Stack
-
-| Category | Technology |
-|:---|:---|
-| Framework | React 19 + TypeScript |
-| State Management | MobX 6 |
-| UI Library | MUI 7 + Emotion + framer-motion |
-| Routing | react-router-dom v7 (Hash-based, GitHub Pages compatible) |
-| Drag & Drop | @dnd-kit |
-| Build System | Vite 7 (rolldown) |
-| Analytics | Google Analytics 4 + Web Vitals |
-| Caching | Service Worker (icons, backgrounds, vendor chunks) |
-| SEO/GEO | Static guides and script pages, JSON-LD, language alternates, sitemap and llms.txt |
-| Hosting | GitHub Pages (custom domain: botc.letshare.fun) |
-
----
-
-## Documentation for agents
-
-[Feature limits and links (JSON)](https://botc.letshare.fun/features.json) · [Documentation index](https://botc.letshare.fun/llms.txt) · [Full text](https://botc.letshare.fun/llms-full.txt) · [Quick start (Markdown)](https://botc.letshare.fun/docs/quick-start.md)
-
-Each chapter has a static HTML page and a Markdown version. Use the HTML URL when citing a guide. To refresh the English handout after a layout change, start the local editor and run `BASE_URL=http://127.0.0.1:5173 node scripts/export-docs-example.mjs`. Run `pnpm build` and `node scripts/test-seo-output.mjs` to check the published files.
+[More questions and recovery tips](https://botc.letshare.fun/docs/faq/)
 
 ## Development
 
-```powershell
-pnpm dev                        # dev server
-pnpm build                      # prebuild -> tsc -> vite -> postbuild -> docs/
-node scripts/generate-seo-html.mjs  # postbuild: SEO, sitemap, script pages
+Use Node.js 22 and pnpm to match CI. The editor uses React 19, TypeScript, MobX, MUI and Vite 8.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm dev
 ```
 
-Build output goes to `docs/`, served by GitHub Pages. Build pipeline: `generate-manifest.mjs` → `tsc` → `vite build` → `generate-seo-html.mjs`.
+To check a production build, run these commands from the repository root.
 
-> **⚠️ Contributors must NOT commit `docs/`.** Build to verify, then `git checkout -- docs/`.
+```sh
+pnpm lint --max-warnings 200
+pnpm build
+node scripts/test-seo-output.mjs
+```
 
-### Commit Convention
+The build generates the script catalog, compiles the editor and writes the site to `docs/`. The [deployment workflow](.github/workflows/deploy.yml) publishes the output to GitHub Pages from `main`. Leave generated files out of pull requests.
 
-`<emoji> <type>: <description>` (present tense, no period)
+### Documentation for agents
 
-| Emoji | Type | Use |
-|--------|------|-----|
-| ✨ | feat | New feature |
-| 🔨 | fix | Bug fix |
-| 📝 | docs | Documentation |
-| ♻️ | refactor | Restructure |
-| ⚡ | perf | Performance |
-| 🔨 | chore | Config, deps |
-| 🎨 | style | UI/styling |
+[Feature limits and URLs](https://botc.letshare.fun/features.json) · [Documentation index](https://botc.letshare.fun/llms.txt) · [Full text](https://botc.letshare.fun/llms-full.txt) · [Quick start in Markdown](https://botc.letshare.fun/docs/quick-start.md)
 
----
+Edit the [guide sources](scripts/manual/) to update the static HTML and Markdown chapters. Link to the HTML pages when sharing a guide. To regenerate the sample PDF and preview, start the local editor and run `BASE_URL=http://127.0.0.1:5173 node scripts/export-docs-example.mjs en` in a POSIX shell. Use `cn` or `es` for Chinese or Spanish.
 
 ## Contributing
 
-Community contributions are welcome! Please read the guidelines before opening a PR.
+[Report a bug](https://github.com/LiWeny16/botc-script-tool/issues) with the browser, language, steps to reproduce and a minimal example you can share. [Start a discussion](https://github.com/LiWeny16/botc-script-tool/discussions) for ideas or questions.
 
-| Guide | For |
-|:---|:---|
-| **[PR Guidelines](Harness/PR_GUIDELINES.md)** | PR checklist, commit format, branch naming, common mistakes |
-| **[AI Contribution Guide](Harness/AI_CONTRIBUTING.md)** | Copy-paste prompts + conventions for AI-assisted coding |
+Use a feature branch, keep each pull request focused on one change and resolve conflicts before submitting. Follow the existing commit style, for example `📝 docs: clarify print settings`. Include screenshots for layout changes and describe what you tested.
 
-### Quick Rules
+## License and credits
 
-1. **Create a feature branch** — never PR from `main`
-2. **Don't commit `docs/`** — build artifacts are maintainer-only
-3. **One feature per PR** — keep it small and reviewable
-4. **Follow commit format** — `<emoji> <type>: <description>` (see table above)
-5. **Resolve conflicts before opening** — PR must show "Able to merge"
-6. **If using AI** — paste the [AI prompt](Harness/AI_CONTRIBUTING.md#quick-start-copy-paste-this-into-your-ai) first
+The source code is licensed under [AGPL-3.0](LICENSE). Blood on the Clocktower, its artwork and original game design belong to [The Pandemonium Institute](https://bloodontheclocktower.com/).
 
-```bash
-# Standard contribution workflow
-git checkout -b feat/my-feature
-# ... make changes ...
-pnpm build                    # Verify it compiles
-git checkout -- docs/         # Discard build artifacts
-git add src/                  # Only add source files
-git commit -m "✨ feat: description"
-git push -u origin feat/my-feature
-# Open PR on GitHub
-```
-
----
-
-## License
-
-[AGPL-3.0](LICENSE) — Free and open source. Community contributions, bug reports, and feature requests are welcome.
-
----
-
-<p align="center">
-  <sub>Character artwork and original game design © <a href="https://bloodontheclocktower.com/">The Pandemonium Institute</a>. Role data from <a href="https://github.com/bra1n/townsquare">bra1n/townsquare</a>. Jinx data from <a href="https://wiki.bloodontheclocktower.com/">BOTC Wiki</a> and <a href="https://clocktower.gstonegames.com/">集石 Clocktower</a>.</sub>
-</p>
+Character and jinx references include [bra1n/townsquare](https://github.com/bra1n/townsquare), the [Blood on the Clocktower Wiki](https://wiki.bloodontheclocktower.com/) and [集石钟楼百科](https://clocktower-wiki.gstonegames.com/).

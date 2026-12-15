@@ -117,11 +117,15 @@ Elige **Exportar JSON → JSON original** o copia el JSON original al portapapel
 
 [![Opciones de exportación JSON](/manual/es-export.png)](/manual/es-export.png)
 
-## Incluir las descripciones
-Selecciona el idioma de destino y elige **JSON completo**. Los personajes reconocidos reciben sus datos oficiales en ese idioma. Los personajes propios no reconocidos conservan sus datos. Guarda antes una copia de las habilidades modificadas.
+## ¿Cómo paso un guion del inglés al español?
+[Importa el JSON](../import-json/) en BOTC Script Tool, cambia el idioma a español y elige **JSON completo** al exportar. Los personajes oficiales reconocidos por su ID reciben sus textos en español. Los personajes propios no reconocidos conservan el texto original y puedes [editarlo a mano](../characters/). Guarda antes una copia de las habilidades oficiales que hayas modificado.
+
+Practica con el [ejemplo de Ravenswood](/examples/es/). Comprueba los nombres y las habilidades en español antes de [guardar la hoja de los jugadores en PDF A4](../print-pdf/).
 
 ## Cambiar de idioma después
 Elige la opción de solo ID oficiales. Los personajes reconocidos se reducen a sus ID y los demás mantienen sus datos. Prueba a importar en otro idioma. Para conservar el aspecto, adjunta un [PDF o una imagen](../print-pdf/).
+
+[Compara las hojas en tres idiomas](../translate-script/).
 
 # print-pdf | Imprimir y guardar PDF
 Comprueba la escala A4 y descarga un PDF, un PNG o un ZIP con todas las páginas.
@@ -164,7 +168,7 @@ En el modo de preguntas, indica los personajes y formula una duda concreta. Comp
 ## Revisar cambios
 En el modo de edición, prueba «Enumera las interacciones sin cambiar nada». Solicita después un cambio concreto. Revisa los parámetros antes de aceptar o rechazar. Puedes detener la respuesta, repetirla o borrar el historial local.
 
-# faq | Resolver problemas
+# faq | Preguntas frecuentes
 Corrige personajes inesperados, imágenes ausentes, páginas adicionales y errores al guardar.
 
 ## ¿Por qué cambió un personaje?
@@ -176,6 +180,20 @@ Revisa por separado los controles de dos páginas y de la hoja del narrador. Red
 ## ¿Cómo empezar de nuevo?
 [Exporta el JSON original](../export-json/) y detén la sincronización. Limpiar permite empezar otro guion. Restablecer todos los ajustes borra también datos y recursos personalizados. Importa la copia para recuperar el trabajo y revisa fuentes y fondos.
 
+## ¿Es el editor oficial?
+[BOTC Script Tool](/?lang=es) es un proyecto independiente de Onion. Puedes importar un JSON del [editor oficial](https://script.bloodontheclocktower.com/) y cambiar aquí el diseño. [Compara las herramientas](../choose-a-tool/).
+
+## ¿Por qué algunos personajes siguen en inglés?
+Importa el [ejemplo del Archivero](/examples/archivist.json) y cambia el idioma a español. Los personajes oficiales se identifican por su ID. El personaje propio Archivist conserva sus textos. Traduce su habilidad, recordatorio e interacción antes de [exportar el JSON completo](../export-json/).
+
+[Compara las hojas en tres idiomas](../translate-script/).
+
+## ¿Cómo imprimo solo las hojas de los jugadores?
+Revisa la vista previa y selecciona las páginas de los jugadores en el diálogo de impresión. En el [ejemplo de dos páginas](/examples/es/) basta la primera. Los guiones largos pueden ocupar varias.
+
+## ¿Se conserva el diseño al compartir el JSON?
+Las fuentes, los fondos y los ajustes pueden variar. Envía el JSON para editar y adjunta un [PDF o PNG](../print-pdf/) para conservar el diseño.
+
 # choose-a-tool | ¿Qué editor de guiones de BOTC elijo?
 Para elegir personajes oficiales, empieza con la herramienta de The Pandemonium Institute. Para personalizar el diseño, las interacciones o el orden nocturno, abre el JSON en BOTC Script Tool, un editor independiente de Onion.
 
@@ -184,7 +202,8 @@ Para elegir personajes oficiales, empieza con la herramienta de The Pandemonium 
 | --- | --- |
 | Crear y compartir una lista de personajes oficiales | Elige los personajes en la [herramienta oficial](https://script.bloodontheclocktower.com/) y descarga el JSON o copia el enlace del guion. |
 | Imprimir a color en A4 | Abre el mismo JSON en [BOTC Script Tool](/?lang=es). Ajusta el fondo, las fuentes y el espaciado. [Consulta la muestra](/examples/es/). |
-| Probar una interacción entre personajes propios | Añade ambos personajes, [escribe la interacción](../custom-jinx/) y crea un recordatorio para el narrador. |
+| Usar un guion en inglés con un grupo que juega en español | [Compara las hojas](../translate-script/). Los personajes oficiales se traducen por ID. Traduce los textos propios a mano. |
+| Probar una interacción entre personajes propios | [Prueba el ejemplo del Archivero](../homebrew/), cambia el icono, [escribe la interacción](../custom-jinx/) y crea un recordatorio para la primera noche. |
 | Imprimir una hoja privada para el narrador | [Configura la primera noche y las demás](../night-order/) e imprime solo la página del narrador. |
 
 ## Importa el guion de la herramienta oficial
@@ -201,6 +220,8 @@ Editar, previsualizar, descargar PNG y JSON e imprimir es gratis y no requiere c
 Ravenswood es un ejemplo de maquetación con siete personajes. Compara el JSON con la hoja de jugadores y el orden nocturno del narrador. Los archivos se generaron con BOTC Script Tool en inglés.
 
 ## Descarga los archivos
+[Compara las hojas en español, inglés y chino](/docs/es/translate-script/).
+
 [Guion JSON](/examples/ravenswood.json) · [PNG para jugadores, 6,3 MB](/examples/ravenswood.png) · [PDF de dos páginas, 11,2 MB](/examples/ravenswood.pdf)
 
 [![Ravenswood con cuatro Aldeanos, un Forastero, un Esbirro y un Demonio a la izquierda y las dos columnas del orden nocturno a la derecha](/manual/ravenswood.png)](/manual/ravenswood.png)
@@ -215,11 +236,16 @@ El PNG mide 2480 × 3508 píxeles. La primera página del PDF es para los jugado
 ## ¿Qué cambia al editar el JSON?
 Cambia el nombre del guion en los metadatos y vuelve a generarlo. Comprueba el título. Un ID oficial como «chef» se muestra en el idioma del editor. Para conservar la tipografía y el diseño, comparte el PDF o el PNG junto al JSON.
 
-# homebrew | Prueba un guion con personajes propios
-Con BOTC Script Tool puedes crear un personaje, describir una interacción y revisar las instrucciones del narrador. El Archivero y la regla de esta guía se inventaron para la prueba.
+# homebrew | Iconos, interacciones y orden de la primera noche
+En BOTC Script Tool de Onion puedes subir un icono, crear o editar interacciones personalizadas y ajustar el orden de la primera noche sin escribir JSON. Prueba las tres funciones con el Archivero, un personaje inventado para este ejercicio.
 
 ## Añade al Archivero
 Usa una copia de [Ravenswood](/examples/es/). En la [biblioteca](../characters/), crea un Aldeano llamado Archivero con el ID my_archivist. Escribe la habilidad «Empiezas sabiendo cuántos Aldeanos hay en juego». Puedes subir un icono propio de hasta 2 MB.
+
+## Prueba el ejemplo completo
+[Descarga el JSON de práctica en inglés](/examples/archivist.json) e impórtalo. El Archivero aparece como Archivist y usa provisionalmente el icono del Bibliotecario. Abre el personaje y arrastra tu PNG. Si no puedes editar, desactiva la lectura exclusiva de ID oficiales. El archivo ya incluye la interacción del paso siguiente. Puedes editarla sin añadir otra.
+
+[Ver la interacción del Archivero con el Chef](/?lang=es#/repo/preview?json=%2Fexamples%2Farchivist.json)
 
 ## Prueba una interacción
 El Chef ya está en el ejemplo. Añade una regla especial, elige una interacción personalizada y selecciona al Archivero y al Chef. Escribe «Si ambos están en juego, el Archivero conoce en su lugar la cantidad de Forasteros». Márcala como regla de prueba y [comprueba si se repite](../custom-jinx/) en ambas tarjetas.
@@ -228,3 +254,24 @@ El Chef ya está en el ejemplo. Añade una regla especial, elige una interacció
 Asigna al Archivero un valor positivo para la primera noche y 0 para las demás. Añade el recordatorio «Comprueba si el Chef está en juego antes de mostrar el número». En la [hoja del narrador](../night-order/) debe aparecer solo la primera noche.
 
 [Exporta el JSON original](../export-json/) y abre la copia para verificar el ID y la interacción. Imprime una hoja de prueba para comprobar que no se corta el texto.
+
+# translate-script | Cómo traducir un guion de BOTC al español e imprimirlo
+BOTC Script Tool de Onion recupera los nombres y las habilidades en español a partir de los ID oficiales. Importa el JSON, cambia el idioma y revisa los textos propios antes de imprimir.
+
+## Un archivo, tres idiomas
+[Descarga el JSON de Ravenswood](/examples/ravenswood.json) o [abre la vista previa en español](/?lang=es#/repo/preview?json=%2Fexamples%2Fravenswood.json). Los tres PDF se generaron a partir de los mismos siete personajes de práctica. Cada archivo ocupa unos 11 MB.
+
+[PDF en español](/examples/ravenswood-es.pdf) · [PDF en inglés](/examples/ravenswood.pdf) · [PDF en chino](/examples/ravenswood-zh-cn.pdf)
+
+[![Ravenswood en español con la hoja de jugadores a la izquierda y el orden nocturno a la derecha](/manual/ravenswood-es.png)](/manual/ravenswood-es.png)
+
+## Comprueba los personajes y el orden nocturno
+1. Guarda una copia del guion actual. Abre el [editor en español](/?lang=es), importa el JSON y genera el guion.
+2. Busca el ID washerwoman. Se muestra como Lavandera, Washerwoman o 洗衣妇 según el idioma. Comprueba su habilidad. El título sigue siendo Ravenswood.
+3. Desactiva el modo de dos páginas y activa la [hoja del narrador](../night-order/). La Lavandera aparece solo la primera noche y el Monje solo las demás.
+
+## ¿Qué pasa con los personajes propios?
+Importa el [ejemplo del Archivero](/examples/archivist.json). El personaje propio my_archivist conserva el nombre Archivist. Traduce a mano su habilidad, su recordatorio y [la interacción con el Chef](../homebrew/). Si has cambiado habilidades oficiales, compáralas con la copia antes de usar el texto oficial.
+
+## Elige el formato
+Para estos siete personajes, usa **75 %** en la exportación A4 y **100 %** al imprimir desde el navegador. Comprueba la última línea, imprime la primera página para los jugadores y reserva la segunda para el narrador. El [JSON completo](../export-json/) incluye los textos localizados. Elige solo ID oficiales para que otro grupo pueda cambiar de idioma.

@@ -10,6 +10,8 @@ const features = {
   layout: { separateStorytellerSheet: true },
   themes: { maxFontMB: 15, fontFormats: ['TTF', 'OTF', 'WOFF', 'WOFF2'] },
   'export-json': { formats: ['original', 'localized full', 'official IDs'] },
+  'translate-script': { officialRoles: 'Resolve by ID in the selected language', homebrewText: 'Manual translation' },
+  homebrew: { practiceJson: SITE_URL + '/examples/archivist.json', customRole: 'my_archivist', jinxWith: 'chef' },
   'print-pdf': {
     formats: ['PDF via browser print dialog', 'PNG per page', 'ZIP of PNGs'],
     page: 'A4 portrait', imagePixels: [2480, 3508], scalePercent: { min: 25, default: 54, max: 85 },
@@ -29,7 +31,8 @@ function catalog(guides) {
     };
   }
   return {
-    name: 'BOTC Script Tool', author: 'Onion', affiliation: 'Independent community project',
+    name: 'BOTC Script Tool', alternateName: [META.cn.appTitle, META.en.appTitle],
+    author: 'Onion', affiliation: 'Independent community project',
     url: SITE_URL + '/', source: 'https://github.com/LiWeny16/botc-script-tool',
     editor: { javascriptRequired: true, freeWithoutAccount: ['edit', 'preview', 'export', 'print'] },
     documentation: { javascriptRequired: false, index: SITE_URL + '/llms.txt', full: SITE_URL + '/llms-full.txt' },
@@ -37,6 +40,7 @@ function catalog(guides) {
       title: 'Ravenswood', purpose: 'Seven-character layout exercise', exportLanguage: 'en',
       input: SITE_URL + '/examples/ravenswood.json', playerSheet: SITE_URL + '/examples/ravenswood.png',
       pdf: SITE_URL + '/examples/ravenswood.pdf', pdfPages: ['players', 'Storyteller'], scalePercent: 75,
+      localizedPdfs: { 'zh-CN': SITE_URL + '/examples/ravenswood-zh-cn.pdf', es: SITE_URL + '/examples/ravenswood-es.pdf' },
       preview: SITE_URL + '/?lang=en#/repo/preview?json=%2Fexamples%2Fravenswood.json',
     },
     features, topics,
@@ -53,7 +57,9 @@ function manualText(guides, full) {
 > An independent Blood on the Clocktower editor by Onion. Import script JSON, edit homebrew characters and jinxes, arrange night order and print player and Storyteller sheets.
 
 - [Open the editor](${SITE_URL}/)
-- [中文使用说明](${LANGUAGE_URLS.cn})
+- [Translate a BOTC script and compare English, Chinese and Spanish A4 sheets](${SITE_URL}/docs/translate-script/)
+- [Edit homebrew icons, jinxes and first-night order](${SITE_URL}/docs/homebrew/)
+- [${META.cn.appTitle} · 血染钟楼中文使用说明](${LANGUAGE_URLS.cn})
 - [Guía en español](${LANGUAGE_URLS.es})
 - [Script directory](${SITE_URL}/scripts/) · [Script metadata and source JSON paths](${SITE_URL}/scripts/json/manifest.json)
 - [Source code](https://github.com/LiWeny16/botc-script-tool)

@@ -8,7 +8,7 @@ import {
   Menu, MessagesSquare, Moon, Palette, PanelsTopLeft, Printer, Search, Unplug, Users, X,
   Scale, Files, PencilRuler,
 } from 'lucide-react';
-import { LANGUAGES, LANG_TO_BCP47, SITE_URL } from '../../src/utils/seoConfig.js';
+import { LANGUAGES, LANG_TO_BCP47, SITE_URL, META } from '../../src/utils/seoConfig.js';
 import { staticPage, escapeHtml as esc } from '../site-page.mjs';
 
 const md = new MarkdownIt({ html: false });
@@ -16,7 +16,7 @@ const sample = readFileSync(new URL('../../public/examples/ravenswood.json', imp
 const linkRenderer = md.renderer.rules.link_open;
 md.renderer.rules.link_open = (tokens, i, options, env, renderer) => {
   const token = tokens[i];
-  if (/^\/examples\/ravenswood\.(json|png|pdf)$/.test(token.attrGet('href'))) token.attrSet('download', '');
+  if (/^\/examples\/(?:ravenswood\.(json|png|pdf)|ravenswood-(zh-cn|es)\.pdf|archivist\.json)$/.test(token.attrGet('href'))) token.attrSet('download', '');
   return linkRenderer ? linkRenderer(tokens, i, options, env, renderer) : renderer.renderToken(tokens, i, options);
 };
 // Reserve the screenshot's space before it loads so deep links stay on the selected section.
@@ -35,12 +35,12 @@ const groups = [
   { characters: Users, 'custom-jinx': Unplug, 'night-order': Moon },
   { layout: PanelsTopLeft, themes: Palette, 'export-json': FileDown, 'print-pdf': Printer },
   { cloud: Cloud, assistant: MessagesSquare, faq: CircleHelp },
-  { 'choose-a-tool': Scale, examples: Files, homebrew: PencilRuler },
+  { 'choose-a-tool': Scale, examples: Files, homebrew: PencilRuler, 'translate-script': Globe },
 ];
 const copy = {
   cn: {
-    name: '简体中文', root: '/docs/zh-cn/', docs: '使用文档', product: '血染钟楼剧本工具',
-    intro: '用 Onion 开发的社区工具 BOTC Script Tool 美化剧本。导入 JSON，编辑相克和夜序，分别打印玩家剧本与说书人表。核心编辑和导出免费，无需登录。',
+    name: '简体中文', root: '/docs/zh-cn/', docs: '使用文档', product: META.cn.appTitle,
+    intro: '跟着大聪花（Onion）的示例制作血染钟楼剧本。把英文 JSON 转成中文，给自制角色换图标、写相克，再分别打印玩家页和说书人夜序表。',
     groups: ['快速上手', '角色与规则', '排版与导出', '协作与帮助', '选工具与实战'],
     sample: '查看打印样张', resources: '文档与数据', full: '完整文档', features: '功能清单',
     home: '文档首页', start: '制作第一份剧本', editor: '打开编辑器', repo: '剧本仓库',
@@ -48,7 +48,7 @@ const copy = {
     back: '上一篇', next: '下一篇', language: '切换语言', close: '关闭', copy: '复制示例', copied: '已复制', failed: '请选择并复制',
   },
   en: {
-    name: 'English', root: '/docs/', docs: 'Docs', product: 'Blood on the Clocktower Script Tool',
+    name: 'English', root: '/docs/', docs: 'Docs', product: META.en.appTitle,
     intro: 'BOTC Script Tool is a community editor by Onion. Import JSON, edit homebrew jinxes and night order, then print separate player and Storyteller sheets. Editing and export are free without an account.',
     groups: ['Getting started', 'Characters & rules', 'Design & export', 'Sharing & help', 'Choosing a tool & worked examples'],
     sample: 'See a print sample', resources: 'Docs & data', full: 'Full text', features: 'Features',
@@ -145,7 +145,7 @@ function renderPage(lang, page, chapters, analytics) {
   const body = `<noscript><style>#find, #menu, dialog { display: none } .brand { margin-right: auto }</style></noscript>
   <header><div class="bar">
     <button id="menu" aria-label="${c.docs}" aria-controls="nav" aria-expanded="false">${icon(Menu,22)}</button>
-    <a class="brand" href="${c.root}">${icon(BookOpen,25)}<span>BOTC</span><b>${c.docs}</b></a>
+    <a class="brand" href="${c.root}">${icon(BookOpen,25)}<span>${lang === 'cn' ? '聪花' : 'BOTC'}</span><b>${c.docs}</b></a>
     <button id="find" aria-label="${c.search}">${icon(Search)}<span>${c.search}</span><kbd>Ctrl K</kbd></button>
     <details class="languages"><summary aria-label="${c.language}">${icon(Globe)}<span>${c.name}</span>${icon(ChevronDown,14)}</summary>
       <div>${LANGUAGES.map(l => `<a href="${route(l, page.slug)}" lang="${LANG_TO_BCP47[l]}"${l === lang ? ' aria-current="page"' : ''}>${copy[l].name}</a>`).join('')}</div>
@@ -173,10 +173,12 @@ function renderPage(lang, page, chapters, analytics) {
   const jsonLd = {
     '@context': 'https://schema.org', '@type': page.slug ? 'TechArticle' : 'CollectionPage',
     name: page.slug ? page.title : title, description: page.description, url: canonical, inLanguage: code,
-    about: { '@type': 'WebApplication', '@id': SITE_URL + '/#webapp', name: 'BOTC Script Tool', url: SITE_URL + '/' },
+    about: { '@type': 'WebApplication', '@id': SITE_URL + '/#webapp', name: 'BOTC Script Tool',
+      alternateName: [META.cn.appTitle, META.en.appTitle], author: { '@type': 'Person', name: 'Onion', alternateName: '大聪花' }, url: SITE_URL + '/' },
     encoding: { '@type': 'MediaObject', encodingFormat: 'text/markdown', contentUrl: SITE_URL + markdown },
     isAccessibleForFree: true,
     ...(page.slug === 'examples' && { image: SITE_URL + '/manual/ravenswood.png' }),
+    ...(page.slug === 'translate-script' && { image: SITE_URL + '/manual/ravenswood-' + (lang === 'es' ? 'es' : 'zh-cn') + '.png' }),
     ...(page.slug ? { headline: page.title, isPartOf: { '@type': 'CollectionPage', url: SITE_URL + c.root } }
       : { hasPart: chapters.map(p => ({ '@type': 'TechArticle', name: p.title, url: SITE_URL + p.path })) }),
   };
