@@ -1,4 +1,4 @@
-# Troubleshooting
+# Frequently asked questions
 
 [BOTC Script Tool · Docs](https://botc.letshare.fun/docs/faq/)
 
@@ -15,3 +15,21 @@ Check the two-page and Storyteller switches independently. Reduce the A4 scale i
 ## How do I start over?
 
 [Export Original JSON](https://botc.letshare.fun/docs/export-json/) and stop file sync first. Clear starts a fresh script. Reset All Settings also clears script data and custom resources. To recover, import your backup and check the fonts and backgrounds.
+
+## Is this the official Blood on the Clocktower editor?
+
+Onion maintains [BOTC Script Tool](https://botc.letshare.fun/?lang=en) as an independent community project. You can import JSON from the [official editor](https://script.bloodontheclocktower.com/) and customize your print layout here. [Compare the two tools](https://botc.letshare.fun/docs/choose-a-tool/).
+
+## Why did only some of my characters change language?
+
+Try the [Archivist practice file](https://botc.letshare.fun/examples/archivist.json). Switch to Simplified Chinese. The official ID chef becomes 厨师, while the custom Archivist keeps its English text. Edit its ability, reminder and jinx manually before [exporting the localized JSON](https://botc.letshare.fun/docs/export-json/).
+
+[Compare the A4 sheets in three languages](https://botc.letshare.fun/docs/translate-script/).
+
+## How do I keep night information off player copies?
+
+Choose **Export PDF** and check the preview. In the browser print dialog, select only the player pages. In the [two-page example](https://botc.letshare.fun/examples/) that means page 1. Longer scripts may need a different range.
+
+## Will my JSON look the same on a friend's computer?
+
+Fonts, backgrounds and settings may differ. Send JSON for editing and include a [PDF or PNG](https://botc.letshare.fun/docs/print-pdf/) for the exact print layout.

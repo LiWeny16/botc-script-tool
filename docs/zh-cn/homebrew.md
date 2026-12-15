@@ -1,16 +1,22 @@
-# 怎么做一份能测试的自制剧本？
+# 自制角色怎么换图标、写相克和调首夜顺序？
 
 [BOTC Script Tool · 使用文档](https://botc.letshare.fun/docs/zh-cn/homebrew/)
 
-用 BOTC Script Tool 添加自制角色、编写相克，再核对说书人的夜间提醒。这里的「档案员」和相克都是测试用的自创规则。
+用聪花血染剧本工具上传角色图标、编写相克、调整首夜顺序，全程无需手写 JSON。下面用自创角色「档案员」和一条测试规则练习。
 
 ## 新建档案员
 
 用 [Ravenswood](https://botc.letshare.fun/examples/zh-cn/) 的副本练习。在[角色库](https://botc.letshare.fun/docs/zh-cn/characters/)新建一名镇民，取名「档案员」，ID 填 my_archivist。能力写成「你会在首个夜晚得知场上有多少名镇民」。可上传一张不超过 2 MB 的自制图标。
 
+## 用自己的图标替换占位图
+
+也可以直接[下载英文练习文件](https://botc.letshare.fun/examples/archivist.json)，在编辑器里上传并生成。找到 Archivist，双击卡片，拖入自己的 PNG。示例借用图书管理员图标占位。若无法编辑，先关闭 **只以官方ID解析**。这份文件只用于练习排版和相克。
+
+[在线预览档案员与厨师的相克](https://botc.letshare.fun/?lang=cn#/repo/preview?json=%2Fexamples%2Farchivist.json)
+
 ## 让档案员与厨师产生相克
 
-示例中已经有厨师。点 **添加特殊规则 → 添加自定义相克关系**，选档案员与厨师，写入「如果两个角色都在场，档案员改为得知场上的外来者数量」。注明这是测试规则。[检查相克](https://botc.letshare.fun/docs/zh-cn/custom-jinx/)，看看两张卡片上是否重复显示说明。
+从空白角色开始时，点 **添加特殊规则 → 添加自定义相克关系**，选档案员与厨师，写入「如果两个角色都在场，档案员改为得知场上的外来者数量」。练习文件已包含这条相克，直接在角色编辑窗口修改英文说明即可。[检查相克](https://botc.letshare.fun/docs/zh-cn/custom-jinx/)，看看两张卡片上是否重复显示说明。
 
 ## 核对首夜提醒
 

@@ -2,15 +2,16 @@
 
 [BOTC Script Tool · 使用文档](https://botc.letshare.fun/docs/zh-cn/choose-a-tool/)
 
-只想挑选官方角色、分享角色列表，可以从官方工具开始。要做彩色 A4 板子、编辑自定义相克或调整夜序，可以把 JSON 导入 Onion 开发的社区工具 BOTC Script Tool。
+挑选官方角色、分享角色列表，可以从官方工具开始。要把英文板子转成中文、编辑自制角色和相克，或分开打印玩家页和夜序表，可以把 JSON 导入大聪花（Onion）开发的聪花血染剧本工具。
 
 ## 按用途选择
 
 | 想做什么 | 从哪里开始 |
 | --- | --- |
 | 用官方角色组板并分享 | 打开[官方剧本工具](https://script.bloodontheclocktower.com/)，选好角色，下载 JSON 或复制剧本链接。 |
-| 把现有板子美化成彩色 PDF | 用[血染钟楼剧本工具](https://botc.letshare.fun/?lang=cn)打开同一份 JSON，设置背景、字体与行距。[看打印样张](https://botc.letshare.fun/examples/zh-cn/)。 |
-| 测试自制角色之间的互动 | 把两个角色放入剧本，[添加自定义相克](https://botc.letshare.fun/docs/zh-cn/custom-jinx/)，再写给说书人的提醒。 |
+| 把现有板子美化成彩色 PDF | 用[聪花血染剧本工具](https://botc.letshare.fun/?lang=cn)打开同一份 JSON，设置背景、字体与行距。[看打印样张](https://botc.letshare.fun/examples/zh-cn/)。 |
+| 把英文剧本带到中文桌 | [对照中英文样张](https://botc.letshare.fun/docs/zh-cn/translate-script/)。官方角色可按 ID 切换语言，自制文字需要手动翻译。 |
+| 测试自制角色之间的互动 | [用档案员练习](https://botc.letshare.fun/docs/zh-cn/homebrew/)，换图标、[添加自定义相克](https://botc.letshare.fun/docs/zh-cn/custom-jinx/)，再写首夜提醒。 |
 | 给说书人单独打印夜序表 | [分别设置首夜与其他夜晚](https://botc.letshare.fun/docs/zh-cn/night-order/)，打印时只选说书人那一页。 |
 
 ## 如何接着编辑官方工具里的剧本？

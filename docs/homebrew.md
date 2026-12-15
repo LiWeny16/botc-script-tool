@@ -1,12 +1,18 @@
-# Make a homebrew script for playtesting
+# Homebrew icons, custom jinxes and first-night order
 
 [BOTC Script Tool · Docs](https://botc.letshare.fun/docs/homebrew/)
 
-Use BOTC Script Tool to add a character, describe an interaction and check what the Storyteller sees at night. This walkthrough uses a fictional test character and a house rule.
+In BOTC Script Tool by Onion, you can upload a character icon, add or edit custom jinxes and set first-night order in the editor without writing JSON. Try all three with the Archivist, a fictional character created for this playtest.
 
 ## Add the Archivist
 
 Start with a copy of [Ravenswood](https://botc.letshare.fun/examples/). In the [character library](https://botc.letshare.fun/docs/characters/), add a Townsfolk character called Archivist with the unique ID my_archivist. Try this ability “You start knowing how many Townsfolk are in play.” Upload your own icon up to 2 MB.
+
+## Try the finished example
+
+[Download the Archivist practice JSON](https://botc.letshare.fun/examples/archivist.json) and import it. The Archivist borrows the Librarian icon as a placeholder. Open the character and drop in your own PNG. If editing is disabled, turn off official ID only parsing. This file already includes the jinx below, so edit it instead of adding a duplicate.
+
+[Preview the Archivist–Chef jinx](https://botc.letshare.fun/?lang=en#/repo/preview?json=%2Fexamples%2Farchivist.json)
 
 ## Test a custom jinx
 

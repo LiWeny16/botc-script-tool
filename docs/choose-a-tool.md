@@ -10,7 +10,8 @@ For a list of official characters, start with The Pandemonium Institute’s Scri
 | --- | --- |
 | Pick official characters and send the list | Use the [official Script Tool](https://script.bloodontheclocktower.com/) to choose characters, download JSON or copy a script link. |
 | Give players a color A4 handout | Open the same JSON in [BOTC Script Tool](https://botc.letshare.fun/?lang=en). Set the background, type and spacing. [Inspect the sample PDF](https://botc.letshare.fun/examples/). |
-| Test a homebrew interaction | Add both characters, [write their jinx](https://botc.letshare.fun/docs/custom-jinx/) and add a reminder for the Storyteller. |
+| Bring a script to a group that plays in another language | [Compare three translations](https://botc.letshare.fun/docs/translate-script/). Official roles use IDs to load localized text. Translate custom text manually. |
+| Test a homebrew interaction | [Try the Archivist example](https://botc.letshare.fun/docs/homebrew/), replace the icon, [write a jinx](https://botc.letshare.fun/docs/custom-jinx/) and add a first-night reminder. |
 | Print a private night sheet | [Set first night and other nights separately](https://botc.letshare.fun/docs/night-order/). Print just the reference page for the Storyteller. |
 
 ## Bring an official script into the editor

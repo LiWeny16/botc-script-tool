@@ -1,5 +1,9 @@
 {
   "name": "BOTC Script Tool",
+  "alternateName": [
+    "聪花血染剧本工具",
+    "BOTC Script Tool by Onion"
+  ],
   "author": "Onion",
   "affiliation": "Independent community project",
   "url": "https://botc.letshare.fun/",
@@ -30,6 +34,10 @@
       "Storyteller"
     ],
     "scalePercent": 75,
+    "localizedPdfs": {
+      "zh-CN": "https://botc.letshare.fun/examples/ravenswood-zh-cn.pdf",
+      "es": "https://botc.letshare.fun/examples/ravenswood-es.pdf"
+    },
     "preview": "https://botc.letshare.fun/?lang=en#/repo/preview?json=%2Fexamples%2Fravenswood.json"
   },
   "features": {
@@ -73,6 +81,15 @@
         "official IDs"
       ]
     },
+    "translate-script": {
+      "officialRoles": "Resolve by ID in the selected language",
+      "homebrewText": "Manual translation"
+    },
+    "homebrew": {
+      "practiceJson": "https://botc.letshare.fun/examples/archivist.json",
+      "customRole": "my_archivist",
+      "jinxWith": "chef"
+    },
     "print-pdf": {
       "formats": [
         "PDF via browser print dialog",
@@ -111,7 +128,7 @@
       },
       "zh-CN": {
         "title": "使用文档",
-        "summary": "用 Onion 开发的社区工具 BOTC Script Tool 美化剧本。导入 JSON，编辑相克和夜序，分别打印玩家剧本与说书人表。核心编辑和导出免费，无需登录。",
+        "summary": "跟着大聪花（Onion）的示例制作血染钟楼剧本。把英文 JSON 转成中文，给自制角色换图标、写相克，再分别打印玩家页和说书人夜序表。",
         "url": "https://botc.letshare.fun/docs/zh-cn/",
         "markdown": "https://botc.letshare.fun/docs/zh-cn/index.md"
       },
@@ -364,19 +381,19 @@
     },
     "faq": {
       "en": {
-        "title": "Troubleshooting",
+        "title": "Frequently asked questions",
         "summary": "Resolve unexpected characters, missing pictures, extra pages and lost layout settings.",
         "url": "https://botc.letshare.fun/docs/faq/",
         "markdown": "https://botc.letshare.fun/docs/faq.md"
       },
       "zh-CN": {
         "title": "常见问题与恢复",
-        "summary": "排查角色无法编辑、预览溢出、缺图以及文件保存问题。",
+        "summary": "了解聪花与官方工具的区别，排查角色无法编辑、预览溢出、缺图和文件保存问题。",
         "url": "https://botc.letshare.fun/docs/zh-cn/faq/",
         "markdown": "https://botc.letshare.fun/docs/zh-cn/faq.md"
       },
       "es": {
-        "title": "Resolver problemas",
+        "title": "Preguntas frecuentes",
         "summary": "Corrige personajes inesperados, imágenes ausentes, páginas adicionales y errores al guardar.",
         "url": "https://botc.letshare.fun/docs/es/faq/",
         "markdown": "https://botc.letshare.fun/docs/es/faq.md"
@@ -391,7 +408,7 @@
       },
       "zh-CN": {
         "title": "血染钟楼剧本生成器怎么选？",
-        "summary": "只想挑选官方角色、分享角色列表，可以从官方工具开始。要做彩色 A4 板子、编辑自定义相克或调整夜序，可以把 JSON 导入 Onion 开发的社区工具 BOTC Script Tool。",
+        "summary": "挑选官方角色、分享角色列表，可以从官方工具开始。要把英文板子转成中文、编辑自制角色和相克，或分开打印玩家页和夜序表，可以把 JSON 导入大聪花（Onion）开发的聪花血染剧本工具。",
         "url": "https://botc.letshare.fun/docs/zh-cn/choose-a-tool/",
         "markdown": "https://botc.letshare.fun/docs/zh-cn/choose-a-tool.md"
       },
@@ -424,22 +441,42 @@
     },
     "homebrew": {
       "en": {
-        "title": "Make a homebrew script for playtesting",
-        "summary": "Use BOTC Script Tool to add a character, describe an interaction and check what the Storyteller sees at night. This walkthrough uses a fictional test character and a house rule.",
+        "title": "Homebrew icons, custom jinxes and first-night order",
+        "summary": "In BOTC Script Tool by Onion, you can upload a character icon, add or edit custom jinxes and set first-night order in the editor without writing JSON. Try all three with the Archivist, a fictional character created for this playtest.",
         "url": "https://botc.letshare.fun/docs/homebrew/",
         "markdown": "https://botc.letshare.fun/docs/homebrew.md"
       },
       "zh-CN": {
-        "title": "怎么做一份能测试的自制剧本？",
-        "summary": "用 BOTC Script Tool 添加自制角色、编写相克，再核对说书人的夜间提醒。这里的「档案员」和相克都是测试用的自创规则。",
+        "title": "自制角色怎么换图标、写相克和调首夜顺序？",
+        "summary": "用聪花血染剧本工具上传角色图标、编写相克、调整首夜顺序，全程无需手写 JSON。下面用自创角色「档案员」和一条测试规则练习。",
         "url": "https://botc.letshare.fun/docs/zh-cn/homebrew/",
         "markdown": "https://botc.letshare.fun/docs/zh-cn/homebrew.md"
       },
       "es": {
-        "title": "Prueba un guion con personajes propios",
-        "summary": "Con BOTC Script Tool puedes crear un personaje, describir una interacción y revisar las instrucciones del narrador. El Archivero y la regla de esta guía se inventaron para la prueba.",
+        "title": "Iconos, interacciones y orden de la primera noche",
+        "summary": "En BOTC Script Tool de Onion puedes subir un icono, crear o editar interacciones personalizadas y ajustar el orden de la primera noche sin escribir JSON. Prueba las tres funciones con el Archivero, un personaje inventado para este ejercicio.",
         "url": "https://botc.letshare.fun/docs/es/homebrew/",
         "markdown": "https://botc.letshare.fun/docs/es/homebrew.md"
+      }
+    },
+    "translate-script": {
+      "en": {
+        "title": "How to translate a BOTC script and print it in another language",
+        "summary": "BOTC Script Tool by Onion loads translated names and abilities for recognized Blood on the Clocktower character IDs. Import a JSON file, choose the target language and check custom text before printing.",
+        "url": "https://botc.letshare.fun/docs/translate-script/",
+        "markdown": "https://botc.letshare.fun/docs/translate-script.md"
+      },
+      "zh-CN": {
+        "title": "血染钟楼英文板子怎么转成中文并打印？",
+        "summary": "聪花血染剧本工具按角色 ID 读取中文名称和能力。导入英文剧本 JSON，切换到简体中文，核对自制文字，就可以分别打印玩家页和说书人夜序表。",
+        "url": "https://botc.letshare.fun/docs/zh-cn/translate-script/",
+        "markdown": "https://botc.letshare.fun/docs/zh-cn/translate-script.md"
+      },
+      "es": {
+        "title": "Cómo traducir un guion de BOTC al español e imprimirlo",
+        "summary": "BOTC Script Tool de Onion recupera los nombres y las habilidades en español a partir de los ID oficiales. Importa el JSON, cambia el idioma y revisa los textos propios antes de imprimir.",
+        "url": "https://botc.letshare.fun/docs/es/translate-script/",
+        "markdown": "https://botc.letshare.fun/docs/es/translate-script.md"
       }
     }
   }

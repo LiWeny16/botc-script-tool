@@ -6,6 +6,8 @@ Ravenswood is a seven-character layout exercise. Compare the input with a player
 
 ## Get the example files
 
+[Compare the same script in English, Chinese and Spanish](https://botc.letshare.fun/docs/translate-script/).
+
 [Script JSON](https://botc.letshare.fun/examples/ravenswood.json) · [Player PNG, 6.3 MB](https://botc.letshare.fun/examples/ravenswood.png) · [Two-page PDF, 11.2 MB](https://botc.letshare.fun/examples/ravenswood.pdf)
 
 [![Ravenswood with four Townsfolk, one Outsider, one Minion and one Demon on the left and two night order columns on the right](https://botc.letshare.fun/manual/ravenswood.png)](https://botc.letshare.fun/manual/ravenswood.png)

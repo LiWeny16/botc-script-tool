@@ -144,6 +144,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://botc.letshare.fun/docs/homebrew/"/>
   </url>
   <url>
+    <loc>https://botc.letshare.fun/docs/zh-cn/translate-script/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://botc.letshare.fun/docs/zh-cn/translate-script/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://botc.letshare.fun/docs/translate-script/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://botc.letshare.fun/docs/es/translate-script/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://botc.letshare.fun/docs/translate-script/"/>
+  </url>
+  <url>
     <loc>https://botc.letshare.fun/docs/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://botc.letshare.fun/docs/zh-cn/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://botc.letshare.fun/docs/"/>
@@ -263,6 +270,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://botc.letshare.fun/docs/homebrew/"/>
   </url>
   <url>
+    <loc>https://botc.letshare.fun/docs/translate-script/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://botc.letshare.fun/docs/zh-cn/translate-script/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://botc.letshare.fun/docs/translate-script/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://botc.letshare.fun/docs/es/translate-script/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://botc.letshare.fun/docs/translate-script/"/>
+  </url>
+  <url>
     <loc>https://botc.letshare.fun/docs/es/</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://botc.letshare.fun/docs/zh-cn/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://botc.letshare.fun/docs/"/>
@@ -380,6 +394,13 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://botc.letshare.fun/docs/homebrew/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://botc.letshare.fun/docs/es/homebrew/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://botc.letshare.fun/docs/homebrew/"/>
+  </url>
+  <url>
+    <loc>https://botc.letshare.fun/docs/es/translate-script/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://botc.letshare.fun/docs/zh-cn/translate-script/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://botc.letshare.fun/docs/translate-script/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://botc.letshare.fun/docs/es/translate-script/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://botc.letshare.fun/docs/translate-script/"/>
   </url>
   <url><loc>https://botc.letshare.fun/scripts/custom-script-c8d7cb91.html</loc></url>
   <url><loc>https://botc.letshare.fun/scripts/custom-v3-0-d2482f19.html</loc></url>

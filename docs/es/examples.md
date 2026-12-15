@@ -6,6 +6,8 @@ Ravenswood es un ejemplo de maquetación con siete personajes. Compara el JSON c
 
 ## Descarga los archivos
 
+[Compara las hojas en español, inglés y chino](https://botc.letshare.fun/docs/es/translate-script/).
+
 [Guion JSON](https://botc.letshare.fun/examples/ravenswood.json) · [PNG para jugadores, 6,3 MB](https://botc.letshare.fun/examples/ravenswood.png) · [PDF de dos páginas, 11,2 MB](https://botc.letshare.fun/examples/ravenswood.pdf)
 
 [![Ravenswood con cuatro Aldeanos, un Forastero, un Esbirro y un Demonio a la izquierda y las dos columnas del orden nocturno a la derecha](https://botc.letshare.fun/manual/ravenswood.png)](https://botc.letshare.fun/manual/ravenswood.png)

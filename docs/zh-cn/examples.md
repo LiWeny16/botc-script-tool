@@ -6,6 +6,8 @@
 
 ## 下载示例文件
 
+想直接打印中文板子？[看中文成品和三语 PDF 对照](https://botc.letshare.fun/docs/zh-cn/translate-script/)。
+
 [剧本 JSON](https://botc.letshare.fun/examples/ravenswood.json) · [玩家版 PNG，6.3 MB](https://botc.letshare.fun/examples/ravenswood.png) · [两页 PDF，11.2 MB](https://botc.letshare.fun/examples/ravenswood.pdf)
 
 [![左边的 Ravenswood 玩家页有四名镇民、一名外来者、一名爪牙和一名恶魔，右边是说书人夜序表](https://botc.letshare.fun/manual/ravenswood.png)](https://botc.letshare.fun/manual/ravenswood.png)

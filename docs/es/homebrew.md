@@ -1,12 +1,18 @@
-# Prueba un guion con personajes propios
+# Iconos, interacciones y orden de la primera noche
 
 [BOTC Script Tool · Guías](https://botc.letshare.fun/docs/es/homebrew/)
 
-Con BOTC Script Tool puedes crear un personaje, describir una interacción y revisar las instrucciones del narrador. El Archivero y la regla de esta guía se inventaron para la prueba.
+En BOTC Script Tool de Onion puedes subir un icono, crear o editar interacciones personalizadas y ajustar el orden de la primera noche sin escribir JSON. Prueba las tres funciones con el Archivero, un personaje inventado para este ejercicio.
 
 ## Añade al Archivero
 
 Usa una copia de [Ravenswood](https://botc.letshare.fun/examples/es/). En la [biblioteca](https://botc.letshare.fun/docs/es/characters/), crea un Aldeano llamado Archivero con el ID my_archivist. Escribe la habilidad «Empiezas sabiendo cuántos Aldeanos hay en juego». Puedes subir un icono propio de hasta 2 MB.
+
+## Prueba el ejemplo completo
+
+[Descarga el JSON de práctica en inglés](https://botc.letshare.fun/examples/archivist.json) e impórtalo. El Archivero aparece como Archivist y usa provisionalmente el icono del Bibliotecario. Abre el personaje y arrastra tu PNG. Si no puedes editar, desactiva la lectura exclusiva de ID oficiales. El archivo ya incluye la interacción del paso siguiente. Puedes editarla sin añadir otra.
+
+[Ver la interacción del Archivero con el Chef](https://botc.letshare.fun/?lang=es#/repo/preview?json=%2Fexamples%2Farchivist.json)
 
 ## Prueba una interacción
 

@@ -1,0 +1,18 @@
+[
+  { "id": "_meta", "name": "Archivist Playtest", "author": "Onion" },
+  "washerwoman", "chef", "empath", "monk",
+  {
+    "id": "my_archivist",
+    "name": "Archivist",
+    "team": "townsfolk",
+    "image": "/imgs/icons/townsfolk/librarian.png",
+    "ability": "You start knowing how many Townsfolk are in play.",
+    "firstNight": 85,
+    "firstNightReminder": "Check whether the Chef is in play, then show the number.",
+    "otherNight": 0,
+    "jinxes": [
+      { "id": "chef", "reason": "If both are in play, the Archivist learns the number of Outsiders instead." }
+    ]
+  },
+  "butler", "poisoner", "imp"
+]

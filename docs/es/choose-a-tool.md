@@ -10,7 +10,8 @@ Para elegir personajes oficiales, empieza con la herramienta de The Pandemonium 
 | --- | --- |
 | Crear y compartir una lista de personajes oficiales | Elige los personajes en la [herramienta oficial](https://script.bloodontheclocktower.com/) y descarga el JSON o copia el enlace del guion. |
 | Imprimir a color en A4 | Abre el mismo JSON en [BOTC Script Tool](https://botc.letshare.fun/?lang=es). Ajusta el fondo, las fuentes y el espaciado. [Consulta la muestra](https://botc.letshare.fun/examples/es/). |
-| Probar una interacción entre personajes propios | Añade ambos personajes, [escribe la interacción](https://botc.letshare.fun/docs/es/custom-jinx/) y crea un recordatorio para el narrador. |
+| Usar un guion en inglés con un grupo que juega en español | [Compara las hojas](https://botc.letshare.fun/docs/es/translate-script/). Los personajes oficiales se traducen por ID. Traduce los textos propios a mano. |
+| Probar una interacción entre personajes propios | [Prueba el ejemplo del Archivero](https://botc.letshare.fun/docs/es/homebrew/), cambia el icono, [escribe la interacción](https://botc.letshare.fun/docs/es/custom-jinx/) y crea un recordatorio para la primera noche. |
 | Imprimir una hoja privada para el narrador | [Configura la primera noche y las demás](https://botc.letshare.fun/docs/es/night-order/) e imprime solo la página del narrador. |
 
 ## Importa el guion de la herramienta oficial
