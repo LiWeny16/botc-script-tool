@@ -2,10 +2,9 @@
  * Google Analytics 4 integration module.
  *
  * Usage:
- *   import { initAnalytics, initWebVitals, trackGenerateScript, ... } from '../utils/analytics';
+ *   import { initWebVitals, trackGenerateScript, ... } from '../utils/analytics';
  *
  *   // In main.tsx (once):
- *   initAnalytics();
  *   initWebVitals();
  *
  *   // In components:
@@ -13,15 +12,13 @@
  */
 
 import { configStore } from '../stores/ConfigStore';
+import { getCharacterDictionary } from '../data/canonicalCharacters';
+import { toOfficialEnCharacterId } from '../data/utils/characterIdMapping';
 import type { Language } from './languages';
 
-// GA4 Measurement ID — set via Vite define at build time
-declare const VITE_GA_MEASUREMENT_ID: string | undefined;
-
 function gtag(...args: unknown[]) {
-  if (typeof window !== 'undefined' && (window as any).dataLayer) {
-    (window as any).dataLayer.push(arguments);
-  }
+  if (typeof window === 'undefined') return;
+  (window as Window & { gtag?: (...values: unknown[]) => void }).gtag?.(...args);
 }
 
 function getLanguage(): string {
@@ -30,23 +27,6 @@ function getLanguage(): string {
   } catch {
     return 'cn';
   }
-}
-
-// ---- Page view tracking ----
-
-let _initialized = false;
-
-export function initAnalytics() {
-  if (_initialized) return;
-  _initialized = true;
-
-  window.addEventListener('hashchange', () => {
-    gtag('event', 'page_view', {
-      page_location: window.location.href,
-      page_title: document.title,
-      page_path: window.location.hash || '/',
-    });
-  });
 }
 
 // ---- Web Vitals ----
@@ -107,16 +87,25 @@ export function trackLanguageSwitch(params: { from: Language; to: Language }) {
   track('language_switch', { from_language: params.from, to_language: params.to });
 }
 
-export function trackAddCharacter(params: { characterId: string; team: string }) {
-  track('add_character', { character_id: params.characterId, team: params.team });
+// Homebrew IDs can contain arbitrary user text. Only send public dictionary keys.
+function characterFields(id: string) {
+  const key = toOfficialEnCharacterId(id);
+  const dictionary = getCharacterDictionary(configStore.language);
+  return Object.prototype.hasOwnProperty.call(dictionary, key)
+    ? { character_id: key, team: dictionary[key].team }
+    : { character_id: 'custom' };
 }
 
-export function trackRemoveCharacter(params: { characterId: string; team: string }) {
-  track('remove_character', { character_id: params.characterId, team: params.team });
+export function trackAddCharacter(params: { characterId: string }) {
+  track('add_character', characterFields(params.characterId));
+}
+
+export function trackRemoveCharacter(params: { characterId: string }) {
+  track('remove_character', characterFields(params.characterId));
 }
 
 export function trackEditCharacter(params: { characterId: string }) {
-  track('edit_character', { character_id: params.characterId });
+  track('edit_character', characterFields(params.characterId));
 }
 
 export function trackClearScript() {
@@ -131,8 +120,8 @@ export function trackOpenRepo() {
   track('open_repo');
 }
 
-export function trackPreviewScript(params: { scriptName: string }) {
-  track('preview_script', { script_name: params.scriptName });
+export function trackPreviewScript(source: 'shared' | 'example' | 'catalog' | 'import') {
+  track('preview_script', { script_source: source });
 }
 
 export function trackShareScript() {

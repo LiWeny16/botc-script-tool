@@ -183,7 +183,8 @@ const ScriptPreview = observer(() => {
       setScript(preview);
       setOriginalJson(raw);
       setSharedName(name);
-      trackPreviewScript({ scriptName: name || scriptName || (jsonParam?.startsWith('/scripts/json/') && preview.title) || 'shared' });
+      trackPreviewScript(shareId ? 'shared' : jsonParam?.startsWith('/examples/') ? 'example'
+        : scriptName || jsonParam?.startsWith('/scripts/json/') ? 'catalog' : 'import');
     }
     function stopTimers() { window.clearTimeout(warn); window.clearTimeout(timeout); }
     void load().catch(reason => {

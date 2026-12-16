@@ -556,7 +556,7 @@ const App = observer(() => {
     } else {
       // Normal add mode
       scriptStore.addCharacter(character);
-      trackAddCharacter({ characterId: character.id, team: character.team });
+      trackAddCharacter({ characterId: character.id });
       // No longer auto-close character library
     }
   };
@@ -564,7 +564,7 @@ const App = observer(() => {
   // Handle removing character from script
   const handleRemoveCharacter = useCallback((character: Character) => {
     scriptStore.removeCharacter(character);
-    trackRemoveCharacter({ characterId: character.id, team: character.team });
+    trackRemoveCharacter({ characterId: character.id });
   }, []);
 
   // Handle replacing character
@@ -603,7 +603,7 @@ const App = observer(() => {
       otherNight: 0,
     };
     scriptStore.addCharacter(customCharacter);
-    trackAddCharacter({ characterId: customId, team });
+    trackAddCharacter({ characterId: customId });
   }, [t, scriptStore]);
 
   // Handle second page title editing

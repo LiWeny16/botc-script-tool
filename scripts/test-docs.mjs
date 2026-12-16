@@ -20,6 +20,8 @@ try {
   for (const [lang, root, term] of [['cn', '/docs/zh-cn/', '相克'], ['en', '/docs/', 'jinx'], ['es', '/docs/es/', 'interacción']]) {
     await page.setViewportSize({ width: 1366, height: 900 });
     await page.goto(new URL(root, base).href);
+    const consent = page.locator('#botc-analytics-consent [data-choice="accept"]');
+    if (await consent.isVisible()) await consent.click();
     const paths = await page.locator('.tile').evaluateAll(links => links.map(a => a.href));
     assert.equal(paths.length, 17);
     await page.locator('.hero a.primary').click();
@@ -110,7 +112,7 @@ try {
   await reader.locator('noscript a[href="/docs/choose-a-tool/"]').click();
   await reader.locator('article table a[href="/examples/"]').click();
   assert.equal(await reader.locator('article a[download]').count(), 3);
-  if (await reader.locator('script[src*="googletagmanager"]').count()) {
+  if (await reader.locator('script[src="/analytics-consent.js"]').count()) {
     await reader.goto(new URL('/scripts/', base).href);
     await reader.getByRole('link', { name: 'Trouble Brewing', exact: true }).click();
     const href = await reader.getByRole('link', { name: 'Preview and print in English' }).getAttribute('href');

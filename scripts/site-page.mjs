@@ -19,13 +19,7 @@ export function buildHreflangLinks(urls = LANGUAGE_URLS) {
 }
 
 export function buildGaScript() {
-  return `  <script async src="https://www.googletagmanager.com/gtag/js?id=${escapeHtml(GA_ID)}"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', ${JSON.stringify(GA_ID)}, { page_location: window.location.href, page_title: document.title });
-  </script>`;
+  return `  <script defer src="/analytics-consent.js" data-ga-id="${escapeHtml(GA_ID)}"></script>`;
 }
 
 export function structuredData(data) {

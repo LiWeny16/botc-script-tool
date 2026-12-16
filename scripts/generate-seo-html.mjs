@@ -107,6 +107,7 @@ function stripDynamicTags(html) {
     .replace(/<link rel="alternate" hreflang="[^"]*" href="[^"]*" \/>\n?/g, '')
     .replace(/<link rel="canonical" href="[^"]*" \/>\n?/g, '')
     .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n?/g, '')
+    .replace(/<script defer src="\/analytics-consent\.js" data-ga-id="[^"]*"><\/script>\n?/g, '')
     .replace(/<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=[^"]*"><\/script>\n?/g, '')
     .replace(/<script>\s*window\.dataLayer[\s\S]*?gtag\('config',[\s\S]*?<\/script>\n?/g, '')
     .replace(/<meta property="og:locale:alternate" content="[^"]*" \/>\n?/g, '');

@@ -8,6 +8,7 @@ import { Cloud } from 'lucide-react';
 import { useTranslation } from '../utils/i18n';
 import { authStore } from '../stores/AuthStore';
 import { shareScript } from '../lib/cloudScripts';
+import { trackShareScript } from '../utils/analytics';
 
 interface ShareDialogProps {
   open: boolean;
@@ -33,6 +34,7 @@ const ShareDialog = ({ open, onClose, script, originalJson, normalizedJson }: Sh
     const id = await shareScript(name, json);
     setCloudSharing(false);
     if (id) {
+      trackShareScript();
       setCloudShareUrl(`${window.location.origin}/#/shared/${id}`);
     }
   };

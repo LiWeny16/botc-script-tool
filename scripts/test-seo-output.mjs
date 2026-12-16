@@ -86,7 +86,8 @@ for (const url of urls) {
   titles.add(title);
   descriptions.add(description);
   assert.match(html, /<main\b[^>]*>[\s\S]*<h1>/);
-  assert.match(html, /googletagmanager\.com\/gtag\/js\?id=/, `${url} measures landing visits`);
+  assert.match(html, /<script defer src="\/analytics-consent\.js" data-ga-id="[^"]+"><\/script>/, `${url} offers analytics consent`);
+  assert.doesNotMatch(html, /<script[^>]+src="https:\/\/www\.googletagmanager\.com/i, `${url} does not load analytics before consent`);
   assert.doesNotMatch(html, /<meta\s+http-equiv=["']refresh["']/i, `${url} stays readable`);
   const jsonLd = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
   assert.ok(jsonLd.length > 0, `${url} has structured data`);
