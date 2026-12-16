@@ -1,5 +1,5 @@
 /**
- * Character jinx relationships — loaded from trilingual JSON sources.
+ * Character jinx relationships — loaded from independent base dictionaries and generated packs.
  * Dictionary keys are normalized via {@link toZhCanonicalCharacterId}.
  *
  * @attribution
@@ -8,16 +8,12 @@
  *     compared on 2026-11-09; project and legacy pairs are retained separately.
  *   Chinese jinx data (jinxZh.json):
  *     https://clocktower.gstonegames.com/ — 集石 (Gstone) Blood on the Clocktower
- *   Spanish jinx data (jinxEs.json):
- *     https://wiki.bloodontheclocktower.com/Main_Page — Official BOTC Wiki
  */
 import { isAdditionalLanguage, type AdditionalLanguage, type Language } from '../utils/languages';
 import { toZhCanonicalCharacterId } from './utils/characterIdMapping';
-import { getGameLocale, getLegacyGameSupplement, type GameLocalePack, type LegacyGameLanguage } from './gameLocale';
+import { getGameLocale, type GameLocalePack } from './gameLocale';
 import jinxZhData from './sources/jinxZh.json';
 import jinxEnData from './sources/jinxEn.json';
-import jinxEsData from './sources/jinxEs.json';
-import jinxDeData from './sources/jinxDe.json';
 
 export interface JinxSourceEntry {
   id: string;
@@ -56,8 +52,8 @@ export function parseJinxSourceLegacy(data: JinxSourceEntry[]): Record<string, R
 }
 
 type JinxDictionary = Record<string, Record<string, string>>;
-type SourceLanguage = 'cn' | 'en' | LegacyGameLanguage;
-const sources = { cn: jinxZhData, en: jinxEnData, es: jinxEsData, de: jinxDeData };
+type SourceLanguage = 'cn' | 'en';
+const sources = { cn: jinxZhData, en: jinxEnData };
 const modernSources: Partial<Record<SourceLanguage, JinxDictionary>> = {};
 const legacySources: Partial<Record<SourceLanguage, JinxDictionary>> = {};
 
@@ -66,44 +62,6 @@ function sourceDictionary(language: SourceLanguage, legacy = false): JinxDiction
   const cache = legacy ? legacySources : modernSources;
   const parse = legacy ? parseJinxSourceLegacy : parseJinxSource;
   return cache[language] ??= parse(sources[language] as JinxSourceEntry[]);
-}
-
-const legacySupplementCache: Partial<Record<LegacyGameLanguage, { modern: JinxDictionary; legacy: JinxDictionary }>> = {};
-
-function getCompletedLegacyJinx(language: LegacyGameLanguage): { modern: JinxDictionary; legacy: JinxDictionary } {
-  const cached = legacySupplementCache[language];
-  if (cached) return cached;
-  const supplement = getLegacyGameSupplement(language);
-  const existingModern = sourceDictionary(language);
-  const existingLegacy = sourceDictionary(language, true);
-  const existingRows = sources[language] as JinxSourceEntry[];
-  const modern: JinxDictionary = Object.fromEntries(Object.entries(existingModern).map(([id, rows]) => [id, {...rows}]));
-  const legacy: JinxDictionary = Object.fromEntries(Object.entries(existingLegacy).map(([id, rows]) => [id, {...rows}]));
-  const byPair = new Map<string, JinxSourceEntry['jinx'][number]>();
-  for (const row of existingRows) for (const item of row.jinx) {
-    byPair.set(`${toZhCanonicalCharacterId(row.id)}\0${toZhCanonicalCharacterId(item.id)}`, item);
-  }
-  const same = (a: string | undefined, b: string) =>
-    !!a && a.normalize('NFKC').replace(/\s+/g, ' ').trim() === b.normalize('NFKC').replace(/\s+/g, ' ').trim();
-  for (const row of jinxEnData as JinxSourceEntry[]) for (const item of row.jinx) {
-    const a = toZhCanonicalCharacterId(row.id), b = toZhCanonicalCharacterId(item.id);
-    const raw = byPair.get(`${a}\0${b}`) ?? byPair.get(`${b}\0${a}`);
-    const key = `jinx.${row.id}.${item.id}`;
-    const existing = existingModern[a]?.[b] ?? existingModern[b]?.[a];
-    const old = existingLegacy[a]?.[b] ?? existingLegacy[b]?.[a];
-    const pick = (current: string | undefined, english: string, supplementKey: string, invalid = false) =>
-      current && !invalid && supplement.unsafe[supplementKey] !== current && !/:[a-z][a-z0-9_-]*:/i.test(current) && !same(current, english)
-        ? current : supplement.values[supplementKey] ?? english;
-    modern[a] ??= {};
-    legacy[a] ??= {};
-    modern[a][b] = pick(existing, item.reason, `${key}.reason`);
-    const hasDistinctLegacy = item.reasonLegacy !== undefined;
-    // A modern translation is not a translation of a different legacy rule.
-    const missingLegacy = hasDistinctLegacy && raw?.reasonLegacy === undefined;
-    legacy[a][b] = pick(old, item.reasonLegacy ?? item.reason,
-      `${key}.${hasDistinctLegacy ? 'reasonLegacy' : 'reason'}`, missingLegacy);
-  }
-  return legacySupplementCache[language] = { modern, legacy };
 }
 
 const localizedCache: Partial<Record<AdditionalLanguage, {
@@ -140,13 +98,11 @@ function getLocalizedJinx(language: AdditionalLanguage): { modern: JinxDictionar
 
 export function getJinxDictionary(language: Language): Record<string, Record<string, string>> {
   if (isAdditionalLanguage(language)) return getLocalizedJinx(language).modern;
-  if (language === 'de' || language === 'es') return getCompletedLegacyJinx(language).modern;
   return sourceDictionary(language === 'cn' ? 'cn' : 'en');
 }
 
 export function getJinxLegacyDictionary(language: Language): Record<string, Record<string, string>> {
   if (isAdditionalLanguage(language)) return getLocalizedJinx(language).legacy;
-  if (language === 'de' || language === 'es') return getCompletedLegacyJinx(language).legacy;
   return sourceDictionary(language === 'cn' ? 'cn' : 'en', true);
 }
 

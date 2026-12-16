@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T07:58:31.253Z",
+  "generatedAt": "2026-12-16T17:39:51.708Z",
   "version": 2,
   "scripts": [
     {
@@ -479,14 +479,14 @@
       "roleArt": "/scripts/role-art/dc28f6978d19.webp"
     },
     {
-      "id": "official-supreme-pleasure-json-1e65ad15",
+      "id": "official-supreme-pleasure-json-422a9f6a",
       "name": "无上愉悦",
       "nameEn": "No Greater Joy",
       "author": "Steven Medway",
       "description": "",
       "category": "official",
       "logo": "https://clocktower-wiki.gstonegames.com/images/thumb/c/ce/Ngj.png/450px-Ngj.png",
-      "jsonUrl": "/scripts/json/official/supreme pleasure.json",
+      "jsonUrl": "/scripts/json/official/Supreme Pleasure.json",
       "roles": [
         "investigator",
         "empath",
@@ -513,7 +513,7 @@
       ],
       "sourceName": "The Pandemonium Institute",
       "sourceUrl": "https://bloodontheclocktower.com/pages/custom-scripts",
-      "file": "supreme pleasure.json",
+      "file": "Supreme Pleasure.json",
       "dir": "official",
       "roleArt": "/scripts/role-art/552e69d63b19.webp"
     },
@@ -1511,7 +1511,7 @@
       "cn": "小精灵",
       "en": "Pixie",
       "de": "Feenkind",
-      "es": "Duendecillo"
+      "es": "Duende"
     },
     "noble": {
       "cn": "贵族",
@@ -1541,7 +1541,7 @@
       "cn": "守鸦人",
       "en": "Ravenkeeper",
       "de": "Rabenhüter",
-      "es": "Guardián de cuervos"
+      "es": "Guardián de Cuervos"
     },
     "magician": {
       "cn": "魔术师",
@@ -1565,7 +1565,7 @@
       "cn": "主谋",
       "en": "Mastermind",
       "de": "Strippenzieher",
-      "es": "Mente maestra"
+      "es": "Mente Maestra"
     },
     "xaan": {
       "cn": "限",
@@ -1594,6 +1594,7 @@
     "langzhong": {
       "cn": "郎中",
       "en": "Herb Doctor",
+      "de": "Kräuterkundiger",
       "es": "Herbolario"
     },
     "empath": {
@@ -1606,7 +1607,7 @@
       "cn": "村夫",
       "en": "Village Idiot",
       "de": "Dorftrottel",
-      "es": "Tonto del pueblo"
+      "es": "Tonto del Pueblo"
     },
     "bountyhunter": {
       "cn": "赏金猎人",
@@ -1623,6 +1624,7 @@
     "bianlianshi": {
       "cn": "变脸师",
       "en": "Face Changer",
+      "de": "Gesichtswandler",
       "es": "Cambiarostros"
     },
     "savant": {
@@ -1646,6 +1648,7 @@
     "wudaozhe": {
       "cn": "悟道者",
       "en": "Enlightened One",
+      "de": "Erleuchteter",
       "es": "Iluminado"
     },
     "mutant": {
@@ -1669,13 +1672,14 @@
     "nichen": {
       "cn": "逆臣",
       "en": "Turncoat",
+      "de": "Überläufer",
       "es": "Renegado"
     },
     "harpy": {
       "cn": "鹰身女妖",
       "en": "Harpy",
       "de": "Harpyie",
-      "es": "Arpía"
+      "es": "Harpía"
     },
     "marionette": {
       "cn": "提线木偶",
@@ -1705,11 +1709,12 @@
       "cn": "小怪宝",
       "en": "Lil' Monsta",
       "de": "Lil' Monsta",
-      "es": "Lil' Monsta"
+      "es": "Pequeño Monstruo"
     },
     "taotie": {
       "cn": "饕餮",
       "en": "Taotie",
+      "de": "Tao Tie",
       "es": "Taotie"
     },
     "vigormortis": {
@@ -1734,7 +1739,7 @@
       "cn": "守夜人",
       "en": "Nightwatchman",
       "de": "Nachtwächter",
-      "es": "Sereno"
+      "es": "Vigilante Nocturno"
     },
     "huntsman": {
       "cn": "巡山人",
@@ -1770,7 +1775,7 @@
       "cn": "落难少女",
       "en": "Damsel",
       "de": "Unschuld",
-      "es": "Damisela"
+      "es": "Doncella"
     },
     "heretic": {
       "cn": "异端分子",
@@ -1788,7 +1793,7 @@
       "cn": "红唇女郎",
       "en": "Scarlet Woman",
       "de": "Scharlachrote Frau",
-      "es": "Mujer escarlata"
+      "es": "Mujer Escarlata"
     },
     "nodashii": {
       "cn": "诺-达鲺",
@@ -1811,7 +1816,8 @@
     "daoke": {
       "cn": "刀客",
       "en": "Swordman",
-      "es": "Espadachin"
+      "de": "Klingenträger",
+      "es": "Espadachín"
     },
     "sailor": {
       "cn": "水手",
@@ -1834,7 +1840,8 @@
     "jinyiwei": {
       "cn": "锦衣卫",
       "en": "Brocadier",
-      "es": "Brocadier"
+      "de": "Brokatwache",
+      "es": "Guardia de Brocado"
     },
     "seamstress": {
       "cn": "女裁缝",
@@ -1864,7 +1871,7 @@
       "cn": "告密者",
       "en": "Snitch",
       "de": "Petze",
-      "es": "Soplón"
+      "es": "Chivato"
     },
     "witch": {
       "cn": "女巫",
@@ -1881,36 +1888,43 @@
     "qintianjian": {
       "cn": "钦天监",
       "en": "Stargazer",
+      "de": "Hofastrologe",
       "es": "Astrologo"
     },
     "yinyangshi": {
       "cn": "阴阳师",
       "en": "Yin-Yang Diviner",
+      "de": "Yin-Yang-Weissager",
       "es": "Adivino Yin-Yang"
     },
     "yinluren": {
       "cn": "引路人",
       "en": "Guide",
-      "es": "Guia"
+      "de": "Wegweiser",
+      "es": "Guía"
     },
     "daoshi": {
       "cn": "道士",
       "en": "Daoshi",
-      "es": "Daoshi"
+      "de": "Taoist",
+      "es": "Sacerdote Taoísta"
     },
     "zhifu": {
       "cn": "知府",
       "en": "Prefect",
+      "de": "Präfekt",
       "es": "Prefecto"
     },
     "tixingguan": {
       "cn": "提刑官",
       "en": "Magistrate",
+      "de": "Kriminalrichter",
       "es": "Magistrado"
     },
     "chongfei": {
       "cn": "宠妃",
       "en": "Favored Consort",
+      "de": "Gunstige Gemahlin",
       "es": "Consorte Favorita"
     },
     "sage": {
@@ -1928,7 +1942,8 @@
     "gudiao": {
       "cn": "蛊雕",
       "en": "Gu Diao",
-      "es": "Gu Diao"
+      "de": "Gu Diao",
+      "es": "Águila Gu"
     },
     "grandmother": {
       "cn": "祖母",
@@ -2000,13 +2015,13 @@
       "cn": "月之子",
       "en": "Moonchild",
       "de": "Mondkind",
-      "es": "Niña de la Luna"
+      "es": "Niña de la luna"
     },
     "devilsadvocate": {
       "cn": "魔鬼代言人",
       "en": "Devil's Advocate",
       "de": "Teufelsadvokat",
-      "es": "Abogado del diablo"
+      "es": "Abogado del Diablo"
     },
     "assassin": {
       "cn": "刺客",
@@ -2084,7 +2099,7 @@
       "cn": "镜像双子",
       "en": "Evil Twin",
       "de": "Böser Zwilling",
-      "es": "Gemela malvada"
+      "es": "Gemela Malvada"
     },
     "pithag": {
       "cn": "麻脸巫婆",
@@ -2198,7 +2213,7 @@
       "cn": "解谜大师",
       "en": "Puzzlemaster",
       "de": "Puzzlemeister",
-      "es": "Maestro del puzle"
+      "es": "Maestro del Enigma"
     },
     "psychopath": {
       "cn": "精神病患者",
@@ -2210,7 +2225,7 @@
       "cn": "恐惧之灵",
       "en": "Fearmonger",
       "de": "Angstmacher",
-      "es": "Fearmonger"
+      "es": "Instigador"
     },
     "lleech": {
       "cn": "痢蛭",
@@ -2228,7 +2243,7 @@
       "cn": "狂热者",
       "en": "Zealot",
       "de": "Eiferer",
-      "es": "Fanático"
+      "es": "Intransigente"
     },
     "wizard": {
       "cn": "巫师",
@@ -2252,7 +2267,7 @@
       "cn": "异教领袖",
       "en": "Cult Leader",
       "de": "Kultführer",
-      "es": "Líder de culto"
+      "es": "Líder del Culto"
     },
     "lycanthrope": {
       "cn": "半兽人",
@@ -2264,7 +2279,7 @@
       "cn": "罂粟种植者",
       "en": "Poppy Grower",
       "de": "Mohnzüchter",
-      "es": "Cultivador de opio"
+      "es": "Cultivador de amapolas"
     },
     "barista": {
       "cn": "咖啡师",
@@ -2312,7 +2327,7 @@
       "cn": "女祭司",
       "en": "High Priestess",
       "de": "Hohepriesterin",
-      "es": "Suma sacerdotisa"
+      "es": "Suma Sacerdotisa"
     },
     "acrobat": {
       "cn": "杂技演员",
@@ -2336,13 +2351,13 @@
       "cn": "瘟疫医生",
       "en": "Plague Doctor",
       "de": "Pestdoktor",
-      "es": "Doctor de plaga"
+      "es": "Médico de la Peste"
     },
     "boomdandy": {
       "cn": "炸弹人",
       "en": "Boomdandy",
       "de": "Bombenleger",
-      "es": "Boomdandy"
+      "es": "Explosivo"
     },
     "organgrinder": {
       "cn": "街头风琴手",
@@ -2366,7 +2381,7 @@
       "cn": "科学怪人",
       "en": "Boffin",
       "de": "Laborratte",
-      "es": "Rata de laboratorio"
+      "es": "Rata de Laboratorio"
     },
     "alsaahir": {
       "cn": "戏法师",

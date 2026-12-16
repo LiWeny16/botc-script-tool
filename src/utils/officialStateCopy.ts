@@ -13,15 +13,11 @@ const TITLES = {
   madness: {
     cn: '疯狂',
     en: 'Madness',
-    es: 'Locura',
-    de: 'Wahnsinn',
     ...additionalStateCopy('TITLES', 'madness'),
   },
   poisonedDrunk: {
     cn: '中毒／醉酒',
     en: 'Poisoned / Drunk',
-    es: 'Envenenado / Ebrio',
-    de: 'Vergiftet / Betrunken',
     ...additionalStateCopy('TITLES', 'poisonedDrunk'),
   },
 } satisfies Record<string, Record<Language, string>>;
@@ -30,15 +26,11 @@ const CONTENT = {
   madness: {
     cn: '“疯狂”是指玩家真诚地努力让其他玩家相信某件事为真。说书人判断这份努力是否足够真诚，并依照角色能力给予相应奖励或惩罚。公开承认或明显暗示自己正在“疯狂”，可能被视为未满足要求。',
     en: 'Madness means a player is sincerely trying to convince the group that something is true. The Storyteller judges whether their effort is genuine and applies any reward or penalty described by the character ability. Openly admitting or clearly signalling madness can count as not being mad.',
-    es: 'Estar loco significa que un jugador intenta sinceramente convencer al grupo de que algo es cierto. El narrador juzga si su esfuerzo es genuino y aplica la recompensa o el castigo indicados por la habilidad del personaje. Admitir abiertamente o señalar claramente la locura puede contar como no estar loco.',
-    de: 'Wahnsinn bedeutet, dass ein Spieler aufrichtig versucht, die Gruppe davon zu überzeugen, dass etwas wahr ist. Die Spielleitung beurteilt, ob die Bemühung echt ist, und wendet die in der Charakterfähigkeit genannte Belohnung oder Strafe an. Wahnsinn offen zuzugeben oder deutlich darauf hinzuweisen, kann als nicht wahnsinnig gelten.',
     ...additionalStateCopy('CONTENT', 'madness'),
   },
   poisonedDrunk: {
     cn: '中毒或醉酒的玩家没有能力，但仍会照常行动。说书人会假装其能力有效，并可在其获得信息时给出错误信息；玩家不会得知自己中毒或醉酒。',
     en: 'Drunk or poisoned players have no ability, but still act as if they do. The Storyteller pretends their ability works and may give them false information. They are not told they are drunk or poisoned.',
-    es: 'Los jugadores ebrios o envenenados no tienen habilidad, pero actúan como si la tuvieran. El narrador finge que su habilidad funciona y puede darles información falsa. No se les dice que están ebrios o envenenados.',
-    de: 'Vergiftete oder betrunkene Spieler haben keine Fähigkeit, handeln aber so, als hätten sie eine. Die Spielleitung tut so, als würde ihre Fähigkeit funktionieren, und kann ihnen falsche Informationen geben. Ihnen wird nicht gesagt, dass sie vergiftet oder betrunken sind.',
     ...additionalStateCopy('CONTENT', 'poisonedDrunk'),
   },
 } satisfies Record<string, Record<Language, string>>;

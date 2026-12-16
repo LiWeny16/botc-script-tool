@@ -1,0 +1,1379 @@
+{
+  "de": {
+    "investigator": [
+      "Ermittler"
+    ],
+    "scarletwoman": [
+      "Scharlachrote Dame"
+    ],
+    "imp": [
+      "Teufel"
+    ],
+    "sailor": [
+      "Seefahrer"
+    ],
+    "chambermaid": [
+      "Zimmermädchen"
+    ],
+    "courtier": [
+      "Hofdame"
+    ],
+    "minstrel": [
+      "Minnesängerin"
+    ],
+    "goon": [
+      "Schwindler"
+    ],
+    "lunatic": [
+      "Wahnsinniger"
+    ],
+    "devilsadvocate": [
+      "Teufels Anwalt"
+    ],
+    "mastermind": [
+      "Drahtzieher"
+    ],
+    "clockmaker": [
+      "Uhrenmacher"
+    ],
+    "towncrier": [
+      "Stadtschreier"
+    ],
+    "savant": [
+      "Gelehrter"
+    ],
+    "sweetheart": [
+      "Liebling"
+    ],
+    "barber": [
+      "Friseur"
+    ],
+    "pithag": [
+      "Trankbrauerin"
+    ],
+    "pixie": [
+      "Elfe"
+    ],
+    "preacher": [
+      "Prädiger"
+    ],
+    "amnesiac": [
+      "Amnesie Patient"
+    ],
+    "farmer": [
+      "Bauer"
+    ],
+    "magician": [
+      "Magier"
+    ],
+    "choirboy": [
+      "Chorjunge"
+    ],
+    "poppygrower": [
+      "Mohnbauer"
+    ],
+    "snitch": [
+      "Verräter"
+    ],
+    "acrobat": [
+      "Akrobat"
+    ],
+    "puzzlemaster": [
+      "Rätselmeister"
+    ],
+    "widow": [
+      "Schwarze Witwe"
+    ],
+    "fearmonger": [
+      "Panikmacher"
+    ],
+    "lilmonsta": [
+      "kleines Monster"
+    ],
+    "lleech": [
+      "Blutsauger"
+    ],
+    "riot": [
+      "Aufruhr"
+    ],
+    "gangster": [
+      "Gängster"
+    ],
+    "boffin": [
+      "Wissenschaftler"
+    ],
+    "harpy": [
+      "Harpiye"
+    ],
+    "vizier": [
+      "Wesier"
+    ],
+    "lordoftyphon": [
+      "Herr des Typhon"
+    ],
+    "steward": [
+      "Verwalter"
+    ],
+    "bb11220c": [
+      "Akrobatin"
+    ],
+    "Zenomancer_loric": [
+      "Zenomant"
+    ],
+    "heshang": [
+      "Heshang"
+    ],
+    "limao": [
+      "Li Mao"
+    ],
+    "huapi": [
+      "Mal der Haut"
+    ],
+    "banxian": [
+      "Halbunster"
+    ],
+    "yangguren": [
+      "Wurmmeister"
+    ],
+    "jinweijun": [
+      "Kaiserlicher Wächter"
+    ],
+    "jinweijun2": [
+      "Kaiserlicher Wächter II"
+    ],
+    "yuan": [
+      "Yuan"
+    ],
+    "humeiniang": [
+      "Fuchsgeist"
+    ],
+    "gudiao": [
+      "GuDiao"
+    ],
+    "daoshi": [
+      "Daoist"
+    ],
+    "fangshi": [
+      "Wunderfinder"
+    ],
+    "deus_ex_fiasco2": [
+      "Deus Ex Fiasco 2"
+    ],
+    "guhuoniao": [
+      "Guhuo"
+    ],
+    "yinyangshi": [
+      "Yin-Yang-Wehsager"
+    ],
+    "qintianjian": [
+      "Sternschauer"
+    ],
+    "dagengren": [
+      "Feuerwächter"
+    ],
+    "tixingguan": [
+      "Statthalter"
+    ],
+    "xuncha": [
+      "Patrizier"
+    ],
+    "yongjiang": [
+      "Gifttrinker"
+    ],
+    "zhifu": [
+      "Unglücksstern"
+    ],
+    "shaxing": [
+      "Abtrünniger"
+    ],
+    "jiubao": [
+      "Barsänger"
+    ],
+    "dianyuzhang": [
+      "Aufseher"
+    ],
+    "pagan": [
+      "Heid"
+    ],
+    "drugster": [
+      "Drogenhändler"
+    ],
+    "day_dreamer": [
+      "Traumverweiler"
+    ],
+    "2a76d24a": [
+      "Pertaucherin"
+    ],
+    "9bf8faf6": [
+      "Feldherr"
+    ],
+    "b72bd5dd": [
+      "Abspringer"
+    ],
+    "712b9cd6": [
+      "Rätselfrauer"
+    ],
+    "2dd7d250": [
+      "Hexenmeisterin"
+    ],
+    "745072ea": [
+      "Treulose"
+    ],
+    "2eff980b": [
+      "Galgenmann"
+    ],
+    "8163a6e1": [
+      "Totschläferin"
+    ],
+    "b37b69c7": [
+      "Vorpost"
+    ],
+    "069238bf": [
+      "Pöbelanwalt"
+    ],
+    "6b326c29": [
+      "Wolfsmensch"
+    ],
+    "de74e1f9": [
+      "Doctor"
+    ],
+    "e343674e": [
+      "Kodex"
+    ],
+    "cf38f36a": [
+      "Zwillingssblüte"
+    ],
+    "dbfb5aee": [
+      "Giftkeule"
+    ],
+    "4ff09960": [
+      "Dämmerungsgestein"
+    ],
+    "3a5440fb": [
+      "Gegenflügel"
+    ],
+    "0ab4bf7f": [
+      "Raummajor"
+    ]
+  },
+  "es": {
+    "54250797": [
+      "Guisha"
+    ],
+    "chef": [
+      "Cocinero"
+    ],
+    "pixie": [
+      "Duendecillo"
+    ],
+    "cultleader": [
+      "Líder de culto"
+    ],
+    "nightwatchman": [
+      "Sereno"
+    ],
+    "choirboy": [
+      "Niño del coro"
+    ],
+    "poppygrower": [
+      "Cultivador de opio"
+    ],
+    "snitch": [
+      "Soplón"
+    ],
+    "puzzlemaster": [
+      "Maestro del puzle"
+    ],
+    "damsel": [
+      "Damisela"
+    ],
+    "plaguedoctor": [
+      "Doctor de plaga"
+    ],
+    "zealot": [
+      "Fanático"
+    ],
+    "harpy": [
+      "Arpía"
+    ],
+    "cacklejack": [
+      "Risistencia"
+    ],
+    "dagengren": [
+      "Vigilante nocturno"
+    ],
+    "bootlegger": [
+      "Contrabandista"
+    ],
+    "buddhist": [
+      "Buda"
+    ],
+    "djinn": [
+      "Genio"
+    ],
+    "doomsayer": [
+      "Profeta del Fin"
+    ],
+    "fibbin": [
+      "Embustero"
+    ],
+    "stormcatcher": [
+      "Cazatormentas"
+    ],
+    "toymaker": [
+      "Fabricante de Juguetes"
+    ],
+    "stormcatcher_loric": [
+      "Cazatormentas"
+    ],
+    "bootlegger_loric": [
+      "Contrabandista"
+    ],
+    "Zenomancer_loric": [
+      "Zenómante"
+    ],
+    "heshang": [
+      "Heshang"
+    ],
+    "limao": [
+      "Li Mao"
+    ],
+    "zhen": [
+      "Zhen"
+    ],
+    "huapi": [
+      "Huapi"
+    ],
+    "banxian": [
+      "Banxian"
+    ],
+    "yangguren": [
+      "Guardian de insectos"
+    ],
+    "jinweijun": [
+      "Imperialista"
+    ],
+    "jinweijun2": [
+      "Imperialista II"
+    ],
+    "yuan": [
+      "Affrontamiento"
+    ],
+    "humeiniang": [
+      "Hu Meiniang"
+    ],
+    "gudiao": [
+      "Gu Diao"
+    ],
+    "daoshi": [
+      "Daoshi"
+    ],
+    "fangshi": [
+      "Fangshi"
+    ],
+    "deus_ex_fiasco2": [
+      "Deus Ex Fiasco 2"
+    ],
+    "guhuoniao": [
+      "Guhuo"
+    ],
+    "75ede5e5": [
+      "Fallabot"
+    ],
+    "8e5f1bdc": [
+      "Centaurio"
+    ],
+    "b72bd5dd": [
+      "Contramaestre"
+    ],
+    "712b9cd6": [
+      "Enigmático"
+    ],
+    "745072ea": [
+      "Amor Verdadero"
+    ],
+    "bb11220c": [
+      "Acroba"
+    ],
+    "8163a6e1": [
+      "Sombrmaid"
+    ],
+    "b37b69c7": [
+      "Vanguardia"
+    ],
+    "6af5fb4d": [
+      "Pesonero"
+    ],
+    "465e10f3": [
+      "Estilista"
+    ],
+    "d1fb8a72": [
+      "Sanguijuela"
+    ],
+    "de74e1f9": [
+      "Charlatán"
+    ],
+    "e343674e": [
+      "Códice"
+    ],
+    "4ff09960": [
+      "Dawnyx"
+    ],
+    "3a5440fb": [
+      "Ala Invertida"
+    ],
+    "0086a502": [
+      "Vigilancia Psiquiátrica"
+    ],
+    "15456b77": [
+      "chatbot"
+    ],
+    "bootlegger2": [
+      "Rey del Pueblo"
+    ],
+    "gold_dreamer": [
+      "Soñador Dorado"
+    ],
+    "yinluren": [
+      "Guia"
+    ],
+    "daoke": [
+      "Espadachin"
+    ]
+  },
+  "ja": {
+    "yangguren": [
+      "蠱養人"
+    ],
+    "nailong": [
+      "茶龍"
+    ],
+    "deus_ex_fiasco2": [
+      "神の失敗 2"
+    ],
+    "dianxiaoer": [
+      "召し使い"
+    ],
+    "xionghaizi": [
+      "ラスクァル"
+    ],
+    "langzhong": [
+      "薬師"
+    ],
+    "dagengren": [
+      "灯守"
+    ],
+    "jinyiwei": [
+      "锦衣衛"
+    ],
+    "qianke": [
+      "掮客"
+    ],
+    "snowman": [
+      "雪人形"
+    ],
+    "meishuguanzhang": [
+      "博物館館長"
+    ],
+    "trade_dealer": [
+      "行商人"
+    ],
+    "jiutoushe": [
+      "八岐大蛇"
+    ],
+    "drugster": [
+      "闇薬師"
+    ],
+    "gold_dreamer": [
+      "黄金の夢見人"
+    ],
+    "06c80320": [
+      "図録師"
+    ],
+    "c6d1f707": [
+      "ジョーカー"
+    ],
+    "b72bd5dd": [
+      "船頭"
+    ],
+    "b8e559b4": [
+      "湖の魔女"
+    ],
+    "bb11220c": [
+      "空中飛人"
+    ],
+    "2eff980b": [
+      "絞首刑の男"
+    ],
+    "b37b69c7": [
+      "前鋒"
+    ],
+    "069238bf": [
+      "群集の弁護士"
+    ],
+    "5bf619b9": [
+      "菌糸体"
+    ],
+    "bf737ded": [
+      "継承者"
+    ],
+    "465e10f3": [
+      "美容師"
+    ],
+    "c3e4921f": [
+      "海賊猫王"
+    ],
+    "de74e1f9": [
+      "魔術師"
+    ],
+    "4821bbf4": [
+      "韻踏者"
+    ],
+    "c969f87b": [
+      "克隆体"
+    ],
+    "e343674e": [
+      "典簿"
+    ],
+    "f9f2581f": [
+      "刑事課長"
+    ],
+    "15456b77": [
+      "チャットボット"
+    ],
+    "kaixinhou": [
+      "快楽の猿"
+    ],
+    "rulianshi": [
+      "入殓師"
+    ]
+  },
+  "fr": {
+    "heshang": [
+      "Heshang"
+    ],
+    "limao": [
+      "Li Mao"
+    ],
+    "zhen": [
+      "Zhen"
+    ],
+    "huapi": [
+      "Huapi"
+    ],
+    "banxian": [
+      "Banxian"
+    ],
+    "yangguren": [
+      "Éleveur de Punaises"
+    ],
+    "jinweijun": [
+      "Impérialiste"
+    ],
+    "jinweijun2": [
+      "Impérialiste Ⅱ"
+    ],
+    "yuan": [
+      "Yuan"
+    ],
+    "humeiniang": [
+      "Hu Meiniang"
+    ],
+    "daoshi": [
+      "Daoshi"
+    ],
+    "fangshi": [
+      "Fangshi"
+    ],
+    "deus_ex_fiasco2": [
+      "Deus Ex Fiasco 2"
+    ],
+    "guhuoniao": [
+      "Guhuo"
+    ],
+    "qintianjian": [
+      "Stargazeur"
+    ],
+    "dagengren": [
+      "Guette-du-feu"
+    ],
+    "jinyiwei": [
+      "Broceteur"
+    ],
+    "ranfangfangzhu": [
+      "Tisseur"
+    ],
+    "niangjiushi": [
+      "Brvassif"
+    ],
+    "nun": [
+      "Sœur Nunière"
+    ],
+    "drugster": [
+      "Trafiquant"
+    ],
+    "kill_dreamer": [
+      "Rêveur Meurtre"
+    ],
+    "apocalypse": [
+      "Appel Cataclysme"
+    ],
+    "070adaf5": [
+      "Frotteur"
+    ],
+    "06c80320": [
+      "Porteur d'Écailles"
+    ],
+    "03b9b3e6": [
+      "Sensée"
+    ],
+    "c6d1f707": [
+      "Jokker"
+    ],
+    "b72bd5dd": [
+      "Roleur"
+    ],
+    "745072ea": [
+      "Bien-aimés"
+    ],
+    "bb11220c": [
+      "Acrobatie"
+    ],
+    "c951ae40": [
+      "Moine Mar"
+    ],
+    "25e75d6f": [
+      "Buvette"
+    ],
+    "b37b69c7": [
+      "Avant-garde"
+    ],
+    "069238bf": [
+      "Avocat du Peuple"
+    ],
+    "3c5ecddd": [
+      "Effroi"
+    ],
+    "6b326c29": [
+      "Loupgarou"
+    ],
+    "e343674e": [
+      "Codex"
+    ],
+    "c8195e17": [
+      "Quevenin Venimeux"
+    ],
+    "e0473c90": [
+      "Illus"
+    ],
+    "4ff09960": [
+      "Dawnyx"
+    ],
+    "3a5440fb": [
+      "Croisalés"
+    ],
+    "1f33932d": [
+      "Liche Royal"
+    ],
+    "a2f03b37": [
+      "Étoile Filante"
+    ],
+    "0086a502": [
+      "Surveillance de Quartier"
+    ],
+    "03a382bc": [
+      "Russette Infernale"
+    ],
+    "4fbc81af": [
+      "Moteur"
+    ],
+    "bootlegger2": [
+      "Roi du Village"
+    ]
+  },
+  "ko": {
+    "heshang": [
+      "허상"
+    ],
+    "limao": [
+      "리마오"
+    ],
+    "yangguren": [
+      "벌레 키우는 자"
+    ],
+    "jinweijun": [
+      "제국주의자"
+    ],
+    "jinweijun2": [
+      "제국주의자 Ⅱ"
+    ],
+    "yuan": [
+      "위안"
+    ],
+    "humeiniang": [
+      "호 메니앙"
+    ],
+    "deus_ex_fiasco2": [
+      "데우스 엑스 파스코 2"
+    ],
+    "jiaohuazi": [
+      "빈민"
+    ],
+    "dianxiaoer": [
+      "종자청"
+    ],
+    "xionghaizi": [
+      "라스칼"
+    ],
+    "dagengren": [
+      "불감시자"
+    ],
+    "jinyiwei": [
+      "골동품 상인"
+    ],
+    "qianke": [
+      "중매인"
+    ],
+    "ranfangfangzhu": [
+      "염색공"
+    ],
+    "yongjiang": [
+      "장인"
+    ],
+    "meishuguanzhang": [
+      "박물관 관장"
+    ],
+    "drugster": [
+      "약장사"
+    ],
+    "gold_dreamer": [
+      "황금 꿈의 사람"
+    ],
+    "2a76d24a": [
+      "진주 채집부"
+    ],
+    "06c80320": [
+      "비늘전사"
+    ],
+    "fe06a0b3": [
+      "숙모"
+    ],
+    "c6d1f707": [
+      "조커"
+    ],
+    "b72bd5dd": [
+      "건너뛰기꾼"
+    ],
+    "745072ea": [
+      "약혼자"
+    ],
+    "c951ae40": [
+      "승려 형제"
+    ],
+    "8163a6e1": [
+      "수면시녀"
+    ],
+    "7000f872": [
+      "원정대장"
+    ],
+    "b37b69c7": [
+      "전위병"
+    ],
+    "069238bf": [
+      "민란 변호사"
+    ],
+    "11a34ed5": [
+      "라스칼"
+    ],
+    "5bf619b9": [
+      "균사체"
+    ],
+    "bf737ded": [
+      "여후계자"
+    ],
+    "c3e4921f": [
+      "해적 고양이 왕"
+    ],
+    "12108fd0": [
+      "최면술사"
+    ],
+    "4821bbf4": [
+      "시구사"
+    ],
+    "e343674e": [
+      "전람집"
+    ],
+    "c8195e17": [
+      "독미사일"
+    ],
+    "4ff09960": [
+      "여명석"
+    ],
+    "58861a94": [
+      "봉인된 드워프"
+    ],
+    "20782cb0": [
+      "대장"
+    ],
+    "15456b77": [
+      "채팅봇"
+    ],
+    "fengshuishi": [
+      "풍수 대사가"
+    ]
+  },
+  "ru": {
+    "heshang": [
+      "Хэшан"
+    ],
+    "limao": [
+      "Ли Мао"
+    ],
+    "zhen": [
+      "Чжэнь"
+    ],
+    "huapi": [
+      "Хуапи"
+    ],
+    "banxian": [
+      "Баньшянь"
+    ],
+    "yangguren": [
+      "Разводчик жуков"
+    ],
+    "jinweijun": [
+      "Империалист"
+    ],
+    "jinweijun2": [
+      "Империалист Ⅱ"
+    ],
+    "yuan": [
+      "Юань"
+    ],
+    "humeiniang": [
+      "Ху Мэйнян"
+    ],
+    "gudiao": [
+      "Гу Дяо"
+    ],
+    "fangshi": [
+      "Фанши"
+    ],
+    "nailong": [
+      "Найлонг"
+    ],
+    "deus_ex_fiasco2": [
+      "Deus Ex Fiasco 2"
+    ],
+    "guhuoniao": [
+      "Гухуо"
+    ],
+    "xionghaizi": [
+      "Скверный человек"
+    ],
+    "dagengren": [
+      "Пожарный дозорный"
+    ],
+    "jinyiwei": [
+      "Оружейник"
+    ],
+    "ranfangfangzhu": [
+      "Ткач"
+    ],
+    "shusheng": [
+      "Педант"
+    ],
+    "shutong": [
+      "Книжный мальчик"
+    ],
+    "ganshiren": [
+      "Ходячий труп"
+    ],
+    "nun": [
+      "Нунция"
+    ],
+    "drugster": [
+      "Наркоделец"
+    ],
+    "2a76d24a": [
+      "Жемчужница"
+    ],
+    "070adaf5": [
+      "Шкуросниматель"
+    ],
+    "06c80320": [
+      "Носитель чешуи"
+    ],
+    "b72bd5dd": [
+      "Пропускающий"
+    ],
+    "a3bc6298": [
+      "Свидетель"
+    ],
+    "7f15fb4a": [
+      "Вестник"
+    ],
+    "745072ea": [
+      "Возлюбленные"
+    ],
+    "bb11220c": [
+      "Воздухоплаватель"
+    ],
+    "c951ae40": [
+      "Монах-мар"
+    ],
+    "8163a6e1": [
+      "Сонная служка"
+    ],
+    "b37b69c7": [
+      "Авангард"
+    ],
+    "069238bf": [
+      "Адвокат толпы"
+    ],
+    "11a34ed5": [
+      "Собиратель"
+    ],
+    "12108fd0": [
+      "Наркотизатор"
+    ],
+    "074781d0": [
+      "Яша"
+    ],
+    "e343674e": [
+      "Кодекс"
+    ],
+    "3a5440fb": [
+      "Крестокрыл"
+    ],
+    "0086a502": [
+      "Наблюдение за охраной"
+    ],
+    "c14c4182": [
+      "Детектив-бестия"
+    ],
+    "bootlegger2": [
+      "Король деревни"
+    ],
+    "fabled_charactor": [
+      "Сказочный Персонаж"
+    ],
+    "knaves_loric": [
+      "Лжецы"
+    ],
+    "465e10f3": [
+      "Стилист"
+    ],
+    "niangjiushi": [
+      "Варщик"
+    ]
+  },
+  "pl": {
+    "steward": [
+      "Steward"
+    ],
+    "spirit_of_ivory": [
+      "Duch z Kości Iwory"
+    ],
+    "heshang": [
+      "Heshang"
+    ],
+    "limao": [
+      "Li Mao"
+    ],
+    "zhen": [
+      "Zhen"
+    ],
+    "huapi": [
+      "Huapi"
+    ],
+    "banxian": [
+      "Banxian"
+    ],
+    "yangguren": [
+      "Hodowca Robaków"
+    ],
+    "jinweijun": [
+      "Imperialista"
+    ],
+    "jinweijun2": [
+      "Imperialista Ⅱ"
+    ],
+    "yuan": [
+      "Yuan"
+    ],
+    "humeiniang": [
+      "Hu Meiniang"
+    ],
+    "daoshi": [
+      "Daoshi"
+    ],
+    "fangshi": [
+      "Fangshi"
+    ],
+    "deus_ex_fiasco2": [
+      "Deus Ex Fiasco 2"
+    ],
+    "dagengren": [
+      "Strażnik ognia"
+    ],
+    "chongfei": [
+      "Ulubiony Konkubina"
+    ],
+    "jiubao": [
+      "Szynkarz"
+    ],
+    "wandering_singer": [
+      "Wędrowny Poeta"
+    ],
+    "meishuguanzhang": [
+      "Kuratorium Muzeum"
+    ],
+    "day_dreamer": [
+      "Marzec Snów"
+    ],
+    "kill_dreamer": [
+      "Morderczy Marzyciel"
+    ],
+    "42779e53": [
+      "Strojarz"
+    ],
+    "9bf8faf6": [
+      "Komendant"
+    ],
+    "b72bd5dd": [
+      "Pominijca"
+    ],
+    "75ba8058": [
+      "Kotowcy Przygody"
+    ],
+    "745072ea": [
+      "Ukochani"
+    ],
+    "c951ae40": [
+      "Mnich Mar"
+    ],
+    "89c75d97": [
+      "Wróżbita"
+    ],
+    "25e75d6f": [
+      "Pijaczka"
+    ],
+    "b37b69c7": [
+      "Awangard"
+    ],
+    "069238bf": [
+      "Tłoczący Prawnik"
+    ],
+    "9335de5d": [
+      "Twarzoszost"
+    ],
+    "bf737ded": [
+      "Mościeżna"
+    ],
+    "465e10f3": [
+      "Wizagista"
+    ],
+    "de74e1f9": [
+      "Wróżka Doktorka"
+    ],
+    "12108fd0": [
+      "Narkotyzator"
+    ],
+    "e343674e": [
+      "Kodeks"
+    ],
+    "dbfb5aee": [
+      "Toksblast"
+    ],
+    "4ff09960": [
+      "Dawnyx"
+    ],
+    "3a5440fb": [
+      "Skrzydlorydlo"
+    ],
+    "58861a94": [
+      "Lepry Gnom"
+    ],
+    "0086a502": [
+      "monitoring Osiedla"
+    ],
+    "2f7b2da6": [
+      "Koronariusz"
+    ],
+    "c14c4182": [
+      "Detektywa Błąkający się"
+    ],
+    "ffc9d4f8": [
+      "Klak"
+    ],
+    "bootlegger2": [
+      "Król Wsi"
+    ],
+    "8163a6e1": [
+      "Senna"
+    ],
+    "qianke": [
+      "Posrednik"
+    ]
+  },
+  "th": {
+    "75599681": [
+      "ผู้วัดพื้น"
+    ],
+    "heshang": [
+      "เหอซ่าง"
+    ],
+    "limao": [
+      "หลี่เหมา"
+    ],
+    "zhen": [
+      "เจิน"
+    ],
+    "huapi": [
+      "ฮวาปี"
+    ],
+    "banxian": [
+      "ปานเซี่ยน"
+    ],
+    "yangguren": [
+      "ผู้เลี้ยงแมลง"
+    ],
+    "jinweijun": [
+      "จักรวรรดินิยม"
+    ],
+    "jinweijun2": [
+      "จักรวรรดินิยม Ⅱ"
+    ],
+    "yuan": [
+      "เจ้าอธรรม"
+    ],
+    "humeiniang": [
+      "หูเม่ยเหนียง"
+    ],
+    "fangshi": [
+      "ฟางซื่อ"
+    ],
+    "nailong": [
+      "มังกรนม"
+    ],
+    "deus_ex_fiasco2": [
+      "เดอุส เอ็กซ์ เฟียสโก 2"
+    ],
+    "xionghaizi": [
+      "ราสคัล"
+    ],
+    "dagengren": [
+      "ผู้เฝ้าไฟ"
+    ],
+    "jinyiwei": [
+      "ผู้ค้าของเก่า"
+    ],
+    "nichen": [
+      "คนเปลี่ยนใจ"
+    ],
+    "shusheng": [
+      "นักปราชญ์จู้จี้"
+    ],
+    "shutong": [
+      "เด็กส่งหนังสือ"
+    ],
+    "ganshiren": [
+      "ผู้เดินกับศพ"
+    ],
+    "niangjiushi": [
+      "ผู้หมักบิว"
+    ],
+    "drugster": [
+      "ยาเสพติด"
+    ],
+    "kill_dreamer": [
+      "นักฝันนักฆ่า"
+    ],
+    "b72bd5dd": [
+      "ผู้ข้ามขั้น"
+    ],
+    "a3bc6298": [
+      "พยาน"
+    ],
+    "745072ea": [
+      "คนรักแท้"
+    ],
+    "50f3938a": [
+      "นักรบไบคิง"
+    ],
+    "b37b69c7": [
+      "แนวหน้า"
+    ],
+    "6af5fb4d": [
+      "ผู้ปลุกนาฬิกา"
+    ],
+    "069238bf": [
+      "ทนายฝูงชน"
+    ],
+    "11a34ed5": [
+      "ราสคาล"
+    ],
+    "88d75e15": [
+      "หินยักษ์"
+    ],
+    "465e10f3": [
+      "ผู้จัดทรง"
+    ],
+    "de74e1f9": [
+      "หมอดูเวทย์"
+    ],
+    "4821bbf4": [
+      "ผู้ยืนยันความจริง"
+    ],
+    "074781d0": [
+      "ยาชา"
+    ],
+    "c969f87b": [
+      "ผู้คลอน"
+    ],
+    "4ff09960": [
+      "ดอว์นิกซ์"
+    ],
+    "3a5440fb": [
+      "ครอสวิง"
+    ],
+    "0086a502": [
+      "ระบบเฝ้าระวัง"
+    ],
+    "bb78a5e3": [
+      "นักจิตบำบัด"
+    ],
+    "bootlegger2": [
+      "ราชาหมู่บ้าน"
+    ],
+    "fabled_charactor": [
+      "ตัวละครนิทาน"
+    ],
+    "2fc043b5": [
+      "คนเนรเทศนรก"
+    ]
+  },
+  "vi": {
+    "fibbin": [
+      "fibbin"
+    ],
+    "huapi": [
+      "Huapi"
+    ],
+    "jinweijun2": [
+      "Cấm Vệ Quân II"
+    ],
+    "yuan": [
+      "Yuan"
+    ],
+    "humeiniang": [
+      "Hu Meiniang"
+    ],
+    "gudiao": [
+      "Gu Diao"
+    ],
+    "deus_ex_fiasco2": [
+      "Deus Ex Fiasco 2"
+    ],
+    "guhuoniao": [
+      "Guhuo"
+    ],
+    "yongjiang": [
+      "Nghệ Nhân"
+    ],
+    "snowman": [
+      "Bóng Tuyết"
+    ],
+    "drugster": [
+      "Đầu Độc"
+    ],
+    "day_dreamer": [
+      "Mộng Mẻ"
+    ],
+    "gold_dreamer": [
+      "Mộng Vàng"
+    ],
+    "2a76d24a": [
+      "Trầm Pearl"
+    ],
+    "06c80320": [
+      "Kẻ Mang Vảy"
+    ],
+    "42779e53": [
+      "Điều Luật Sư"
+    ],
+    "c6d1f707": [
+      "Gã"
+    ],
+    "b72bd5dd": [
+      "Kẻ Bỏ Lỡ"
+    ],
+    "712b9cd6": [
+      "Người Điêu Thủ"
+    ],
+    "c951ae40": [
+      "Tăng Lữ Mar"
+    ],
+    "8163a6e1": [
+      "Tráng Nữ"
+    ],
+    "7000f872": [
+      "Khám Phá Viên"
+    ],
+    "b37b69c7": [
+      "Tiền Phong"
+    ],
+    "6af5fb4d": [
+      "Người Chuông"
+    ],
+    "069238bf": [
+      "Luật Sư Bầy Đàn"
+    ],
+    "11a34ed5": [
+      "Gã Sọ"
+    ],
+    "5f15b4b1": [
+      "Loverbound"
+    ],
+    "3c5ecddd": [
+      "Bù Clo"
+    ],
+    "465e10f3": [
+      "Kiến Trúc Sư"
+    ],
+    "4821bbf4": [
+      "Biến Cách Giả"
+    ],
+    "34f10fe7": [
+      "Xích Nhãn"
+    ],
+    "e343674e": [
+      "Codex"
+    ],
+    "58861a94": [
+      "Gnome Cùi Chỏ"
+    ],
+    "906ff05a": [
+      "Tanomizing"
+    ],
+    "0086a502": [
+      "Giám Sát Canh Giới"
+    ],
+    "20782cb0": [
+      "Đại Tá"
+    ],
+    "0a3574e0": [
+      "Nhạc Trưởng"
+    ],
+    "ffc9d4f8": [
+      "Hề Clown"
+    ],
+    "15456b77": [
+      "Máy Talkingbot"
+    ],
+    "kaixinhou": [
+      "Khỉ Khỉ"
+    ]
+  }
+}

@@ -1,0 +1,1140 @@
+{
+  "roles": {
+    "acrobat": {
+      "ability": "Each night*, choose a player: if they are or become drunk or poisoned tonight, you die.",
+      "name": "Acrobat",
+      "other": "The Acrobat chooses a player. :reminder:"
+    },
+    "alchemist": {
+      "ability": "You have a Minion ability. When using this, the Storyteller may prompt you to choose differently.",
+      "first": "Show the *YOU ARE* info token and a Minion token.",
+      "name": "Alchemist"
+    },
+    "alhadikhia": {
+      "ability": "Each night*, you may choose 3 players (all players learn who): each silently chooses to live or die, but if all live, all die.",
+      "name": "Al-Hadikhia",
+      "other": "The Al-Hadikhia chooses 3 players. :reminder: :reminder: :reminder: In order, wake each target. They nod or shake their head. Put them to sleep before waking the next target."
+    },
+    "alsaahir": {
+      "ability": "Each day, if you publicly guess which players are Minion(s) and which are Demon(s), good wins.",
+      "name": "Alsaahir"
+    },
+    "amnesiac": {
+      "ability": "You do not know what your ability is. Each day, privately guess what it is: you learn how accurate you are.",
+      "first": "Do whatever needs to be done to satisfy the Amnesiac's ability.",
+      "name": "Amnesiac",
+      "other": "Do whatever needs to be done to satisfy the Amnesiac's ability."
+    },
+    "angel": {
+      "ability": "Something bad might happen to whoever is most responsible for the death of a new player.",
+      "first": "Announce which players are protected by the Angel. :reminder:",
+      "name": "Angel"
+    },
+    "apprentice": {
+      "ability": "On your 1st night, you gain a Townsfolk ability (if good), or a Minion ability (if evil).",
+      "first": "Show the *YOU ARE* info token, then a Townsfolk or Minion token. Swap the Apprentice & Townsfolk or Minion tokens. :reminder:",
+      "name": "Apprentice"
+    },
+    "artist": {
+      "ability": "Once per game, during the day, privately ask the Storyteller any yes/no question.",
+      "name": "Artist"
+    },
+    "assassin": {
+      "ability": "Once per game, at night*, choose a player: they die, even if for some reason they could not.",
+      "name": "Assassin",
+      "other": "The Assassin might choose a player. :reminder: :reminder:"
+    },
+    "atheist": {
+      "ability": "The Storyteller can break the game rules, and if executed, good wins, even if you are dead. [No evil characters]",
+      "name": "Atheist"
+    },
+    "balloonist": {
+      "ability": "Each night, you learn a player of a different character type than last night. [+0 or +1 Outsider]",
+      "first": "Point to any player. :reminder:",
+      "name": "Balloonist",
+      "other": "Point to a player with a different character type to the previously shown player. :reminder:"
+    },
+    "banshee": {
+      "ability": "If the Demon kills you, all players learn this. From now on, you may nominate twice per day and vote twice per nomination.",
+      "name": "Banshee",
+      "other": "If the Banshee was killed by the Demon tonight, announce that the Banshee has died. :reminder:"
+    },
+    "barber": {
+      "ability": "If you died today or tonight, the Demon may choose 2 players (not another Demon) to swap characters.",
+      "name": "Barber",
+      "other": "If the Barber died today or tonight, show the Demon the *THIS CHARACTER SELECTED YOU* & Barber tokens. If the Demon chose 2 players, wake one at a time. Show the *YOU ARE* token & their new character token."
+    },
+    "barista": {
+      "ability": "Each night, until dusk, 1) a player becomes sober, healthy & gets true info, or 2) their ability works twice. They learn which.",
+      "first": "Choose a player. Wake them, show the *THIS CHARACTER SELECTED YOU* & Barista tokens, then give a finger signal. :reminder:",
+      "name": "Barista",
+      "other": "Choose a player. Wake them, show the *THIS CHARACTER SELECTED YOU* & Barista tokens, then give a finger signal. :reminder:"
+    },
+    "baron": {
+      "ability": "There are extra Outsiders in play. [+2 Outsiders]",
+      "name": "Baron"
+    },
+    "beggar": {
+      "ability": "You must use a vote token to vote. If a dead player gives you theirs, you learn their alignment. You are sober & healthy.",
+      "name": "Beggar"
+    },
+    "bigwig": {
+      "ability": "Each nominee chooses a player: until voting, only they may speak & they are mad the nominee is good or they might die.",
+      "name": "Big Wig"
+    },
+    "bishop": {
+      "ability": "Only the Storyteller can nominate. At least 1 opposing player must be nominated each day.",
+      "name": "Bishop"
+    },
+    "boffin": {
+      "ability": "The Demon (even if drunk or poisoned) has a not-in-play good character’s ability. You both know which.",
+      "first": "Wake the Boffin and the Demon. Show the *THIS CHARACTER SELECTED YOU* & Boffin tokens, then the not-in-play good character token.",
+      "name": "Boffin"
+    },
+    "bonecollector": {
+      "ability": "Once per game, at night*, choose a dead player: they regain their ability until dusk.",
+      "name": "Bone Collector",
+      "other": "The Bone Collector might choose a dead player. :reminder: If necessary, wake the chosen player to use their ability."
+    },
+    "boomdandy": {
+      "ability": "If you are executed, all but 3 players die. After a 10 to 1 countdown, the player with the most players pointing at them, dies.",
+      "name": "Boomdandy"
+    },
+    "bootlegger": {
+      "ability": "This script has homebrew characters or rules.",
+      "name": "Bootlegger"
+    },
+    "bountyhunter": {
+      "ability": "You start knowing 1 evil player. If the player you know dies, you learn another evil player tonight. [1 Townsfolk is evil]",
+      "first": "Point to the player marked *KNOW*.",
+      "name": "Bounty Hunter",
+      "other": "If the player marked *KNOW* died today or tonight, point to the new player marked *KNOW*."
+    },
+    "buddhist": {
+      "ability": "For the first 2 minutes of each day, veteran players may not talk.",
+      "first": "Announce which players are affected by the Buddhist.",
+      "name": "Buddhist"
+    },
+    "bureaucrat": {
+      "ability": "Each night, choose a player (not yourself): their vote counts as 3 votes tomorrow.",
+      "first": "The Bureaucrat chooses a player. :reminder:",
+      "name": "Bureaucrat",
+      "other": "The Bureaucrat chooses a player. :reminder:"
+    },
+    "butcher": {
+      "ability": "Each day, after the 1st execution, you may nominate again.",
+      "name": "Butcher"
+    },
+    "butler": {
+      "ability": "Each night, choose a player (not yourself): tomorrow, you may only vote if they are voting too.",
+      "first": "The Butler chooses a player. :reminder:",
+      "name": "Butler",
+      "other": "The Butler chooses a player. :reminder:"
+    },
+    "cacklejack": {
+      "ability": "Each day, choose a player: a different player changes character tonight.",
+      "name": "Cacklejack",
+      "other": "Before dawn, choose a player not marked *NOT ME*. Wake the target. Show the *YOU ARE* info token & their new character token."
+    },
+    "cannibal": {
+      "ability": "You have the ability of the recently killed executee. If they are evil, you are poisoned until a good player dies by execution.",
+      "name": "Cannibal"
+    },
+    "cerenovus": {
+      "ability": "Each night, choose a player & a good character: they are “mad” they are this character tomorrow, or might be executed.",
+      "first": "The Cerenovus chooses a player & a character. :reminder: Put the Cerenovus to sleep. Wake the target. Show the *THIS CHARACTER SELECTED YOU* token, the Cerenovus token, then the madness-character token.",
+      "name": "Cerenovus",
+      "other": "The Cerenovus chooses a player & a character. :reminder: Put the Cerenovus to sleep. Wake the target. Show the *THIS CHARACTER SELECTED YOU* token, the Cerenovus token, then the madness-character token."
+    },
+    "chambermaid": {
+      "ability": "Each night, choose 2 alive players (not yourself): you learn how many woke tonight due to their ability.",
+      "first": "The Chambermaid chooses 2 living players. Give a finger signal.",
+      "name": "Chambermaid",
+      "other": "The Chambermaid chooses 2 living players. Give a finger signal."
+    },
+    "chef": {
+      "ability": "You start knowing how many pairs of evil players there are.",
+      "first": "Give a finger signal.",
+      "name": "Chef"
+    },
+    "choirboy": {
+      "ability": "If the Demon kills the King, you learn which player is the Demon. [+the King]",
+      "name": "Choirboy",
+      "other": "If the Demon killed the King, point to the Demon player."
+    },
+    "clockmaker": {
+      "ability": "You start knowing how many steps from the Demon to its nearest Minion.",
+      "first": "Give a finger signal.",
+      "name": "Clockmaker"
+    },
+    "courtier": {
+      "ability": "Once per game, at night, choose a character: they are drunk for 3 nights & 3 days.",
+      "first": "The Courtier might choose a character. :reminder: :reminder:",
+      "name": "Courtier",
+      "other": "The Courtier might choose a character. :reminder: :reminder:"
+    },
+    "cultleader": {
+      "ability": "Each night, you become the alignment of an alive neighbor. If all good players choose to join your cult, your team wins.",
+      "first": "The Cult Leader might change alignment. If so, show the *YOU ARE* info token & give a thumb signal.",
+      "name": "Cult Leader",
+      "other": "The Cult Leader might change alignment. If so, show the *YOU ARE* info token & give a thumb signal."
+    },
+    "damsel": {
+      "ability": "All Minions know a Damsel is in play. If a Minion publicly guesses you (once), your team loses.",
+      "first": "During Minion Info, show the Minions the Damsel token. If you haven't done this yet, do so now. If the Damsel was chosen by the Huntsman, show the *YOU ARE* info token & their new character token.",
+      "name": "Damsel",
+      "other": "If the Damsel was chosen by the Huntsman, show the *YOU ARE* info token & their new character token."
+    },
+    "dawn": {
+      "first": "Wait for a few seconds. End the Night Phase.",
+      "name": "Dawn",
+      "other": "Wait for a few seconds. End the Night Phase."
+    },
+    "demoninfo": {
+      "first": "If there are 7 or more players, wake the Demon: Show the *THESE ARE YOUR MINIONS* token. Point to all Minions. Show the *THESE CHARACTERS ARE NOT IN PLAY* token. Show 3 not-in-play good character tokens.",
+      "name": "Demon Info"
+    },
+    "deusexfiasco": {
+      "ability": "At least once per game, the Storyteller will make a mistake, correct it, and publicly admit to it.",
+      "name": "Deus ex Fiasco"
+    },
+    "deviant": {
+      "ability": "If you were funny today, you cannot die by exile.",
+      "name": "Deviant"
+    },
+    "devilsadvocate": {
+      "ability": "Each night, choose a living player (different to last night): if executed tomorrow, they don't die.",
+      "first": "The Devil's Advocate chooses a living player. :reminder:",
+      "name": "Devil's Advocate",
+      "other": "The Devil's Advocate chooses a living player. :reminder:"
+    },
+    "djinn": {
+      "ability": "Use the Djinn's special rule. All players know what it is.",
+      "name": "Djinn"
+    },
+    "doomsayer": {
+      "ability": "If 4 or more players live, each living player may publicly choose (once per game) that a player of their own alignment dies.",
+      "name": "Doomsayer"
+    },
+    "dreamer": {
+      "ability": "Each night, choose a player (not yourself or Travellers): you learn 1 good & 1 evil character, 1 of which is correct.",
+      "first": "The Dreamer points to a player. Show 1 good & 1 evil character token, 1 of which is their character.",
+      "name": "Dreamer",
+      "other": "The Dreamer points to a player. Show 1 good & 1 evil character token, 1 of which is their character."
+    },
+    "drunk": {
+      "ability": "You do not know you are the Drunk. You think you are a Townsfolk character, but you are not.",
+      "name": "Drunk"
+    },
+    "duchess": {
+      "ability": "Each day, 3 players may choose to visit you. At night*, each visitor learns how many visitors are evil, but 1 gets false info.",
+      "name": "Duchess",
+      "other": "One at a time: Wake each player marked *VISITOR* or *FALSE INFO*. Show the *THIS CHARACTER SELECTED YOU* & Duchess tokens, then give a finger signal."
+    },
+    "dusk": {
+      "first": "Start the Night Phase.",
+      "name": "Dusk",
+      "other": "Start the Night Phase."
+    },
+    "empath": {
+      "ability": "Each night, you learn how many of your 2 alive neighbors are evil.",
+      "first": "Give a finger signal.",
+      "name": "Empath",
+      "other": "Give a finger signal."
+    },
+    "engineer": {
+      "ability": "Once per game, at night, choose which Minions or which Demon is in play.",
+      "first": "The Engineer might choose Minions or Demons. Put the Engineer to sleep. Wake the target(s) one at a time. Show the *YOU ARE* info token & their new character token. :reminder:",
+      "name": "Engineer",
+      "other": "The Engineer might choose Minions or Demons. Put the Engineer to sleep. Wake the target(s) one at a time. Show the *YOU ARE* info token & their new character token. :reminder:"
+    },
+    "eviltwin": {
+      "ability": "You & an opposing player know each other. If the good player is executed, evil wins. Good can't win if you both live.",
+      "first": "Wake both twins. Allow eye contact. Show the good twin's character token to the Evil Twin & vice versa.",
+      "name": "Evil Twin"
+    },
+    "exorcist": {
+      "ability": "Each night*, choose a player (different to last night): the Demon, if chosen, learns who you are then doesn't wake tonight.",
+      "name": "Exorcist",
+      "other": "The Exorcist chooses a player. :reminder: Put the Exorcist to sleep. If the Exorcist chose the Demon: Wake the Demon. Show the *THIS CHARACTER SELECTED YOU* & Exorcist tokens. Point to the Exorcist."
+    },
+    "fanggu": {
+      "ability": "Each night*, choose a player: they die. The 1st Outsider this kills becomes an evil Fang Gu & you die instead. [+1 Outsider]",
+      "name": "Fang Gu",
+      "other": "The Fang Gu chooses a player. :reminder: If they chose an Outsider (once only): Replace the Outsider token with the spare Fang Gu token. Put the Fang Gu to sleep. Wake the target. Show the *YOU ARE* and Fang Gu tokens & give a thumbs-down. :reminder:"
+    },
+    "farmer": {
+      "ability": "When you die at night, an alive good player becomes a Farmer.",
+      "name": "Farmer",
+      "other": "If the Farmer died tonight, wake a living good player. Show the *YOU ARE* info token and a Farmer token."
+    },
+    "fearmonger": {
+      "ability": "Each night, choose a player: if you nominate & execute them, their team loses. All players know if you choose a new player.",
+      "first": "The Fearmonger chooses a player. :reminder: Announce that the Fearmonger has chosen a player.",
+      "name": "Fearmonger",
+      "other": "The Fearmonger chooses a player. :reminder: If the target is different to last night, announce that the Fearmonger has chosen a player."
+    },
+    "ferryman": {
+      "ability": "On the final day, all dead players regain their vote token.",
+      "name": "Ferryman"
+    },
+    "fibbin": {
+      "ability": "Once per game, 1 good player might get incorrect information.",
+      "name": "Fibbin"
+    },
+    "fiddler": {
+      "ability": "Once per game, the Demon secretly chooses an opposing player: all players choose which of these 2 players win.",
+      "name": "Fiddler"
+    },
+    "fisherman": {
+      "ability": "Once per game, during the day, visit the Storyteller for some advice to help your team win.",
+      "name": "Fisherman"
+    },
+    "flowergirl": {
+      "ability": "Each night*, you learn if a Demon voted today.",
+      "name": "Flowergirl",
+      "other": "Either nod or shake your head."
+    },
+    "fool": {
+      "ability": "The 1st time you die, you don't.",
+      "name": "Fool"
+    },
+    "fortuneteller": {
+      "ability": "Each night, choose 2 players: you learn if either is a Demon. There is a good player that registers as a Demon to you.",
+      "first": "The Fortune Teller chooses 2 players. Nod if either is the Demon (or the *RED HERRING*).",
+      "name": "Fortune Teller",
+      "other": "The Fortune Teller chooses 2 players. Nod if either is the Demon (or the *RED HERRING*)."
+    },
+    "gambler": {
+      "ability": "Each night*, choose a player & guess their character: if you guess wrong, you die.",
+      "name": "Gambler",
+      "other": "The Gambler chooses a player & a character. :reminder:"
+    },
+    "gangster": {
+      "ability": "Once per day, you may choose to kill an alive neighbor, if your other alive neighbor agrees.",
+      "name": "Gangster"
+    },
+    "gardener": {
+      "ability": "The Storyteller assigns all players' characters.",
+      "name": "Gardener"
+    },
+    "general": {
+      "ability": "Each night, you learn which alignment the Storyteller believes is winning: good, evil, or neither.",
+      "first": "Give a thumb signal.",
+      "name": "General",
+      "other": "Give a thumb signal."
+    },
+    "gnome": {
+      "ability": "All players start knowing a player of your alignment. You may choose to kill anyone who nominates them.",
+      "name": "Gnome"
+    },
+    "goblin": {
+      "ability": "If you publicly claim to be the Goblin when nominated & are executed that day, your team wins.",
+      "name": "Goblin"
+    },
+    "godfather": {
+      "ability": "You start knowing which Outsiders are in play. If 1 died today, choose a player tonight: they die. [-1 or +1 Outsider]",
+      "first": "Show the character tokens of all in-play Outsiders.",
+      "name": "Godfather",
+      "other": "If an Outsider died today, the Godfather chooses a player. :reminder:"
+    },
+    "godofug": {
+      "ability": "One Ug hat. When wear Ug hat, must speak one sound at a time but vote twice. If fail, pass Ug hat.",
+      "name": "God of Ug"
+    },
+    "golem": {
+      "ability": "You may only nominate once per game. When you do, if the nominee is not the Demon, they die.",
+      "name": "Golem"
+    },
+    "goon": {
+      "ability": "Each night, the 1st player to choose you with their ability is drunk until dusk. You become their alignment.",
+      "name": "Goon"
+    },
+    "gossip": {
+      "ability": "Each day, you may make a public statement. Tonight, if it was true, a player dies.",
+      "name": "Gossip",
+      "other": "If the Gossip is due to kill a player, they die. :reminder:"
+    },
+    "grandmother": {
+      "ability": "You start knowing a good player & their character. If the Demon kills them, you die too.",
+      "first": "Point to the grandchild player & show their character token.",
+      "name": "Grandmother",
+      "other": "If the grandchild was killed by the Demon, the Grandmother dies too. :reminder:"
+    },
+    "gunslinger": {
+      "ability": "Each day, after the 1st vote has been tallied, you may choose a player that voted: they die.",
+      "name": "Gunslinger"
+    },
+    "harlot": {
+      "ability": "Each night*, choose a living player: if they agree, you learn their character, but you both might die.",
+      "name": "Harlot",
+      "other": "The Harlot chooses a living player. Put the Harlot to sleep. Wake the chosen player, show them the *THIS CHARACTER SELECTED YOU* token, then the Harlot token. If that player nods their head, wake the Harlot and show them the chosen player's character token. Both players might die. :reminder: :reminder:"
+    },
+    "harpy": {
+      "ability": "Each night, choose 2 players: tomorrow, the 1st player is mad that the 2nd is evil, or one or both might die.",
+      "first": "The Harpy chooses 2 players. :reminder: :reminder: Put the Harpy to sleep. Wake the 1st target. Show the *THIS CHARACTER SELECTED YOU* token, the Harpy token, then point to the 2nd target.",
+      "name": "Harpy",
+      "other": "The Harpy chooses 2 players. :reminder: :reminder: Put the Harpy to sleep. Wake the 1st target. Show the *THIS CHARACTER SELECTED YOU* token, the Harpy token, then point to the 2nd target."
+    },
+    "hatter": {
+      "ability": "If you died today or tonight, the Minion & Demon players may choose new Minion & Demon characters to be.",
+      "name": "Hatter",
+      "other": "If the Hatter died, wake the Minions & Demons. Each may choose a new character. If they do, show the *YOU ARE* token & their new character token."
+    },
+    "hellslibrarian": {
+      "ability": "Something bad might happen to whoever talks when the Storyteller has asked for silence.",
+      "name": "Hell's Librarian"
+    },
+    "heretic": {
+      "ability": "Whoever wins, loses & whoever loses, wins, even if you are dead.",
+      "name": "Heretic"
+    },
+    "hermit": {
+      "ability": "You have all Outsider abilities. [-0 or -1 Outsider]",
+      "name": "Hermit"
+    },
+    "hindu": {
+      "ability": "The first 4 players to die are immediately reincarnated as Travellers of the same alignment.",
+      "name": "Hindu"
+    },
+    "highpriestess": {
+      "ability": "Each night, learn which player the Storyteller believes you should talk to most.",
+      "first": "Point to a player.",
+      "name": "High Priestess",
+      "other": "Point to a player."
+    },
+    "huntsman": {
+      "ability": "Once per game, at night, choose a living player: the Damsel, if chosen, becomes a not-in-play Townsfolk. [+the Damsel]",
+      "first": "The Huntsman might choose a player. :reminder: If they chose the Damsel: Put the Huntsman to sleep. Wake the target. Show the *YOU ARE* info token & their new character token.",
+      "name": "Huntsman",
+      "other": "The Huntsman might choose a player. :reminder: If they chose the Damsel: Put the Huntsman to sleep. Wake the target. Show the *YOU ARE* info token & their new character token."
+    },
+    "imp": {
+      "ability": "Each night*, choose a player: they die. If you kill yourself this way, a Minion becomes the Imp.",
+      "name": "Imp",
+      "other": "The Imp chooses a player. :reminder: If the Imp chose themselves: Replace 1 alive Minion token with a spare Imp token. Put the old Imp to sleep. Wake the new Imp. Show the *YOU ARE* token, then show the Imp token."
+    },
+    "innkeeper": {
+      "ability": "Each night*, choose 2 players: they can't die tonight, but 1 is drunk until dusk.",
+      "name": "Innkeeper",
+      "other": "The Innkeeper chooses 2 players. :reminder: :reminder: :reminder:"
+    },
+    "investigator": {
+      "ability": "You start knowing that 1 of 2 players is a particular Minion.",
+      "first": "Show the Minion character token. Point to both the *MINION* and *WRONG* players.",
+      "name": "Investigator"
+    },
+    "judge": {
+      "ability": "Once per game, if another player nominated, you may choose to force the current execution to pass or fail.",
+      "name": "Judge"
+    },
+    "juggler": {
+      "ability": "On your 1st day, publicly guess up to 5 players' characters. That night, you learn how many you got correct.",
+      "name": "Juggler",
+      "other": "Give a finger signal."
+    },
+    "kazali": {
+      "ability": "Each night*, choose a player: they die. [You choose which players are which Minions. -? to +? Outsiders]",
+      "first": "The Kazali chooses which players are which Minions. Wake each target. Show the *YOU ARE* and Minion tokens & give a thumbs-down.",
+      "name": "Kazali",
+      "other": "The Kazali chooses a player. :reminder:"
+    },
+    "king": {
+      "ability": "Each night, if the dead equal or outnumber the living, you learn 1 alive character. The Demon knows you are the King.",
+      "first": "Wake the Demon: Show the *THIS PLAYER IS* & King tokens, then point to the King.",
+      "name": "King",
+      "other": "If the dead equal or outnumber the living, show the character token of a living player."
+    },
+    "klutz": {
+      "ability": "When you learn that you died, publicly choose 1 alive player: if they are evil, your team loses.",
+      "name": "Klutz"
+    },
+    "knaves": {
+      "ability": "There are 2 Storytellers: one lies & one tells the truth. Once per game, at dusk, they might switch.",
+      "name": "Knaves"
+    },
+    "knight": {
+      "ability": "You start knowing 2 players that are not the Demon.",
+      "first": "Point to the 2 players marked *KNOW*.",
+      "name": "Knight"
+    },
+    "legion": {
+      "ability": "Each night*, a player might die. Executions fail if only evil voted. You register as a Minion too. [Most players are Legion]",
+      "name": "Legion",
+      "other": "A player might die. :reminder:"
+    },
+    "leviathan": {
+      "ability": "If more than 1 good player is executed, evil wins. All players know you are in play. After day 5, evil wins.",
+      "first": "Announce that the Leviathan is in play. :reminder:",
+      "name": "Leviathan",
+      "other": "Change the Leviathan reminder token to the relevant day. :reminder: You may announce that the Leviathan is in play."
+    },
+    "librarian": {
+      "ability": "You start knowing that 1 of 2 players is a particular Outsider. (Or that zero are in play.)",
+      "first": "Show the Outsider character token. Point to both the *OUTSIDER* and *WRONG* players.",
+      "name": "Librarian"
+    },
+    "lilmonsta": {
+      "ability": "Each night, Minions choose who babysits Lil' Monsta & \"is the Demon\". Each night*, a player might die. [+1 Minion]",
+      "first": "Wake the Minions. They choose a player. :reminder: Put the Minions to sleep. Wake the target. Show the *YOU ARE* & Lil' Monsta tokens.",
+      "name": "Lil' Monsta",
+      "other": "Wake the Minions. They choose a player. :reminder: Put the Minions to sleep. Wake the target. Show the *YOU ARE* & Lil' Monsta tokens. A player might die. :reminder:"
+    },
+    "lleech": {
+      "ability": "Each night*, choose a player: they die. You start by choosing a player: they are poisoned. You die if & only if they are dead.",
+      "first": "The Lleech chooses a player. :reminder:",
+      "name": "Lleech",
+      "other": "The Lleech chooses a player. :reminder:"
+    },
+    "lordoftyphon": {
+      "ability": "Each night*, choose a player: they die. [Evil characters are in a line. You are in the middle. +1 Minion. -? to +? Outsiders]",
+      "first": "Wake the Lord of Typhon's neighbors. Show the *YOU ARE* and Minion tokens & give a thumbs-down.",
+      "name": "Lord of Typhon",
+      "other": "The Lord of Typhon chooses a player. :reminder:"
+    },
+    "lunatic": {
+      "ability": "You think you are a Demon, but you are not. The Demon knows who you are & who you choose at night.",
+      "first": "If there are 7 or more players, wake the Lunatic: Show the *THESE ARE YOUR MINIONS* token. Point to any players. Show the *THESE CHARACTERS ARE NOT IN PLAY* token. Show 3 good character tokens. Put the Lunatic to sleep. Wake the Demon. Show the *YOU ARE* info token and the Demon token. Show the *THIS PLAYER IS* info token and the Lunatic token, then point to the Lunatic.",
+      "name": "Lunatic",
+      "other": "Do whatever needs to be done to simulate the Demon acting. Put the Lunatic to sleep. Wake the Demon. Show the Lunatic token & point to them, then their target(s)."
+    },
+    "lycanthrope": {
+      "ability": "Each night*, choose an alive player. If good, they die & the Demon doesn’t kill tonight. One good player registers as evil.",
+      "name": "Lycanthrope",
+      "other": "The Lycanthrope chooses a player. :reminder:"
+    },
+    "magician": {
+      "ability": "The Demon thinks you are a Minion. Minions think you are a Demon.",
+      "first": "During Minion Info, point to the Magician and the Demon. During Demon Info, point to the Magician and the Minions.",
+      "name": "Magician"
+    },
+    "marionette": {
+      "ability": "You think you are a good character, but you are not. The Demon knows who you are. [You neighbor the Demon]",
+      "first": "Wake the Demon. Show the *THIS PLAYER IS* & Marionette tokens. Point to the Marionette.",
+      "name": "Marionette"
+    },
+    "mastermind": {
+      "ability": "If the Demon dies by execution (ending the game), play for 1 more day. If a player is then executed, their team loses.",
+      "name": "Mastermind"
+    },
+    "mathematician": {
+      "ability": "Each night, you learn how many players’ abilities worked abnormally (since dawn) due to another character's ability.",
+      "first": "Give a finger signal.",
+      "name": "Mathematician",
+      "other": "Give a finger signal."
+    },
+    "matron": {
+      "ability": "Each day, you may choose up to 3 sets of 2 players to swap seats. Players may not leave their seats to talk in private.",
+      "name": "Matron"
+    },
+    "mayor": {
+      "ability": "If only 3 players live & no execution occurs, your team wins. If you die at night, another player might die instead.",
+      "name": "Mayor"
+    },
+    "mezepheles": {
+      "ability": "You start knowing a secret word. The 1st good player to say this word becomes evil that night.",
+      "first": "Show the secret word.",
+      "name": "Mezepheles",
+      "other": "If a good player said the secret word, wake the player. Show the *YOU ARE* info token & give a thumbs-down. :reminder: :reminder:"
+    },
+    "minioninfo": {
+      "first": "If there are 7 or more players, wake all Minions: Show the *THIS IS THE DEMON* token. Point to the Demon. Show the *THESE ARE YOUR MINIONS* token. Point to the other Minions.",
+      "name": "Minion Info"
+    },
+    "minstrel": {
+      "ability": "When a Minion dies by execution, all other players (except Travellers) are drunk until dusk tomorrow.",
+      "name": "Minstrel"
+    },
+    "monk": {
+      "ability": "Each night*, choose a player (not yourself): they are safe from the Demon tonight.",
+      "name": "Monk",
+      "other": "The Monk chooses a player. :reminder:"
+    },
+    "moonchild": {
+      "ability": "When you learn that you died, publicly choose 1 alive player. Tonight, if it was a good player, they die.",
+      "name": "Moonchild",
+      "other": "If the Moonchild is due to kill a good player, they die. :reminder:"
+    },
+    "mutant": {
+      "ability": "If you are “mad” about being an Outsider, you might be executed.",
+      "name": "Mutant"
+    },
+    "nightwatchman": {
+      "ability": "Once per game, at night, choose a player: they learn you are the Nightwatchman.",
+      "first": "The Nightwatchman might choose a player. Put the Nightwatchman to sleep. Wake the target. Show the *THIS PLAYER IS* & Nightwatchman tokens, then point to the Nightwatchman. :reminder:",
+      "name": "Nightwatchman",
+      "other": "The Nightwatchman might choose a player. Put the Nightwatchman to sleep. Wake the target. Show the *THIS PLAYER IS* & Nightwatchman tokens, then point to the Nightwatchman. :reminder:"
+    },
+    "noble": {
+      "ability": "You start knowing 3 players, 1 and only 1 of which is evil.",
+      "first": "Point to the 3 players marked *KNOW*.",
+      "name": "Noble"
+    },
+    "nodashii": {
+      "ability": "Each night*, choose a player: they die. Your 2 Townsfolk neighbors are poisoned.",
+      "name": "No Dashii",
+      "other": "The No Dashii chooses a player. :reminder:"
+    },
+    "ogre": {
+      "ability": "On your 1st night, choose a player (not yourself): you become their alignment (you don't know which) even if drunk or poisoned.",
+      "first": "The Ogre chooses a player. :reminder:",
+      "name": "Ogre"
+    },
+    "ojo": {
+      "ability": "Each night*, choose a character: they die. If they are not in play, the Storyteller chooses who dies.",
+      "name": "Ojo",
+      "other": "The Ojo chooses a character. :reminder:"
+    },
+    "oracle": {
+      "ability": "Each night*, you learn how many dead players are evil.",
+      "name": "Oracle",
+      "other": "Give a finger signal."
+    },
+    "organgrinder": {
+      "ability": "All players keep their eyes closed when voting and the vote tally is secret. Each night, choose if you are drunk until dusk.",
+      "first": "The Organ Grinder either nods their head yes to be drunk, or shakes their head no to be sober. :reminder:",
+      "name": "Organ Grinder",
+      "other": "The Organ Grinder either nods their head yes to be drunk, or shakes their head no to be sober. :reminder:"
+    },
+    "pacifist": {
+      "ability": "Executed good players might not die.",
+      "name": "Pacifist"
+    },
+    "philosopher": {
+      "ability": "Once per game, at night, choose a good character: gain that ability. If this character is in play, they are drunk.",
+      "first": "The Philosopher might choose a character. If necessary, swap their character token. :reminder:",
+      "name": "Philosopher",
+      "other": "The Philosopher might choose a character. If necessary, swap their character token. :reminder:"
+    },
+    "pithag": {
+      "ability": "Each night*, choose a player & a character they become (if not in play). If a Demon is made, deaths tonight are arbitrary.",
+      "name": "Pit-Hag",
+      "other": "The Pit-Hag chooses a player & a character. If they chose a character that is not in play: Put the Pit-Hag to sleep. Wake the target. Show the *YOU ARE* token & their new character token."
+    },
+    "pixie": {
+      "ability": "You start knowing 1 in-play Townsfolk. If you were mad that you were this character, you gain their ability when they die.",
+      "first": "Show the Townsfolk character token marked *MAD*.",
+      "name": "Pixie"
+    },
+    "plaguedoctor": {
+      "ability": "When you die, the Storyteller gains a Minion ability.",
+      "name": "Plague Doctor",
+      "other": "If the Plague Doctor died, the Storyteller gained a Minion ability. If you haven’t done this yet, do so now. :reminder:"
+    },
+    "po": {
+      "ability": "Each night*, you may choose a player: they die. If your last choice was no-one, choose 3 players tonight.",
+      "name": "Po",
+      "other": "The Po may choose a player OR chooses 3 players if they chose no-one last night. :reminder: or :reminder: :reminder: :reminder:"
+    },
+    "poisoner": {
+      "ability": "Each night, choose a player: they are poisoned tonight and tomorrow day.",
+      "first": "The Poisoner chooses a player. :reminder:",
+      "name": "Poisoner",
+      "other": "The Poisoner chooses a player. :reminder:"
+    },
+    "politician": {
+      "ability": "If you were the player most responsible for your team losing, you change alignment & win, even if dead.",
+      "name": "Politician"
+    },
+    "pope": {
+      "ability": "There are duplicate good characters in play. They might also be bluffs.",
+      "name": "Pope"
+    },
+    "poppygrower": {
+      "ability": "Minions & Demons do not know each other. If you die, they learn who each other are that night.",
+      "first": "Skip Minion Info and Demon Info. Wake the Demon. Show the *THESE CHARACTERS ARE NOT IN PLAY* token. Show 3 not-in-play good character tokens.",
+      "name": "Poppy Grower",
+      "other": "If the Poppy Grower died today or tonight, wake all Minions. Show the *THIS IS THE DEMON* token. Point to the Demon. Put the Minions to sleep. Wake the Demon. Show the *THESE ARE YOUR MINIONS* token. Point to the Minions."
+    },
+    "preacher": {
+      "ability": "Each night, choose a player: a Minion, if chosen, learns this. All chosen Minions have no ability.",
+      "first": "The Preacher chooses a player. :reminder: If they chose a Minion: Put the Preacher to sleep. Wake the target. Show the *THIS CHARACTER SELECTED YOU* & Preacher tokens.",
+      "name": "Preacher",
+      "other": "The Preacher chooses a player. :reminder: If they chose a Minion: Put the Preacher to sleep. Wake the target. Show the *THIS CHARACTER SELECTED YOU* & Preacher tokens."
+    },
+    "princess": {
+      "ability": "On your 1st day, if you nominated & executed a player, the Demon doesn't kill tonight.",
+      "name": "Princess",
+      "other": "If the Princess nominated the player who was executed today, wake the Demon as normal, but no one dies to the Demon's ability. :reminder:"
+    },
+    "professor": {
+      "ability": "Once per game, at night*, choose a dead player: if they are a Townsfolk, they are resurrected.",
+      "name": "Professor",
+      "other": "The Professor might choose a dead player. :reminder: :reminder:"
+    },
+    "psychopath": {
+      "ability": "Each day, before nominations, you may publicly choose a player: they die. If executed, you only die if you lose roshambo.",
+      "name": "Psychopath"
+    },
+    "pukka": {
+      "ability": "Each night, choose a player: they are poisoned. The previously poisoned player dies then becomes healthy.",
+      "first": "The Pukka chooses a player. :reminder:",
+      "name": "Pukka",
+      "other": "The Pukka chooses a player. :reminder: The previously poisoned player dies then becomes healthy. :reminder:"
+    },
+    "puzzlemaster": {
+      "ability": "1 player is drunk, even if you die. If you guess (once) who it is, learn the Demon player, but guess wrong & get false info.",
+      "name": "Puzzlemaster"
+    },
+    "ravenkeeper": {
+      "ability": "If you die at night, you are woken to choose a player: you learn their character.",
+      "name": "Ravenkeeper",
+      "other": "If the Ravenkeeper died tonight, the Ravenkeeper chooses a player. Show that player's character token."
+    },
+    "recluse": {
+      "ability": "You might register as evil & as a Minion or Demon, even if dead.",
+      "name": "Recluse"
+    },
+    "revolutionary": {
+      "ability": "2 neighboring players are known to be the same alignment. Once per game, 1 of them registers falsely.",
+      "name": "Revolutionary"
+    },
+    "riot": {
+      "ability": "On day 3, Minions become Riot & nominees die but nominate an alive player immediately. This must happen.",
+      "other": "Change the Riot reminder token to the relevant day. :reminder: If it is night 3, you may wake the Minions. Show the *YOU ARE* & Riot tokens.",
+      "name": "Riot"
+    },
+    "sage": {
+      "ability": "If the Demon kills you, you learn that it is 1 of 2 players.",
+      "name": "Sage",
+      "other": "If the Demon killed the Sage, wake the Sage and point to 2 players, 1 of which is the Demon."
+    },
+    "sailor": {
+      "ability": "Each night, choose an alive player: either you or they are drunk until dusk. You can't die.",
+      "first": "The Sailor chooses a living player. :reminder:",
+      "name": "Sailor",
+      "other": "The Sailor chooses a living player. :reminder:"
+    },
+    "saint": {
+      "ability": "If you die by execution, your team loses.",
+      "name": "Saint"
+    },
+    "savant": {
+      "ability": "Each day, you may visit the Storyteller to learn 2 things in private: 1 is true & 1 is false.",
+      "name": "Savant"
+    },
+    "scapegoat": {
+      "ability": "If a player of your alignment is executed, you might be executed instead.",
+      "name": "Scapegoat"
+    },
+    "scarletwoman": {
+      "ability": "If there are 5 or more players alive & the Demon dies, you become the Demon. (Travellers don't count.)",
+      "name": "Scarlet Woman",
+      "other": "If the Scarlet Woman became the Demon today, show them the *YOU ARE* token, then the Demon token."
+    },
+    "seamstress": {
+      "ability": "Once per game, at night, choose 2 players (not yourself): you learn if they are the same alignment.",
+      "first": "The Seamstress might choose 2 players. Nod or shake your head. :reminder:",
+      "name": "Seamstress",
+      "other": "The Seamstress might choose 2 players. Nod or shake your head. :reminder:"
+    },
+    "sentinel": {
+      "ability": "There might be 1 extra or 1 fewer Outsider in play.",
+      "name": "Sentinel"
+    },
+    "shabaloth": {
+      "ability": "Each night*, choose 2 players: they die. A dead player you chose last night might be regurgitated.",
+      "name": "Shabaloth",
+      "other": "A previously chosen player might be resurrected. :reminder: The Shabaloth chooses 2 players. :reminder: :reminder:"
+    },
+    "shugenja": {
+      "ability": "You start knowing if your closest evil player is clockwise or anti-clockwise. If equidistant, this info is arbitrary.",
+      "first": "Point clockwise or anticlockwise.",
+      "name": "Shugenja"
+    },
+    "slayer": {
+      "ability": "Once per game, during the day, publicly choose a player: if they are the Demon, they die.",
+      "name": "Slayer"
+    },
+    "snakecharmer": {
+      "ability": "Each night, choose an alive player: a chosen Demon swaps characters & alignments with you & is then poisoned.",
+      "first": "The Snake Charmer chooses a player. If they chose the Demon: Show the *YOU ARE* & Demon tokens. Give a thumbs down. Swap the Snake Charmer & Demon tokens. Put the old Snake Charmer to sleep. Wake the old Demon. Show the *YOU ARE* and Snake Charmer tokens & give a thumbs up. :reminder:",
+      "name": "Snake Charmer",
+      "other": "The Snake Charmer chooses a player. If they chose the Demon: Show the *YOU ARE* & Demon tokens. Give a thumbs down. Swap the Snake Charmer & Demon tokens. Put the old Snake Charmer to sleep. Wake the old Demon. Show the *YOU ARE* and Snake Charmer tokens & give a thumbs up. :reminder:"
+    },
+    "snitch": {
+      "ability": "Each Minion gets 3 bluffs.",
+      "first": "Wake each Minion. Show the *THESE CHARACTERS ARE NOT IN PLAY* token. Show 3 not-in-play character tokens.",
+      "name": "Snitch"
+    },
+    "soldier": {
+      "ability": "You are safe from the Demon.",
+      "name": "Soldier"
+    },
+    "spiritofivory": {
+      "ability": "There can't be more than 1 extra evil player.",
+      "name": "Spirit of Ivory"
+    },
+    "spy": {
+      "ability": "Each night, you see the Grimoire. You might register as good & as a Townsfolk or Outsider, even if dead.",
+      "first": "Show the Grimoire for as long as the Spy needs.",
+      "name": "Spy",
+      "other": "Show the Grimoire for as long as the Spy needs."
+    },
+    "steward": {
+      "ability": "You start knowing 1 good player.",
+      "first": "Point to the player marked *KNOW*.",
+      "name": "Steward"
+    },
+    "stormcatcher": {
+      "ability": "Name a good character. If in play, they can only die by execution, but evil players learn which player it is.",
+      "first": "Announce which character is stormcaught. If that character is in play, mark that player as *STORMCAUGHT*. Wake each evil player and show them the character token, then the marked player.  If not in play, wake each evil player, show them the *THESE CHARACTERS ARE NOT IN PLAY* token & the relevant character token.",
+      "name": "Storm Catcher"
+    },
+    "summoner": {
+      "ability": "You get 3 bluffs. On the 3rd night, choose a player: they become an evil Demon of your choice. [No Demon]",
+      "first": "Show the *THESE CHARACTERS ARE NOT IN PLAY* token. Show 3 not-in-play good character tokens.",
+      "name": "Summoner",
+      "other": "Change the Summoner reminder token to the relevant night. :reminder: If it is night 3, the Summoner chooses a player & a Demon character. Put the Summoner to sleep. Wake the target. Show the *YOU ARE* and Demon tokens & give a thumbs-down."
+    },
+    "sweetheart": {
+      "ability": "When you die, 1 player is drunk from now on.",
+      "name": "Sweetheart",
+      "other": "If the Sweetheart died, a player became drunk immediately. If you haven't done this yet, do so now. :reminder:"
+    },
+    "tealady": {
+      "ability": "If both your alive neighbors are good, they can't die.",
+      "name": "Tea Lady"
+    },
+    "thief": {
+      "ability": "Each night, choose a player (not yourself): their vote counts negatively tomorrow.",
+      "first": "The Thief chooses a player. :reminder:",
+      "name": "Thief",
+      "other": "The Thief chooses a player. :reminder:"
+    },
+    "tinker": {
+      "ability": "You might die at any time.",
+      "name": "Tinker",
+      "other": "The Tinker might die. :reminder:"
+    },
+    "tor": {
+      "ability": "Players don't know their character or alignment. They learn them when they die.",
+      "first": "Skip Minion Info and Demon Info.",
+      "other": "If a player died tonight, show the *YOU ARE* info token, their character token, & give a thumb signal.",
+      "name": "Tor"
+    },
+    "towncrier": {
+      "ability": "Each night*, you learn if a Minion nominated today.",
+      "name": "Town Crier",
+      "other": "Either nod or shake your head."
+    },
+    "toymaker": {
+      "ability": "The Demon may choose not to attack & must do this at least once per game. Evil players get normal starting info.",
+      "first": "Resolve Minion Info and Demon Info, even though there are fewer than 7 players.",
+      "name": "Toymaker",
+      "other": "If a Demon attack could end the game, and the Demon is marked *FINAL NIGHT: NO ATTACK*, do not wake the Demon."
+    },
+    "undertaker": {
+      "ability": "Each night*, you learn which character died by execution today.",
+      "name": "Undertaker",
+      "other": "If a player was executed today, show their character token."
+    },
+    "ventriloquist": {
+      "ability": "If a player is mad as a fresh character during their nomination, they might not die if executed today.",
+      "name": "Ventriloquist"
+    },
+    "vigormortis": {
+      "ability": "Each night*, choose a player: they die. Minions you kill keep their ability & poison 1 Townsfolk neighbor. [-1 Outsider]",
+      "name": "Vigormortis",
+      "other": "The Vigormortis chooses a player. :reminder: If that player is a Minion, poison a neighboring Townsfolk. :reminder: :reminder:"
+    },
+    "villageidiot": {
+      "ability": "Each night, choose a player: you learn their alignment. [+0 to +2 Village Idiots. 1 of the extras is drunk]",
+      "first": "If there are multiple Village Idiots, mark one as *DRUNK*. :reminder: Wake the Village Idiots one at a time to choose a player. Give a thumb signal.",
+      "name": "Village Idiot",
+      "other": "Wake the Village Idiots one at a time to choose a player. Give a thumb signal."
+    },
+    "virgin": {
+      "ability": "The 1st time you are nominated, if the nominator is a Townsfolk, they are executed immediately.",
+      "name": "Virgin"
+    },
+    "vizier": {
+      "ability": "All players know you are the Vizier. You cannot die during the day. If good voted, you may choose to execute immediately.",
+      "first": "Announce which player is the Vizier.",
+      "name": "Vizier"
+    },
+    "vortox": {
+      "ability": "Each night*, choose a player: they die. Townsfolk abilities yield false info. Each day, if no-one is executed, evil wins.",
+      "name": "Vortox",
+      "other": "The Vortox chooses a player. :reminder:"
+    },
+    "voudon": {
+      "ability": "Only you & the dead can vote. They don't need a vote token to do so. A 50% majority isn't required.",
+      "name": "Voudon"
+    },
+    "washerwoman": {
+      "ability": "You start knowing that 1 of 2 players is a particular Townsfolk.",
+      "first": "Show the Townsfolk character token. Point to both the *TOWNSFOLK* and *WRONG* players.",
+      "name": "Washerwoman"
+    },
+    "widow": {
+      "ability": "On your 1st night, look at the Grimoire & choose a player: they are poisoned. 1 good player knows a Widow is in play.",
+      "first": "Show the Grimoire for as long as the Widow needs. The Widow chooses a player. :reminder: Put the Widow to sleep. Wake the player marked *KNOW* & show the Widow token. :reminder:",
+      "name": "Widow"
+    },
+    "witch": {
+      "ability": "Each night, choose a player: if they nominate tomorrow, they die. If just 3 players live, you lose this ability.",
+      "first": "The Witch chooses a player. :reminder:",
+      "name": "Witch",
+      "other": "The Witch chooses a player. :reminder:"
+    },
+    "wizard": {
+      "ability": "Once per game, choose to make a wish. If granted, it might have a price & leave a clue as to its nature.",
+      "first": "Do whatever needs to be done to satisfy the Wizard's ability.",
+      "name": "Wizard",
+      "other": "Do whatever needs to be done to satisfy the Wizard's ability."
+    },
+    "wraith": {
+      "ability": "You may choose to open your eyes at night. You wake when other evil players do.",
+      "first": "Wake the Wraith whenever other evil players wake.",
+      "name": "Wraith",
+      "other": "Wake the Wraith whenever other evil players wake."
+    },
+    "xaan": {
+      "ability": "On night X, all Townsfolk are poisoned until dusk. [X Outsiders]",
+      "first": "If X is 1, mark the Xaan with the *X* reminder token. :reminder: :reminder:",
+      "name": "Xaan",
+      "other": "Change the Xaan reminder token to the relevant night. If it is night X, mark the Xaan with the *X* reminder token. :reminder: :reminder:"
+    },
+    "yaggababble": {
+      "ability": "You start knowing a secret phrase. For each time you said it publicly today, a player might die.",
+      "first": "Show the Yaggababble their secret phrase.",
+      "name": "Yaggababble",
+      "other": "For each time the Yaggababble said their phrase today, a player might die. :reminder:"
+    },
+    "zealot": {
+      "ability": "If there are 5 or more players alive, you must vote for every nomination.",
+      "name": "Zealot"
+    },
+    "zenomancer": {
+      "ability": "One or more players each have a goal. When achieved, that player learns a piece of true info.",
+      "name": "Zenomancer"
+    },
+    "zombuul": {
+      "ability": "Each night*, if no-one died today, choose a player: they die. The 1st time you die, you live but register as dead.",
+      "name": "Zombuul",
+      "other": "If no one died today, the Zombuul chooses a player. :reminder:"
+    }
+  },
+  "reminders": {
+    "2nd": "2nd",
+    "3attacks": "3 Attacks",
+    "3votes": "3 Votes",
+    "abnormal": "Abnormal",
+    "abouttodie": "About To Die",
+    "actstwice": "Acts Twice",
+    "aligned": "Aligned",
+    "alive": "Alive",
+    "amigo": "Amigo",
+    "cannotdie": "Cannot Die",
+    "chosen": "Chosen",
+    "claimed": "Claimed",
+    "correct": "Correct",
+    "cursed": "Cursed",
+    "day1": "Day 1",
+    "day2": "Day 2",
+    "day3": "Day 3",
+    "day4": "Day 4",
+    "day5": "Day 5",
+    "dead": "Dead",
+    "demonnotvoted": "Demon Not Voted",
+    "demonvoted": "Demon Voted",
+    "diedtoday": "Died Today",
+    "doesntkill": "Doesn't Kill",
+    "drunk": "Drunk",
+    "drunk1": "Drunk 1",
+    "drunk2": "Drunk 2",
+    "drunk3": "Drunk 3",
+    "everyoneisdrunk": "Everyone Is Drunk",
+    "evil": "Evil",
+    "evilwakes": "Evil Wakes",
+    "falseinfo": "False Info",
+    "fauxpaw": "Faux Paw",
+    "fear": "Fear",
+    "finalnightnoattack": "Final Night: No Attack",
+    "friend": "Friend",
+    "goal": "Goal",
+    "good": "Good",
+    "goodplayerexecuted": "Good Player Executed",
+    "grandchild": "Grandchild",
+    "guessused": "Guess Used",
+    "haircutstonight": "Haircuts Tonight",
+    "hasability": "Has Ability",
+    "hat": "Hat",
+    "isthealchemist": "Is The Alchemist",
+    "istheapprentice": "Is The Apprentice",
+    "isthedemon": "Is The Demon",
+    "isthedrunk": "Is The Drunk",
+    "isthemarionette": "Is The Marionette",
+    "isthephilosopher": "Is The Philosopher",
+    "know": "Know",
+    "lunch": "Lunch",
+    "mad": "Mad",
+    "master": "Master",
+    "maynotnominate": "May Not Nominate",
+    "minion": "Minion",
+    "minionnominated": "Minion Nominated",
+    "minionsnotnominated": "Minions Not Nominated",
+    "negativevote": "Negative Vote",
+    "night1": "Night 1",
+    "night2": "Night 2",
+    "night3": "Night 3",
+    "noability": "No Ability",
+    "nominateevil": "Nominate Evil",
+    "nominategood": "Nominate Good",
+    "nomoreevil": "No More Evil",
+    "notme": "Not Me",
+    "once": "Once",
+    "outsider": "Outsider",
+    "poisoned": "Poisoned",
+    "protected": "Protected",
+    "redherring": "Red Herring",
+    "registerfalsely": "Register Falsely?",
+    "safe": "Safe",
+    "soberhealthy": "Sober & Healthy",
+    "somethingbad": "Something Bad",
+    "storytellerability": "Storyteller Ability",
+    "stormcaught": "Stormcaught",
+    "survivesexecution": "Survives Execution",
+    "teapartytonight": "Tea Party Tonight",
+    "townsfolk": "Townsfolk",
+    "turnsevil": "Turns Evil",
+    "twin": "Twin",
+    "visitor": "Visitor",
+    "whoopsie": "Whoopsie",
+    "wrong": "Wrong"
+  },
+  "jinxes": {
+    "alchemist-boffin": "If the Alchemist has the Boffin ability, the Alchemist does not learn what ability the Demon has.",
+    "alchemist-marionette": "An Alchemist-Marionette has no Marionette ability & the Marionette is in play.",
+    "alchemist-mastermind": "An Alchemist-Mastermind has no Mastermind ability & the Mastermind is not-in-play.",
+    "alchemist-organgrinder": "If the Alchemist has the Organ Grinder ability, the Organ Grinder is in play. If both are sober, both are drunk.",
+    "alchemist-spy": "An Alchemist-Spy has no Spy ability & a Spy is in play. After each execution, a living Alchemist-Spy may publicly guess a living player as the Spy. If correct, the Demon must choose the Spy tonight.",
+    "alchemist-summoner": "The Alchemist-Summoner does not get bluffs, and chooses which Demon but not which player. If they die before this happens, evil wins. [No Demon]",
+    "alchemist-widow": "An Alchemist-Widow has no Widow ability & a Widow is in play. After each execution, a living Alchemist-Widow may publicly guess a living player as the Widow. If correct, the Demon must choose the Widow tonight.",
+    "alchemist-wraith": "An Alchemist-Wraith has no Wraith ability & a Wraith is in play. After each execution, a living Alchemist-Wraith may publicly guess a living player as the Wraith. If correct, the Demon must choose the Wraith tonight.",
+    "alhadikhia-mastermind": "If the Al-Hadikhia dies by execution, and the Mastermind is alive, the Al-Hadikhia chooses 3 good players tonight: if all 3 choose to live, evil wins. Otherwise, good wins.",
+    "alhadikhia-princess": "If the Princess nominated & executed a player on their 1st day, no one dies to the Al-Hadikhia tonight.",
+    "alhadikhia-scarletwoman": "If there would be two Demons, one of which was the Scarlet Woman, the Scarlet Woman becomes the Scarlet Woman again.",
+    "alsaahir-vizier": "The Storyteller doesn't declare the Vizier is in play.",
+    "atheist-riot": "During a riot, if the Storyteller is nominated, players vote. If they are \"about to die\", the game ends. If not, they nominate again.",
+    "balloonist-marionette": "If the Marionette thinks that they are the Balloonist, an Outsider might have been added during setup.",
+    "banshee-leviathan": "Each night*, the Leviathan chooses an alive good player (different to previous nights): a chosen Banshee dies & gains their ability.",
+    "banshee-riot": "Each night*, Riot chooses an alive good player (different to previous nights): a chosen Banshee dies & gains their ability.",
+    "banshee-vortox": "If the Vortox kills the Banshee, all players learn that the Banshee has died.",
+    "baron-heretic": "Only 1 jinxed character can be in play.",
+    "baron-plaguedoctor": "If the Storyteller would gain the Baron ability, up to two players become Outsiders.",
+    "boffin-cultleader": "If the Demon has the Cult Leader ability, they can’t turn good due to this ability.",
+    "boffin-drunk": "The Demon cannot have the Drunk ability.",
+    "boffin-goon": "If the Demon has the Goon ability, they can’t turn good due to this ability.",
+    "boffin-heretic": "The Demon cannot have the Heretic ability.",
+    "boffin-ogre": "The Demon cannot have the Ogre ability.",
+    "boffin-politician": "The Demon cannot have the Politician ability.",
+    "boffin-villageidiot": "If there is a spare token, the Boffin can give the Demon the Village Idiot ability.",
+    "boomdandy-plaguedoctor": "If the Storyteller would gain the Boomdandy ability, a player becomes the Boomdandy.",
+    "bountyhunter-kazali": "If the Kazali turns the Bounty Hunter into a Minion, an evil Townsfolk is not created.",
+    "bountyhunter-philosopher": "If the Philosopher gains the Bounty Hunter ability, a Townsfolk might turn evil.",
+    "butler-cannibal": "If the Cannibal gains the Butler ability, the Cannibal learns this.",
+    "butler-organgrinder": "If the Organ Grinder is causing eyes closed voting, the Butler may raise their hand to vote but their vote is only counted if their master voted too.",
+    "cannibal-juggler": "If the Juggler guesses on their first day and dies by execution, tonight the living Cannibal learns how many guesses the Juggler got correct.",
+    "cannibal-princess": "If the Cannibal nominated, executed, & killed the Princess today, the Demon doesn’t kill tonight.",
+    "cannibal-zealot": "If the Cannibal gains the Zealot ability, the Cannibal learns this.",
+    "cerenovus-goblin": "The Cerenovus may choose to make a player mad that they are the Goblin.",
+    "chambermaid-mathematician": "The Chambermaid can detect if the Mathematician will wake tonight.",
+    "clockmaker-summoner": "The Summoner registers as the Demon to the Clockmaker.",
+    "courtier-summoner": "If the living Summoner has no ability, the Storyteller has the Summoner ability.",
+    "courtier-vizier": "If the Vizier loses their ability, they learn this, and cannot die during the day.",
+    "cultleader-pithag": "If the Pit-Hag turns an evil player into the Cult Leader, they can't turn good due to their own ability.",
+    "damsel-pithag": "If a Pit-Hag creates a Damsel, the Storyteller chooses which player it is.",
+    "damsel-spy": "If the Spy is (or has been) in play, the Damsel is poisoned.",
+    "damsel-widow": "If the Widow is (or has been) in play, the Damsel is poisoned.",
+    "drunk-mathematician": "The Mathematician learns if the Drunk’s ability yielded false info or failed to work properly.",
+    "engineer-legion": "If Legion is created, all evil players become Legion. If Legion is in play, the Engineer starts knowing this but has no ability.",
+    "engineer-summoner": "If the living Summoner is removed from play, the Storyteller has the Summoner ability.",
+    "eviltwin-plaguedoctor": "If the Storyteller would gain the Evil Twin ability, a player becomes the Evil Twin.",
+    "exorcist-leviathan": "If the Leviathan nominates and executes the Exorcist-chosen player, good wins.",
+    "exorcist-riot": "If Riot nominates and executes the Exorcist-chosen player, good wins.",
+    "exorcist-yaggababble": "If the Exorcist chooses the Yaggababble, the Yaggababble does not kill tonight.",
+    "fanggu-scarletwoman": "If there would be two Demons, one of which was the Scarlet Woman, the Scarlet Woman remains the Scarlet Woman.",
+    "farmer-leviathan": "Each night*, the Leviathan chooses an alive good player (different to previous nights): a chosen Farmer uses their ability but does not die.",
+    "farmer-riot": "Each night*, Riot chooses an alive good player (different to previous nights): a chosen Farmer uses their ability but does not die.",
+    "fearmonger-plaguedoctor": "If the Storyteller would gain the Fearmonger ability, a Minion gains it, and learns this.",
+    "fearmonger-vizier": "The Vizier wakes with the Fearmonger, learns who they choose and cannot choose to immediately execute that player.",
+    "goblin-plaguedoctor": "If the Storyteller would gain the Goblin ability, a Minion gains it, and learns this.",
+    "godfather-heretic": "Only 1 jinxed character can be in play.",
+    "goon-pithag": "If the Pit-Hag turns an evil player into the Goon, they can't turn good due to their own ability.",
+    "grandmother-leviathan": "If the Leviathan is in play and the Grandchild dies by execution, evil wins.",
+    "grandmother-riot": "If Riot is in play and the Grandchild dies by execution, evil wins.",
+    "hatter-legion": "If Legion is created, all evil players become Legion. If Legion is in play, the Hatter has no ability.",
+    "hatter-leviathan": "The Leviathan cannot enter play after day 5.",
+    "hatter-lilmonsta": "If the Hatter dies & the Demon chooses Lil' Monsta, they also choose a Minion to become.",
+    "hatter-summoner": "If the Summoner creates a second living Demon, deaths tonight are arbitrary.",
+    "heretic-lleech": "Only 1 jinxed character can be in play.",
+    "heretic-pithag": "Only 1 jinxed character can be in play.",
+    "heretic-spy": "Only 1 jinxed character can be in play.",
+    "heretic-widow": "Only 1 jinxed character can be in play.",
+    "huntsman-marionette": "If the Marionette thinks that they are the Huntsman, the Damsel was added during setup.",
+    "innkeeper-leviathan": "If the Leviathan nominates and executes an Innkeeper-protected player, good wins.",
+    "innkeeper-riot": "If Riot nominates and executes an Innkeeper-protected player, good wins.",
+    "investigator-vizier": "The Storyteller doesn't declare the Vizier is in play.",
+    "kazali-marionette": "If there would be a Marionette in play, they enter play after the Demon & must start as their neighbor.",
+    "kazali-summoner": "If the Summoner creates a second living Demon, deaths tonight are arbitrary.",
+    "king-leviathan": "If the Leviathan is in play, and at least 1 player is dead, the King learns an alive character each night.",
+    "king-riot": "If Riot is in play, and at least 1 player is dead, the King learns an alive character each night.",
+    "legion-magician": "If the Magician is in play, during the Demon info step, Legion wake in separate groups. Each group learns which players are good, but does not learn the Magician.",
+    "legion-minstrel": "If Legion died by execution today, Legion keeps their ability, but the Minstrel might learn they are Legion.",
+    "legion-politician": "The Politician might register as evil to Legion.",
+    "legion-preacher": "If the Preacher chooses Legion, Legion keeps their ability, but the Preacher might learn they are Legion.",
+    "legion-summoner": "If Legion is summoned, all evil players become Legion.",
+    "legion-zealot": "The Zealot might register as evil to Legion.",
+    "leviathan-mayor": "If the Leviathan and the Mayor are alive on day 5 & no execution occurs, good wins.",
+    "leviathan-monk": "If the Leviathan nominates and executes the Monk-protected player, good wins.",
+    "leviathan-pithag": "The Leviathan cannot enter play after day 5.",
+    "leviathan-ravenkeeper": "Each night*, the Leviathan chooses an alive player (different to previous nights): a chosen Ravenkeeper uses their ability but does not die.",
+    "leviathan-sage": "Each night*, the Leviathan chooses an alive good player (different to previous nights): a chosen Sage uses their ability but does not die.",
+    "leviathan-soldier": "If the Leviathan nominates and executes the Soldier, good wins.",
+    "lilmonsta-magician": "If the Magician is alive, the Storyteller chooses which Minion babysits Lil' Monsta.",
+    "lilmonsta-marionette": "If there would be a Marionette in play, they enter play after the Demon & must start as their neighbor.",
+    "lilmonsta-poppygrower": "If Lil' Monsta & the Poppy Grower are alive, Minions wake one by one, until one of them chooses to take the Lil' Monsta token.",
+    "lilmonsta-psychopath": "If the Psychopath is babysitting Lil' Monsta, they die when executed.",
+    "lilmonsta-scarletwoman": "If Lil' Monsta dies with 5 or more players alive, the Scarlet Woman babysits Lil' Monsta for the rest of the game.",
+    "lilmonsta-vizier": "If the Vizier is babysitting Lil' Monsta, they die when executed.",
+    "lleech-mastermind": "If the Mastermind is alive and the Lleech host dies by execution, the Lleech lives but loses their ability.",
+    "lleech-slayer": "If the Slayer slays the Lleech host, the host dies.",
+    "lordoftyphon-summoner": "If a Lord of Typhon is summoned, they must neighbor a Minion & their other neighbor becomes an evil Minion.",
+    "lunatic-mathematician": "The Mathematician learns if the Lunatic attacks a different player than the real Demon attacked.",
+    "magician-marionette": "If the Magician is alive, the Demon doesn't know which neighbor is the Marionette.",
+    "magician-spy": "When the Spy sees the Grimoire, the Demon and Magician's character tokens are removed.",
+    "magician-vizier": "If the Vizier is in play, the Magician has no ability but is immune to the Vizier's ability.",
+    "magician-widow": "When the Widow sees the Grimoire, the Demon and Magician's character tokens are removed.",
+    "magician-wraith": "After each execution, the living Magician may publicly guess a living player as the Wraith. If correct, the Demon must choose the Wraith tonight.",
+    "marionette-mathematician": "The Mathematician learns if the Marionette’s ability yielded false info or failed to work properly.",
+    "marionette-plaguedoctor": "If the Storyteller would gain the Marionette ability, one of the Demon's good neighbors becomes the Marionette.",
+    "marionette-summoner": "If there would be a Marionette in play, they enter play after the Demon & must start as their neighbor.",
+    "mastermind-vigormortis": "A Mastermind that has their ability keeps it if the Vigormortis dies.",
+    "mayor-riot": "The Mayor may choose to stop the riot. If they do so when only 1 Riot is alive, good wins. Otherwise, evil wins.",
+    "monk-riot": "If Riot nominates and executes the Monk-protected player, good wins.",
+    "ogre-pithag": "If the Pit-Hag turns an evil player into the Ogre, they can't turn good due to their own ability.",
+    "ogre-recluse": "If the Recluse registers as evil to the Ogre, the Ogre learns that they are evil.",
+    "ogre-spy": "The Spy registers as evil to the Ogre.",
+    "pithag-politician": "If the Pit-Hag turns an evil player into the Politician, they can't turn good due to their own ability.",
+    "pithag-summoner": "If the Summoner creates a second living Demon, deaths tonight are arbitrary.",
+    "pithag-villageidiot": "If there is a spare token, the Pit-Hag can create an extra Village Idiot. If so, the drunk Village Idiot might change.",
+    "plaguedoctor-scarletwoman": "If the Storyteller would gain the Scarlet Woman ability, a Minion gains it, and learns this.",
+    "plaguedoctor-spy": "If the Storyteller would gain the Spy ability, a Minion gains it, and learns this.",
+    "plaguedoctor-wraith": "If the Storyteller would gain the Wraith ability, a Minion gains it, and learns this.",
+    "politician-vizier": "The Politician might register as evil to the Vizier.",
+    "poppygrower-spy": "If the Poppy Grower has their ability, the Spy does not see the Grimoire.",
+    "poppygrower-summoner": "If the Poppy Grower is alive on the 3rd night, the Summoner chooses which Demon but not which player.",
+    "poppygrower-widow": "If the Poppy Grower has their ability, the Widow does not see the Grimoire.",
+    "preacher-summoner": "If the living Summoner has no ability, the Storyteller has the Summoner ability.",
+    "preacher-vizier": "If the Vizier loses their ability, they learn this, and cannot die during the day.",
+    "pukka-summoner": "The Summoner may summon a Pukka on the 2nd night instead of the 3rd.",
+    "ravenkeeper-riot": "Each night*, Riot chooses an alive good player (different to previous nights): a chosen Ravenkeeper uses their ability but does not die.",
+    "recluse-sage": "The Recluse might register as the Demon to the Sage.",
+    "riot-sage": "Each night*, Riot chooses an alive good player (different to previous nights): a chosen Sage uses their ability but does not die.",
+    "riot-soldier": "If Riot nominates and executes the Soldier, good wins.",
+    "summoner-zombuul": "If the Summoner summons a dead player into the Zombuul, the Zombuul has already \"died once\".",
+    "vizier-zealot": "The Zealot might register as evil to the Vizier."
+  }
+}

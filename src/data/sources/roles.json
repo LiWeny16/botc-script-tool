@@ -2726,12 +2726,12 @@
     "firstNight": 0,
     "firstNightReminder": "",
     "otherNight": 30,
-    "otherNightReminder": "Wake the Patrolman. They choose two good characters (Townsfolk or Outsider). If they are both in play and alive, they cannot die tonight.",
+    "otherNightReminder": "The Patrolman chooses 2 good characters, neither chosen last night. If both are in play and alive, neither can die tonight.",
     "reminders": [
       "Cannot die"
     ],
     "setup": false,
-    "ability": "Each night*, choose two good characters (different from last night): if they are both alive, they cannot die tonight."
+    "ability": "Each night*, choose 2 good characters (neither chosen last night): if both are alive, they cannot die tonight."
   },
   {
     "id": "yanshi",
@@ -2756,13 +2756,15 @@
     "firstNight": 0,
     "firstNightReminder": "",
     "otherNight": 91,
-    "otherNightReminder": "If the Messenger publicly declared a character today, wake the Messenger: 1. If the character is in play, learn 'yes'. 2. If not in play, learn 'no', and the Messenger loses their ability.",
+    "otherNightReminder": "If the Messenger has learnt both yes and no, do not wake them. Otherwise, if they publicly claimed a character was in play today, indicate whether they were right and record the answer.",
     "reminders": [
-      "In play",
-      "Ability lost"
+      "Yes",
+      "No",
+      "Received yes",
+      "Received no"
     ],
     "setup": false,
-    "ability": "Each day, you may publicly declare a character. That night, you learn if that character is in play. If you learn 'no' because of this, you lose this ability."
+    "ability": "Each day, you may publicly claim a character is in play. Tonight, you learn if you were right. Once you have learnt both yes & no, you lose this ability."
   },
   {
     "id": "yinluren",
@@ -2770,14 +2772,14 @@
     "edition": "custom",
     "team": "townsfolk",
     "firstNight": 3062,
-    "firstNightReminder": "Wake the Guide. They choose up to three players. Tell the Guide if an evil player's ability targeted or affected any of them tonight.",
+    "firstNightReminder": "The Guide chooses up to 3 other players. Indicate whether an evil player’s ability chose or affected any of them tonight.",
     "otherNight": 98,
-    "otherNightReminder": "Wake the Guide. They choose up to three players. Tell the Guide if an evil player's ability targeted or affected any of them tonight.",
+    "otherNightReminder": "The Guide chooses up to 3 other players. Indicate whether an evil player’s ability chose or affected any of them tonight.",
     "reminders": [
       ""
     ],
     "setup": false,
-    "ability": "Each night, choose up to three players: you learn if an evil player's ability targeted or affected any of them tonight."
+    "ability": "Each night, choose up to 3 other players: you learn if an evil player’s ability chose or affected any of them tonight."
   },
   {
     "id": "yongjiang",
@@ -2899,7 +2901,7 @@
       "Drunk"
     ],
     "setup": false,
-    "ability": "One of your good neighbors is drunk, even if you are dead."
+    "ability": "One of your good neighbors (not a Traveller) is drunk, even if you die by execution."
   },
   {
     "id": "rulianshi",
@@ -3006,15 +3008,16 @@
   {
     "id": "gudiao",
     "name": "Gu Diao",
-    "ability": "Each night, choose left or right: you learn the character of the next living good player in that direction. They are poisoned and register as an evil Gu Diao, until next dusk.",
+    "ability": "Each night, you learn the character of the next living Townsfolk, starting clockwise. They are poisoned & might register as an evil Gu Diao until dusk. Once per game, at night, you may reverse direction.",
     "image": "https://oss.gstonegames.com/data_file/clocktower/web/icons/gudiao.png",
     "team": "minion",
     "firstNight": 3019.5,
     "otherNight": 9.5,
-    "firstNightReminder": "Wake the Gu Diao. They choose left or right. They learn the character of the next living good player in that direction. That player is poisoned and register as an evil Gu Diao, until next dusk.",
-    "otherNightReminder": "Wake the Gu Diao. They choose left or right. They learn the character of the next living good player in that direction. That player is poisoned and register as an evil Gu Diao, until next dusk.",
+    "firstNightReminder": "Wake the Gu Diao. The initial direction is clockwise. If they have not reversed direction yet, they may do so. Move the Gu Poison token to the next living Townsfolk in that direction and show their character to the Gu Diao.",
+    "otherNightReminder": "Wake the Gu Diao. If they have not reversed direction yet, they may do so. Move the Gu Poison token to the next living Townsfolk in that direction and show their character to the Gu Diao.",
     "reminders": [
-      "Poisoned"
+      "Gu Poison",
+      "Reversed"
     ],
     "remindersGlobal": [],
     "setup": false
@@ -3043,13 +3046,13 @@
     "firstNight": 0,
     "firstNightReminder": "",
     "otherNight": 54,
-    "otherNightReminder": "Wake Meng Po. Meng Po chooses a player. That player must choose to live or die.",
+    "otherNightReminder": "Meng Po may choose a living player. If so, wake that player. They choose to change their ability text to “You have no ability” or die and keep their ability until dusk.",
     "reminders": [
-      "Alive & Ability Lost",
+      "No ability",
       "Dead & Keep Ability"
     ],
     "setup": false,
-    "ability": "Each night*, choose a player: if they are alive, they must choose to either lose their ability, or die and keep their ability until the next dusk."
+    "ability": "Each night*, you may choose a living player: they must choose to have their ability text become “You have no ability” or die & keep their ability until dusk."
   },
   {
     "id": "niangjiushi",
@@ -3138,12 +3141,13 @@
     "firstNight": 0,
     "firstNightReminder": "",
     "otherNight": 50,
-    "otherNightReminder": "Wake the Tyrant. They attack up to two players. The number of players chosen cannot be the same as the number of players who died last night.",
+    "otherNightReminder": "The Tyrant chooses 1 player, or up to 2 if marked Tyranny. Remove the old mark. Chosen players die. If the Tyrant killed a Minion’s neighbor, mark Tyranny for tomorrow night.",
     "reminders": [
-      "Death"
+      "Death",
+      "Tyranny"
     ],
     "setup": false,
-    "ability": "Each night*, you may choose up to two players: they die. The number of players you choose cannot be the same as the number of players who died last night (more than 2 counts as 2)."
+    "ability": "Each night*, choose a player: they die. If you kill a player neighboring a Minion, next night you may choose up to 2 players: they die."
   },
   {
     "id": "dianyuzhang",
@@ -3175,7 +3179,7 @@
       "Gained Ability"
     ],
     "setup": false,
-    "ability": "Each night*, choose a player: they die. You might have the ability of the last Minion who died by execution."
+    "ability": "Each night*, choose a player: they die. Once per game, when a Minion dies by execution, you might gain their ability."
   },
   {
     "id": "jianning",
@@ -3185,13 +3189,13 @@
     "firstNight": 0,
     "firstNightReminder": "",
     "otherNight": 50,
-    "otherNightReminder": "Wake the Sycophant. They attack a player. If they did not vote today, they may attack twice.",
+    "otherNightReminder": "The Sycophant chooses a player: they die. Then wake each Minion who died today or tonight. Each chooses a player, who dies if good.",
     "reminders": [
       "Death",
-      "Act Twice"
+      "Dead Minion"
     ],
     "setup": false,
-    "ability": "Each night*, choose a player: they die. If you did not vote today, you may act twice tonight."
+    "ability": "Each night*, choose a player: they die. On the night a Minion dies, they must choose a player: if good, that player dies."
   },
   {
     "name": "Yanluo",
@@ -3208,6 +3212,70 @@
       "Dies Tonight",
       "Death"
     ],
+    "remindersGlobal": [],
+    "setup": false
+  },
+  {
+    "id": "xizi_new",
+    "name": "Actor v2.0",
+    "edition": "custom",
+    "team": "townsfolk",
+    "image": "https://clocktower.gstonegames.com/script_tool/images/icon/6%20-%20Shanyuyulai/townsfolk/Xizi_New_icon.png",
+    "ability": "Other good players (except Travellers) are drunk. You and these players know each other & cannot change alignment. Wins & losses are reversed, even if you lose your ability.",
+    "firstNight": 3012,
+    "otherNight": 0,
+    "firstNightReminder": "After Minion and Demon info, wake all good players except Travellers. Let them see each other.",
+    "otherNightReminder": "",
+    "reminders": [
+      "Good drunk"
+    ],
+    "remindersGlobal": [],
+    "setup": false
+  },
+  {
+    "id": "shelingchengzhi",
+    "name": "Royal Messenger",
+    "edition": "custom",
+    "team": "fabled",
+    "image": "https://clocktower.gstonegames.com/script_tool/images/icon/Extras/fabled/Shelingchengzhi_icon.png",
+    "ability": "All restrictions on choices made with character abilities are lifted.",
+    "firstNight": 0,
+    "otherNight": 0,
+    "firstNightReminder": "",
+    "otherNightReminder": "",
+    "reminders": [],
+    "remindersGlobal": [],
+    "setup": false
+  },
+  {
+    "id": "qutler",
+    "name": "Qutler",
+    "edition": "custom",
+    "team": "outsider",
+    "image": "https://clocktower-wiki.gstonegames.com/images/c/c9/Qutler.png",
+    "ability": "Each night, choose a player (not yourself): tomorrow, you may only vote if they are voting too.",
+    "firstNight": 39,
+    "otherNight": 67,
+    "firstNightReminder": "The Qutler chooses another player. Mark them as the Master.",
+    "otherNightReminder": "The Qutler chooses another player. Mark them as the Master.",
+    "reminders": [
+      "Master"
+    ],
+    "remindersGlobal": [],
+    "setup": false
+  },
+  {
+    "id": "diaomin",
+    "name": "Diaomin",
+    "edition": "custom",
+    "team": "traveler",
+    "image": "https://clocktower.gstonegames.com/script_tool/images/icon/Extras/travellers/Diaomin_icon.png",
+    "ability": "One player who rudely interrupted you during the day is drunk that night, even if you are dead.",
+    "firstNight": 0,
+    "otherNight": 0,
+    "firstNightReminder": "",
+    "otherNightReminder": "",
+    "reminders": [],
     "remindersGlobal": [],
     "setup": false
   }

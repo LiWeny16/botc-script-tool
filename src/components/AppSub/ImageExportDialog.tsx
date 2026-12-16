@@ -34,24 +34,6 @@ const COPY = {
     printHint: 'In the system print dialog, choose A4 portrait, no margins and 100% scale. Select a printer or save as PDF.', imageHint: 'Download the current page, or download every page in a ZIP.',
     proxy: 'Restricted public image links are sent to the image proxy; your script stays in the browser.', blocked: 'The browser blocked the print window. Allow pop-ups and try again.', printFailed: 'Could not open print. Please try again.',
   },
-  es: {
-    title: 'Exportar e imprimir', subtitle: 'A4 vertical · una imagen por página · 2480 × 3508 · 300 PPP', imageMode: 'Imágenes', printMode: 'Imprimir / PDF',
-    preparing: 'Preparando imágenes y fuentes', rendering: 'Generando página', packing: 'Empaquetando imágenes', missing: 'No se pudieron leer estas imágenes. Sube reemplazos o comprueba los enlaces y vuelve a intentarlo.',
-    replace: 'Elegir imagen', replaced: 'Seleccionada', retry: 'Reintentar', badFile: 'Elige una imagen de 12 MB o menos.', failed: 'No se pudieron generar las imágenes. Inténtalo de nuevo.',
-    overflow: 'El contenido supera A4 con esta escala. Reduce la escala, activa el modo de dos páginas o ajusta el contenido antes de exportar o imprimir.',
-    page: 'Página ', pageEnd: '', download: 'Descargar imagen', all: 'Descargar todo (ZIP)', close: 'Cerrar', cancel: 'Cancelar', print: 'Imprimir / guardar PDF',
-    printHint: 'En el diálogo de impresión, elige A4 vertical, sin márgenes y escala del 100 %. Selecciona una impresora o guarda como PDF.', imageHint: 'Descarga la página actual o todas las páginas en un ZIP.',
-    proxy: 'Los enlaces de imágenes públicas restringidas se envían al proxy; el guion permanece en el navegador.', blocked: 'El navegador bloqueó la ventana de impresión. Permite las ventanas emergentes y vuelve a intentarlo.', printFailed: 'No se pudo abrir la impresión. Inténtalo de nuevo.',
-  },
-  de: {
-    title: 'Exportieren und drucken', subtitle: 'A4 hochkant · ein Bild pro Seite · 2480 × 3508 · 300 DPI', imageMode: 'Bilder', printMode: 'Drucken / PDF',
-    preparing: 'Bilder und Schriften werden vorbereitet', rendering: 'Seite wird erstellt', packing: 'Bilder werden gepackt', missing: 'Diese Bilder konnten nicht gelesen werden. Lade Ersatz hoch oder prüfe die Links und versuche es erneut.',
-    replace: 'Bild auswählen', replaced: 'Ausgewählt', retry: 'Erneut versuchen', badFile: 'Wähle ein Bild mit höchstens 12 MB.', failed: 'Die Bilder konnten nicht erstellt werden. Bitte erneut versuchen.',
-    overflow: 'Der Inhalt überschreitet A4 bei dieser Skalierung. Verringere die Skalierung, aktiviere den Zwei-Seiten-Modus oder passe den Inhalt vor Export oder Druck an.',
-    page: 'Seite ', pageEnd: '', download: 'Bild herunterladen', all: 'Alle herunterladen (ZIP)', close: 'Schließen', cancel: 'Abbrechen', print: 'Drucken / PDF speichern',
-    printHint: 'Wähle im Druckdialog A4 hochkant, keine Ränder und 100 % Skalierung. Wähle einen Drucker oder speichere als PDF.', imageHint: 'Lade die aktuelle Seite oder alle Seiten als ZIP herunter.',
-    proxy: 'Eingeschränkte öffentliche Bildlinks werden an den Bildproxy gesendet; das Skript bleibt im Browser.', blocked: 'Der Browser hat das Druckfenster blockiert. Erlaube Pop-ups und versuche es erneut.', printFailed: 'Der Druck konnte nicht geöffnet werden. Bitte erneut versuchen.',
-  },
 } satisfies Partial<Record<Language, Record<string, string>>>;
 
 export type ExportMode = 'image' | 'print';

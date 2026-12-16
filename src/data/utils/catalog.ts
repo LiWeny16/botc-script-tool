@@ -1,4 +1,4 @@
-import { getGameNames } from '../gameLocale';
+import { getGameNames, localizedSearchNames } from '../gameLocale';
 import { isAdditionalLanguage, type Language } from '../../utils/languages';
 import { SCRIPT_REPOSITORY, type ScriptData } from './scriptRepository';
 
@@ -78,7 +78,7 @@ export function indexCatalog(catalog: Catalog, language: Language, official: str
       const known = catalog.roleNames[id];
       return names?.[id] || known?.[language] || known?.en || known?.cn || id;
     });
-    const aliases = ids.flatMap(id => [id, ...Object.values(catalog.roleNames[id] ?? {})]);
+    const aliases = ids.flatMap(id => [id, ...Object.values(catalog.roleNames[id] ?? {}), ...localizedSearchNames(id)]);
     const titles = [script.name, script.name.replaceAll(' ', ''), script.nameEn,
       script.nameEn?.match(/\b[A-Z]/g)?.join(''), ...(script.aliases ?? [])];
     const heading = normalizeSearch(titles.join(' '));

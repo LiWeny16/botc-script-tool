@@ -29,19 +29,3 @@ export const en = {
   'repo.categoryOfficialMix': 'Official Mix',
   'repo.categoryCustom': 'Custom Scripts',
 } as const;
-
-export const es: Partial<Record<keyof typeof cn, string>> = {
-  'repo.title': 'Repositorio de guiones',
-  'repo.subtitle': 'Explora y previsualiza guiones de Blood on the Clocktower',
-  'repo.searchPlaceholder': 'Buscar por nombre de guion, autor...',
-  'repo.noResults': 'No se encontraron guiones coincidentes',
-  'repo.backToGenerator': 'Volver al generador',
-  'repo.backToRepository': 'Volver al repositorio',
-  'repo.exportJson': 'Exportar JSON',
-  'repo.author': 'Autor',
-  'repo.unknownAuthor': 'Desconocido',
-  'repo.aboutAndThanks': 'Acerca de y agradecimientos',
-  'repo.categoryOfficial': 'Guiones oficiales',
-  'repo.categoryOfficialMix': 'Mezcla oficial',
-  'repo.categoryCustom': 'Guiones personalizados',
-};

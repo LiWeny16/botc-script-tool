@@ -291,6 +291,22 @@ export const CHARACTER_ALIASES: Record<string, AliasEntry> = {
     en: ['actor'],
     cn: ['戏子', '演员'],
   },
+  'xizi_new': {
+    en: ['actor v2.0', 'xizi new', 'opera actor new'],
+    cn: ['戏子（改）', '戏子(改)', '戏子改'],
+  },
+  'shelingchengzhi': {
+    en: ['royal messenger'],
+    cn: ['赦令承旨'],
+  },
+  'qutler': {
+    en: ['qutler'],
+    cn: ['Q宝', 'q宝'],
+  },
+  'diaomin': {
+    en: ['diaomin'],
+    cn: ['刁民'],
+  },
   'princess': {
     en: [],
     cn: ['公主'],

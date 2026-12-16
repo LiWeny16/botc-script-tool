@@ -35,22 +35,3 @@ export const en = {
   'credits.designers': 'Onion',
   'credits.author': 'Author',
 } as const;
-
-export const es: Partial<Record<keyof typeof cn, string>> = {
-  'app.title': 'Generador de guiones de Blood on the Clocktower',
-  'app.scriptRepository': 'Repositorio de guiones',
-  'app.allCharacters': 'Todos los Personajes',
-  'app.emptyState': 'Introduce el JSON del guion y pulsa «Generar guion»',
-  'allChars.title': 'Todos los Personajes Oficiales',
-  'allChars.subtitle': '213 personajes oficiales de Blood on the Clocktower',
-  'allChars.description': 'Todos son Amnesiac. El Narrador elige personajes de este grupo de referencia para construir el guion real, y los jugadores deducen sus propias habilidades durante la partida.',
-  'allChars.totalCount': 'personajes',
-  'seo.title': 'Herramienta BOTC gratuita — Generador y maquetador de guiones Blood on the Clocktower',
-  'seo.description': 'Generador de guiones y maquetador gratuito para Blood on the Clocktower. Importa JSON oficial, edita personajes, interacciones jinx y reglas especiales, y exporta PDF, flujo de imagen y JSON multilingue.',
-  'seo.keywords': 'generador de guiones Blood on the Clocktower,herramienta BOTC,maquetador BOTC,crear guion BOTC,guion personalizado BOTC,interacciones jinx personalizadas,cómo personalizar interacciones BOTC,JSON de guion,juego de mesa',
-  'seo.appTitle': 'BOTC Script Tool',
-  'decorative.page2Text': 'Interacciones · Legendarios · Viajeros',
-  'credits.designTitle': 'Diseño gráfico',
-  'credits.designers': 'Onion',
-  'credits.author': 'Autor',
-};

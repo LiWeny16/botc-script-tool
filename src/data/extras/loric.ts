@@ -1,17 +1,16 @@
 import type { Character } from '../../types';
 
-function t<T extends string | string[]>(lang: string, zh: T, en: T, es: T): T {
+function t<T extends string | string[]>(lang: 'cn' | 'en', zh: T, en: T): T {
     if (lang === 'cn') return zh;
-    if (lang === 'es') return es;
     return en;
 }
 
-export const getLoricCharacters = (language: string): Character[] => {
+export const getLoricCharacters = (language: 'cn' | 'en'): Character[] => {
     return [
         {
             id: 'gardener_loric',
-            name: t(language, '园丁', 'Gardener', 'Jardinero'),
-            ability: t(language, "由说书人来为所有玩家派发角色。", "The Storyteller assigns all players' characters.", 'El Narrador asigna los personajes de todos los jugadores.'),
+            name: t(language, '园丁', 'Gardener'),
+            ability: t(language, "由说书人来为所有玩家派发角色。", "The Storyteller assigns all players' characters."),
             team: 'loric',
             image: 'https://botc.letshare.fun/imgs/icons/Loric/gardener_loric.png',
             firstNight: 0,
@@ -23,16 +22,15 @@ export const getLoricCharacters = (language: string): Character[] => {
         },
         {
             id: 'tor_loric',
-            name: t(language, '遗忘之门', 'Tor', 'Tor'),
-            ability: t(language, "玩家不知道自己的角色和阵营。当他们死亡时才会得知这些信息。", "Players don't know their character or alignment. They learn them when they die.", 'Los jugadores no saben su personaje ni su bando. Lo descubren cuando mueren.'),
+            name: t(language, '遗忘之门', 'Tor'),
+            ability: t(language, "玩家不知道自己的角色和阵营。当他们死亡时才会得知这些信息。", "Players don't know their character or alignment. They learn them when they die."),
             team: 'loric',
             image: 'https://botc.letshare.fun/imgs/icons/Loric/tor_loric.png',
             firstNight: 0,
             otherNight: 0,
             firstNightReminder: t(language,
                 '在设置调整阶段，不要把盲抽袋给玩家。由说书人从盲抽袋抽取角色标记，并把他们放置在魔典中。 如果一名玩家在白天死亡，私下告诉他们角色和阵营。如果一名玩家在夜晚死亡，唤醒他们，并向他们依次展示“你是”信息标记，他们的角色标记，“你是”信息标记和竖起或倒置的大拇指。',
-                'During the setup and adjustment phase, do not give the blind draw bag to the players. The storyteller draws role markers from the blind draw bag and places them in the grimoire. If a player dies during the day, inform them of their role and faction privately. If a player dies at night, wake them up and show them the "You are" information marker, their role marker, the "You are" information marker again, and a thumbs up or down in sequence.',
-                'Durante la fase de preparación y ajuste, no des la bolsa de sorteo a los jugadores. El Narrador extrae las fichas de personaje de la bolsa y las coloca en el grimorio. Si un jugador muere durante el día, infórmale en privado su personaje y bando. Si un jugador muere por la noche, despiértalo y muéstrale la ficha de información "Tú eres", su ficha de personaje, la ficha de información "Tú eres" de nuevo, y un pulgar hacia arriba o abajo en secuencia.'
+                'During the setup and adjustment phase, do not give the blind draw bag to the players. The storyteller draws role markers from the blind draw bag and places them in the grimoire. If a player dies during the day, inform them of their role and faction privately. If a player dies at night, wake them up and show them the "You are" information marker, their role marker, the "You are" information marker again, and a thumbs up or down in sequence.'
             ),
             otherNightReminder: '',
             reminders: [],
@@ -40,34 +38,34 @@ export const getLoricCharacters = (language: string): Character[] => {
         },
         {
             id: 'stormcatcher_loric',
-            name: t(language, '暴风捕手', 'Storm Catcher', 'Cazatormentas'),
-            ability: t(language, "游戏开始时，你要宣布一个善良角色。如果该角色在场，他只能死于处决，但所有邪恶玩家会在首个夜晚得知他是哪一名玩家。", "Name a good character. If in play, they can only die by execution, but evil players learn which player it is.", 'Nombra un personaje bueno. Si está en juego, solo puede morir por ejecución, pero los jugadores malvados saben quién es.'),
+            name: t(language, '暴风捕手', 'Storm Catcher'),
+            ability: t(language, "游戏开始时，你要宣布一个善良角色。如果该角色在场，他只能死于处决，但所有邪恶玩家会在首个夜晚得知他是哪一名玩家。", "Name a good character. If in play, they can only die by execution, but evil players learn which player it is."),
             team: 'loric',
             image: 'https://botc.letshare.fun/imgs/icons/Loric/stormcatcher_loric.png',
             firstNight: 0,
             otherNight: 0,
             firstNightReminder: '',
             otherNightReminder: '',
-            reminders: t(language, ['保护'], ['Protected'], ['Protegido']),
+            reminders: t(language, ['保护'], ['Protected']),
             setup: false,
         },
         {
             id: 'bigwig_loric',
-            name: t(language, '首席律师', 'Big Wig', 'Pez Gordo'),
-            ability: t(language, "每个被提名者要选择一名玩家：在投票前，只有他可以发言，并且他要\"疯狂\"地证明被提名者是善良的，否则他可能死亡。", "Each nominee chooses a player: until voting, only they may speak & they are mad the nominee is good or they might die.", 'Cada nominado elige un jugador: hasta la votación, solo él puede hablar y debe estar "loco" demostrando que el nominado es bueno, o podría morir.'),
+            name: t(language, '首席律师', 'Big Wig'),
+            ability: t(language, "每个被提名者要选择一名玩家：在投票前，只有他可以发言，并且他要\"疯狂\"地证明被提名者是善良的，否则他可能死亡。", "Each nominee chooses a player: until voting, only they may speak & they are mad the nominee is good or they might die."),
             team: 'loric',
             image: 'https://botc.letshare.fun/imgs/icons/Loric/bigwig_loric.png',
             firstNight: 0,
             otherNight: 0,
             firstNightReminder: '',
             otherNightReminder: '',
-            reminders: t(language, ['被提名者', '发言人'], ['Nominee', 'Speaker'], ['Nominado', 'Orador']),
+            reminders: t(language, ['被提名者', '发言人'], ['Nominee', 'Speaker']),
             setup: false,
         },
         {
             id: 'bootlegger_loric',
-            name: t(language, '私货商人', 'Bootlegger', 'Contrabandista'),
-            ability: t(language, "这个剧本包含有自制角色或自制规则。", "This script has homebrew characters or rules.", 'Este guion contiene personajes o reglas caseras.'),
+            name: t(language, '私货商人', 'Bootlegger'),
+            ability: t(language, "这个剧本包含有自制角色或自制规则。", "This script has homebrew characters or rules."),
             team: 'loric',
             image: 'https://botc.letshare.fun/imgs/icons/Loric/bootlegger_loric.png',
             firstNight: 0,
@@ -79,8 +77,8 @@ export const getLoricCharacters = (language: string): Character[] => {
         },
         {
             id: 'Zenomancer_loric',
-            name: t(language, '异术士', 'Zenomancer', 'Zenómante'),
-            ability: t(language, "一名或多名玩家各自拥有一个目标。当达成目标后，他会获得一条正确信息。", "One or more players each have a goal. When achieved, that player learns a piece of true info.", 'Uno o más jugadores tienen cada uno un objetivo. Cuando se logra, ese jugador aprende una información verdadera.'),
+            name: t(language, '异术士', 'Zenomancer'),
+            ability: t(language, "一名或多名玩家各自拥有一个目标。当达成目标后，他会获得一条正确信息。", "One or more players each have a goal. When achieved, that player learns a piece of true info."),
             team: 'loric',
             image: 'https://botc.letshare.fun/imgs/icons/Loric/zenomancer_loric.png',
             firstNight: 0,
@@ -92,8 +90,8 @@ export const getLoricCharacters = (language: string): Character[] => {
         },
         {
             id: 'Hindu_loric',
-            name: t(language, '印度教教徒', 'Hindu', 'Hindú'),
-            ability: t(language, "最先死亡的四名玩家会立刻以相同阵营的旅行者转世重生。", "The first 4 players to die are immediately reincarnated as Travellers of the same alignment.", 'Los primeros 4 jugadores en morir se reencarnan inmediatamente como Viajeros del mismo bando.'),
+            name: t(language, '印度教教徒', 'Hindu'),
+            ability: t(language, "最先死亡的四名玩家会立刻以相同阵营的旅行者转世重生。", "The first 4 players to die are immediately reincarnated as Travellers of the same alignment."),
             team: 'loric',
             image: 'https://botc.letshare.fun/imgs/icons/Loric/hindu_loric.png',
             firstNight: 0,
@@ -105,21 +103,21 @@ export const getLoricCharacters = (language: string): Character[] => {
         },
         {
             id: 'godofug_loric',
-            name: t(language, '讷神', 'God of Ug', 'God of Ug'),
-            ability: t(language, "会有一顶讷帽。当玩家戴着讷帽的时候，只能说单音节词，但投票算作两票。如果违反规则，讷帽会被转移。", "One Ug hat. When wear Ug hat, must speak one sound at a time but vote twice. If fail, pass Ug hat.", 'One Ug hat. When wear Ug hat, must speak one sound at a time but vote twice. If fail, pass Ug hat.'),
+            name: t(language, '讷神', 'God of Ug'),
+            ability: t(language, "会有一顶讷帽。当玩家戴着讷帽的时候，只能说单音节词，但投票算作两票。如果违反规则，讷帽会被转移。", "One Ug hat. When wear Ug hat, must speak one sound at a time but vote twice. If fail, pass Ug hat."),
             team: 'loric',
             image: 'https://wiki.bloodontheclocktower.com/images/4/4c/Icon_godofug.png',
             firstNight: 0,
             otherNight: 0,
             firstNightReminder: '',
             otherNightReminder: '',
-            reminders: t(language, ['讷帽'], ['Ug Hat'], ['Ug Hat']),
+            reminders: t(language, ['讷帽'], ['Ug Hat']),
             setup: false,
         },
         {
             id: 'knaves_loric',
-            name: t(language, '诡诈杰克', 'Knaves', 'Knaves'),
-            ability: t(language, "场上有两位说书人：一人说真话，一人说假话。每局游戏限一次，他们可能会在黄昏互换。", "There are 2 Storytellers: one lies & one tells the truth. Once per game, at dusk, they might switch.", 'There are 2 Storytellers: one lies & one tells the truth. Once per game, at dusk, they might switch.'),
+            name: t(language, '诡诈杰克', 'Knaves'),
+            ability: t(language, "场上有两位说书人：一人说真话，一人说假话。每局游戏限一次，他们可能会在黄昏互换。", "There are 2 Storytellers: one lies & one tells the truth. Once per game, at dusk, they might switch."),
             team: 'loric',
             image: 'https://wiki.bloodontheclocktower.com/images/2/2a/Icon_knaves.png',
             firstNight: 0,
@@ -131,21 +129,21 @@ export const getLoricCharacters = (language: string): Character[] => {
         },
         {
             id: 'ventriloquist_loric',
-            name: t(language, '腹语师', 'Ventriloquist', 'Ventriloquist'),
-            ability: t(language, "如果一名玩家在被提名时\"疯狂\"地证明自己是一个新的角色，他可能不会死于当天的处决。", "If a player is mad as a fresh character during their nomination, they might not die if executed today.", 'If a player is mad as a fresh character during their nomination, they might not die if executed today.'),
+            name: t(language, '腹语师', 'Ventriloquist'),
+            ability: t(language, "如果一名玩家在被提名时\"疯狂\"地证明自己是一个新的角色，他可能不会死于当天的处决。", "If a player is mad as a fresh character during their nomination, they might not die if executed today."),
             team: 'loric',
             image: 'https://wiki.bloodontheclocktower.com/images/0/09/Icon_ventriloquist.png',
             firstNight: 0,
             otherNight: 0,
             firstNightReminder: '',
             otherNightReminder: '',
-            reminders: t(language, ['疯狂'], ['MAD'], ['MAD']),
+            reminders: t(language, ['疯狂'], ['MAD']),
             setup: false,
         },
         {
             id: 'pope_loric',
-            name: t(language, '教皇', 'Pope', 'Papa'),
-            ability: t(language, "场上存在重复的善良角色。它们可能也是伪装身份。", "There are duplicate good characters in play. They might also be bluffs.", 'Hay personajes buenos duplicados en juego. También pueden ser faroles.'),
+            name: t(language, '教皇', 'Pope'),
+            ability: t(language, "会有重复的善良角色在场。他们也可能是恶魔的伪装。", "There are duplicate good characters in play. They might also be bluffs."),
             team: 'loric',
             image: 'https://botc.letshare.fun/imgs/icons/Loric/pope_loric.webp',
             firstNight: 0,

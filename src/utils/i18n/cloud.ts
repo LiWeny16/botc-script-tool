@@ -45,27 +45,3 @@ export const en = {
   'auth.cloudStorage': 'Cloud Storage',
   'share.loginPrompt': 'Sign in with GitHub to create share links.',
 } as const;
-
-export const es: Partial<Record<keyof typeof cn, string>> = {
-  'cloudScripts.title': 'Scripts en la Nube',
-  'cloudScripts.empty': 'No hay scripts guardados todavía.',
-  'cloudScripts.emptySearch': 'No hay scripts que coincidan con tu búsqueda.',
-  'cloudScripts.uploadHint': 'Presiona Ctrl+S o haz clic en Guardar para subir.',
-  'cloudScripts.loginPrompt': 'Inicia sesión con GitHub para sincronizar scripts.',
-  'cloudScripts.search': 'Buscar scripts...',
-  'cloudScripts.loaded': 'Cargado',
-  'cloudScripts.cloud': 'Nube',
-  'cloudScripts.saving': 'Guardando...',
-  'cloudScripts.saved': 'Guardado en la nube',
-  'cloudScripts.alreadySaved': 'Ya guardado (sin cambios)',
-  'auth.signIn': 'Iniciar sesión',
-  'auth.signOut': 'Cerrar sesión',
-  'auth.signInWithGithub': 'Iniciar sesión con GitHub',
-  'auth.continueWithGithub': 'Continuar con GitHub',
-  'auth.welcome': 'Bienvenido a BotC Script',
-  'auth.description': 'Inicia sesión para gestionar tus claves API y cuota de generación.',
-  'auth.privacy': 'Solo accedemos a tu perfil público.',
-  'auth.apiGenerations': 'Generaciones API',
-  'auth.cloudStorage': 'Almacenamiento en la Nube',
-  'share.loginPrompt': 'Inicia sesión con GitHub para crear enlaces compartidos.',
-};

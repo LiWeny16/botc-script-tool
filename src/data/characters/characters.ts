@@ -297,7 +297,7 @@ export const ZH_CORE_CHARACTERS = {
     "team": "traveler",
     "otherNightReminder": "在今晚，将你今天选的玩家之外的任意玩家的角色标记替换为其他角色标记。唤醒该玩家，展示给他们“你是”卡片以及他们的新角色标记。",
     "reminders": ["不是我"],
-    "ability": "每天晚上选择一名玩家，今晚一名除了他以外的其他玩家将更换角色。"
+    "ability": "每个白天，你要选择一名玩家：一名其他玩家会在当晚改变角色。"
   },
 
 
@@ -1836,13 +1836,13 @@ export const ZH_CORE_CHARACTERS = {
     "image": "https://oss.gstonegames.com/data_file/clocktower/web/icons/xuncha.png",
     "edition": "custom",
     "name": "巡察",
-    "ability": "每个夜晚*，你要选择两个善良角色（与上个夜晚不同）：如果他们都存活，他们当晚不会死亡。",
+    "ability": "每个夜晚*，你要选择两个善良角色（与上个夜晚都不同）：如果他们都存活，他们当晚不会死亡。",
     "team": "townsfolk",
     "sch_team": "镇民",
     "firstNight": 0,
     "otherNight": 30.2,
     "firstNightReminder": "",
-    "otherNightReminder": "唤醒巡查，让他选择两个善良角色（镇民或外来者），如果他们都在场并存活（华白注：应该是需要在场的），他们两个今晚不会死亡。",
+    "otherNightReminder": "巡察选择两个善良角色，均不得与上个夜晚重复。若两者都在场且存活，今晚都不会死亡。",
     "reminders": [
       "不会死亡"
     ],
@@ -1872,16 +1872,18 @@ export const ZH_CORE_CHARACTERS = {
     "image": "https://oss.gstonegames.com/data_file/clocktower/web/icons/yishi.png",
     "edition": "custom",
     "name": "驿使",
-    "ability": "每个白天，你可以公开声明一个角色。在当晚，你会得知该角色是否在场。如果你因此得知了否，你失去此能力。",
+    "ability": "每个白天，你可以公开声明一个角色在场。在当晚，你会得知该声明是否正确。如果你得知过是和否，你失去此能力。",
     "team": "townsfolk",
     "sch_team": "镇民",
     "firstNight": 0,
     "otherNight": 91.6,
     "firstNightReminder": "",
-    "otherNightReminder": "如果驿使白天公开声明了一个角色，唤醒驿使：1.如果该角色在场，得知是；2.如果该角色不在场，得知否，并且驿使失去能力。",
+    "otherNightReminder": "若驿使已得知过是和否，不再唤醒。否则，若他今天公开声明某角色在场，告知声明是否正确，并记录答案。",
     "reminders": [
-      "在场",
-      "失去能力"
+      "是",
+      "否",
+      "得知过是",
+      "得知过否"
     ],
     "remindersGlobal": [],
     "setup": false
@@ -1891,13 +1893,13 @@ export const ZH_CORE_CHARACTERS = {
     "image": "https://oss.gstonegames.com/data_file/clocktower/web/icons/yinluren.png",
     "edition": "custom",
     "name": "引路人",
-    "ability": "每个夜晚，你要选择至多三名玩家：你会得知今晚是否有邪恶玩家的能力选择或影响了他们之中的玩家。",
+    "ability": "每个夜晚，你要选择除你以外的至多三名玩家：你会得知今晚是否有邪恶玩家的能力选择或影响了他们之中的玩家。",
     "team": "townsfolk",
     "sch_team": "镇民",
     "firstNight": 3062.5,
     "otherNight": 98.5,
-    "firstNightReminder": "唤醒引路人，让他选择至多三名玩家，告诉引路人今晚是否有邪恶玩家的能力选择或影响了他们之中的玩家。",
-    "otherNightReminder": "唤醒引路人，让他选择至多三名玩家，告诉引路人今晚是否有邪恶玩家的能力选择或影响了他们之中的玩家。",
+    "firstNightReminder": "唤醒引路人，让他选择至多三名其他玩家。告知今晚是否有邪恶玩家的能力选择或影响了其中任何人。",
+    "otherNightReminder": "唤醒引路人，让他选择至多三名其他玩家。告知今晚是否有邪恶玩家的能力选择或影响了其中任何人。",
     "reminders": [
       ""
     ],
@@ -2429,7 +2431,7 @@ export const ZH_CORE_CHARACTERS = {
     "image": "https://oss.gstonegames.com/data_file/clocktower/web/icons/jiubao.png",
     "edition": "custom",
     "name": "酒保",
-    "ability": "与你邻近的善良玩家之一醉酒，即使你已死亡。",
+    "ability": "与你邻近的善良玩家（旅行者除外）之一醉酒，即使你死于处决。",
     "team": "outsider",
     "sch_team": "外来者",
     "firstNight": 0,
@@ -2991,15 +2993,16 @@ export const ZH_CORE_CHARACTERS = {
     "image": "https://oss.gstonegames.com/data_file/clocktower/web/icons/gudiao.png",
     "edition": "custom",
     "name": "蛊雕",
-    "ability": "每个夜晚，你要选择左或右：你得知该方向上的下一名存活善良玩家的角色，他中毒且其他善良玩家以为他是邪恶的蛊雕，直到下个黄昏。",
+    "ability": "每个夜晚，你会得知顺时针方向上的下一名存活的镇民玩家的角色，他中毒且可能被当作邪恶的蛊雕，直到下个黄昏。每局游戏限一次，在夜晚时，你可以改变方向。",
     "team": "minion",
     "sch_team": "爪牙",
     "firstNight": 3019.5,
     "otherNight": 9.5,
-    "firstNightReminder": "唤醒蛊雕，让他选择左或者右，他得知该方向上的下一名存活善良玩家的角色，这个善良玩家中毒且其他善良玩家以为他是邪恶的蛊雕，直到下个黄昏。",
-    "otherNightReminder": "唤醒蛊雕，让他选择左或者右，他得知该方向上的下一名存活善良玩家的角色，这个善良玩家中毒且其他善良玩家以为他是邪恶的蛊雕，直到下个黄昏。",
+    "firstNightReminder": "唤醒蛊雕。若尚未改变方向，他可以反转方向。将“蛊毒”移至该方向下一名存活镇民，向蛊雕展示该镇民的角色。初始方向为顺时针。",
+    "otherNightReminder": "唤醒蛊雕。若尚未改变方向，他可以反转方向。将“蛊毒”移至该方向下一名存活镇民，向蛊雕展示该镇民的角色。初始方向为顺时针。",
     "reminders": [
-      "中毒"
+      "蛊毒",
+      "改变方向"
     ],
     "setup": false
   },
@@ -3026,15 +3029,15 @@ export const ZH_CORE_CHARACTERS = {
     "image": "https://oss.gstonegames.com/data_file/clocktower/web/icons/mengpo.png",
     "edition": "custom",
     "name": "孟婆",
-    "ability": "每个夜晚*，你要选择一名玩家：如果他存活，那么他要选择让自己失去能力，或死亡并保留能力直到下个黄昏。",
+    "ability": "每个夜晚*，你可以选择一名存活玩家，他要二选一：1）能力描述修改为“你没有能力。”；2）死亡并保留能力直到下个黄昏。",
     "team": "minion",
     "sch_team": "爪牙",
     "firstNight": 0,
     "otherNight": 54.6,
     "firstNightReminder": "",
-    "otherNightReminder": "唤醒孟婆，让孟婆选择一名玩家。让被孟婆选择的玩家做出生或死的选择。",
+    "otherNightReminder": "孟婆可以选择一名存活玩家。若有，唤醒该玩家，让他选择将能力描述改为“你没有能力”，或死亡并保留能力直到下个黄昏。",
     "reminders": [
-      "存活并失去能力",
+      "没有能力",
       "死亡并保留能力"
     ],
     "setup": false
@@ -3487,15 +3490,16 @@ export const ZH_CORE_CHARACTERS = {
     "image": "https://oss.gstonegames.com/data_file/clocktower/web/icons/baojun.png",
     "edition": "custom",
     "name": "暴君",
-    "ability": "每个夜晚*，你可以选择至多两名玩家：他们死亡。你选择的玩家数量不能与上个夜晚死亡的玩家数量相同（超过二人时算作二人）。",
+    "ability": "每个夜晚*，你要选择一名玩家：他死亡。如果你杀死了与爪牙邻近的玩家，下个夜晚你可以选择至多两名玩家：他们死亡。",
     "team": "demon",
     "sch_team": "恶魔",
     "firstNight": 0,
     "otherNight": 50.2,
     "firstNightReminder": "",
-    "otherNightReminder": "唤醒暴君，让他攻击至多两名玩家。但是暴君选择的玩家数量不能与上个夜晚死亡的玩家数量相同。",
+    "otherNightReminder": "暴君选择一名玩家，若有“暴虐”标记则可选择至多两名。移除旧标记。被选中的玩家死亡。若暴君杀死了与爪牙邻近的玩家，为下个夜晚放置“暴虐”。",
     "reminders": [
-      "死亡"
+      "死亡",
+      "暴虐"
     ],
     "setup": false
   },
@@ -3522,7 +3526,7 @@ export const ZH_CORE_CHARACTERS = {
     "image": "https://oss.gstonegames.com/data_file/clocktower/web/icons/guhuoniao.png",
     "edition": "custom",
     "name": "姑获鸟",
-    "ability": "每个夜晚*，你要选择一名玩家：他死亡。你可能会拥有上一个死于处决的爪牙的能力。",
+    "ability": "每个夜晚*，你要选择一名玩家：他死亡。每局游戏限一次，当爪牙死于处决时，你可能会获得他的能力。",
     "team": "demon",
     "sch_team": "恶魔",
     "firstNight": 0,
@@ -3540,16 +3544,16 @@ export const ZH_CORE_CHARACTERS = {
     "image": "https://oss.gstonegames.com/data_file/clocktower/web/icons/jianning.png",
     "edition": "custom",
     "name": "奸佞",
-    "ability": "每个夜晚*，你要选择一名玩家：他死亡。如果你今天白天没有投票，今晚你可以行动两次。",
+    "ability": "每个夜晚*，你要选择一名玩家：他死亡。爪牙在其死亡的当晚要选择一名玩家：如果他是善良的，他死亡。",
     "team": "demon",
     "sch_team": "恶魔",
     "firstNight": 0,
     "otherNight": 50.4,
     "firstNightReminder": "",
-    "otherNightReminder": "唤醒奸佞，让他攻击一名玩家。如果他白天没投票，可以攻击两次。",
+    "otherNightReminder": "奸佞选择一名玩家，该玩家死亡。之后唤醒本晚或今天死亡的爪牙，各选择一名玩家。被选中的善良玩家死亡。",
     "reminders": [
       "死亡",
-      "行动两次"
+      "爪牙死亡"
     ],
     "setup": false
   },
@@ -3572,7 +3576,68 @@ export const ZH_CORE_CHARACTERS = {
     ],
     "setup": false
   },
-
-
-
+  "xizi_new": {
+    "id": "xizi_new",
+    "name": "戏子（改）",
+    "edition": "custom",
+    "team": "townsfolk",
+    "image": "https://clocktower.gstonegames.com/script_tool/images/icon/6%20-%20Shanyuyulai/townsfolk/Xizi_New_icon.png",
+    "ability": "其他善良玩家醉酒（旅行者除外），你们互相认识且无法转变阵营，对调胜负结果，即使你失去能力。",
+    "firstNight": 3012,
+    "otherNight": 0,
+    "firstNightReminder": "在爪牙和恶魔互认后，唤醒除旅行者外的所有善良玩家，让他们互认。",
+    "otherNightReminder": "",
+    "reminders": [
+      "善良醉酒"
+    ],
+    "remindersGlobal": [],
+    "setup": false
+  },
+  "shelingchengzhi": {
+    "id": "shelingchengzhi",
+    "name": "赦令承旨",
+    "edition": "custom",
+    "team": "fabled",
+    "image": "https://clocktower.gstonegames.com/script_tool/images/icon/Extras/fabled/Shelingchengzhi_icon.png",
+    "ability": "解除所有角色能力在进行选择时的限制条件。",
+    "firstNight": 0,
+    "otherNight": 0,
+    "firstNightReminder": "",
+    "otherNightReminder": "",
+    "reminders": [],
+    "remindersGlobal": [],
+    "setup": false
+  },
+  "qutler": {
+    "id": "qutler",
+    "name": "Q宝",
+    "edition": "custom",
+    "team": "outsider",
+    "image": "https://clocktower-wiki.gstonegames.com/images/c/c9/Qutler.png",
+    "ability": "每个夜晚，你要选择除你以外的一名玩家：明天白天，只有他投票时你才能投票。",
+    "firstNight": 39,
+    "otherNight": 67,
+    "firstNightReminder": "唤醒Q宝，让他选择另一名玩家，标记为“主人”。",
+    "otherNightReminder": "唤醒Q宝，让他选择另一名玩家，标记为“主人”。",
+    "reminders": [
+      "主人"
+    ],
+    "remindersGlobal": [],
+    "setup": false
+  },
+  "diaomin": {
+    "id": "diaomin",
+    "name": "刁民",
+    "edition": "custom",
+    "team": "traveler",
+    "image": "https://clocktower.gstonegames.com/script_tool/images/icon/Extras/travellers/Diaomin_icon.png",
+    "ability": "曾在白天粗暴地打断过你的发言的玩家之一会在当晚醉酒，即使你已死亡。",
+    "firstNight": 0,
+    "otherNight": 0,
+    "firstNightReminder": "",
+    "otherNightReminder": "",
+    "reminders": [],
+    "remindersGlobal": [],
+    "setup": false
+  },
 }

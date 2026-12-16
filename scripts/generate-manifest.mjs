@@ -31,11 +31,11 @@ function metadata(file) {
 const covers = metadata('catalog-covers.json');
 const localSources = metadata('catalog-local-sources.json');
 const characters = readCharacterNames(ROOT);
+const localizedNames = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/locales/game-names.json'), 'utf8'));
 for (const lang of ['de', 'es']) {
-  const file = path.join(ROOT, 'src/data/sources', lang === 'de' ? 'rolesDe.json' : 'rolesEs.json');
-  for (const role of JSON.parse(fs.readFileSync(file, 'utf8'))) {
-    const entry = characters.get(normalizeId(role.id));
-    if (entry) entry[lang] = role.name;
+  for (const [id, name] of Object.entries(localizedNames[lang])) {
+    const entry = characters.get(normalizeId(id));
+    if (entry) entry[lang] = name;
   }
 }
 const byName = new Map();

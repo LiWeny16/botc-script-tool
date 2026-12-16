@@ -38,6 +38,10 @@
                 "id": "wraith",
                 "reason": "An Alchemist-Wraith has no Wraith ability & a Wraith is in play. After each execution, a living Alchemist-Wraith may publicly guess a living player as the Wraith. If correct, the Demon must choose the Wraith tonight.",
                 "reasonLegacy": "If the Alchemist has the Wraith ability, they do not, and a Wraith is in play. Each day, after the execution phase, the living Alchemist may publicly guess a living player as the Wraith: if correct, the Demon must choose the Wraith tonight."
+            },
+            {
+                "id": "gudiao",
+                "reason": "An Alchemist-Gu Diao has no Gu Diao ability & a Gu Diao is in play. After each execution, a living Alchemist may publicly guess a living player as the Gu Diao. If correct, the Demon must choose the Gu Diao tonight."
             }
         ]
     },
@@ -368,7 +372,8 @@
             },
             {
                 "id": "xuncha",
-                "reason": "If the Leviathan is in play, the Xuncha-protected player is safe from all evil abilities."
+                "reason": "If Leviathan nominates and executes one of the players the Patrolman protected the previous night, the good team wins.",
+                "reasonLegacy": "If the Leviathan is in play, the Xuncha-protected player is safe from all evil abilities."
             }
         ]
     },
@@ -661,6 +666,14 @@
                 "id": "wraith",
                 "reason": "If the Storyteller would gain the Wraith ability, a Minion gains it, and learns this.",
                 "reasonLegacy": "If the Plague Doctor dies, a living Minion gains the Wraith ability in addition to their own ability, and learns this."
+            },
+            {
+                "id": "ganshiren",
+                "reason": "If the Storyteller would gain the Corpse Walker's ability, instead a Minion gains this ability and learns this."
+            },
+            {
+                "id": "gudiao",
+                "reason": "If the Storyteller would gain the Gu Diao's ability, instead a Minion gains this ability and learns this."
             }
         ]
     },
@@ -765,7 +778,8 @@
             },
             {
                 "id": "xuncha",
-                "reason": "If Riot is in play, the Xuncha-protected player is safe from all evil abilities."
+                "reason": "If Riot nominates and executes one of the players the Patrolman protected the previous night, the good team wins.",
+                "reasonLegacy": "If Riot is in play, the Xuncha-protected player is safe from all evil abilities."
             }
         ]
     },
@@ -778,7 +792,8 @@
             },
             {
                 "id": "lil_monsta",
-                "reason": "If there are 5 or more players alive when the Rulianshi nominates and executes the player babysitting Lil' Monsta, the Rulianshi becomes the evil version of that character, and the original Rulianshi player must babysit Lil' Monsta tonight."
+                "reason": "If 5 or more players live and the Mortician nominates and executes the babysitter, the Mortician becomes an evil copy of that character and must babysit Lil’ Monsta from then on.",
+                "reasonLegacy": "If there are 5 or more players alive when the Rulianshi nominates and executes the player babysitting Lil' Monsta, the Rulianshi becomes the evil version of that character, and the original Rulianshi player must babysit Lil' Monsta tonight."
             },
             {
                 "id": "lleech",
@@ -786,7 +801,8 @@
             },
             {
                 "id": "scarlet_woman",
-                "reason": "When the Rulianshi nominates and executes the Demon and successfully becomes the evil Demon, the Scarlet Woman does not become the Demon."
+                "reason": "If there would be 2 living Demons, one of which was the Scarlet Woman, the Scarlet Woman does not become the Demon.",
+                "reasonLegacy": "When the Rulianshi nominates and executes the Demon and successfully becomes the evil Demon, the Scarlet Woman does not become the Demon."
             }
         ]
     },
@@ -837,7 +853,8 @@
             },
             {
                 "id": "guhuoniao",
-                "reason": "If the Summoner successfully summons the Guhuo, the Summoner becomes a not-in-play Minion, and the Guhuo cannot gain Minion abilities for the rest of the game."
+                "reason": "If the Summoner successfully summons the Guhuo, the Summoner becomes a Minion that is not in play.",
+                "reasonLegacy": "If the Summoner successfully summons the Guhuo, the Summoner becomes a not-in-play Minion, and the Guhuo cannot gain Minion abilities for the rest of the game."
             },
             {
                 "id": "hatter",
@@ -999,7 +1016,8 @@
         "jinx": [
             {
                 "id": "mathematician",
-                "reason": "The Mathematician might learn that the Wudaozhe received false information or that their \"ability did not work correctly.\""
+                "reason": "The Mathematician counts the Enlightened One receiving false information or their ability malfunctioning.",
+                "reasonLegacy": "The Mathematician might learn that the Wudaozhe received false information or that their \"ability did not work correctly.\""
             },
             {
                 "id": "village_idiot",
@@ -1013,14 +1031,6 @@
             {
                 "id": "atheist",
                 "reason": "If the Atheist is on the script, the result of executing the Storyteller is not reversed."
-            },
-            {
-                "id": "boffin",
-                "reason": "The Boffin cannot give the Demon the Actor ability."
-            },
-            {
-                "id": "damsel",
-                "reason": "The Damsel does not become drunk due to the Actor ability."
             },
             {
                 "id": "evil_twin",
@@ -1043,10 +1053,6 @@
                 "reason": "The Kazali and the Actor cannot both be in play at the start of the game. If a character ability would turn a good player into the Actor on the first night, the Kazali performs their Minion-changing action before this effect occurs."
             },
             {
-                "id": "king",
-                "reason": "The King does not become drunk due to the Actor ability."
-            },
-            {
                 "id": "legion",
                 "reason": "If the Actor is on the script, Legion may signal to the Storyteller that they 'want to die' at any time during the game. The Storyteller wakes all Legion at night and asks if they wish to die together."
             },
@@ -1063,10 +1069,6 @@
                 "reason": "The Lord of Typhon and the Actor cannot both be in play at the start of the game. If a character ability would turn a good player into the Actor on the first night, the Storyteller first informs the Lord of Typhon's neighbors that they are evil Minions before this effect occurs."
             },
             {
-                "id": "lunatic",
-                "reason": "The Lunatic does not participate in the mutual-learn due to the Actor ability, nor does the Lunatic become drunk due to the Actor ability."
-            },
-            {
                 "id": "pit-hag",
                 "reason": "Only 1 jinxed character can be in play."
             },
@@ -1077,14 +1079,6 @@
             {
                 "id": "riot",
                 "reason": "If the Actor is on the script, Riot may signal to the Storyteller that they \"want to die\" at any time during the game. The Storyteller kills that player that night."
-            },
-            {
-                "id": "shusheng",
-                "reason": "The Shusheng does not become drunk due to the Actor ability."
-            },
-            {
-                "id": "snitch",
-                "reason": "The Snitch does not become drunk due to the Actor ability."
             },
             {
                 "id": "spy",
@@ -1109,6 +1103,14 @@
             {
                 "id": "zombuul",
                 "reason": "If the Actor is on the script, the Zombuul may signal to the Storyteller that they \"want to die\" at any time during the game. Whether or not the Zombuul has triggered their \"fake death,\" the Zombuul becomes dead that night."
+            },
+            {
+                "id": "marionette",
+                "reason": "Only 1 jinxed character can be in play."
+            },
+            {
+                "id": "gudiao",
+                "reason": "Only 1 jinxed character can be in play."
             }
         ]
     },
@@ -1154,6 +1156,197 @@
             {
                 "id": "vizier",
                 "reason": "The Zealot might register as evil to the Vizier."
+            }
+        ]
+    },
+    {
+        "id": "professor",
+        "jinx": [
+            {
+                "id": "limao",
+                "reason": "If the Li Mao swaps characters with a Professor who has spent their ability, the new Professor has no ability."
+            }
+        ]
+    },
+    {
+        "id": "banshee",
+        "jinx": [
+            {
+                "id": "limao",
+                "reason": "If Li Mao swaps characters with the Banshee, the Banshee's ability does not trigger."
+            }
+        ]
+    },
+    {
+        "id": "limao",
+        "jinx": [
+            {
+                "id": "boffin",
+                "reason": "If a Demon with the Li Mao ability from the Boffin would swap characters with the Prince, the Prince becomes the Li Mao and the Demon gains the Prince’s original ability instead."
+            }
+        ]
+    },
+    {
+        "id": "poppy_grower",
+        "jinx": [
+            {
+                "id": "zhen",
+                "reason": "If Zhen chooses the Poppy Grower, the Poppy Grower does not become poisoned by Zhen's ability."
+            }
+        ]
+    },
+    {
+        "id": "banxian",
+        "jinx": [
+            {
+                "id": "zhen",
+                "reason": "If Zhen chooses the Banxian, the Banxian becomes poisoned and dies."
+            }
+        ]
+    },
+    {
+        "id": "yangguren",
+        "jinx": [
+            {
+                "id": "plague_doctor",
+                "reason": "If the Storyteller would gain the Bug Keeper's ability, instead a Minion gains this ability and learns this."
+            }
+        ]
+    },
+    {
+        "id": "mengpo",
+        "jinx": [
+            {
+                "id": "poppy_grower",
+                "reason": "If Meng Po chooses the Poppy Grower, the Poppy Grower learns they were chosen by Meng Po and dies."
+            },
+            {
+                "id": "scarlet_woman",
+                "reason": "If the Demon chooses to die and the Scarlet Woman is about to become the Demon, instead the Demon and the Scarlet Woman swap characters, and then the original Demon dies."
+            }
+        ]
+    },
+    {
+        "id": "gudiao",
+        "jinx": [
+            {
+                "id": "magician",
+                "reason": "The Gu Diao skips the Magician."
+            },
+            {
+                "id": "ogre",
+                "reason": "If the player marked Gu Poison registers as an evil Gu Diao to the Ogre, the Ogre learns that they have become evil."
+            }
+        ]
+    },
+    {
+        "id": "dianyuzhang",
+        "jinx": [
+            {
+                "id": "summoner",
+                "reason": "The Summoner may summon the Warden on the 2nd night instead of the 3rd."
+            }
+        ]
+    },
+    {
+        "id": "wraith",
+        "jinx": [
+            {
+                "id": "guhuoniao",
+                "reason": "If the Guhuo would gain the Wraith's ability, instead the Wraith keeps their ability."
+            }
+        ]
+    },
+    {
+        "id": "xizi_new",
+        "jinx": [
+            {
+                "id": "spy",
+                "reason": "Only 1 jinxed character can be in play."
+            },
+            {
+                "id": "evil_twin",
+                "reason": "Only 1 jinxed character can be in play."
+            },
+            {
+                "id": "widow",
+                "reason": "Only 1 jinxed character can be in play."
+            },
+            {
+                "id": "wraith",
+                "reason": "Only 1 jinxed character can be in play."
+            },
+            {
+                "id": "summoner",
+                "reason": "Only 1 jinxed character can be in play."
+            },
+            {
+                "id": "riot",
+                "reason": "Only 1 jinxed character can be in play."
+            },
+            {
+                "id": "gudiao",
+                "reason": "Only 1 jinxed character can be in play."
+            },
+            {
+                "id": "legion",
+                "reason": "If Actor v2.0 is on the script, any Legion may signal the Storyteller at any time that they wish to die. That night the Storyteller wakes all Legion and asks whether they wish to die together."
+            },
+            {
+                "id": "leviathan",
+                "reason": "If Actor v2.0 is on the script, Leviathan may signal the Storyteller at any time that they wish to die. The Storyteller kills them that night."
+            },
+            {
+                "id": "pukka",
+                "reason": "If Actor v2.0 is on the script, Pukka may signal the Storyteller at any time that they wish to die. The Storyteller kills them that night."
+            },
+            {
+                "id": "zombuul",
+                "reason": "If Actor v2.0 is on the script, Zombuul may signal the Storyteller at any time that they wish to die. The Storyteller kills them that night."
+            },
+            {
+                "id": "yaggababble",
+                "reason": "If Actor v2.0 is on the script, Yaggababble may signal the Storyteller at any time that they wish to die. The Storyteller kills them that night."
+            },
+            {
+                "id": "king",
+                "reason": "The King is not drunk due to Actor v2.0."
+            },
+            {
+                "id": "snitch",
+                "reason": "The Snitch is not drunk due to Actor v2.0."
+            },
+            {
+                "id": "damsel",
+                "reason": "The Damsel is not drunk due to Actor v2.0."
+            },
+            {
+                "id": "shusheng",
+                "reason": "The Pedant is not drunk due to Actor v2.0."
+            },
+            {
+                "id": "goblin",
+                "reason": "Actor v2.0 cannot reverse the result of the Goblin’s win condition."
+            },
+            {
+                "id": "fearmonger",
+                "reason": "Actor v2.0 cannot reverse the result of the Fearmonger’s win condition."
+            },
+            {
+                "id": "pit-hag",
+                "reason": "The Pit-Hag cannot create Actor v2.0. Evil players created by the Pit-Hag cannot gain the Actor v2.0 ability."
+            },
+            {
+                "id": "atheist",
+                "reason": "Actor v2.0 cannot reverse the result of executing the Storyteller. The Atheist is not drunk due to Actor v2.0."
+            },
+            {
+                "id": "lunatic",
+                "reason": "The Lunatic neither wakes to meet the good players nor becomes drunk due to Actor v2.0."
+            },
+            {
+                "id": "boffin",
+                "reason": "The Boffin cannot give the Demon the Actor v2.0 ability."
             }
         ]
     }

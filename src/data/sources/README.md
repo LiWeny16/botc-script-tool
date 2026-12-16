@@ -1,35 +1,21 @@
-# Data Sources & Attribution
+# Base game data and attribution
 
-## roles.json
-- **Source:** [bra1n/townsquare](https://github.com/bra1n/townsquare) — Blood on the Clocktower Town Square
-- **Content:** English character role definitions (id, name, ability, team, image, night order, reminders)
-- **License:** Used under the project's open-source license
+Chinese and English are independently maintained. The files in this directory are
+project snapshots. Changes to them require a separate rules review.
 
-## rolesDe.json
-- **Source:** [ThePandemoniumInstitute/botc-translations](https://github.com/ThePandemoniumInstitute/botc-translations) — `game/de.json` @ `2826667` (2026-12-16)
-- **Content:** Officially translated German character role definitions (name, ability, first and other night reminders). Re-aligned to the upstream file on 2026-12-16; see `Harness/research/2026-12-16-german-official-alignment.md`.
-- **Note:** The `reminders` arrays are local token labels and are not part of the upstream file.
+- `roles.json` contains the English core and project roles. Historical imports include
+  [Town Square](https://github.com/bra1n/townsquare). The project's comparison
+  reference is the [BOTC App role data](https://release.botc.app/resources/data/roles.json).
+- `jinxEn.json` contains English current and legacy rules, including project additions.
+  The current-rules reference is the [BOTC App jinx data](https://release.botc.app/resources/data/jinxes.json).
+  Additional reference material comes from the [BOTC Wiki](https://wiki.bloodontheclocktower.com/Main_Page).
+- `jinxZh.json` and the Chinese dictionary in `../characters/characters.ts` preserve
+  the project's Chinese terminology and [Gstone](https://clocktower.gstonegames.com/) references.
+- `../extras/` holds independent Chinese and English text for project and expansion roles.
 
-## rolesEs.json
-- **Source:** [bra1n/townsquare](https://github.com/bra1n/townsquare) — Blood on the Clocktower Town Square
-- **Content:** Spanish character role definitions
-- **License:** Used under the project's open-source license
+The nine translated dictionaries, including German and Spanish, are now maintained
+through the [locale compiler](../locales/README.md). Their upstream translation
+reference is [TPI's translation repository](https://github.com/ThePandemoniumInstitute/botc-translations).
+Project corrections and AI-assisted translations are not official TPI translations.
 
-## jinxEn.json
-- **Source:** [Blood on the Clocktower Wiki](https://wiki.bloodontheclocktower.com/Main_Page)
-- **Content:** English jinx relationships between characters
-- **License:** Community-maintained wiki data
-
-## jinxZh.json
-- **Source:** [集石 (Gstone) Clocktower](https://clocktower.gstonegames.com/)
-- **Content:** Chinese jinx relationships between characters
-- **License:** Community game reference data
-
-## jinxEs.json
-- **Source:** [Blood on the Clocktower Wiki](https://wiki.bloodontheclocktower.com/Main_Page)
-- **Content:** Spanish jinx relationships between characters
-- **License:** Community-maintained wiki data
-
----
-
-All character artwork and original game design © The Pandemonium Institute. These data files are community-maintained reference sources used for compatibility with the BOTC ecosystem.
+All character artwork and original game design © The Pandemonium Institute.

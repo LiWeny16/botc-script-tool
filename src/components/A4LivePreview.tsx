@@ -13,8 +13,6 @@ import { usePreviewGestures } from './usePreviewGestures';
 const COPY = {
   cn: { preview: 'A4 页面预览', preparing: '正在准备预览…', overflow: '本页内容超出 A4 边界，请调整后再导出或打印。' },
   en: { preview: 'A4 page preview', preparing: 'Preparing preview…', overflow: 'This page exceeds A4. Adjust it before exporting or printing.' },
-  es: { preview: 'Vista previa de página A4', preparing: 'Preparando vista previa…', overflow: 'Esta página supera A4. Ajústala antes de exportar o imprimir.' },
-  de: { preview: 'A4-Seitenvorschau', preparing: 'Vorschau wird vorbereitet…', overflow: 'Diese Seite überschreitet A4. Passe sie vor dem Export oder Druck an.' },
 } satisfies Partial<Record<Language, Record<string, string>>>;
 
 export interface A4PreviewState { index: number; count: number; fits: boolean[]; ready: boolean }

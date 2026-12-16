@@ -1,6 +1,6 @@
-export const ADDITIONAL_LANGUAGES = ['ja', 'fr', 'ko', 'ru', 'pl', 'th', 'vi'] as const;
+export const ADDITIONAL_LANGUAGES = ['es', 'de', 'ja', 'fr', 'ko', 'ru', 'pl', 'th', 'vi'] as const;
 export type AdditionalLanguage = (typeof ADDITIONAL_LANGUAGES)[number];
-export const SUPPORTED_LANGUAGES = ['cn', 'en', 'es', 'de', ...ADDITIONAL_LANGUAGES] as const;
+export const SUPPORTED_LANGUAGES = ['cn', 'en', ...ADDITIONAL_LANGUAGES] as const;
 
 export type Language = (typeof SUPPORTED_LANGUAGES)[number];
 

@@ -69,6 +69,8 @@ export function toOfficialEnCharacterId(id: string): string {
  * 转为中文规范 id（下划线/连字符形式），与 `ZH_CORE_CHARACTERS` 键、jinx 表键、图标路径段一致。
  */
 export function toZhCanonicalCharacterId(id: string): string {
+  // Historical jinx sources use dayangren for 打更人. Preserve the actual script ID.
+  if (id === 'dayangren') return 'dagengren';
   return normalizeCharacterId(id, 'cn');
 }
 

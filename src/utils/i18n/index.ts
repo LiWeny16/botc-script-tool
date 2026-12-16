@@ -1,22 +1,19 @@
 import { isAdditionalLanguage, type AdditionalLanguage, type Language } from '../languages';
 
-import { cn as cnCommon, en as enCommon, es as esCommon } from './common';
-import { cn as cnApp, en as enApp, es as esApp } from './app';
-import { cn as cnInput, en as enInput, es as esInput, de as deInput } from './input';
-import { cn as cnScript, en as enScript, es as esScript, de as deScript } from './script';
-import { cn as cnRepo, en as enRepo, es as esRepo } from './repo';
-import { cn as cnAbout, en as enAbout, es as esAbout } from './about';
-import { cn as cnCharacter, en as enCharacter, es as esCharacter, de as deCharacter } from './character';
-import { cn as cnUi, en as enUi, es as esUi, de as deUi } from './ui';
-import { cn as cnSecondPage, en as enSecondPage, es as esSecondPage } from './secondPage';
-import { cn as cnImageGen, en as enImageGen, es as esImageGen } from './imageGen';
-import { cn as cnCloud, en as enCloud, es as esCloud } from './cloud';
-import { cn as cnAgent, en as enAgent, es as esAgent, de as deAgent } from './agent';
-import { legacyPacks } from './legacyPacks';
+import { cn as cnCommon, en as enCommon } from './common';
+import { cn as cnApp, en as enApp } from './app';
+import { cn as cnInput, en as enInput } from './input';
+import { cn as cnScript, en as enScript } from './script';
+import { cn as cnRepo, en as enRepo } from './repo';
+import { cn as cnAbout, en as enAbout } from './about';
+import { cn as cnCharacter, en as enCharacter } from './character';
+import { cn as cnUi, en as enUi } from './ui';
+import { cn as cnSecondPage, en as enSecondPage } from './secondPage';
+import { cn as cnImageGen, en as enImageGen } from './imageGen';
+import { cn as cnCloud, en as enCloud } from './cloud';
+import { cn as cnAgent, en as enAgent } from './agent';
 import siteCn from './locales/site-cn.json';
 import siteEn from './locales/site-en.json';
-import siteEs from './locales/site-es.json';
-import siteDe from './locales/site-de.json';
 
 const cn = {
   ...cnCommon,
@@ -52,47 +49,20 @@ const en = {
   'dialog.unlockModeTitle': 'Unlock edit mode',
 } as const;
 
-const es = {
-  ...esCommon,
-  ...esApp,
-  ...esInput,
-  ...esScript,
-  ...esRepo,
-  ...esAbout,
-  ...esCharacter,
-  ...esUi,
-  ...esSecondPage,
-  ...esImageGen,
-  ...esCloud,
-  ...esAgent,
-  ...legacyPacks.es.ui,
-  ...siteEs,
-} as const;
-
 export type TranslationKey = keyof typeof cn;
-
-const de = {
-  ...en,
-  ...deInput,
-  ...deScript,
-  ...deCharacter,
-  ...deUi,
-  ...deAgent,
-  ...legacyPacks.de.ui,
-  ...siteDe,
-};
 
 export const translations: Record<Language, Partial<Record<TranslationKey, string>>> = {
   cn,
   en,
-  es,
-  de,
+  es: {}, de: {},
   ja: {}, fr: {}, ko: {}, ru: {}, pl: {}, th: {}, vi: {},
 };
 
 // Vite turns these into content-hashed assets in production. Fetching rather
 // than importing allows a failed network request to be retried in the browser.
 const uiUrls: Record<AdditionalLanguage, URL> = {
+  es: new URL('./locales/es.json', import.meta.url),
+  de: new URL('./locales/de.json', import.meta.url),
   ja: new URL('./locales/ja.json', import.meta.url),
   fr: new URL('./locales/fr.json', import.meta.url),
   ko: new URL('./locales/ko.json', import.meta.url),
@@ -103,6 +73,8 @@ const uiUrls: Record<AdditionalLanguage, URL> = {
 };
 
 const siteUrls: Record<AdditionalLanguage, URL> = {
+  es: new URL('./locales/site-es.json', import.meta.url),
+  de: new URL('./locales/site-de.json', import.meta.url),
   ja: new URL('./locales/site-ja.json', import.meta.url),
   fr: new URL('./locales/site-fr.json', import.meta.url),
   ko: new URL('./locales/site-ko.json', import.meta.url),

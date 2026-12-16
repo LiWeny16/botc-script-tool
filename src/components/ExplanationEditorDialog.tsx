@@ -22,12 +22,6 @@ const labels: Partial<Record<Language, Record<string, string>>> = {
   cn: { title: '编辑说明', font: '字体', size: '字号', customSize: '自定义字号', bold: '加粗', italic: '斜体', underline: '下划线', strike: '删除线',
     left: '左对齐', center: '居中对齐', right: '右对齐', justify: '两端对齐', bullets: '项目符号', numbers: '编号列表',
     color: '文字颜色', highlight: '高亮颜色', undo: '撤销', redo: '重做', clear: '清除格式', editor: '说明内容' },
-  es: { title: 'Editar explicación', font: 'Fuente', size: 'Tamaño', customSize: 'Tamaño personalizado', bold: 'Negrita', italic: 'Cursiva', underline: 'Subrayado', strike: 'Tachado',
-    left: 'Alinear a la izquierda', center: 'Centrar', right: 'Alinear a la derecha', justify: 'Justificar', bullets: 'Viñetas', numbers: 'Lista numerada',
-    color: 'Color del texto', highlight: 'Color de resaltado', undo: 'Deshacer', redo: 'Rehacer', clear: 'Borrar formato', editor: 'Texto de explicación' },
-  de: { title: 'Erklärung bearbeiten', font: 'Schriftart', size: 'Schriftgröße', customSize: 'Eigene Schriftgröße', bold: 'Fett', italic: 'Kursiv', underline: 'Unterstrichen', strike: 'Durchgestrichen',
-    left: 'Linksbündig', center: 'Zentrieren', right: 'Rechtsbündig', justify: 'Blocksatz', bullets: 'Aufzählung', numbers: 'Nummerierung',
-    color: 'Textfarbe', highlight: 'Hervorhebungsfarbe', undo: 'Rückgängig', redo: 'Wiederholen', clear: 'Formatierung entfernen', editor: 'Erklärungstext' },
 };
 
 const buttonSx = { width: 34, height: 34, borderRadius: 1, color: '#465f4c', '&:hover': { backgroundColor: 'rgba(96,121,99,.12)' } } as const;

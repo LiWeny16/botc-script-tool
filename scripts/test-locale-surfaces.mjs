@@ -5,7 +5,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { chromium } from 'playwright';
 
 const base = new URL(process.env.BASE_URL || 'http://127.0.0.1:5318/');
-const languages = { ja: 'ja', fr: 'fr', ko: 'ko', ru: 'ru', pl: 'pl', th: 'th', vi: 'vi' };
+const languages = { es: 'es', de: 'de', ja: 'ja', fr: 'fr', ko: 'ko', ru: 'ru', pl: 'pl', th: 'th', vi: 'vi' };
 const packs = Object.fromEntries(await Promise.all(Object.keys(languages).map(async lang => [lang,
   JSON.parse(await readFile(new URL(`../src/utils/i18n/locales/${lang}.json`, import.meta.url), 'utf8'))])));
 const names = JSON.parse(await readFile(new URL('../src/data/locales/game-names.json', import.meta.url), 'utf8'));

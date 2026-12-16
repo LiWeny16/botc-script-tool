@@ -11,10 +11,9 @@ export const DEFAULT_FIRSTNIGHT_ICON_INDEXES = [0.001, 0.002, 0.003];
 export const DEFAULT_OTHERNIGHT_ICON_INDEXES = [0.001];
 import {
   CHARACTERS,
-  getAllCharacterDictionaries,
   getCharacterDictionary,
   getCharacterInDictionary,
-  findIdInDictionary,
+  resolveCharacterName,
   hasJinx,
   getJinx,
 } from '../data';
@@ -46,30 +45,6 @@ function normalizeImageUrl(image: unknown): string | undefined {
   return undefined;
 }
 
-/**
- * Find character ID by character name
- * @param name Character name (Chinese or English)
- * @param charactersDict Character dictionary
- * @param language Current language
- * @returns Found character ID, or null if not found
- */
-function findCharacterIdByName(
-  name: string,
-  charactersDict: Record<string, Character>,
-  language: Language = 'cn',
-): string | null {
-  const localId = findIdInDictionary(charactersDict, name);
-  if (localId) return localId;
-  for (const [sourceLanguage, sourceDict] of getAllCharacterDictionaries()) {
-    if (sourceLanguage === language) continue;
-    const sourceId = findIdInDictionary(sourceDict, name);
-    if (!sourceId) continue;
-    const foundChar = getCharacterInDictionary(charactersDict, sourceId);
-    if (foundChar) return foundChar.id;
-  }
-
-  return null;
-}
 
 /**
  * Get the night order numeric values for a character
@@ -165,13 +140,13 @@ function getCharacterDictKey(
     // 2. If id lookup fails, try name lookup (fallback strategy)
     if (item.name && typeof item.name === 'string') {
       // 2.1 First try name lookup in current language dictionary, then cross-language fallback
-      const idByName = findCharacterIdByName(item.name, charactersDict, language);
+      const idByName = resolveCharacterName(item.name, charactersDict);
       if (idByName) {
         return { dictKey: idByName, found: true };
       }
 
       // 2.2 Try to find by name in Chinese dictionary (may be a Chinese name), then convert to English ID
-      const cnId = findCharacterIdByName(item.name, CHARACTERS, 'cn');
+      const cnId = resolveCharacterName(item.name, CHARACTERS);
       if (cnId) {
         // Convert Chinese ID to English ID
         const enFound = getCharacterInDictionary(charactersDict, cnId);
@@ -202,7 +177,7 @@ function getCharacterDictKey(
 
   // 2. If id lookup fails, try name lookup (fallback strategy)
   if (item.name && typeof item.name === 'string') {
-    const foundId = findCharacterIdByName(item.name, charactersDict, language);
+    const foundId = resolveCharacterName(item.name, charactersDict);
     if (foundId) {
       return { dictKey: foundId, found: true };
     }

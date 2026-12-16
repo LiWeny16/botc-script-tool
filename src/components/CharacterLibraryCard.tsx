@@ -34,6 +34,7 @@ import CharacterImage from './CharacterImage';
 import type { Character } from '../types';
 import { THEME_COLORS } from '../theme/colors';
 import { configStore } from '../stores/ConfigStore';
+import { localizedSearchNames } from '../data/gameLocale';
 import { PINYIN_MAP } from '../data/utils/pinyinMap';
 
 // 剧本系列 → 颜色组合(背景色/前景色)
@@ -351,7 +352,8 @@ const CharacterLibraryCard = observer(({
         Object.entries(charactersByTeam).forEach(([team, characters]) => {
             const teamKey = team as keyof typeof filtered;
             filtered[teamKey] = characters.filter((char) => {
-                const nameMatch = char.name.toLowerCase().includes(term);
+                const nameMatch = char.name.toLowerCase().includes(term)
+                    || localizedSearchNames(char.id).some(name => name.toLowerCase().includes(term));
                 const abilityMatch = char.ability.toLowerCase().includes(term);
                 const pinyinMatch = PINYIN_MAP[char.name]?.includes(term);
                 const idMatch = char.id.toLowerCase().includes(term);

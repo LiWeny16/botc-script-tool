@@ -1,6 +1,5 @@
 import { isAdditionalLanguage, type Language } from './languages';
 import { localePacks } from './i18n/localePacks';
-import { legacyPacks } from './i18n/legacyPacks';
 
 const en = {
   add: 'Add footer component', title: 'Footer components', tower1: 'Left tower', tower2: 'Floral ornament', town: 'Town silhouette',
@@ -21,10 +20,7 @@ const cn: typeof en = {
   legendDefault: '* 不含首夜', listDefault: '说明列表', rowDefault: '新条目',
   invalidFile: '请选择不超过 2MB 的图片。', exists: '已添加', move: '拖动移动', resize: '拖动边框调整大小',
 };
-const es: typeof en = { ...en, add: 'Añadir componente inferior', title: 'Componentes inferiores', tower1: 'Torre izquierda', tower2: 'Adorno floral', town: 'Silueta de la ciudad', image: 'Subir imagen', legend: 'Aviso de primera noche', explanation: 'Explicación', state: 'Explicación de veneno y ebriedad', madness: 'Explicación de locura', list: 'Lista personalizada', active: 'Componentes añadidos', close: 'Cerrar', edit: 'Editar', remove: 'Eliminar', content: 'Texto', heading: 'Título', description: 'Descripción', columns: 'Columnas', one: 'Una columna', two: 'Dos columnas', rows: 'Elementos', addRow: 'Añadir elemento', icon: 'Subir icono', save: 'Guardar', cancel: 'Cancelar', legendDefault: '* Excepto la 1.ª noche' };
-const de: typeof en = { ...en, add: 'Element unten hinzufügen', title: 'Untere Elemente', tower1: 'Linker Turm', tower2: 'Blumenschmuck', town: 'Stadtsilhouette', image: 'Bild hochladen', legend: 'Hinweis zur ersten Nacht', explanation: 'Erklärung', state: 'Erklärung: Vergiftung / Trunkenheit', madness: 'Erklärung: Wahnsinn', list: 'Eigene Erklärungsliste', active: 'Hinzugefügte Elemente', close: 'Schließen', edit: 'Bearbeiten', remove: 'Löschen', content: 'Text', heading: 'Titel', description: 'Beschreibung', columns: 'Spalten', one: 'Eine Spalte', two: 'Zwei Spalten', rows: 'Listeneinträge', addRow: 'Eintrag hinzufügen', icon: 'Symbol hochladen', save: 'Speichern', cancel: 'Abbrechen', legendDefault: '* Außer in der 1. Nacht' };
 export const footerText = (language: Language): typeof en => {
   if (isAdditionalLanguage(language)) return localePacks[language].footerText;
-  const original = { cn, en, es, de }[language] || en;
-  return language === 'es' || language === 'de' ? { ...original, ...legacyPacks[language].footerText } : original;
+  return language === 'cn' ? cn : en;
 };

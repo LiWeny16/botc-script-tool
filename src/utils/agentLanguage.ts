@@ -1,6 +1,5 @@
 import { translations, type TranslationKey } from './i18n/index';
 import { localePacks } from './i18n/localePacks';
-import { legacyPacks } from './i18n/legacyPacks';
 import { isAdditionalLanguage, type Language } from './languages';
 
 const searchTerms = {
@@ -24,9 +23,9 @@ const normalize = (value: string) => value.normalize('NFC').toLowerCase().trim()
 /** Use localized words only to route a request, never as evidence of game rules. */
 export function localizedAgentRoute(question: string, language: Language) {
   const none = { casual: false, mutation: false, editor: false, rules: false, currentScript: false, query: '' };
-  if (!isAdditionalLanguage(language) && language !== 'de' && language !== 'es') return none;
+  if (!isAdditionalLanguage(language)) return none;
   const text = normalize(question);
-  const terms = (isAdditionalLanguage(language) ? localePacks[language] : legacyPacks[language]).terms as Record<string, string>;
+  const terms = localePacks[language].terms as Record<string, string>;
   const has = (key: string) => {
     const term = normalize(terms[key] || '');
     if (term.length < 2) return false;

@@ -12,13 +12,12 @@ const locales = {
   ja: ['日本語', '日本語', 'ja'], fr: ['Français', 'Français', 'fr'], ko: ['한국어', '한국어', 'ko'],
   ru: ['Русский', 'Русский', 'ru'], pl: ['Polski', 'Polski', 'pl'], th: ['ไทย', 'ไทย', 'th'], vi: ['Tiếng Việt', 'Tiếng Việt', 'vi'],
 };
-const additional = ['ja', 'fr', 'ko', 'ru', 'pl', 'th', 'vi'];
+const additional = ['de','es','ja', 'fr', 'ko', 'ru', 'pl', 'th', 'vi'];
 const packs = Object.fromEntries(await Promise.all(additional.map(async lang => [lang,
   JSON.parse(await readFile(new URL(`../src/utils/i18n/locales/${lang}.json`, import.meta.url), 'utf8'))])));
 const generatedNames = JSON.parse(await readFile(new URL('../src/data/locales/game-names.json', import.meta.url), 'utf8'));
 const roleNames = {
   cn: { imp: '小恶魔', angel: '天使', gardener: '园丁' }, en: { imp: 'Imp', angel: 'Angel', gardener: 'Gardener' },
-  es: { imp: 'Diablillo', angel: 'Ángel', gardener: 'Jardinero' }, de: { imp: 'Teufel', angel: 'Engel', gardener: 'Gärtner' },
   ...Object.fromEntries(additional.map(lang => [lang, { imp: generatedNames[lang].imp,
     angel: generatedNames[lang].angel, gardener: generatedNames[lang].gardener_loric }])),
 };
@@ -30,11 +29,6 @@ for (const name of modules) {
   const module = { exports: {} };
   new Function('module', 'exports', js)(module, module.exports);
   for (const lang of Object.keys(tables)) Object.assign(tables[lang], module.exports[lang] || {});
-}
-for (const lang of ['de', 'es']) {
-  const patch = JSON.parse(await readFile(new URL(`../src/utils/i18n/locales/legacy-${lang}.json`, import.meta.url), 'utf8'));
-  if (lang === 'de') tables.de = { ...tables.en, ...tables.de };
-  Object.assign(tables[lang], patch.ui);
 }
 for (const lang of additional) tables[lang] = packs[lang].ui;
 for (const lang of Object.keys(locales)) Object.assign(tables[lang], JSON.parse(await readFile(new URL(`../src/utils/i18n/locales/site-${lang}.json`, import.meta.url), 'utf8')));

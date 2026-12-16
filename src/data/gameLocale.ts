@@ -1,26 +1,17 @@
 import { isAdditionalLanguage, type AdditionalLanguage, type Language } from '../utils/languages';
 import type { CharacterLocale } from './characterBuilder';
+import oldNames from './locales/game-aliases.json';
 import namesData from './locales/game-names.json';
-import legacyData from './locales/game-legacy.json';
 
 export interface GameLocalePack {
   characters: Record<string, Partial<CharacterLocale>>;
   jinx: Record<string, Record<string, { reason?: string; reasonLegacy?: string }>>;
 }
 
-export type LegacyGameLanguage = 'de' | 'es';
-export interface LegacyGameSupplement {
-  values: Record<string, string>;
-  /** Exact existing values known to be mismatched or contain an unresolved placeholder. */
-  unsafe: Record<string, string>;
-}
-
-export function getLegacyGameSupplement(language: LegacyGameLanguage): LegacyGameSupplement {
-  return legacyData[language] as LegacyGameSupplement;
-}
-
 const names = namesData as Record<AdditionalLanguage, Record<string, string>>;
 const loaders: Record<AdditionalLanguage, () => Promise<GameLocalePack>> = {
+  de: () => import('./locales/game-de.json').then(module => module.default as GameLocalePack),
+  es: () => import('./locales/game-es.json').then(module => module.default as GameLocalePack),
   ja: () => import('./locales/game-ja.json').then(module => module.default as GameLocalePack),
   fr: () => import('./locales/game-fr.json').then(module => module.default as GameLocalePack),
   ko: () => import('./locales/game-ko.json').then(module => module.default as GameLocalePack),
@@ -48,7 +39,22 @@ export function getGameLocale(language: Language): GameLocalePack | undefined {
   return isAdditionalLanguage(language) ? loaded[language] : undefined;
 }
 
-/** Names are kept separate so cross-language lookup does not load seven full rule packs. */
+/** Names are kept separate so cross-language lookup does not load all full rule packs. */
 export function getGameNames(language: AdditionalLanguage): Record<string, string> {
   return names[language];
+}
+
+// Historical names are for discovery only. They can refer to a different role today.
+const searchIndex = new Map<string, Set<string>>();
+for (const language of Object.keys(names) as AdditionalLanguage[]) {
+  const aliases: Record<string, string[]> = oldNames[language];
+  for (const [id, name] of Object.entries(names[language])) {
+    const terms = searchIndex.get(id) ?? new Set<string>();
+    terms.add(name);
+    for (const alias of aliases[id] ?? []) terms.add(alias);
+    searchIndex.set(id, terms);
+  }
+}
+export function localizedSearchNames(id: string): string[] {
+  return Array.from(searchIndex.get(id) ?? []);
 }

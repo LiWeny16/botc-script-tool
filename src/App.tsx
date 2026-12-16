@@ -19,7 +19,6 @@ import { observer } from 'mobx-react-lite';
 import type { Script, Character, FooterComponent, RichTextDocument } from './types';
 import { isAdditionalLanguage, LANGUAGE_LABELS, type Language } from './utils/languages';
 import { localePacks } from './utils/i18n/localePacks';
-import { legacyPacks } from './utils/i18n/legacyPacks';
 import { siteText } from './utils/siteText';
 import InputPanel from './components/InputPanel';
 import ShareDialog from './components/ShareDialog';
@@ -44,7 +43,7 @@ import { DEFAULT_EXPLANATION_WIDTH, withDefaultFooterComponents } from './utils/
 import { configStore } from './stores/ConfigStore';
 import { getSpecialRuleTemplate } from './data/utils/specialRules';
 import { deepStripHtml } from './utils/richTextEditorUtils';
-import { findIdInDictionary, getAllCharacterDictionaries, getCharacterDictionary, getCharacterInDictionary } from './data';
+import { resolveCharacterName, getAllCharacterDictionaries, getCharacterDictionary, getCharacterInDictionary } from './data';
 import { isSameCharacter } from './data/utils/characterIdMapping';
 import UISettingsDrawer from './components/UISettingsDrawer';
 import TowerImageDialog from './components/TowerImageDialog';
@@ -236,8 +235,7 @@ const App = observer(() => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const { t, language } = useTranslation();
-  const editorCopy = isAdditionalLanguage(language) ? localePacks[language].editor
-    : language === 'de' || language === 'es' ? legacyPacks[language].editor : undefined;
+  const editorCopy = isAdditionalLanguage(language) ? localePacks[language].editor : undefined;
   const [shareDialogOpen, setShareDialogOpen] = useState<boolean>(false);
   const [editDialogOpen, setEditDialogOpen] = useState<boolean>(false);
   const [editingCharacter, setEditingCharacter] = useState<Character | null>(null);
@@ -350,18 +348,13 @@ const App = observer(() => {
           // Save to localStorage
           const stored = localStorage.getItem('botc-script-data');
           if (stored) {
-            const message = editorCopy?.saved ?? (language === 'cn'
-              ? `Saved to local storage`
-              : language === 'es'
-                ? `Guardado en almacenamiento local`
-                : `Saved to local storage`);
+            const message = editorCopy?.saved ?? 'Saved to local storage';
             showSaveAlert(message, 2500);
           }
 
           // Cloud auto-save (if logged in)
           if (authStore.isLoggedIn) {
-            const title = scriptStore.script?.title || (isAdditionalLanguage(language) ? localePacks[language].editor.defaultScriptTitle
-              : language === 'de' || language === 'es' ? t('site.untitledProject') : 'Untitled');
+            const title = scriptStore.script?.title || editorCopy?.defaultScriptTitle || 'Untitled';
             saveScript(title, jsonToSave).then(result => {
               if (result.ok) {
                 const msg = editorCopy?.synced ?? '☁ Saved to cloud';
@@ -371,20 +364,12 @@ const App = observer(() => {
           }
         } catch (error) {
           console.error('JSON format error:', error);
-          const message = editorCopy?.invalidJson ?? (language === 'cn'
-            ? '✗ Invalid JSON format'
-            : language === 'es'
-              ? '✗ Formato JSON no válido'
-              : '✗ Invalid JSON format');
+          const message = editorCopy?.invalidJson ?? '✗ Invalid JSON format';
           alertUseMui(message, 2500, { kind: 'error' });
         }
       } else {
         console.log('No JSON data to save');
-        const message = editorCopy?.empty ?? (language === 'cn'
-          ? '⚠ No JSON to save'
-          : language === 'es'
-            ? '⚠ No hay JSON para guardar'
-            : '⚠ No JSON to save');
+        const message = editorCopy?.empty ?? '⚠ No JSON to save';
         alertUseMui(message, 2000, { kind: 'warning' });
       }
     };
@@ -802,14 +787,14 @@ const App = observer(() => {
             'cn': 'New Rule',
             'en': 'New Rule',
             'es': 'Nueva regla',
-            ...((isAdditionalLanguage(language) || language === 'de') && editorCopy?.newRule ? { [language]: editorCopy.newRule } : {}),
+            ...(isAdditionalLanguage(language) && editorCopy?.newRule ? { [language]: editorCopy.newRule } : {}),
           },
           team: "special_rule",
           content: {
             'cn': 'Enter rule content...',
             'en': 'Enter rule content...',
             'es': 'Introduce el contenido de la regla...',
-            ...((isAdditionalLanguage(language) || language === 'de') && editorCopy?.blankRule ? { [language]: editorCopy.blankRule } : {}),
+            ...(isAdditionalLanguage(language) && editorCopy?.blankRule ? { [language]: editorCopy.blankRule } : {}),
           },
           sourceType: 'special_rule' as const,
           sourceIndex: 0,
@@ -883,14 +868,8 @@ const App = observer(() => {
         if (byId) return byId;
 
         if (itemObj.name && typeof itemObj.name === 'string') {
-          const currentId = findIdInDictionary(currentDict, itemObj.name);
+          const currentId = resolveCharacterName(itemObj.name, currentDict);
           if (currentId !== null) return currentDict[currentId];
-          for (const [, dict] of getAllCharacterDictionaries()) {
-            const id = findIdInDictionary(dict, itemObj.name);
-            if (id === null) continue;
-            const translated = getCharacterInDictionary(currentDict, dict[id].id);
-            if (translated) return translated;
-          }
         }
 
         return null;
@@ -1010,10 +989,8 @@ const App = observer(() => {
 
         // Name lookup is a fallback for older files without a recognized ID.
         if (itemObj.name && typeof itemObj.name === 'string') {
-          for (const [, dict] of allDictionaries) {
-            const id = findIdInDictionary(dict, itemObj.name);
-            if (id !== null) return { found: true, id };
-          }
+          const id = resolveCharacterName(itemObj.name, getCharacterDictionary(language));
+          if (id !== null) return { found: true, id };
         }
 
         return { found: false };

@@ -1,3 +1,4 @@
+import { localizedSearchNames } from '../data/gameLocale';
 import { getAllCharacterDictionaries, getCharacterDictionary, getCharacterInDictionary } from '../data/canonicalCharacters';
 import { PINYIN_MAP } from '../data/utils/pinyinMap';
 import { CHARACTER_ALIASES } from '../data/utils/characterAliases';
@@ -46,7 +47,7 @@ export function findRoles(query: string): Role[] {
   // Prefer full, longest names. For example 小恶魔 must not also match 恶魔.
   const matches = index.flatMap(role => {
     const alias = CHARACTER_ALIASES[role.id];
-    const names = [...role.names, ...(alias?.cn ?? []), ...(alias?.en ?? []), PINYIN_MAP[role.cn]].filter(Boolean);
+    const names = [...role.names, ...localizedSearchNames(role.id), ...(alias?.cn ?? []), ...(alias?.en ?? []), PINYIN_MAP[role.cn]].filter(Boolean);
     return names.flatMap(raw => {
       const name = raw.normalize('NFC').toLowerCase().replaceAll('’', "'");
       const exact = name === q;

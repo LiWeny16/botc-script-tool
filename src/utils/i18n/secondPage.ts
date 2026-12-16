@@ -21,15 +21,3 @@ export const en = {
   'playerTable.minion': 'Minion',
   'playerTable.demon': 'Demon',
 } as const;
-
-export const es: Partial<Record<keyof typeof cn, string>> = {
-  'secondPage.addComponent': 'Añadir componente',
-  'secondPage.title': 'Título de la segunda página',
-  'secondPage.playerTable1': 'Tabla de configuración de jugadores (estándar)',
-  'secondPage.playerTable2': 'Tabla de configuración de jugadores (6-9 jugadores)',
-  'playerTable.playerCount': 'Jugadores',
-  'playerTable.townsfolk': 'Aldeanos',
-  'playerTable.outsider': 'Forasteros',
-  'playerTable.minion': 'Esbirros',
-  'playerTable.demon': 'Demonios',
-};

@@ -38,6 +38,9 @@ jobs:
       - name: Lint
         run: pnpm lint --max-warnings 200
 
+      - name: Check localized data and independent base dictionaries
+        run: pnpm locales:check
+
       - name: Type check
         run: pnpm exec tsc --noEmit
 

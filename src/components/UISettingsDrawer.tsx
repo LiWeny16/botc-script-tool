@@ -41,7 +41,6 @@ import { appTheme } from '../theme/appTheme';
 import { useTranslation } from '../utils/i18n';
 import { isAdditionalLanguage } from '../utils/languages';
 import { localePacks } from '../utils/i18n/localePacks';
-import { legacyPacks } from '../utils/i18n/legacyPacks';
 import { isScriptThemeId, SCRIPT_THEME_IDS, SCRIPT_THEME_LABELS } from '../theme/scriptThemes';
 import FontUploader from './FontUploader';
 import { JinxBackgroundSetting } from './JinxBackgroundSetting';
@@ -67,8 +66,6 @@ const UISettingsDrawer = observer(({ open, onClose, onOpenTowerImageDialog }: UI
   const setTitleContentGap = (value: number, persist: boolean) => uiConfigStore.setTitleContentGap(referenceHeader ? configuredReferenceHeaderGap(value) : value, { persist });
   const towerCopy = isAdditionalLanguage(language)
     ? localePacks[language].editor
-    : language === 'de' || language === 'es'
-      ? { tower: legacyPacks[language].editor.tower || 'Tower Images', towerManager: legacyPacks[language].editor.towerManager || 'Manage Tower Images' }
     : { tower: 'Tower Images', towerManager: 'Manage Tower Images' };
   const [isPinned, setIsPinned] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');

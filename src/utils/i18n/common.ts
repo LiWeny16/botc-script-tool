@@ -43,26 +43,3 @@ export const en = {
   'towerImage.invalidFileType': 'Please select an image file',
   'towerImage.fileTooLarge': 'Image size cannot exceed 2MB',
 } as const;
-
-export const es: Partial<Record<keyof typeof cn, string>> = {
-  'common.back': 'Volver',
-  'common.loading': 'Cargando...',
-  'common.confirm': 'Confirmar',
-  'common.cancel': 'Cancelar',
-  'common.close': 'Cerrar',
-  'common.success': 'Éxito',
-  'common.error': 'Error',
-  'common.warning': 'Aviso',
-  'common.save': 'Guardar',
-  'common.example': 'Ejemplo: ',
-  'common.comingSoon': 'Próximamente',
-  'common.backToTypeSelection': '← Volver al tipo de regla',
-  'addCustomRule.templateHint': 'Elige una plantilla o añade una regla en blanco',
-  'addCustomRule.blankRule': 'Regla en blanco',
-  'addCustomRule.blankRuleDesc': 'Crear desde cero',
-  'dialog.resetFailed': 'Error al restablecer, actualiza la página e inténtalo de nuevo',
-  'upload.browserNotSupported': 'Tu navegador no admite la sincronización de archivos. Usa la última versión de Chrome/Edge',
-  'upload.syncStartFailed': 'Error al iniciar la sincronización de archivos, inténtalo de nuevo',
-  'towerImage.invalidFileType': 'Selecciona un archivo de imagen',
-  'towerImage.fileTooLarge': 'El tamaño de la imagen no puede superar 2 MB',
-};

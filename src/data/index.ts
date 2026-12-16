@@ -5,12 +5,12 @@
 export {
   CHARACTERS,
   CHARACTERS_EN,
-  CHARACTERS_ES,
   getCharacterDictionary,
   getAllCharacterDictionaries,
   getMergedCharacterDictionary,
   getCharacterInDictionary,
   findIdInDictionary,
+  resolveCharacterName,
 } from './canonicalCharacters';
 
 // Jinx data exports

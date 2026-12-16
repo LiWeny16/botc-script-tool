@@ -1,0 +1,973 @@
+{
+  "roles": {
+    "acrobat": {
+      "ability": "Mỗi đêm*, chọn một người: nếu họ đang hoặc trở nên say rượu hoặc trúng độc tối nay, bạn chết.",
+      "name": "Nghệ Sĩ Xiếc"
+    },
+    "alchemist": {
+      "ability": "Bạn có năng lực của Tay Sai. Khi dùng nó, Người kể chuyện có thể nhắc bạn đưa ra lựa chọn khác.",
+      "name": "Nhà Giả Kim"
+    },
+    "alhadikhia": {
+      "ability": "Mỗi đêm*, bạn có thể chọn 3 người (mọi người biết là ai): mỗi người bí mật chọn được sống hay chết, nhưng nếu tất cả sống, tất cả chết.",
+      "name": "Al-Hadikhia"
+    },
+    "alsaahir": {
+      "ability": "Mỗi ngày, nếu bạn công khai đoán (những) ai là Tay Sai và (những) ai là Ác Quỷ, phe tốt thắng.",
+      "name": "Nhà Tiên Đoán"
+    },
+    "amnesiac": {
+      "ability": "Bạn không biết bạn có năng lực gì. Mỗi ngày, bí mật đoán nó là gì: bạn biết độ chính xác của bạn.",
+      "name": "Người Đãng Trí"
+    },
+    "angel": {
+      "ability": "Điều xấu có thể xảy ra với người chịu trách nhiệm cho cái chết của người mới.",
+      "name": "Thiên Thần"
+    },
+    "apprentice": {
+      "ability": "Trong đêm đầu tiên của bạn, bạn nhận được năng lực của Dân làng (nếu là người tốt), hoặc năng lực của Tay Sai (nếu là người xấu).",
+      "first": "Cho xem token *BẠN LÀ*, và token Dân làng hoặc Tay sai. Thay thế token Tập sự với Dân làng hoặc Tay Sai. :reminder:",
+      "name": "Tập Sự"
+    },
+    "artist": {
+      "ability": "Một lần trong trò chơi, trong ngày, bí mật hỏi Người kể chuyện một câu hỏi đúng/sai bất kỳ.",
+      "name": "Họa Sĩ"
+    },
+    "assassin": {
+      "ability": "Một lần trong trò chơi, trong đêm*, chọn một người: họ chết, ngay cả khi có lý do họ không chết được.",
+      "name": "Sát Thủ"
+    },
+    "atheist": {
+      "ability": "Người kể chuyện có thể phá vỡ luật chơi, và nếu bị hành quyết, phe tốt thắng, ngay cả khi bạn chết. [Không có nhân vật phe xấu]",
+      "name": "Kẻ Vô Thần"
+    },
+    "balloonist": {
+      "ability": "Mỗi đêm, bạn biết một người chơi khác loại nhân vật với người đêm trước. [+0 hoặc +1 Ngoại lai]",
+      "name": "Khí Cầu Gia"
+    },
+    "banshee": {
+      "ability": "Nếu Ác Quỷ giết bạn, mọi người biết điều này. Từ bây giờ, bạn có thể biểu quyết hai lần mỗi ngày và bỏ hai phiếu cho mỗi biểu quyết.",
+      "name": "Ma Nữ"
+    },
+    "barber": {
+      "ability": "Nếu bạn chết sáng hoặc tối nay, Ác Quỷ có thể chọn hoán đổi nhân vật hai người (không phải Ác Quỷ khác).",
+      "name": "Thợ Tóc"
+    },
+    "barista": {
+      "ability": "Mỗi đêm, đến hoàng hôn, 1) một người chơi trở nên tỉnh táo, khỏe mạnh & nhận thông tin đúng, hoặc 2) năng lực của họ hoạt động hai lần. Họ biết là cái nào.",
+      "name": "Người Phục Vụ"
+    },
+    "baron": {
+      "ability": "Có thêm Ngoại lai trong trò chơi. [+2 Ngoại lai]",
+      "name": "Nam Tước"
+    },
+    "beggar": {
+      "ability": "Bạn phải dùng dấu phiếu để bỏ phiếu. Nếu người chết đưa phiếu của họ cho bạn, bạn biết phe của họ. Bạn luôn tính táo và khỏe mạnh.",
+      "name": "Kẻ Ăn Xin"
+    },
+    "bigwig": {
+      "ability": "Mỗi người bị biểu quyết chọn một người: đến khi bỏ phiếu, chỉ họ có quyền nói & họ điên người bị biểu quyết đó là người tốt hoặc họ có thể chết.",
+      "name": "Quan Lớn"
+    },
+    "bishop": {
+      "ability": "Chỉ có Người kể chuyện có quyền biểu quyết. Ít nhất 1 người chơi khác phe phải bị biểu quyết mỗi ngày.",
+      "name": "Giám Mục"
+    },
+    "boffin": {
+      "ability": "Ác Quỷ (ngay cả khi say rượu hoặc trúng độc) có năng lực của nhân vật tốt ngoài trò chơi. Hai bạn biết là năng lực nào.",
+      "name": "Nhà Nghiên Cứu"
+    },
+    "bonecollector": {
+      "ability": "Một lần trong trò chơi, trong đêm*, chọn một người chết: họ được hồi năng lực của họ đến hoàng hôn.",
+      "name": "Kẻ Tầm Xương"
+    },
+    "boomdandy": {
+      "ability": "Nếu bạn bị hành quyết, tất cả trừ 3 người chơi chết. Sau khi đếm ngược từ 10 xuống 1, người có nhiều người chỉ nhất, chết.",
+      "name": "Kẻ Ôm Bom"
+    },
+    "bootlegger": {
+      "ability": "Kịch bản này có nhân vật hoặc luật tự chế.",
+      "name": "Kẻ Buôn Lậu"
+    },
+    "bountyhunter": {
+      "ability": "Bạn bắt đầu biết 1 người xấu. Nếu người bạn biết chết, bạn biết một người xấu khác tối nay. [1 Dân làng là người xấu]",
+      "name": "Thợ Săn Thưởng"
+    },
+    "buddhist": {
+      "ability": "Trong 2 phút đầu mỗi ngày, người chơi gạo cội không được nói.",
+      "name": "Phật Giáo"
+    },
+    "bureaucrat": {
+      "ability": "Mỗi đêm, chọn một người (không phải bạn): phiếu của họ được đếm là 3 phiếu ngày mai.",
+      "name": "Quan Chức"
+    },
+    "butcher": {
+      "ability": "Mỗi ngày, sau hành quyết đầu tiên, bạn có thể biểu quyết lần nữa.",
+      "name": "Người Bán Thịt"
+    },
+    "butler": {
+      "ability": "Mỗi đêm, chọn một người (không phải bạn): ngày mai, bạn chỉ có quyền bỏ phiếu khi họ bỏ phiếu cùng.",
+      "name": "Quản Gia"
+    },
+    "cacklejack": {
+      "ability": "Mỗi ngày, chọn một người: một người khác đổi nhân vật tối nay.",
+      "name": "Kẻ Tài Răng"
+    },
+    "cannibal": {
+      "ability": "Bạn có năng lực của người bị chết vì hành quyết gần nhất. Nếu họ là người xấu, bạn bị trúng độc cho đến khi có người tốt chết vì hành quyết.",
+      "name": "Kẻ Ăn Người"
+    },
+    "cerenovus": {
+      "ability": "Mỗi đêm, chọn một người & một nhân vật tốt: họ phải \"điên\" họ là nhân vật đó sáng mai, hoặc họ có thể bị hành quyết.",
+      "name": "Kẻ Tẩy Não"
+    },
+    "chambermaid": {
+      "ability": "Mỗi đêm, chọn 2 người sống (không phải bạn): bạn biết có bao nhiêu người dậy tối nay vì năng lực của họ.",
+      "name": "Cô Hầu Phòng"
+    },
+    "chef": {
+      "ability": "Bạn bắt đầu biết có bao nhiêu cặp người xấu cạnh nhau.",
+      "name": "Đầu Bếp"
+    },
+    "choirboy": {
+      "ability": "Nếu Ác Quỷ giết Nhà Vua, bạn biết người nào là Ác Quỷ. [+ Nhà Vua]",
+      "name": "Ca Đoàn Nhí"
+    },
+    "clockmaker": {
+      "ability": "Bạn bắt đầu biết có bao nhiêu bước từ Ác Quỷ đến Tay Sai gần nhất.",
+      "name": "Thợ Đồng Hồ"
+    },
+    "courtier": {
+      "ability": "Một lần trong trò chơi, trong đêm, chọn một nhân vật: họ bị say trong 3 đêm & 3 ngày.",
+      "name": "Cận Thần"
+    },
+    "cultleader": {
+      "ability": "Mỗi đêm, bạn trờ thành phe của một hàng xóm còn sống. Nếu tất cả người tốt theo giáo hội của bạn, phe của bạn thắng.",
+      "name": "Trưởng Giáo Hội"
+    },
+    "damsel": {
+      "ability": "Tất cả Tay Sai biết có Thiếu Nữ trong trò chơi. Nếu một Tay Sai công khai đoán bạn (một lần), phe của bạn thua.",
+      "name": "Thiếu Nữ"
+    },
+    "dawn": {
+      "name": "Bình Minh"
+    },
+    "demoninfo": {
+      "name": "Thông Tin Ác Quỷ"
+    },
+    "deusexfiasco": {
+      "ability": "Ít nhất một lần trong trò chơi, Người kể chuyện sẽ mắc lỗi, chỉnh sửa nó, và công khai nhận lỗi.",
+      "name": "Họa Trời"
+    },
+    "deviant": {
+      "ability": "Nếu bạn gây hài sáng nay, bạn không thể chết vì lưu đày.",
+      "name": "Kẻ Bất Thường"
+    },
+    "devilsadvocate": {
+      "ability": "Mỗi ngày, chọn một người sống (khác đêm trước): nếu sáng mai bị hành quyết, họ không chết.",
+      "name": "Kẻ Phản Tín"
+    },
+    "djinn": {
+      "ability": "Sử dụng luật đặc biệt của Thần Đèn. Mọi người biết luật đó là gì.",
+      "name": "Thần Đèn"
+    },
+    "doomsayer": {
+      "ability": "Nếu còn 4 người sống trở lên, mỗi người sống có thể công khai chọn (một lần trong trò chơi) để một người cùng phe mình chết.",
+      "name": "Kẻ Báo Điềm"
+    },
+    "dreamer": {
+      "ability": "Mỗi đêm, chọn một người (không phải bạn hoặc Du khách): bạn biết 1 nhân vật tốt & 1 nhân vật xấu, 1 trong số đó là đúng.",
+      "name": "Mộng Thần"
+    },
+    "drunk": {
+      "ability": "Bạn không biết bạn là Kẻ Say Rượu. Bạn nghĩ mình là một nhân vật Dân làng, nhưng bạn không phải là nó.",
+      "name": "Kẻ Say Rượu"
+    },
+    "duchess": {
+      "ability": "Mỗi ngày, 3 người có thể đến thăm bạn. Trong đêm*, mỗi vị khách được biết bao nhiêu vị khách là người xấu, nhưng 1 trong số đó nhận thông tin sai.",
+      "name": "Nữ Công Tước"
+    },
+    "dusk": {
+      "name": "Hoàng Hôn"
+    },
+    "empath": {
+      "ability": "Mỗi đêm, bạn biết có bao nhiêu trong số 2 hàng xóm còn sống của bạn là người xấu.",
+      "name": "Người Thấu Cảm"
+    },
+    "engineer": {
+      "ability": "Một lần trong trò chơi, trong đêm, chọn những Tay Sai hoặc Ác Quỷ nào có trong trò chơi.",
+      "name": "Kĩ Sư"
+    },
+    "eviltwin": {
+      "ability": "Bạn & một người khác phe biết nhau. Nếu người phe tốt bị hành quyết, phe xấu thắng. Phe tốt không thể thắng nếu hai bạn cùng sống.",
+      "name": "Sinh Đôi Xấu"
+    },
+    "exorcist": {
+      "ability": "Mỗi đêm*, chọn một người (khác đêm trước): Ác Quỷ, nếu được chọn, biết bạn là ai rồi không được dậy vào đêm nay.",
+      "name": "Thầy Trừ Quỷ"
+    },
+    "fanggu": {
+      "ability": "Mỗi đêm*, chọn một người: họ chết. Ngoại lai đầu tiên nhân vật này giết biến thành Fang Gu xấu & bạn chết thay họ. [+1 Ngoại lai]",
+      "name": "Fang Gu"
+    },
+    "farmer": {
+      "ability": "Khi bạn chết trong đêm, một người tốt còn sống biến thành Nông Dân.",
+      "name": "Nông Dân"
+    },
+    "fearmonger": {
+      "ability": "Mỗi đêm, chọn một người: nếu bạn biểu quyết & hành quyết họ, phe của họ thua. Tất cả người chơi biết khi bạn chọn một người mới.",
+      "name": "Kẻ Gây Hãi"
+    },
+    "ferryman": {
+      "ability": "Vào ngày cuối cùng, tất cả người chết được hồi lại dấu phiếu của họ.",
+      "name": "Người Lái Đò"
+    },
+    "fibbin": {
+      "ability": "Một lần trong trò chơi, một người tốt có thể nhận thông tin sai."
+    },
+    "fiddler": {
+      "ability": "Một lần trong trò chơi, Ác Quỷ bí mật chọn một người khác phe: tất cả người chơi chọn ai là người thắng trong hai người.",
+      "name": "Nhạc Sĩ Vĩ Cầm"
+    },
+    "fisherman": {
+      "ability": "Một lần trong trò chơi, trong ngày, gặp Người kể chuyện để được nhận vài lời khuyên để giúp phe của bạn thắng.",
+      "name": "Ngư Dân"
+    },
+    "flowergirl": {
+      "ability": "Mỗi đêm*, bạn biết Ác Quỷ có bỏ phiếu sáng nay không.",
+      "name": "Người Bán Hoa"
+    },
+    "fool": {
+      "ability": "Lần đầu bạn chết, bạn không chết.",
+      "name": "Thằng Ngốc"
+    },
+    "fortuneteller": {
+      "ability": "Mỗi đêm, chọn 2 người: bạn biết trong hai người có Ác Quỷ không. Có một người tốt được bạn nhìn thấy là Ác Quỷ.",
+      "name": "Thầy Bói"
+    },
+    "gambler": {
+      "ability": "Mỗi đêm*, chọn một người & đoán nhân vật của họ: nếu bạn đoán sai, bạn chết.",
+      "name": "Con Bạc"
+    },
+    "gangster": {
+      "ability": "Một lần trong trò chơi, bạn có thể chọn để giết một hàng xóm còn sống, nếu hàng xóm còn lại của bạn đồng ý.",
+      "name": "Giang Hồ"
+    },
+    "gardener": {
+      "ability": "Người kể chuyện chỉ định nhân vật của tất cả người chơi.",
+      "name": "Thợ Làm Vườn"
+    },
+    "general": {
+      "ability": "Mỗi đêm, bạn biết phe Người kể chuyện nghĩ là đang thắng: phe tốt, phe xấu, hay không phe nào.",
+      "name": "Đại Tướng"
+    },
+    "gnome": {
+      "ability": "Tất cả người chơi bắt đầu biết một người cùng phe bạn. Bạn có thể chọn để giết bất kỳ người nào biểu quyết họ.",
+      "name": "Thần Lùn"
+    },
+    "goblin": {
+      "ability": "Nếu bạn công khai nhận là Yêu Tinh khi bị biểu quyết & bị hành quyết hôm đó, phe của bạn thắng.",
+      "name": "Yêu Tinh"
+    },
+    "godfather": {
+      "ability": "Bạn bắt đầu biết những Ngoại lai có trong trò chơi. Nếu 1 trong số đó chết sáng nay, chọn một người tối nay: họ chết. [-1 hoặc +1 Ngoại lai]",
+      "name": "Bố Già"
+    },
+    "godofug": {
+      "ability": "Một mũ Ug. Khi đội mũ Ug, chỉ nói một âm một lúc và giơ hai. Nếu sai, gửi mũ Ug.",
+      "name": "Thần Ug"
+    },
+    "golem": {
+      "ability": "Bạn chỉ có thể biểu quyết một lần trong trò chơi. Khi bạn làm vậy, nếu người bị biểu quyết không phải là Ác Quỷ, họ chết.",
+      "name": "Người Bùn"
+    },
+    "goon": {
+      "ability": "Mỗi đêm, người đầu tiên chọn bạn bằng năng lực của họ bị say rượu đến hoàng hôn. Bạn biến thành phe của họ.",
+      "name": "Kẻ Lưu Manh"
+    },
+    "gossip": {
+      "ability": "Mỗi ngày, bạn có thể công khai đưa ra một mệnh đề. Tối nay, nếu nó đúng, một người chết.",
+      "name": "Bà Tám"
+    },
+    "grandmother": {
+      "ability": "Bạn bắt đầu biết một người tốt & nhân vật của họ. Nếu Ác Quỷ giết họ, bạn chết theo.",
+      "name": "Bà Ngoại"
+    },
+    "gunslinger": {
+      "ability": "Mỗi ngày, sau lần đếm phiếu đầu tiên, bạn có thể chọn một người bỏ phiếu: họ chết.",
+      "name": "Xạ Thủ"
+    },
+    "harlot": {
+      "ability": "Mỗi đêm*, chọn một người sống: nếu họ đồng ý, bạn biết nhân vật của họ, nhưng hai bạn có thể cùng chết.",
+      "name": "Gái Điếm"
+    },
+    "harpy": {
+      "ability": "Mỗi đêm, chọn 2 người: sáng mai, người thứ nhất phải điên rằng người thứ hai là người xấu, hoặc một hoặc cả hai chết.",
+      "name": "Người Chim"
+    },
+    "hatter": {
+      "ability": "Nếu bạn chết sáng hoặc tối nay, Tay Sai & Ác Quỷ có thể chọn Tay Sai & Ác Quỷ mới để biến thành.",
+      "name": "Thợ Làm Mũ"
+    },
+    "hellslibrarian": {
+      "ability": "Điềm xấu có thể xảy ra với người nào nói khi Người kể chuyện cần im lặng.",
+      "name": "Thủ Thư Từ Địa Ngục"
+    },
+    "heretic": {
+      "ability": "Phe nào đáng lẽ thắng sẽ thua và phe nào đáng lẽ thua sẽ thắng, ngay cả khi bạn đã chết.",
+      "name": "Kẻ Dị Giáo"
+    },
+    "hermit": {
+      "ability": "Bạn có năng lực của tất cả Ngoại lai. [-0 hoặc -1 Ngoại lai]",
+      "name": "Ẩn Sĩ"
+    },
+    "highpriestess": {
+      "ability": "Mỗi đêm, biết được người chơi nào Người kể chuyện nghĩ là bạn nên nói chuyện với nhất.",
+      "first": "Chỉ tay vào một người chơi.",
+      "name": "Nữ Tư Tế"
+    },
+    "hindu": {
+      "ability": "4 người chết đầu tiên sẽ được hồi sinh ngay lập tức thành Du khách giữ nguyên phe.",
+      "name": "Ấn Độ Giáo"
+    },
+    "huntsman": {
+      "ability": "Một lần trong trò chơi, vào ban đêm, chọn một người chơi còn sống: Thiếu Nữ, nếu được chọn, trở thành một Dân làng không có trong ván chơi. [+Thiếu Nữ]",
+      "first": "Huntsman có thể chọn một người chơi. :reminder: Nếu người chơi đó là Damsel: Cho Huntsman đi ngủ. Đánh thức Damsel and cho họ thấy token thông tin *BẠN LÀ* and token nhân vật mới của họ.",
+      "name": "Thợ Săn",
+      "other": "Huntsman có thể chọn một người chơi. :reminder: Nếu người chơi đó là Damsel: Cho Huntsman đi ngủ. Đánh thức Damsel and cho họ thấy token thông tin *BẠN LÀ* and token nhân vật mới của họ."
+    },
+    "imp": {
+      "ability": "Mỗi đêm*, chọn một người chơi: họ sẽ chết. Nếu bạn giết bản thân bằng cách này, một Tay Sai sẽ trở thành Imp.",
+      "name": "Imp",
+      "other": "Imp chọn một người chơi. :reminder: Nếu Imp chọn bản thân: Thay token của một Tay Sai còn sống với một token Imp còn lại. Cho Imp đi ngủ. Đánh thức Imp mới. Cho họ thấy token *BẠN LÀ*, và token Imp."
+    },
+    "innkeeper": {
+      "ability": "Mỗi đêm*, chọn 2 người chơi: họ không thể chết đêm nay, nhưng 1 người sẽ bị say rượu cho đến hoàng hôn.",
+      "name": "Chủ Trọ",
+      "other": "Chủ Trọ chọn 2 người chơi. :reminder: :reminder: :reminder:"
+    },
+    "investigator": {
+      "ability": "Bạn bắt đầu biết 1 trong 2 người chơi đang là một Tay Sai cụ thể.",
+      "first": "Cho thấy token nhân vật Tay Sai. Chỉ tay vào người chơi hiện là nhân vật *TAY SAI* và người chơi *SAI*.",
+      "name": "Điều Tra Viên"
+    },
+    "judge": {
+      "ability": "Một lần trong trò chơi, nếu một người chơi khác bị biểu quyết, bạn có thể chọn để cho phép hành quyết hiện tại thông qua hay thất bại.",
+      "name": "Thẩm Phán"
+    },
+    "juggler": {
+      "ability": "Vào ngày đầu tiên của bạn, công khai đoán nhận vật của tối đa 5 người chơi. Vào đêm đó, bạn biết có bao nhiêu dự đoán của bạn là chính xác.",
+      "name": "Nhà Tung Hứng",
+      "other": "Giơ một số."
+    },
+    "kazali": {
+      "ability": "Mỗi đêm*, chọn một người: họ chết. [Bạn chọn người chơi và nhân vật Tay Sai họ trở thành. -? đến +? Ngoại lai]",
+      "first": "Đánh thức Kazali, cho họ chọn Tay sai.",
+      "name": "Kazali",
+      "other": "Ác quỷ Kazali chọn một người chơi bất kì. :reminder: "
+    },
+    "king": {
+      "ability": "Mỗi đêm, nếu số người chết bằng hoặc nhiều hơn số người còn sống, bạn sẽ biết được một nhân vật còn sống. Ác Quỷ biết bạn là Nhà Vua.",
+      "first": "Đánh thức Ác quỷ. Cho thấy token *NGƯỜI CHƠI NÀY LÀ* và token nhân vật King, và chỉ tay vào người chơi đó.",
+      "name": "Nhà Vua",
+      "other": "Nếu số người chết bằng hoặc nhiều hơn số người còn sống, cho thấy token nhân vật của một người chơi còn sống bất kì."
+    },
+    "klutz": {
+      "ability": "Khi bạn biết được bạn đã chết, công khai chọn một người sống: nếu họ là người xấu, phe của bạn thua.",
+      "name": "Kẻ Hậu Đậu"
+    },
+    "knaves": {
+      "ability": "Có 2 Người kể chuyện: một nói thật & một nói dối. Một lần trong trò chơi, vào hoàng hôn, họ có thể tráo đổi.",
+      "name": "Kẻ Bất Lương"
+    },
+    "knight": {
+      "ability": "Bạn bắt đầu biết 2 người chơi không phải là Ác Quỷ.",
+      "first": "Chỉ tay vào hai người chơi không phải là Ác quỷ mà được đánh dấu *BIẾT*.",
+      "name": "Hiệp Sĩ"
+    },
+    "legion": {
+      "ability": "Mỗi đêm*, một người có thể chết. Hành quyết thất bại khi tất cả người xấu bỏ phiếu. Bạn cũng được tính là Tay Sai. [Hầu hết nguời chơi sẽ là Legion]",
+      "name": "Legion",
+      "other": "Một người bất kỳ có thể chết. :reminder:"
+    },
+    "leviathan": {
+      "ability": "Nếu nhiều hơn 1 người tốt bị hành quyết, phe xấu thắng. Tất cả người chơi biết có bạn trong ván chơi. Sau ngày thứ 5, phe xấu thắng.",
+      "first": "Tuyên bố \"Có Leviathan trong ván chơi.\" Đánh dấu nhân vật Leviathan với token ghi nhớ *NGÀY 1*. :reminder:",
+      "name": "Leviathan",
+      "other": "Tùy Người kể truyện, tuyên bố \"Có Leviathan trong ván chơi.\" Thay token ghi nhớ. :reminder:"
+    },
+    "librarian": {
+      "ability": "Bạn bắt đầu biết 1 trong 2 người là một Ngoại lai cụ thể. (Hoặc là không có Ngoại lai nào.)",
+      "first": "Cho thấy token nhân vật Ngoại lai. Chỉ tay vào người có dấu *NGOẠI LAI* và người chơi *SAI*.",
+      "name": "Thủ Thư"
+    },
+    "lilmonsta": {
+      "ability": "Mỗi đêm, Tay Sai chọn người trông Lil' Monsta & \"chính là Ác Quỷ\". Mỗi đêm*, một người có thể chết. [+1 Tay Sai]",
+      "first": "Đánh thức tất cả Tay sai, cho họ chọn người trông trẻ. :reminder:",
+      "name": "Lil' Monsta",
+      "other": "Đánh thức tất cả Tay sai, cho họ chọn người trông trẻ. :reminder: Một người chơi bất kì có thể chết. :reminder:"
+    },
+    "lleech": {
+      "ability": "Mỗi đêm*, chọn một người: họ chết. Bạn bắt đầu bằng việc chọn một người: họ bị trúng độc. Bạn chết khi & chỉ khi người đó chết.",
+      "first": "Lleech chọn một người. :reminder:",
+      "name": "Lleech",
+      "other": "Lleech chọn một người. :reminder:"
+    },
+    "lordoftyphon": {
+      "ability": "Mỗi đêm*, chọn một người: họ chết. [Nhân vật phe xấu ngồi cạnh nhau thành. Bạn ngồi ở giữa. +1 Tay Sai. -? đến +? Ngoại lai]",
+      "first": "Thay thế những người hàng xóm của Lord of Typhon bằng nhân vật Tay sai, đánh thức họ, cho họ biết phe và nhân vật mới của họ, rồi đưa thông tin Tay sai.",
+      "name": "Lord of Typhon",
+      "other": "Lord of Typhon chọn một người. :reminder:"
+    },
+    "lunatic": {
+      "ability": "Bạn nghĩ bạn là Ác Quỷ, nhưng bạn không phải. Ác Quỷ biết bạn là ai & người bạn chọn vào ban đêm.",
+      "first": "Nếu có 7 người chơi trở lên, đánh thức Người Điên: Cho xem token *ĐÂY LÀ NHỮNG TAY SAI CỦA BẠN*. Chỉ vào người bất kỳ. Cho xem token *NHỮNG NHÂN VẬT SAU KHÔNG CÓ TRONG VÁN CHƠI*. Cho xem 3 token nhân vật tốt. Cho Người Điên đi ngủ. Đánh thức Ác Quỷ. Cho xem token thông tin *BẠN LÀ* và token Ác Quỷ. Cho xem token *NGƯỜI ĐÓ LÀ* và token Người Điên, rồi chỉ vào Người Điên.",
+      "name": "Người Điên"
+    },
+    "lycanthrope": {
+      "ability": "Mỗi đêm*, chọn một người sống. Nếu là phe tốt, họ chết & Ác Quỷ không giết người tối nay. Một người tốt bị nhìn thấy là phe xấu.",
+      "name": "Người Sói"
+    },
+    "magician": {
+      "ability": "Ác Quỷ nghĩ bạn là một Tay Sai. Tay Sai nghĩ bạn là một Ác Quỷ.",
+      "name": "Ảo Thuật Gia"
+    },
+    "marionette": {
+      "ability": "Bạn nghĩ bạn là nhân vật phe tốt, nhưng bạn không phải. Ác Quỷ biết bạn là ai. [Bạn ngồi kế bên Ác Quỷ]",
+      "first": "Đánh thức Ác quỷ. Chỉ tay vào người chơi đánh dấu *LÀ MARIONETTE* and cho thấy token *NGƯỜI CHƠI NÀY LÀ* and token nhân vật Marionette.",
+      "name": "Con Rối"
+    },
+    "mastermind": {
+      "ability": "Nếu Ác Quỷ chết bởi hành quyết (kết thúc trò chơi), chơi thêm 1 ngày. Nếu một người chơi bị hành quyết lúc đó, phe của họ thua.",
+      "name": "Kẻ Chủ Mưu"
+    },
+    "mathematician": {
+      "ability": "Mỗi đêm, bạn biết bao nhiêu năng lực của người chơi hoạt động bất thường (kể từ bình minh) do năng lực của nhân vật khác.",
+      "first": "Giơ một số.",
+      "name": "Nhà Toán Học",
+      "other": "Đưa dấu hiệu bằng ngón tay."
+    },
+    "matron": {
+      "ability": "Mỗi ngày, bạn có thể chọn đến tối đa 3 cặp 2 người chơi để hoán đổi chỗ ngồi. Người chơi không thể rời khỏi chỗ ngồi để nói riêng.",
+      "name": "Quản Lý"
+    },
+    "mayor": {
+      "ability": "Nếu chỉ còn 3 người chơi còn sống & không có hành quyết nào diễn ra, phe của bạn thắng. Nếu bạn chết vào ban đêm, một người chơi khác có thể chết thay.",
+      "name": "Thị Trưởng"
+    },
+    "mezepheles": {
+      "ability": "Bạn bắt đầu biết một từ bí mật. Người tốt đầu tiên nói từ này sẽ chuyển qua phe xấu đêm đó.",
+      "first": "Cho xem từ bí mật.",
+      "name": "Kẻ Giao Ước",
+      "other": "Nếu một người chơi được đánh dấu bằng gợi nhớ *THÀNH NGƯỜI XẤU*, đánh thức họ. Cho họ thấy token thông tin *BẠN LÀ* and ngón tay cái hướng xuống. Mezepheles mất đi năng lực. :reminder:"
+    },
+    "minioninfo": {
+      "first": "Nếu có nhiều hơn 7 người chơi, đánh thức tất cả Tay Sai: Cho thấy token *ĐÂY LÀ ÁC QUỶ*. Chỉ vào Ác Quỷ. Cho thấy token *ĐÂY LÀ TAY SAI CỦA BẠN*. Chỉ vào các Tay Sai khác.",
+      "name": "Thông Tin Tay Sai"
+    },
+    "minstrel": {
+      "ability": "Khi một Tay Sai chết bởi hành quyết, tất cả người chơi (trừ Du khách) sẽ bị say rượu cho bên hoàng hôn hôm sau.",
+      "name": "Người Hát Rong"
+    },
+    "monk": {
+      "ability": "Mỗi đêm*, chọn một người chơi (trừ bản thân): họ sẽ an toàn khỏi tác động của Ác Quỷ đêm nay.",
+      "name": "Tu Sĩ",
+      "other": "Tu Sĩ chọn một người chơi. :reminder:"
+    },
+    "moonchild": {
+      "ability": "Khi bạn biết bạn đã chết, công khai chọn một người chơi còn sống. Đêm nay, nếu theo phe tốt, họ sẽ chết.",
+      "name": "Nguyệt Tử",
+      "other": "Nếu năng lực Nguyệt Tử giết một người chơi phe tốt, họ sẽ chết. :reminder:"
+    },
+    "mutant": {
+      "ability": "Nếu bạn \"điên\" rằng bạn là Ngoại lai, bạn có thể bị hành quyết.",
+      "name": "Dị Nhân"
+    },
+    "nightwatchman": {
+      "ability": "Một lần trong ván chơi, vào ban đêm, chọn một người: họ biết bạn là Người Gác Đêm.",
+      "first": "Nightwatchman có thể chọn một người chơi :reminder: Cho Nightwatchman đi ngủ. Đánh thức người được chọn và cho họ thấy token *NGƯỜI CHƠI NÀY LÀ* và token Nightwatchman và chỉ tay vào người đó.",
+      "other": "Nightwatchman có thể chọn một người chơi :reminder: Cho Nightwatchman đi ngủ. Đánh thức người được chọn và cho họ thấy token *NGƯỜI CHƠI NÀY LÀ* và token Nightwatchman và chỉ tay vào người đó."
+    },
+    "noble": {
+      "ability": "Bạn bắt đầu biết 3 người chơi, 1 và chỉ 1 trong số đó theo phe xấu.",
+      "first": "Chỉ tay vào ba người chơi được đánh dấu *BIẾT*.",
+      "name": "Quý Tộc"
+    },
+    "nodashii": {
+      "ability": "Mỗi đêm*, chọn một người: họ chết. 2 hàng xóm là Dân làng của bạn bị trúng độc.",
+      "name": "No Dashii"
+    },
+    "ogre": {
+      "ability": "Vào đêm đầu tiên của bạn, chọn một người (trừ bản thân): bạn sẽ theo phe của họ (bạn không biết phe nào) kể cả khi bị say rượu hay trúng độc.",
+      "first": "Ogre chỉ tay vào một người. :reminder:",
+      "name": "Chằn Tinh"
+    },
+    "ojo": {
+      "ability": "Mỗi đêm*, chọn một nhân vật: họ chết. Nếu họ không có trong ván chơi, Người kể chuyện chọn người chết.",
+      "name": "Ojo"
+    },
+    "oracle": {
+      "ability": "Mỗi đêm*, bạn biết có bao nhiêu người chết theo phe xấu.",
+      "name": "Tiên Tri",
+      "other": "Đưa dấu hiệu bằng ngón tay."
+    },
+    "organgrinder": {
+      "ability": "Tất cả người chơi phải nhắm mắt khi bỏ phiếu và tổng số phiếu được giữ bí mật. Mỗi đêm, chọn bạn có bị say rượu cho đến hoàng hôn không.",
+      "first": "Kẻ Quay Đàn Dạo có thể gật đầu chọn bị say rượu, hay lắc đầu chọn được tỉnh táo. :reminder:",
+      "name": "Kẻ Quay Đàn Dạo",
+      "other": "Kẻ Quay Đàn Dạo có thể gật đầu chọn bị say rượu, hay lắc đầu chọn được tỉnh táo. :reminder:"
+    },
+    "pacifist": {
+      "ability": "Người tốt bị hành quyết có thể sẽ không chết.",
+      "name": "Người Hòa Bình"
+    },
+    "philosopher": {
+      "ability": "Một lần trong trò chơi, vào ban đêm, chọn một nhân vật phe tốt: nhận năng lực đó. Nếu có nhân vật này trong ván chơi, họ sẽ bị say rượu.",
+      "first": "Triết Gia có thể chọn một nhân vật. Nếu cần, thay token nhân vật của họ. :reminder:",
+      "name": "Triết Gia",
+      "other": "Triết Gia có thể chọn một nhân vật. Nếu cần, thay token nhân vật của họ. :reminder:"
+    },
+    "pithag": {
+      "ability": "Mỗi đêm*, chọn một người & một nhân vật họ biến thành (nếu không có trong ván chơi). Nếu Ác Quỷ được tạo ra, cái chết đêm nay là ngẫu nhiên.",
+      "name": "Bà Rỗ",
+      "other": "Pit-Hag chọn một người chơi & một nhân vật. Nếu nhân vật họ chọn không có trong ván chơi: Cho Pit-Hag đi ngủ. Đánh thức người được chọn. Cho thấy token *BẠN LÀ* & token nhân vật mới của họ."
+    },
+    "pixie": {
+      "ability": "Bạn bắt đầu biết một nhân vật Dân làng đang có trong ván chơi. Nếu bạn điên rằng bạn là nhân vật này, bạn sẽ nhận được năng lực của họ khi họ chết.",
+      "first": "Cho thấy token nhân vật Dân làng được đánh dấu *ĐIÊN*.",
+      "name": "Tiểu Tiên"
+    },
+    "plaguedoctor": {
+      "ability": "Khi bạn chết, Người kể chuyện nhận được một năng lực của Tay Sai.",
+      "name": "Bác Sĩ Hạch",
+      "other": "Khi Plague Doctor chết, Người kể truyện nhận được năng lực của một Tay sai. Nếu bạn chưa thực hiện năng lực này, thực hiện nó ngay lập tức."
+    },
+    "po": {
+      "ability": "Mỗi đêm*, bạn có thể chọn một người: họ chết. Nếu lựa chọn trước bạn không chọn ai, chọn 3 người đêm nay.",
+      "name": "Po",
+      "other": "Po có thể chọn một người chơi HOẶC 3 người chơi nếu đêm trước họ không chọn ai. :reminder: hoặc :reminder: :reminder: :reminder:"
+    },
+    "poisoner": {
+      "ability": "Mỗi đêm, chọn một người chơi: họ bị trúng độc trong đêm nay và sáng mai.",
+      "first": "Kẻ Đầu Độc chọn một người chơi. :reminder:",
+      "name": "Kẻ Đầu Độc",
+      "other": "Kẻ Đầu Độc chọn một người chơi. :reminder:"
+    },
+    "politician": {
+      "ability": "Nếu bạn là người chơi gây ảnh hưởng nhiều nhất khiến phe bạn thua, bạn đổi phe & thắng, kể cả khi bạn chết.",
+      "name": "Chính Trị Gia"
+    },
+    "pope": {
+      "ability": "Có các nhân vật tốt bị trùng lặp trong ván chơi. Nó cũng có thể là nhân vật ngoài ván chơi.",
+      "name": "Giáo Hoàng"
+    },
+    "poppygrower": {
+      "ability": "Tay Sai & Ác Quỷ không biết nhau. Nếu bạn chết, họ sẽ biết nhau ngay đêm đó.",
+      "first": "Không cho thông tin Tay sai và Ác quỷ. Đánh thức Ác quỷ, cho xem token thông tin *NHỮNG NHÂN VẬT NÀY KHÔNG CÓ TRONG VÁN CHƠI* và ba token nhân vật phe tốt không có trong ván chơi.",
+      "name": "Người Trồng Cần",
+      "other": "Nếu Poppy Grower chết sáng nay hoặc đêm nay, đánh thức các Tay sai, cho thấy token thông tin *ĐÂY LÀ ÁC QUỶ* and chỉ tay vào người đó. Cho các Tay sai đi ngủ. Đánh thức Ác quỷ, cho thấy token thông tin *ĐÂY LÀ TAY SAI CỦA BẠN* and chỉ tay vào các Tay sai. Cho Ác quỷ đi ngủ."
+    },
+    "preacher": {
+      "ability": "Mỗi đêm, chọn một người: Tay Sai được chọn sẽ biết được điều này. Tất cả Tay Sai được chọn sẽ mất đi năng lực của mình.",
+      "first": "Preacher chọn một người chơi. :reminder: Nếu họ chọn phải tay sai: Cho Preacher đi ngủ. Đánh thức người được chọn. Cho thấy token *NHÂN VẬT NÀY CHỌN BẠN* và token Preacher.",
+      "name": "Mục Sư",
+      "other": "Preacher chọn một người chơi. :reminder: Nếu họ chọn phải tay sai: Cho Preacher đi ngủ. Đánh thức người được chọn. Cho thấy token *NHÂN VẬT NÀY CHỌN BẠN* và token Preacher."
+    },
+    "princess": {
+      "ability": "Vào ngày đầu tiên của bạn, nếu bạn biểu quyết và hành quyết một người, Ác Quỷ sẽ không giết đêm nay.",
+      "name": "Công Chúa",
+      "other": "Nếu Princess biểu quyết người chơi bị hành quyết sáng nay, Ác quỷ dậy như bình thường, nhưng sẽ không ai chết bởi năng lực của Ác quỷ."
+    },
+    "professor": {
+      "ability": "Một lần trong ván chơi, vào ban đêm*, chọn một người chết: Nếu họ là Dân làng, họ được hồi sinh.",
+      "name": "Giáo Sư",
+      "other": "Giáo Sư có thể chọn một người đã chết. : reminder: :reminder:"
+    },
+    "psychopath": {
+      "ability": "Mỗi ngày, trước khi biểu quyết, bạn có thể công khai chọn một người: họ chết. Nếu bị hành quyết, bạn chỉ chết nếu bạn thua trò oản tù xì.",
+      "name": "Kẻ Vô Cảm"
+    },
+    "pukka": {
+      "ability": "Mỗi đêm, chọn một người: họ bị đầu độc. Người chơi bị đầu độc trước đó sẽ chết rồi trở nên tỉnh tảo.",
+      "first": "Pukka chọn một người chơi. :reminder:",
+      "name": "Pukka",
+      "other": "Pukka chọn một người chơi. :reminder: Người chơi bị đầu độc đêm trước sẽ chết rồi trở nên tỉnh tảo. :reminder:"
+    },
+    "puzzlemaster": {
+      "ability": "Có 1 người bị say rượu, kể cả khi bạn chết. Nếu bạn đoán (một lần) đúng người đó là ai, biết ai là Ác Quỷ, nhưng đoán sai thì sẽ nhận thông tin sai.",
+      "name": "Thần Giải Đố"
+    },
+    "ravenkeeper": {
+      "ability": "Nếu bạn chết trong đêm, bạn được dậy để chọn một người: bạn biết được nhân vật của họ.",
+      "name": "Người Nuôi Quạ",
+      "other": "Nếu Người Nuôi Quạ chết đêm nay, họ chọn một người chơi. Cho xem token nhân vật của người chơi đó."
+    },
+    "recluse": {
+      "ability": "Bạn có thể được tính là theo phe xấu & là Tay Sai hoặc Ác Quỷ, kể cả khi chết.",
+      "name": "Người Cô Độc"
+    },
+    "revolutionary": {
+      "ability": "2 người hàng xóm của nhau được biết là cùng phe nhau. Một lần trong ván chơi, 1 trong 2 sẽ được nhìn thấy sai.",
+      "name": "Cách Mạng"
+    },
+    "riot": {
+      "ability": "Vào ngày thứ 3, tất cả Tay Sai trở thành Riot & người được biểu quyết chết nhưng phải biểu quyết một người sống ngay lập tức. Điều này là bắt buộc.",
+      "name": "Riot"
+    },
+    "sage": {
+      "ability": "Nếu Ác Quỷ giết bạn, bạn biết 1 trong 2 người chơi là Ác Quỷ.",
+      "name": "Hiền Nhân",
+      "other": "Nếu Ác Quỷ giết Hiền Nhân, đánh thức họ và chỉ tay vào 2 người chơi trong đó 1 người là Ác Quỷ."
+    },
+    "sailor": {
+      "ability": "Mỗi đêm, chọn một người sống: bạn hoặc người đó bị say rượu cho đến hoàng hôn. Bạn không thể chết.",
+      "first": "Thủy Thủ chọn một người chơi còn sống. :reminder:",
+      "name": "Thủy Thủ",
+      "other": "Thủy Thủ chọn một người chơi còn sống. :reminder:"
+    },
+    "saint": {
+      "ability": "Nếu bạn chết bởi hành quyết, phe bạn thua.",
+      "name": "Vị Thánh"
+    },
+    "savant": {
+      "ability": "Mỗi ngày, bạn có thể bí mật thăm Người kể chuyện để biết 2 điều: 1 đúng & 1 sai.",
+      "name": "Nhà Bác Học"
+    },
+    "scapegoat": {
+      "ability": "Nếu một người chơi cùng phe với bạn bị hành quyết, bạn có thể bị hành quyết thay họ.",
+      "name": "Người Tế Thần"
+    },
+    "scarletwoman": {
+      "ability": "Nếu còn từ 5 người sống trở lên & Ác Quỷ chết, bạn trở thành Ác Quỷ. (Du khách không tính)",
+      "name": "Phụ Nữ Màu Đỏ",
+      "other": "Nếu Phụ Nữ Màu Đỏ trở thành Ác Quỷ hôm nay, cho thấy token *BẠN LÀ*, và token của Ác Quỷ."
+    },
+    "seamstress": {
+      "ability": "Một lần trong ván chơi, vào ban đêm, chọn 2 người (trừ bản thân): bạn biết họ có cùng phe hay không.",
+      "first": "Thợ May có thể chọn 2 người chơi. Gật hoặc lắc đầu. :reminder:",
+      "name": "Thợ May",
+      "other": "Thợ May có thể chọn 2 người chơi. Gật hoặc lắc đầu. :reminder:"
+    },
+    "sentinel": {
+      "ability": "Có thể thêm 1 hoặc bớt 1 Ngoại lai trong ván chơi.",
+      "name": "Lính Canh"
+    },
+    "shabaloth": {
+      "ability": "Mỗi đêm*, chọn 2 người: họ chết. Một người chết mà bạn chọn đêm trước có thể được nôn ra.",
+      "name": "Shabaloth",
+      "other": "Một người chơi được chọn đêm trước có thể được hồi sinh. :reminder: Shabaloth chọn 2 người chơi. :reminder: :reminder:"
+    },
+    "shugenja": {
+      "ability": "Bạn bắt đầu biết người xấu gần bạn nhất theo hướng thuận hay ngược chiều kim đồng hồ. Nếu bằng, thông tin này là ngẫu nhiên.",
+      "first": "Chỉ theo hướng thuận hay ngược chiều đồng hồ trong vòng tròn.",
+      "name": "Tu Nghiệm Giả"
+    },
+    "slayer": {
+      "ability": "Một lần trong ván chơi, vào ban ngày, công khai chọn một người: nếu họ là Ác Quỷ, họ chết.",
+      "name": "Thợ Săn Quỷ"
+    },
+    "snakecharmer": {
+      "ability": "Mỗi đêm, chọn một người sống: Ác Quỷ nếu được chọn sẽ hoán đổi nhân vật & phe với bạn & sau đó bị đầu độc.",
+      "first": "Người Múa Rắn chọn một người chơi. Nếu họ chọn phải Ác Quỷ: Cho thấy token *BẠN LÀ* & token Ác Quỷ. Cho thấy ngón cái hướng xuống. Hoán đổi token Người Múa Rắn & Ác Quỷ. Cho Người Múa Rắn cũ đi ngủ. Đánh thức Ác Quỷ cũ. Cho thấy token *BẠN LÀ* và token Người Múa Rắn & cho thấy ngón cái hướng lên. :reminder:",
+      "name": "Người Múa Rắn",
+      "other": "Người Múa Rắn chọn một người chơi. Nếu họ chọn phải Ác Quỷ: Cho thấy token *BẠN LÀ* & token Ác Quỷ. Cho thấy ngón cái hướng xuống. Hoán đổi token Người Múa Rắn & Ác Quỷ. Cho Người Múa Rắn cũ đi ngủ. Đánh thức Ác Quỷ cũ. Cho thấy token *BẠN LÀ* và token Người Múa Rắn & cho thấy ngón cái hướng lên. :reminder:"
+    },
+    "snitch": {
+      "ability": "Mỗi Tay Sai nhận được 3 nhân vật ngoài ván chơi.",
+      "first": "Đánh thức từng Tay sai. Cho thấy token *NHỮNG NHÂN VẬT NÀY KHÔNG CÓ TRONG VÁN CHƠI* và ba token nhân vật đó. Cho từng Tay sai đi ngủ.",
+      "name": "Kẻ Mách Lẻo"
+    },
+    "soldier": {
+      "ability": "Bạn an toàn khỏi tác động của Ác Quỷ.",
+      "name": "Quân Nhân"
+    },
+    "spiritofivory": {
+      "ability": "Không thể có thêm quá 1 người xấu.",
+      "name": "Thần Ngà"
+    },
+    "spy": {
+      "ability": "Mỗi đêm, bạn có thể nhìn vào Cấm thư. Bạn có thể được tính như theo phe tốt & là một Dân làng hay Ngoại lai, kể cả khi chết.",
+      "first": "Cho Điệp Viên nhìn vào Cấm thư bao lâu tùy họ.",
+      "name": "Điệp Viên",
+      "other": "Cho Điệp Viên nhìn vào Cấm thư bao lâu tùy họ."
+    },
+    "steward": {
+      "ability": "Bạn bắt đầu biết một người phe tốt.",
+      "first": "Chỉ tay vào người chơi phe tốt đánh dấu *BIẾT*.",
+      "name": "Tiếp Viên"
+    },
+    "stormcatcher": {
+      "ability": "Nêu tên một nhân vật tốt. Nếu có trong ván chơi, họ chỉ có thể chết khi bị hành quyết, nhưng những người xấu biết đó là ai.",
+      "first": "Khi đêm bắt đầu, thông báo nhân vật nào được Storm Catcher ưu ái. Nếu nhân vật đó có trong ván chơi, đánh dấu người chơi đó *AN TOÀN*. Đánh thức từng người chơi phe xấu và cho thấy token nhân vật ấy, rồi chỉ tay vào người chơi được đánh dấu.\n\tNếu không có trong ván chơi, đánh thức từng người chơi phe xấu, cho thấy token *NHỮNG NHÂN VẬT NÀY KHÔNG CÓ TRONG VÁN CHƠI* and token nhân vật tương ứng.",
+      "name": "Người Bắt Bão"
+    },
+    "summoner": {
+      "ability": "Bạn biết được 3 nhân vật ngoài ván chơi. Vào đêm thứ 3, chọn một người chơi: họ trở thành một Ác Quỷ xấu do bạn chọn. [Không có Ác Quỷ]",
+      "first": "Cho thấy token *NHỮNG NHÂN VẬT NÀY KHÔNG CÓ TRONG VÁN CHƠI*. Cho thấy 3 token những nhân vật đó.",
+      "name": "Kẻ Triệu Hồi",
+      "other": "Đổi token ghi nhớ với đêm tương ứng. Nếu đây là đêm 3, Summoner chọn một người chơi và một Ác quỷ. Cho Summoner đi ngủ. Đánh thức người được chọn. Cho xem token *BẠN LÀ*, giơ ngón cái xuống và token Ác quỷ đã chọn."
+    },
+    "sweetheart": {
+      "ability": "Khi bạn chết, 1 người chơi bị say rượu từ giờ trở đi.",
+      "name": "Người Tình",
+      "other": "Khi Người Tình chết, một người bị say rượu ngay lập tức. Nếu bạn chưa làm điều này, hãy làm ngay bây giờ. :reminder:"
+    },
+    "tealady": {
+      "ability": "Nếu cả hai người hàng xóm còn sống của bạn đều là người tốt, họ không thể chết.",
+      "name": "Cô Hầu Trà"
+    },
+    "thief": {
+      "ability": "Mỗi đêm, chọn một người (trừ bản thân): phiếu của họ tính là âm vào ngày mai.",
+      "first": "Kẻ Trộm chọn một người chơi. :reminder:",
+      "name": "Kẻ Trộm",
+      "other": "Kẻ Trộm chọn một người chơi. :reminder:"
+    },
+    "tinker": {
+      "ability": "Bạn có thể chết bất cứ lúc nào.",
+      "name": "Thợ Lặt Vặt",
+      "other": "Thợ Lặt Vặt có thể chết. :reminder:"
+    },
+    "tor": {
+      "ability": "Người chơi không biết nhân vật hoặc phe của họ. Họ biết nó sau khi họ chết.",
+      "name": "Lính Gác Cổng"
+    },
+    "towncrier": {
+      "ability": "Mỗi đêm*, bạn biết có Tay Sai biểu quyết ngày hôm nay không.",
+      "name": "Mõ Làng",
+      "other": "Gật hay lắc đầu."
+    },
+    "toymaker": {
+      "ability": "Ác Quỷ có thể chọn không tấn công & phải làm điều này ít nhất một lần. Người xấu nhận được thông tin ban đầu bình thường.",
+      "first": "Cho thông tin Tay sai và Ác quỷ như bình thường kể cả khi có ít hơn 7 người chơi.",
+      "name": "Thợ Đồ Chơi",
+      "other": "Nếu đêm nay là đêm mà Ác quỷ giết có thể kết thúc trò chơi, và Ác quỷ được đánh dấu *ĐÊM CUỐI: KHÔNG GIẾT*, thì Ác quỷ không giết tối nay. (Không đánh thức họ.)"
+    },
+    "undertaker": {
+      "ability": "Mỗi đêm*, bạn biết nhân vật nào đã chết vì hành quyết hôm nay.",
+      "name": "Người Mai Táng",
+      "other": "Nếu một người chơi bị hành quyết hôm nay, cho thấy token nhân vật của họ."
+    },
+    "ventriloquist": {
+      "ability": "Nếu một người điên mình là một nhân vật mới trong lúc họ đang bị biểu quyết, họ có thể không chết nếu bị hành quyết hôm nay.",
+      "name": "Nói Tiếng Bụng"
+    },
+    "vigormortis": {
+      "ability": "Mỗi đêm*, chọn một người: họ chết. Tay Sai bạn giết sẽ giữ năng lực của họ & đầu độc 1 hàng xóm Dân làng. [-1 Ngoại lai]",
+      "name": "Vigormortis",
+      "other": "Vigormortis chọn một người chơi. :reminder: Nếu người đó là Tay Sai, đầu độc một Dân làng kế bên. :reminder: :reminder:"
+    },
+    "villageidiot": {
+      "ability": "Mỗi đêm, chọn một người: bạn biết phe của họ. [+0 đến +2 Ngố Làng. 1 trong số được thêm sẽ bị say rượu]",
+      "first": "Chọn một Village Idiot để làm say rượu. Đánh thức lần lượt để họ chọn một người chơi, cho thấy phe tốt hay xấu dựa vào ngón cái hướng lên hay xuống.",
+      "name": "Ngố Làng",
+      "other": "Đánh thức từng Village Idiot, họ chọn một người chơi, cho thấy phe tốt hay phe xấu dựa vào ngón cái hướng lên hay hướng xuống."
+    },
+    "virgin": {
+      "ability": "Lần đầu tiên bạn bị biểu quyết, nếu người biểu quyết bạn là Dân làng, họ bị hành quyết ngay lập tức.",
+      "name": "Trinh Nữ"
+    },
+    "vizier": {
+      "ability": "Tất cả người chơi biết bạn là Tể Tướng. Bạn không thể chết vào ban ngày. Nếu phe tốt bỏ phiếu, bạn có thể chọn để hành quyết ngay lâp tức.",
+      "first": "Thông báo người là Vizier cho mọi người biết.",
+      "name": "Tể Tướng"
+    },
+    "vortox": {
+      "ability": "Mỗi đêm*, chọn một người: họ chết. Năng lực của Dân làng luôn cho thông tin sai. Mỗi ngày, nếu không ai bị hành quyết, phe xấu thắng.",
+      "name": "Vortox",
+      "other": "Vortox chọn một người chơi. :reminder:"
+    },
+    "voudon": {
+      "ability": "Chỉ bạn & người chết có thể bỏ phiếu. Họ không cần token phiếu để bầu. Đa số 50% cũng không cần thiết.",
+      "name": "Người Tôn Hồn"
+    },
+    "washerwoman": {
+      "ability": "Bạn bắt đầu biết 1 trong 2 người là một Dân làng cụ thể.",
+      "first": "Cho thấy token nhân vật Dân làng. Chỉ vào người chơi *DÂN LÀNG* và người chơi *SAI*.",
+      "name": "Thợ Giặt"
+    },
+    "widow": {
+      "ability": "Vào đêm đầu tiên của bạn, nhìn vào Cấm thư & chọn một người: họ bị đầu độc. 1 người tốt biết có Góa Phụ trong ván chơi.",
+      "first": "Cho Widow nhìn vào Cấm thử bao lâu tùy họ. Widow chọn một người chơi. :reminder:",
+      "name": "Góa Phụ"
+    },
+    "witch": {
+      "ability": "Mỗi đêm, chọn một người: nếu họ biểu quyết vào ngày mai, họ chết. Nếu chỉ còn 3 người sống, bạn mất đi năng lực này.",
+      "first": "Phù Thủy chọn một người chơi. :reminder:",
+      "name": "Phù Thủy",
+      "other": "Phù Thủy chọn một người chơi. :reminder:"
+    },
+    "wizard": {
+      "ability": "Một lần trong ván chơi, chọn để nêu một điều ước. Nếu được ban, nó có thể có một giá phải trả & để lại một gợi ý về tính chất của nó.",
+      "first": "Chạy năng lực của Wizard, nếu có thể.",
+      "name": "Pháp Sư",
+      "other": "Chạy năng lực của Wizard, nếu có thể."
+    },
+    "wraith": {
+      "ability": "Bạn có thể chọn mở mắt vào ban đêm. Bạn dậy khi những người xấu khác dậy.",
+      "first": "Đánh thức Hồn Ma bất cứ khi nào người chơi phe xấu khác thức dậy.",
+      "name": "Hồn Ma",
+      "other": "Đánh thức Hồn Ma bất cứ khi nào người chơi phe xấu khác thức dậy."
+    },
+    "xaan": {
+      "ability": "Vào đêm thứ X, tất cả Dân làng bị đầu độc cho đến hoàng hôn. [X Ngoại lai]",
+      "first": "Đánh dấu người chơi tay sai Xaan với ghi chú *ĐÊM 1*. Nếu X là 1, đánh dấu với token ghi chú *X*. :reminder: :reminder:",
+      "name": "Xăn Xổ",
+      "other": "Thay thế token ghi chú của Xăn Xổ tương ứng với đêm hiện tại. Nếu đến đêm thứ X, đánh dấu Xăn Xổ bằng token ghi chú *X*. :reminder: :reminder:"
+    },
+    "yaggababble": {
+      "ability": "Bạn bắt đầu biết một câu nói bí mật. Với mỗi lần bạn nói công khai câu đó ngày hôm nay, một người chơi có thể chết.",
+      "first": "Chọn một câu thoại bí mật. Đánh thức Yaggababble and cho họ biết câu bí mật đó.",
+      "name": "Yaggababble",
+      "other": "Mỗi lần Yaggababble nói câu đó ngày hôm nay, bạn có thể chọn giết một người chơi. Họ chết. :reminder:"
+    },
+    "zealot": {
+      "ability": "Nếu còn 5 hay nhiều người sống, bạn phải bỏ phiếu cho mỗi lần biểu quyết.",
+      "name": "Kẻ Cuồng Nhiệt"
+    },
+    "zenomancer": {
+      "ability": "Một hoặc nhiều người chơi có nhiệm vụ riêng. Khi hoàn thành nó, người chơi đó biết một thông tin đúng.",
+      "name": "Thần Đẩy Hướng"
+    },
+    "zombuul": {
+      "ability": "Mỗi đêm*, nếu không ai chết sáng nay, chọn một người: họ chết. Lần đầu tiên bạn chết, bạn sống nhưng được nhìn thấy là đã chết.",
+      "name": "Zombuul",
+      "other": "Nếu không ai chết hôm nay, Zombuul chọn một người chơi. :reminder:"
+    }
+  },
+  "reminders": {
+    "istheapprentice": "Là Tập Sự"
+  },
+  "jinxes": {
+    "alchemist-boffin": "Nếu Nhà Giả Kim có năng lực của Nhà Nghiên Cứu, Nhà Giả Kim sẽ không biết năng lực mà Ác Quỷ nhận được.",
+    "alchemist-marionette": "Nhà Giả Kim-Con Rối không có năng lực của Con Rối & có Con Rối trong trò chơi.",
+    "alchemist-mastermind": "Nhà Giả Kim-Kẻ Chủ Mưu không có năng lực của Kẻ Chủ Mưu & không có Kẻ Chủ Mưu trong trò chơi.",
+    "alchemist-organgrinder": "Nếu Nhà Giả Kim có năng lực của Kẻ Quay Đàn Dạo, Kẻ Quay Đàn Dạo cũng có trong trò chơi. Nếu cả hai đều tỉnh táo, cả hai sẽ bị say.",
+    "alchemist-spy": "Nhà Giả Kim-Điệp Viên không có năng lực của Điệp Viên và Điệp Viên có trong trò chơi. Sau mỗi hành quyết, Nhà Giả Kim-Điệp Viên còn sống có thể đoán công khai một người chơi còn sống là Điệp Viên. Nếu đoán đúng, Ác Quỷ phải chọn Điệp Viên vào đêm nay.",
+    "alchemist-summoner": "Nhà Giả Kim-Kẻ Triệu Hồi không biết được 3 nhận vật ngoài ván chơi, được chọn Ác Quỷ là gì nhưng không được chọn Ác Quỷ là ai. Nếu họ chết trước khi điều đó xảy ra, phe xấu thắng. [Không có Ác Quỷ]",
+    "alchemist-widow": "Nhà Giả Kim-Góa Phụ không có năng lực của Góa Phụ & có Góa Phụ trong trò chơi. Sau mỗi hành quyết, Nhà Giả Kim-Góa Phụ còn sống có thể đoán công khai một người chơi còn sống là Góa Phụ. Nếu đoán đúng, Ác Quỷ phải chọn Góa Phụ vào đêm nay.",
+    "alchemist-wraith": "Nhà Giả Kim-Hồn Ma không có năng lực của Hồn Ma & có Hồn Ma trong trò chơi. Sau mỗi hành quyết, Nhà Giả Kim-Hồn Ma còn sống có thể đoán công khai một người chơi còn sống là Hồn Ma. Nếu đoán đúng, Ác Quỷ phải chọn Hồn Ma vào đêm nay.",
+    "alhadikhia-mastermind": "Nếu Al-Hadikhia chết bởi hành quyết, và Kẻ Chủ Mưu còn sống, Al-Hadikhia chọn 3 người chơi phe tốt đêm nay: nếu cả 3 chọn sống, phe xấu thắng. Nếu không, phe tốt thắng.",
+    "alhadikhia-princess": "Nếu Công Chúa biểu quyết và hành quyết một người chơi vào ngày đầu tiên của họ, không ai sẽ chết bởi Al-Hadikhia đêm nay.",
+    "alhadikhia-scarletwoman": "Nếu rơi vào trường hợp có hai Ác Quỷ, và một trong hai đã từng là Phụ Nữ Màu Đỏ, nhân vật đó sẽ quay trở lại làm Phụ Nữ Màu Đỏ.",
+    "alsaahir-vizier": "Người kể chuyện không tuyên bố Tể Tướng có tham gia ván chơi.",
+    "atheist-riot": "Trong lúc nổi dậy (do Riot), nếu Người kể chuyện bị biểu quyết, tất cả người chơi sẽ bỏ phiếu. Nếu Người kể chuyện trờ thành người \"sắp chết\", trò chơi kết thúc. Nếu không, người đó được biểu quyết lại.",
+    "balloonist-marionette": "Nếu Con Rối nghĩ họ là Khí Cầu Gia, một Ngoại lai có thể đã được thêm vào trong lúc Người kể chuyện bố trí nhân vật.",
+    "banshee-leviathan": "Mỗi đêm*, Leviathan chọn một người chơi phe tốt còn sống (khác với những đêm trước): Ma Nữ được chọn sẽ chết và kích hoạt năng lực của họ.",
+    "banshee-riot": "Mỗi đêm*, Riot sẽ chọn một người chơi phe tốt còn sống (khác với những đêm trước): Ma Nữ được chọn sẽ chết và kích hoạt năng lực của họ.",
+    "banshee-vortox": "Nếu Vortox giết Ma Nữ, tất cả người chơi sẽ biết được Ma Nữ đã chết.",
+    "baron-heretic": "Chỉ có một nhân vật ngoại lệ có thể tham gia ván chơi.",
+    "baron-plaguedoctor": "Nếu Người kể chuyện nhận được năng lực của Nam Tước, tối đa hai người chơi sẽ trở thành Ngoại lai.",
+    "boffin-cultleader": "Nếu Ác Quỷ nhận được năng lực của Trưởng Giáo Hội, họ không chuyển qua phe tốt bởi năng lực này.",
+    "boffin-drunk": "Ác Quỷ không thể có năng lực của Kẻ Say Rượu.",
+    "boffin-goon": "Nếu Ác Quỷ nhận được năng lực của Kẻ Lưu Manh, họ không thể chuyển qua phe tốt bởi năng lực này.",
+    "boffin-heretic": "Ác Quỷ không thể nhận được năng lực của Kẻ Dị Giáo.",
+    "boffin-ogre": "Ác Quỷ không thể nhận được năng lực của Chằn Tinh.",
+    "boffin-politician": "Ác Quỷ không thể nhận được năng lực của Chính Trị Gia.",
+    "boffin-villageidiot": "Nếu còn dư token, Nhà Nghiên Cứu có thể truyền cho Ác Quỷ năng lực của Ngố Làng.",
+    "boomdandy-plaguedoctor": "Nếu Người kể chuyện nhận được năng lực của Kẻ Ôm Bom, một người chơi sẽ trở thành Kẻ Ôm Bom.",
+    "bountyhunter-kazali": "Nếu Kazali biến Thợ Săn Thưởng thành một Tay Sai, không có Dân làng phe xấu nào được tạo ra.",
+    "bountyhunter-philosopher": "Nếu Triết Gia chọn năng lực của Thợ Săn Thưởng, một Dân làng có thể chuyển qua phe xấu.",
+    "butler-cannibal": "Nếu Kẻ Ăn Người nhận được nặng lực của Quản Gia, Kẻ Ăn Người sẽ được biết điều này.",
+    "butler-organgrinder": "Nếu Kẻ Quay Đàn Dạo yêu cầu mọi người nhắm mắt khi bỏ phiếu, Quản Gia có thể giơ tay bỏ phiếu nhưng phiếu của họ chỉ tính khi chủ nhân của họ cũng bỏ phiếu.",
+    "cannibal-juggler": "Nếu Tung Hứng đoán vào ngày đầu tiên và chết bởi hành quyết, Kẻ Ăn Người nếu còn sống sẽ nhận được số dự đoán mà Tung Hứng đoán đúng.",
+    "cannibal-princess": "Nếu Kẻ Ăn Người biểu quyết, hành quyết và thành công giết Công Chúa hôm nay, Ác Quỷ sẽ không giết đêm nay.",
+    "cannibal-zealot": "Nếu Kẻ Ăn Người nhận được năng lực của Kẻ Cuồng Nhiệt, Kẻ Ăn Người sẽ được biết điều này.",
+    "cerenovus-goblin": "Kẻ Tẩy Não có thể khiến một người chơi điên họ là Yêu Tinh.",
+    "chambermaid-mathematician": "Cô Hầu Phòng có thể biết Nhà Toán Học sẽ thức dậy đêm nay không.",
+    "clockmaker-summoner": "Kẻ Triệu Hồi được tính là Ác Quỷ theo như năng lực của Thợ Đồng Hồ.",
+    "courtier-summoner": "Nếu Kẻ Triệu Hồi còn sống mất đi năng lực, Người kể chuyện sẽ nhận được năng lực này.",
+    "courtier-vizier": "Nếu Tể Tướng mất đi năng lực của họ, họ sẽ biết điều này, và không thể chết vào ban ngày.",
+    "cultleader-pithag": "Nếu Pit-Hag biến một người chơi phe xấu thành Trưởng Giáo Hội, họ không thể chuyển qua phe tốt bởi năng lực của họ.",
+    "damsel-pithag": "Nếu Pit-Hag tạo ra một Thiếu Nữ, Người kể chuyện sẽ chọn ai sẽ trở thành nhân vật này.",
+    "damsel-spy": "Nếu Điệp Viên đang (hay đã) tham gia ván chơi, Thiếu Nữ sẽ bị trúng độc.",
+    "damsel-widow": "Nếu Góa Phụ đang (hay đã) tham gia ván chơi, Thiếu Nữ sẽ bị trúng độc.",
+    "drunk-mathematician": "Nhà Toán Học biết năng lực của Kẻ Say Rượu cho thông tin sai hoặc hoạt động bất thường.",
+    "engineer-legion": "Nếu Legion được tạo ra, tất cả người chơi phe xấu sẽ trở thành Legion. Nếu có Legion trong ván chơi, Kĩ Sư bắt đầu biết điều này nhưng không có năng lực.",
+    "engineer-summoner": "Nếu Kẻ Triệu Hồi còn sống nhưng bị loại bỏ khỏi trò chơi, Người kể chuyện sẽ nhận được năng lực của Kẻ Triệu Hồi.",
+    "eviltwin-plaguedoctor": "Nếu Người kể chuyện nhận được năng lực của Sinh Đôi Xấu, một người chơi sẽ trở thành Sinh Đôi Xấu.",
+    "exorcist-leviathan": "Nếu Leviathan biểu quyết và hành quyết một người chơi được chọn bởi Thầy Trừ Quỷ, phe tốt thắng.",
+    "exorcist-riot": "Nếu Riot biểu quyết và hành quyết một người chơi được chọn bởi Thầy Trừ Quỷ, phe tốt thắng.",
+    "exorcist-yaggababble": "Nếu Thầy Trừ Quỷ chọn Yaggababble, Yaggababble sẽ không giết đêm nay.",
+    "fanggu-scarletwoman": "Nếu rơi vào trường hợp sẽ có hai Ác Quỷ, và một trong hai đang là Phụ Nữ Màu Đỏ, họ vẫn sẽ tiếp tục là Phụ Nữ Màu Đỏ.",
+    "farmer-leviathan": "Mỗi đêm*, Leviathan chọn một người chơi phe tốt còn sống (khác với những đêm trước): Nông Dân được chọn sẽ kích hoạt năng lực của họ nhưng không chết.",
+    "farmer-riot": "Mỗi đêm*, Riot chọn một người chơi phe tốt còn sống (khác với những đêm trước): Nông Dân được chọn sẽ kích hoạt năng lực nhưng không chết.",
+    "fearmonger-plaguedoctor": "Nếu Người kể chuyện nhận được năng lực của Kẻ Gây Hãi, một Tay Sai sẽ nhận được năng lực này và biết được điều này.",
+    "fearmonger-vizier": "Tể Tướng sẽ thức dậy cùng với Kẻ Gây Hãi, biết được họ chọn ai và không thể khiến người đó bị hành quyết ngay lập tức.",
+    "goblin-plaguedoctor": "Nếu Người kể chuyện nhận được năng lực của Yêu Tinh, một Tay Sai sẽ nhận được năng lực này và biết được điều này.",
+    "godfather-heretic": "Chỉ có một nhân vật ngoại lệ có thể tham gia ván chơi.",
+    "goon-pithag": "Nếu Pit-Hag biến một người chơi phe xấu thành Kẻ Lưu Manh, họ không thể chuyển qua phe tốt bởi năng lực này.",
+    "grandmother-leviathan": "Nếu Leviathan tham gia ván chơi, và cháu của Bà Ngoại chết bởi hành quyết, phe xấu thắng.",
+    "grandmother-riot": "Nếu Riot tham gia ván chơi và cháu của Bà Ngoại chết bởi hành quyết, phe xấu thắng.",
+    "hatter-legion": "Nếu Legion được tạo thành, tất cả người chơi phe xấu sẽ trở thành Legion. Nếu Legion đã tham gia ván chơi, Thợ Làm Mũ không có năng lực nào.",
+    "hatter-leviathan": "Leviathan không thể được tạo thành sau khi qua ngày thứ 5.",
+    "hatter-lilmonsta": "Nếu Thợ Làm Mũ chết & Ác Quỷ chọn Lil' Monsta, họ cũng sẽ chọn một Tay Sai để biến thành.",
+    "hatter-summoner": "Nếu Kẻ Triệu Hồi chọn tạo ra một Ác Quỷ còn sống thứ hai, ai chết đêm nay sẽ do Người kể chuyện quyết định.",
+    "heretic-lleech": "Chỉ có một nhân vật ngoại lệ có thể tham gia ván chơi.",
+    "heretic-pithag": "Chỉ có một nhân vật ngoại lệ có thể tham gia ván chơi.",
+    "heretic-spy": "Chỉ có một nhân vật ngoại lệ có thể tham gia ván chơi.",
+    "heretic-widow": "Chỉ có một nhân vật ngoại lệ có thể tham gia ván chơi.",
+    "huntsman-marionette": "Nếu Con Rối nghĩ họ là Thợ Săn, Thiếu Nữ đã được thêm vào khi Người kể chuyện bố trí nhân vật.",
+    "innkeeper-leviathan": "Nếu Leviathan biểu quyết và hành quyết người chơi được bảo vệ bởi Chủ Trọ, phe tốt thắng.",
+    "innkeeper-riot": "Nếu Riot biểu quyết và hành quyết một người chơi được bảo vệ bởi Chủ Trọ, phe tốt thắng.",
+    "investigator-vizier": "Người kể chuyện sẽ không tuyến bố có Tể Tướng tham gia ván chơi.",
+    "kazali-marionette": "Nếu Con Rối được chọn để tham gia ván chơi, họ sẽ tham gia sau Ác Quỷ & phải là hàng xóm của Ác Quỷ.",
+    "kazali-summoner": "Nếu Kẻ Triệu Hồi chọn tạo ra một Ác Quỷ còn sống thứ hai, ai chết đêm nay sẽ do Người kể chuyện quyết định.",
+    "king-leviathan": "Nếu Leviathan có tham gia ván chơi và ít nhất một người chơi đã chết, thì mỗi đêm, Nhà Vua được biết một nhân vật còn sống.",
+    "king-riot": "Nếu Riot có tham gia ván chơi, và ít nhất một người chơi đã chết, thì mỗi đêm, Nhà Vua sẽ biết được một nhân vật còn sống.",
+    "legion-magician": "Nếu có Ảo Thuật Gia trong trò chơi, khi nhận Thông tin của Ác Quỷ, Legion được dậy theo các nhóm khác nhau. Mỗi nhóm biết những ai là người tốt, nhưng không được biết Ảo Thuật Gia.",
+    "legion-minstrel": "Nếu Legion chết bởi hành quyết hôm nay, Legion vẫn giữ năng lực của họ nhưng Minstrel có thể biết họ là Legion.",
+    "legion-politician": "Chính Trị Gia có thể được tính là phe xấu đối với năng lực của Legion.",
+    "legion-preacher": "Nếu Mục Sư chọn Legion, họ vẫn giữ năng lực, nhưng Mục Sư có thể biết họ là Legion.",
+    "legion-summoner": "Nếu Legion được triệu hồi, tất cả người chơi theo phe xấu sẽ trở thành Legion.",
+    "legion-zealot": "Kẻ Cuồng Nhiệt có thể được tính là phe xấu đối với năng lực của Legion.",
+    "leviathan-mayor": "Nếu Leviathan và Thị Trưởng đều còn sống vào ngày thứ 5 & không có hành quyết nào xảy ra, phe tốt thắng.",
+    "leviathan-monk": "Nếu Leviathan biểu quyết và hành quyết người chơi được bảo vệ bởi Tu Sĩ, phe tốt thắng.",
+    "leviathan-pithag": "Leviathan không thể được thêm vào ván chơi sau ngày thứ 5.",
+    "leviathan-ravenkeeper": "Mỗi đêm*, Leviathan chọn một người chơi còn sống (khác với những đêm trước): Người Nuôi Quạ được chọn sẽ kích hoạt năng lực nhưng không chết.",
+    "leviathan-sage": "Mỗi đêm*, Leviathan chọn một người chơi phe tốt còn sống ( khác với những đêm trước): Hiền Nhân nếu được chọn sẽ kich hoạt năng lực nhưng không chết.",
+    "leviathan-soldier": "Nếu Leviathan biểu quyết và hành quyết Quân Nhân, phe tốt thắng.",
+    "lilmonsta-magician": "Nếu Ảo Thuật Gia còn sống, Người kể chuyện chọn một Tay Sai để trông Lil' Monsta.",
+    "lilmonsta-marionette": "Nếu Con Rối được chọn để tham gia ván chơi, họ sẽ tham gia sau Ác Quỷ & phải là hàng xóm của Ác Quỷ.",
+    "lilmonsta-poppygrower": "Nếu Lil' Monsta & Người Trồng Cần còn sống, Tay Sai sẽ thức dậy lần lượt cho đến khi một người chọn để giữ token Lil' Monsta.",
+    "lilmonsta-psychopath": "Nếu Kẻ Vô Cảm trông Lil' Monsta, họ sẽ chết nếu bị hành quyết.",
+    "lilmonsta-scarletwoman": "Nếu Lil' Monsta chết khi có 5 hay nhiều người còn sống, Phụ Nữ Màu Đỏ sẽ trông Lil' Monsta cho đến hết ván chơi.",
+    "lilmonsta-vizier": "Nếu Tể Tướng trông Lil' Monsta, họ sẽ chết nếu bị hành quyết.",
+    "lleech-mastermind": "Nếu Kẻ Chủ Mưu còn sống và người mà Lleech kí sinh chết bởi hành quyết, Lleech sẽ sống nhưng mất đi năng lực của họ.",
+    "lleech-slayer": "Nếu Thợ Săn Quỷ bắn người mà Lleech kí sinh, người đó sẽ chết.",
+    "lordoftyphon-summoner": "Nếu Lord of Typhon được triệu hồi, họ phải là hàng xóm của Tay Sai & hàng xóm còn lại của họ sẽ trở thành một Tay Sai theo phe xấu.",
+    "lunatic-mathematician": "Nhà Toán Học biết khi Người Điên tấn công người khác với người mà Ác Quỷ thật tấn công.",
+    "magician-marionette": "Nếu Ảo Thuật Gia còn sống, Ác Quỷ không biết hàng xóm nào là Con Rối.",
+    "magician-spy": "Khi Điệp Viên nhìn vào Cấm thư, token của Ác Quỷ và Ảo Thuật Gia sẽ được bỏ ra.",
+    "magician-vizier": "Nếu Tể Tướng có tham gia ván chơi, Ảo Thuật Gia không có năng lực nhưng miễn nhiễm với năng lực của Tể Tướng.",
+    "magician-widow": "Khi Góa Phụ nhìn vào Cấm thư, token của Ác Quỷ và Ảo Thuật Gia sẽ được bỏ ra.",
+    "magician-wraith": "Sau mỗi hành quyết, Ảo Thuật Gia còn sống có thể công khai đoán một người chơi còn sống là Hồn Ma. Nếu đoán đúng, Ác Quỷ phải chọn Hồn Ma đêm nay.",
+    "marionette-mathematician": "Nhà Toán Học biết khi năng lực của Con Rối cho thông tin sai hoặc hoạt động bất thường.",
+    "marionette-plaguedoctor": "Nếu Người kể chuyện nhận được năng lực của Con Rối, một trong hai hàng xóm tốt của Ác Quỷ trở thành Con Rối.",
+    "marionette-summoner": "Nếu Con Rối tham gia ván chơi, họ tham gia sau Ác Quỷ & phải là hàng xóm của Ác Quỷ.",
+    "mastermind-vigormortis": "Kẻ Chủ Mưu vẫn sẽ tiếp tục giữ năng lực của họ ngay cả khi Vigormortis chết.",
+    "mayor-riot": "Thị Trưởng có thể chọn dừng sự nổi dậy (bởi Riot). Nếu họ chọn làm thế khi chỉ có một Riot còn sống, phe tốt thắng. Nếu không, phe xấu thắng.",
+    "monk-riot": "Nếu Riot biểu quyết và hành quyết người chơi được bảo vệ bởi Tu Sĩ, phe tốt thắng.",
+    "ogre-pithag": "Nếu Pit-Hag chọn biến một người chơi phe xấu thành Chằn Tinh, họ không thể chuyển sang phe tốt bởi năng lực của họ.",
+    "ogre-recluse": "Nếu Người Cô Độc được tính là theo phe xấu đối với Chằn Tinh, Chằn Tinh được biết là họ theo phe xấu.",
+    "ogre-spy": "Điệp Viên được tính là theo phe xấu đối với Chằn Tinh.",
+    "pithag-politician": "Nếu Pit-Hag chọn biến một người chơi phe xấu thành Chính Trị Gia, họ không thể chuyển sang phe tốt bởi năng lực của họ.",
+    "pithag-summoner": "Nếu Kẻ Triệu Hồi chọn tạo ra một Ác Quỷ còn sống thứ hai, ai chết đêm nay sẽ do Người kể chuyện quyết định.",
+    "pithag-villageidiot": "Nếu còn dư token, Pit-Hag có thể tạo ra thêm một Ngố Làng. Nếu làm vậy, Ngố Làng nào bị say rượu có thể thay đổi.",
+    "plaguedoctor-scarletwoman": "Nếu Người kể chuyện nhận được năng lực của Phụ Nữ Màu Đỏ, một Tay Sai sẽ nhận được năng lực này và biết được điều này.",
+    "plaguedoctor-spy": "Nếu Người kể chuyện nhận được năng lực của Điệp Viên, một Tay Sai sẽ nhận được năng lực này và biết được điều này.",
+    "plaguedoctor-wraith": "Nếu Người kể chuyện nhận được năng lực của Hồn Ma, một Tay Sai nhận được năng lực này và biết được điều này.",
+    "politician-vizier": "Chính Trị Gia có thể được tính là theo phe xấu đối với Tể Tướng.",
+    "poppygrower-spy": "Nếu Người Trồng Cần vẫn có năng lực của họ, Điệp Viên không được nhìn Cấm thư.",
+    "poppygrower-summoner": "Nếu Người Trồng Cần còn sống vào đêm thứ 3, Kẻ Triệu Hồi được chọn Ác Quỷ là gì nhưng không được chọn Ác Quỷ là ai.",
+    "poppygrower-widow": "Nếu Người Trồng Cần vẫn có năng lực của họ, Góa Phụ sẽ không được nhìn Cấm thư.",
+    "preacher-summoner": "Nếu Kẻ Triệu Hồi mất đi năng lực của họ, Người kể chuyện sẽ nhận được năng lực này.",
+    "preacher-vizier": "Nếu Tể Tướng mất đi năng lực của họ, họ biết được điều này, và không thể chết vào ban ngày.",
+    "pukka-summoner": "Kẻ Triệu Hồi có thể triệu hồi Pukka vào đêm thứ 2 thay vì đêm thứ 3.",
+    "ravenkeeper-riot": "Mỗi đêm*, Riot chọn một người tốt còn sống (khác với những đêm trước): Người Nuôi Quạ nếu được chọn sẽ kích hoạt năng lực của họ nhưng không chết.",
+    "recluse-sage": "Người Cô Độc có thể được tính là Ác Quỷ đối với Hiền Nhân.",
+    "riot-sage": "Mỗi đêm*, Riot chọn một người phe tốt còn sống (khác với những đêm trước): Hiền Nhân nếu được chọn sẽ kích hoạt năng lực của họ nhưng không chết.",
+    "riot-soldier": "Nếu Riot biểu quyết và hành quyết Quân Nhân, phe tốt thắng.",
+    "summoner-zombuul": "Nếu Kẻ Triệu Hồi triệu hồi một người đã chết thành Zombuul, họ sẽ được xem như đã \"chết một lần\".",
+    "vizier-zealot": "Kẻ Cuồng Nhiệt có thể được tính là phe xấu đối với Tể Tướng."
+  }
+}

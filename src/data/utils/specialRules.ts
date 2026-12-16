@@ -3,7 +3,6 @@
 import type { I18nText } from '../../types';
 import { ADDITIONAL_LANGUAGES } from '../../utils/languages';
 import { localePacks } from '../../utils/i18n/localePacks';
-import { legacyPacks } from '../../utils/i18n/legacyPacks';
 
 export interface SpecialRuleTemplate {
     id: string;
@@ -14,10 +13,9 @@ export interface SpecialRuleTemplate {
 
 function withAdditionalTranslations(template: SpecialRuleTemplate): SpecialRuleTemplate {
     const translated = (field: 'title' | 'content' | 'description'): I18nText =>
-        Object.fromEntries([...ADDITIONAL_LANGUAGES, 'de', 'es'].map(language => {
-            if (language === 'de' || language === 'es') return [language, legacyPacks[language].templates[template.id]?.[field] ?? template[field]?.en ?? ''];
+        Object.fromEntries(ADDITIONAL_LANGUAGES.map(language => {
             const key = template.id as keyof typeof localePacks.ja.templates;
-            return [language, localePacks[language as keyof typeof localePacks].templates[key]?.[field] ?? template[field]?.en ?? ''];
+            return [language, localePacks[language].templates[key]?.[field] ?? template[field]?.en ?? ''];
         }));
     return {
         ...template,

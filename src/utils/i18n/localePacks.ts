@@ -1,4 +1,6 @@
 import type { AdditionalLanguage } from '../languages';
+import * as es from './locales/es.json';
+import * as de from './locales/de.json';
 import * as ja from './locales/ja.json';
 import * as fr from './locales/fr.json';
 import * as ko from './locales/ko.json';
@@ -12,6 +14,18 @@ import * as vi from './locales/vi.json';
 // Explicit property access lets the bundler drop each JSON module's ui export.
 type LocaleCore = Omit<typeof ja, 'default' | 'ui'>;
 export const localePacks: Record<AdditionalLanguage, LocaleCore> = {
+  es: {
+    A4LivePreview: es.A4LivePreview, A4LayoutGuide: es.A4LayoutGuide, A4ScaleControl: es.A4ScaleControl,
+    ImageExportDialog: es.ImageExportDialog, ExplanationEditorDialog: es.ExplanationEditorDialog,
+    a4PreviewText: es.a4PreviewText, footerText: es.footerText, officialStateCopy: es.officialStateCopy,
+    templates: es.templates, editor: es.editor, terms: es.terms,
+  },
+  de: {
+    A4LivePreview: de.A4LivePreview, A4LayoutGuide: de.A4LayoutGuide, A4ScaleControl: de.A4ScaleControl,
+    ImageExportDialog: de.ImageExportDialog, ExplanationEditorDialog: de.ExplanationEditorDialog,
+    a4PreviewText: de.a4PreviewText, footerText: de.footerText, officialStateCopy: de.officialStateCopy,
+    templates: de.templates, editor: de.editor, terms: de.terms,
+  },
   ja: {
     A4LivePreview: ja.A4LivePreview, A4LayoutGuide: ja.A4LayoutGuide, A4ScaleControl: ja.A4ScaleControl,
     ImageExportDialog: ja.ImageExportDialog, ExplanationEditorDialog: ja.ExplanationEditorDialog,

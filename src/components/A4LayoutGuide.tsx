@@ -23,10 +23,6 @@ const COPY = {
     hint: '预览框显示当前比例下的一张 A4。可切换页面查看；超出时可缩小比例、调整内容或启用双页模式。' },
   en: { title: 'A4 layout preview', checking: 'Checking pages…', fit: 'Fits on A4', overflow: 'Exceeds A4; adjust before exporting', page: 'Page ', pageEnd: '', openPreview: 'Open larger A4 preview', previewTip: 'Double-click to enlarge',
     hint: 'The frame shows one A4 page at the selected scale. Select a page to inspect it; reduce the scale, adjust content or enable two-page mode if it overflows.' },
-  es: { title: 'Vista de diseño A4', checking: 'Comprobando páginas…', fit: 'Cabe en A4', overflow: 'Supera A4; ajusta antes de exportar', page: 'Página ', pageEnd: '', openPreview: 'Ampliar vista A4', previewTip: 'Doble clic para ampliar',
-    hint: 'El marco muestra una página A4 a la escala elegida. Selecciona una página; si se desborda, reduce la escala, ajusta el contenido o activa el modo de dos páginas.' },
-  de: { title: 'A4-Layoutvorschau', checking: 'Seiten werden geprüft…', fit: 'Passt auf A4', overflow: 'Überschreitet A4; vor dem Export anpassen', page: 'Seite ', pageEnd: '', openPreview: 'A4-Vorschau vergrößern', previewTip: 'Doppelklick zum Vergrößern',
-    hint: 'Der Rahmen zeigt eine A4-Seite in der gewählten Skalierung. Wähle eine Seite; bei Überlauf Skalierung oder Inhalt anpassen oder den Zwei-Seiten-Modus aktivieren.' },
 } satisfies Partial<Record<Language, Record<string, string>>>;
 
 const PREVIEW_WIDTH = 156;
