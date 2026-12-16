@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T04:28:06.932Z",
+  "generatedAt": "2026-12-16T13:15:12.418Z",
   "version": 2,
   "scripts": [
     {
@@ -1545,7 +1545,7 @@
     "sweetheart": {
       "cn": "心上人",
       "en": "Sweetheart",
-      "de": "Liebling",
+      "de": "Liebchen",
       "es": "Adorable"
     },
     "gudiao": {
@@ -1556,7 +1556,7 @@
     "amnesiac": {
       "cn": "失忆者",
       "en": "Amnesiac",
-      "de": "Amnesie Patient",
+      "de": "Vergessliche",
       "es": "Amnésico"
     },
     "librarian": {
@@ -1574,7 +1574,7 @@
     "pixie": {
       "cn": "小精灵",
       "en": "Pixie",
-      "de": "Elfe",
+      "de": "Feenkind",
       "es": "Duendecillo"
     },
     "balloonist": {
@@ -1586,7 +1586,7 @@
     "savant": {
       "cn": "博学者",
       "en": "Savant",
-      "de": "Gelehrter",
+      "de": "Savant",
       "es": "Erudito"
     },
     "nightwatchman": {
@@ -1610,7 +1610,7 @@
     "farmer": {
       "cn": "农夫",
       "en": "Farmer",
-      "de": "Bauer",
+      "de": "Farmer",
       "es": "Granjero"
     },
     "virgin": {
@@ -1634,7 +1634,7 @@
     "damsel": {
       "cn": "落难少女",
       "en": "Damsel",
-      "de": "Damsel",
+      "de": "Unschuld",
       "es": "Damisela"
     },
     "drunk": {
@@ -1646,7 +1646,7 @@
     "lunatic": {
       "cn": "疯子",
       "en": "Lunatic",
-      "de": "Wahnsinniger",
+      "de": "Verrückte",
       "es": "Lunático"
     },
     "heretic": {
@@ -1676,7 +1676,7 @@
     "scarletwoman": {
       "cn": "红唇女郎",
       "en": "Scarlet Woman",
-      "de": "Scharlachrote Dame",
+      "de": "Scharlachrote Frau",
       "es": "Mujer escarlata"
     },
     "nodashii": {
@@ -1694,13 +1694,13 @@
     "lilmonsta": {
       "cn": "小怪宝",
       "en": "Lil' Monsta",
-      "de": "kleines Monster",
+      "de": "Lil' Monsta",
       "es": "Lil' Monsta"
     },
     "investigator": {
       "cn": "调查员",
       "en": "Investigator",
-      "de": "Ermittler",
+      "de": "Detektiv",
       "es": "Investigador"
     },
     "chef": {
@@ -1723,13 +1723,13 @@
     "sailor": {
       "cn": "水手",
       "en": "Sailor",
-      "de": "Seefahrer",
+      "de": "Segler",
       "es": "Marinero"
     },
     "towncrier": {
       "cn": "城镇公告员",
       "en": "Town Crier",
-      "de": "Stadtschreier",
+      "de": "Marktschreier",
       "es": "Pregonero"
     },
     "oracle": {
@@ -1775,13 +1775,13 @@
     "snitch": {
       "cn": "告密者",
       "en": "Snitch",
-      "de": "Verräter",
+      "de": "Petze",
       "es": "Soplón"
     },
     "harpy": {
       "cn": "鹰身女妖",
       "en": "Harpy",
-      "de": "Harpiye",
+      "de": "Harpyie",
       "es": "Arpía"
     },
     "witch": {
@@ -1799,7 +1799,7 @@
     "widow": {
       "cn": "寡妇",
       "en": "Widow",
-      "de": "Schwarze Witwe",
+      "de": "Witwe",
       "es": "Viuda"
     },
     "langzhong": {
@@ -1822,7 +1822,7 @@
     "magician": {
       "cn": "魔术师",
       "en": "Magician",
-      "de": "Magier",
+      "de": "Magierin",
       "es": "Mago"
     },
     "bianlianshi": {
@@ -1845,7 +1845,7 @@
     "barber": {
       "cn": "理发师",
       "en": "Barber",
-      "de": "Friseur",
+      "de": "Barbier",
       "es": "Barbero"
     },
     "nichen": {
@@ -1885,7 +1885,7 @@
     "noble": {
       "cn": "贵族",
       "en": "Noble",
-      "de": "Noble",
+      "de": "Adlige",
       "es": "Noble"
     },
     "exorcist": {
@@ -1915,13 +1915,13 @@
     "mastermind": {
       "cn": "主谋",
       "en": "Mastermind",
-      "de": "Drahtzieher",
+      "de": "Strippenzieher",
       "es": "Mente maestra"
     },
     "imp": {
       "cn": "小恶魔",
       "en": "Imp",
-      "de": "Teufel",
+      "de": "Imp",
       "es": "Diablillo"
     },
     "pukka": {
@@ -1939,7 +1939,7 @@
     "chambermaid": {
       "cn": "侍女",
       "en": "Chambermaid",
-      "de": "Zimmermädchen",
+      "de": "Kammerzofe",
       "es": "Sirvienta"
     },
     "gambler": {
@@ -1951,7 +1951,7 @@
     "courtier": {
       "cn": "侍臣",
       "en": "Courtier",
-      "de": "Hofdame",
+      "de": "Höfling",
       "es": "Cortesano"
     },
     "professor": {
@@ -1963,7 +1963,7 @@
     "minstrel": {
       "cn": "吟游诗人",
       "en": "Minstrel",
-      "de": "Minnesängerin",
+      "de": "Minnesänger",
       "es": "Juglar"
     },
     "tealady": {
@@ -1987,7 +1987,7 @@
     "goon": {
       "cn": "莽夫",
       "en": "Goon",
-      "de": "Schwindler",
+      "de": "Schläger",
       "es": "Matón"
     },
     "tinker": {
@@ -2005,13 +2005,13 @@
     "devilsadvocate": {
       "cn": "魔鬼代言人",
       "en": "Devil's Advocate",
-      "de": "Teufels Anwalt",
+      "de": "Teufelsadvokat",
       "es": "Abogado del diablo"
     },
     "assassin": {
       "cn": "刺客",
       "en": "Assassin",
-      "de": "Assassin",
+      "de": "Meuchelmörder",
       "es": "Asesino"
     },
     "zombuul": {
@@ -2029,7 +2029,7 @@
     "po": {
       "cn": "珀",
       "en": "Po",
-      "de": "Po",
+      "de": "Poe",
       "es": "Po"
     },
     "artist": {
@@ -2047,7 +2047,7 @@
     "clockmaker": {
       "cn": "钟表匠",
       "en": "Clockmaker",
-      "de": "Uhrenmacher",
+      "de": "Uhrmacher",
       "es": "Relojero"
     },
     "dreamer": {
@@ -2089,7 +2089,7 @@
     "pithag": {
       "cn": "麻脸巫婆",
       "en": "Pit-Hag",
-      "de": "Trankbrauerin",
+      "de": "Grubenweib",
       "es": "Pit-Hag"
     },
     "fanggu": {
@@ -2173,25 +2173,25 @@
     "judge": {
       "cn": "法官",
       "en": "Judge",
-      "de": "Judge",
+      "de": "Richter",
       "es": "Juez"
     },
     "harlot": {
       "cn": "流莺",
       "en": "Harlot",
-      "de": "Harlot",
+      "de": "Dirne",
       "es": "Meretriz"
     },
     "deviant": {
       "cn": "怪咖",
       "en": "Deviant",
-      "de": "Deviant",
+      "de": "Querulant",
       "es": "Pervertido"
     },
     "bonecollector": {
       "cn": "集骨者",
       "en": "Bone Collector",
-      "de": "Bone Collector",
+      "de": "Knochensammler",
       "es": "Coleccionista de Huesos"
     },
     "atheist": {
@@ -2215,7 +2215,7 @@
     "poppygrower": {
       "cn": "罂粟种植者",
       "en": "Poppy Grower",
-      "de": "Mohnbauer",
+      "de": "Mohnzüchter",
       "es": "Cultivador de opio"
     },
     "mezepheles": {
@@ -2239,25 +2239,25 @@
     "preacher": {
       "cn": "传教士",
       "en": "Preacher",
-      "de": "Prädiger",
+      "de": "Prediger",
       "es": "Predicador"
     },
     "puzzlemaster": {
       "cn": "解谜大师",
       "en": "Puzzlemaster",
-      "de": "Rätselmeister",
+      "de": "Puzzlemeister",
       "es": "Maestro del puzle"
     },
     "fearmonger": {
       "cn": "恐惧之灵",
       "en": "Fearmonger",
-      "de": "Panikmacher",
+      "de": "Angstmacher",
       "es": "Fearmonger"
     },
     "lleech": {
       "cn": "痢蛭",
       "en": "Lleech",
-      "de": "Blutsauger",
+      "de": "Lleech",
       "es": "Lleech"
     },
     "cultleader": {
@@ -2287,7 +2287,7 @@
     "acrobat": {
       "cn": "杂技演员",
       "en": "Acrobat",
-      "de": "Akrobat",
+      "de": "Akrobatin",
       "es": "Acróbata"
     },
     "hatter": {
@@ -2299,7 +2299,7 @@
     "zealot": {
       "cn": "狂热者",
       "en": "Zealot",
-      "de": "Zealot",
+      "de": "Eiferer",
       "es": "Fanático"
     },
     "wizard": {
@@ -2323,13 +2323,13 @@
     "plaguedoctor": {
       "cn": "瘟疫医生",
       "en": "Plague Doctor",
-      "de": "Plague Doctor",
+      "de": "Pestdoktor",
       "es": "Doctor de plaga"
     },
     "boomdandy": {
       "cn": "炸弹人",
       "en": "Boomdandy",
-      "de": "Boomdandy",
+      "de": "Bombenleger",
       "es": "Boomdandy"
     },
     "organgrinder": {
@@ -2341,7 +2341,7 @@
     "vizier": {
       "cn": "维齐尔",
       "en": "Vizier",
-      "de": "Wesier",
+      "de": "Wesir",
       "es": "Visir"
     },
     "riot": {
@@ -2365,7 +2365,7 @@
     "boffin": {
       "cn": "科学怪人",
       "en": "Boffin",
-      "de": "Wissenschaftler",
+      "de": "Laborratte",
       "es": "Rata de laboratorio"
     },
     "alsaahir": {
