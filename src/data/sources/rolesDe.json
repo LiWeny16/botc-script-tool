@@ -1,162 +1,162 @@
 [
   {
     "id": "steward",
-    "name": "Verwalter",
+    "name": "Gutsverwalter",
     "team": "townsfolk",
     "edition": "carousel",
-    "firstNightReminder": "Zeige auf den Spieler, der mit *WISSEN* markiert ist.",
+    "firstNightReminder": "Zeige auf den Spieler, der als “Bekannt” markiert ist.",
     "reminders": [
-      "Wissen"
+      "Bekannt"
     ],
     "setup": false,
-    "ability": "Du beginnst mit dem Wissen von einem guten Spieler."
+    "ability": "Du weißt zu Beginn von 1 Spieler, dass er gut ist."
   },
   {
     "id": "knight",
     "name": "Ritter",
     "team": "townsfolk",
     "edition": "carousel",
-    "firstNightReminder": "Zeige auf die 2 Spieler, die mit *WISSEN* markiert sind.",
+    "firstNightReminder": "Zeige auf die zwei Spieler, die mit “Bekannt” markiert sind.",
     "reminders": [
-      "Wissen",
-      "Wissen"
+      "Bekannt",
+      "Bekannt"
     ],
     "setup": false,
-    "ability": "Du beginnst mit dem Wissen, dass zwei Spieler kein Dämon sind."
+    "ability": "Du weißt zu Beginn von 2 Spielern, dass sie nicht der Dämon sind."
   },
   {
     "id": "chef",
     "name": "Koch",
     "edition": "tb",
     "team": "townsfolk",
-    "firstNightReminder": "Gib ein Fingersignal.",
+    "firstNightReminder": "Zeige mit der Hand die Anzahl (0, 1, 2, …) von benachbarten bösen Spielern",
     "reminders": [],
     "setup": false,
-    "ability": "Du beginnst mit dem Wissen, wie viele Paare an bösen Spielern es gibt."
+    "ability": "Du weißt zu Beginn, wie viele direkt benachbarte Paare böser Spieler es gibt."
   },
   {
     "id": "noble",
-    "name": "Noble",
+    "name": "Adlige",
     "edition": "carousel",
     "team": "townsfolk",
-    "firstNightReminder": "Zeige auf die 3 Spieler, die mit *WISSEN* markiert sind.",
+    "firstNightReminder": "Zeige auf die 3 Spieler, die als *Bekannt* markiert sind.",
     "reminders": [
-      "Wissen",
-      "Wissen",
-      "Wissen"
+      "Bekannt",
+      "Bekannt",
+      "Bekannt"
     ],
     "setup": false,
-    "ability": "Du beginnst mit dem Wissen von drei Spielern von denen genau einer böse ist."
+    "ability": "Du weißt zu Beginn von 3 Spielern, dass genau 1 von ihnen böse ist."
   },
   {
     "id": "investigator",
-    "name": "Ermittler",
+    "name": "Detektiv",
     "edition": "tb",
     "team": "townsfolk",
-    "firstNightReminder": "Zeige das Charakter-Token Minion. Zeige auf den *MINION*- und den *FALSCH*-Spieler.",
+    "firstNightReminder": "Zeige das Scherge-Plättchen. Zeige auf den *SCHERGE*n und auf den *FALSCH*en Spieler.",
     "reminders": [
-      "Minion",
+      "Scherge",
       "Falsch"
     ],
     "setup": false,
-    "ability": "Du beginnst mit dem Wissen, dass ein von zwei Spielern ein bestimmter Minion ist."
+    "ability": "Du weißt zu Beginn, dass 1 von 2 Spielern ein bestimmter Scherge ist."
   },
   {
     "id": "washerwoman",
     "name": "Waschweib",
     "edition": "tb",
     "team": "townsfolk",
-    "firstNightReminder": "Zeige das Charakter-Token Dorfbewohner. Zeige auf den *DORFBEWOHNER*- und den *FALSCH*-Spieler.",
+    "firstNightReminder": "Zeige das Bürger-Plättchen. Zeige auf den *BÜRGER* und auf den *FALSCH*en Spieler.",
     "reminders": [
-      "Dorfbewohner",
+      "Bürger",
       "Falsch"
     ],
     "setup": false,
-    "ability": "Du beginnst mit dem Wissen, dass ein von zwei Spielern ein bestimmter Dorfbewohner ist."
+    "ability": "Du weißt zu Beginn, dass 1 von 2 Spielern ein bestimmter Bürger ist."
   },
   {
     "id": "clockmaker",
-    "name": "Uhrenmacher",
+    "name": "Uhrmacher",
     "edition": "snv",
     "team": "townsfolk",
-    "firstNightReminder": "Gib ein Fingersignal.",
+    "firstNightReminder": "Gib ein Fingerzeichen.",
     "reminders": [],
     "setup": false,
-    "ability": "Du beginnst mit dem Wissen, wie viele Schritte der Dämon von seinem nächstliegenden Minion entfernt ist."
+    "ability": "Du weißt zu Beginn, wie viele Schritte es vom Dämon zum nächsten Schergen sind."
   },
   {
     "id": "grandmother",
     "name": "Großmutter",
     "edition": "bmr",
     "team": "townsfolk",
-    "firstNightReminder": "Zeige auf das Enkelkind und zeige dessen Charakter-Token.",
-    "otherNightReminder": "Falls das Enkelkind vom Dämon getötet wurde, stirbt die Großmutter ebenfalls. :reminder:",
+    "firstNightReminder": "Zeige auf den Spieler, der das Enkelkind ist & zeige sein Charakterplättchen.",
+    "otherNightReminder": "Falls der Dämon das Enkelkind getötet hat, stirbt auch die Großmutter. :reminder:",
     "reminders": [
       "Enkelkind",
       "Tot"
     ],
     "setup": false,
-    "ability": "Du beginnst mit dem Wissen von einem guten Spieler und seinem Charakter. Wenn der Dämon ihn tötet, stirbst auch du."
+    "ability": "Du weißt zu Beginn, dass 1 Spieler gut ist & kennst seinen Charakter. Falls der Dämon ihn tötet, stirbst du ebenfalls."
   },
   {
     "id": "librarian",
     "name": "Bibliothekar",
     "edition": "tb",
     "team": "townsfolk",
-    "firstNightReminder": "Zeige das Charakter-Token Außenseiter. Zeige auf den *AUSSENSEITER*- und den *FALSCH*-Spieler.",
+    "firstNightReminder": "Zeige das Außenseiter-Plättchen. Zeige auf den *AUßENSEITER* und auf den *FALSCH*en Spieler.",
     "reminders": [
       "Außenseiter",
       "Falsch"
     ],
     "setup": false,
-    "ability": "Du beginnst mit dem Wissen, dass ein von zwei Spielern ein bestimmter Außenseiter ist. (oder das keine im Spiel sind)"
+    "ability": "Du weißt zu Beginn, dass 1 von 2 Spielern ein bestimmter Außenseiter ist. (Oder dass keine mitspielen.)"
   },
   {
     "id": "shugenja",
     "name": "Shugenja",
     "team": "townsfolk",
     "edition": "carousel",
-    "firstNightReminder": "Zeige im oder gegen den Uhrzeigersinn.",
+    "firstNightReminder": "Zeige im Uhrzeigersinn oder gegen den Uhrzeigersinn.",
     "reminders": [],
     "setup": false,
-    "ability": "Du beginnst mit dem Wissen, ob der nächstliegende böse Spieler im oder gegen den Uhrzeigersinn sitzt. Wenn gleich entfernt, ist diese Information willkürlich."
+    "ability": "Du weißt zu Beginn, ob der dir nächste böse Spieler im oder gegen den Uhrzeigersinn sitzt. Bei gleicher Entfernung ist diese Info willkürlich."
   },
   {
     "id": "pixie",
-    "name": "Elfe",
+    "name": "Feenkind",
     "edition": "carousel",
     "team": "townsfolk",
-    "firstNightReminder": "Zeige das Charakter-Token Dorfbewohner, das mit *verrückt* markiert ist.",
+    "firstNightReminder": "Zeige das mit *Besessen* markierte Bürger-Charakterplättchen.",
     "reminders": [
-      "verrückt",
-      "Has Ability"
+      "Besessen",
+      "Hat Fähigkeit"
     ],
     "setup": false,
-    "ability": "Du beginnst mit dem Wissen von einem Dorfbewohner Charakter im Spiel. Wenn du verrückt warst, dass du dieser Charakter bist, erhältst du dessen Fähigkeit, wenn dieser stirbt."
+    "ability": "Du weißt zu Beginn 1 Bürger, der im Spiel ist. Falls du besessen davon warst, dieser Charakter zu sein, erhältst du seine Fähigkeit, wenn er stirbt."
   },
   {
     "id": "bountyhunter",
     "name": "Kopfgeldjäger",
     "edition": "carousel",
     "team": "townsfolk",
-    "firstNightReminder": "Zeige auf den Spieler, der mit *WISSEN* markiert ist.",
-    "otherNightReminder": "Falls der mit *WISSEN* markierte Spieler heute oder heute Nacht gestorben ist, zeige auf den neuen mit *WISSEN* markierten Spieler.",
+    "firstNightReminder": "Zeige auf den als “Bekannt” markierten Spieler.",
+    "otherNightReminder": "Falls der als “Bekannt” markierte Spieler heute am Tag oder in der Nacht gestorben ist, zeige auf den neuen als “Bekannt” markierten Spieler.",
     "reminders": [
-      "Wissen"
+      "Bekannt"
     ],
     "setup": true,
-    "ability": "Du beginnst mit dem Wissen von einem bösen Spieler. Wenn der Spieler, den du kennst, stirbt, lernst du heute Nacht einen anderen bösen Spieler. [ 1 Dorfbewohner ist böse]"
+    "ability": "Du weißt zu Beginn, dass 1 Spieler böse ist. Wenn er stirbt, erfährst du heute Nacht von einem anderen bösen Spieler. [1 Bürger ist böse]"
   },
   {
     "id": "empath",
     "name": "Empath",
     "edition": "tb",
     "team": "townsfolk",
-    "firstNightReminder": "Gib ein Fingersignal.",
-    "otherNightReminder": "Gib ein Fingersignal.",
+    "firstNightReminder": "Gib ein Fingerzeichen.",
+    "otherNightReminder": "Gib ein Fingerzeichen.",
     "reminders": [],
     "setup": false,
-    "ability": "Jede Nacht lernst du, wie viele deiner zwei lebenden Nachbarn böse sind."
+    "ability": "Jede Nacht erfährst du, wie viele deiner 2 lebendigen Nachbarn böse sind."
   },
   {
     "id": "highpriestess",
@@ -167,83 +167,83 @@
     "otherNightReminder": "Zeige auf einen Spieler.",
     "reminders": [],
     "setup": false,
-    "ability": "Jede Nacht lernst du, mit welchem Spieler, dem Storyteller nach, du sprechen solltest."
+    "ability": "Jede Nacht erfährst du, von welchem Spieler der Erzähler glaubt, dass du am dringendsten mit ihm sprechen solltest."
   },
   {
     "id": "sailor",
-    "name": "Seefahrer",
+    "name": "Segler",
     "edition": "bmr",
     "team": "townsfolk",
-    "firstNightReminder": "Seefahrer wählt einen lebenden Spieler. :reminder:",
-    "otherNightReminder": "Seefahrer wählt einen lebenden Spieler. :reminder:",
+    "firstNightReminder": "Der Segler wählt einen lebendigen Spieler. :reminder:",
+    "otherNightReminder": "Der Segler wählt einen lebendigen Spieler. :reminder:",
     "reminders": [
       "Betrunken"
     ],
     "setup": false,
-    "ability": "Jede Nacht, wähle einen lebenden Spieler: Einer von euch beiden ist bis zur Abenddämmerung betrunken. Du kannst nicht sterben."
+    "ability": "Wähle jede Nacht 1 lebendigen Spieler: Einer von euch beiden ist bis zur Abenddämmerung betrunken. Du kannst nicht sterben."
   },
   {
     "id": "balloonist",
     "name": "Ballonfahrer",
     "edition": "carousel",
     "team": "townsfolk",
-    "firstNightReminder": "Zeige auf einen beliebigen Spieler. :reminder:",
-    "otherNightReminder": "Zeige auf einen Spieler mit einem anderen Charaktertyp als der zuvor gezeigte Spieler. :reminder:",
+    "firstNightReminder": "Zeige auf irgendeinen Spieler. :reminder:",
+    "otherNightReminder": "Zeige auf einen Spieler, dessen Charaktertyp sich von dem Charaktertyp des zuvor gezeigten Spielers unterscheidet. :reminder:",
     "reminders": [
-      "Wissen"
+      "Bekannt"
     ],
     "setup": true,
-    "ability": "Jede Nacht lernst du einen Spieler eines anderen Charaktertyps als die Nacht zuvor. [+0 oder +1 Außenseiter]"
+    "ability": "Jede Nacht erfährst du von einem Spieler, der einen anderen Charaktertyp hat als der Spieler aus der Nacht davor. [+0 oder +1 Außenseiter]"
   },
   {
     "id": "general",
     "name": "General",
     "edition": "carousel",
     "team": "townsfolk",
-    "firstNightReminder": "Gib ein Daumensignal.",
-    "otherNightReminder": "Gib ein Daumensignal.",
+    "firstNightReminder": "Zeige mit dem Daumen in eine Richtung.",
+    "otherNightReminder": "Zeige mit dem Daumen in eine Richtung.",
     "reminders": [],
     "setup": false,
-    "ability": "Jede Nacht lernst du, welche Gesinnung, dem Storyteller nach, gerade gewinnt: Gut, Böse oder keine von beiden."
+    "ability": "Jede Nacht erfährst du, von welcher Fraktion der Erzähler glaubt, dass sie gewinnt: Gut, Böse oder keine."
   },
   {
     "id": "preacher",
-    "name": "Prädiger",
+    "name": "Prediger",
     "edition": "carousel",
     "team": "townsfolk",
-    "firstNightReminder": "Prädiger wählt einen Spieler. :reminder: Falls ein Minion gewählt wurde: Schicke Prädiger wieder schlafen. Wecke das Ziel. Zeige *DIESER CHARAKTER HAT DICH AUSGEWÄHLT* und Prädiger Token.",
-    "otherNightReminder": "Prädiger wählt einen Spieler. :reminder: Falls ein Minion gewählt wurde: Schicke Prädiger wieder schlafen. Wecke das Ziel. Zeige *DIESER CHARAKTER HAT DICH AUSGEWÄHLT* und Prädiger Token.",
+    "firstNightReminder": "Der Prediger wählt einen Spieler. :reminder: Falls er einen Schergen wählt: Lasse den Prediger einschlafen. Wecke den Schergen. Zeige ihm das Infoplättchen *DIESER CHARAKTER HAT DICH GEWÄHLT* & das Predigerplättchen.",
+    "otherNightReminder": "Der Prediger wählt einen Spieler. :reminder: Falls er einen Schergen wählt: Lasse den Prediger einschlafen. Wecke den Schergen. Zeige ihm das Infoplättchen *DIESER CHARAKTER HAT DICH GEWÄHLT* & das Predigerplättchen.",
     "reminders": [
       "Keine Fähigkeit",
       "Keine Fähigkeit",
       "Keine Fähigkeit"
     ],
     "setup": false,
-    "ability": "Jede Nacht, wähle einen Spieler: Ein Minion, wenn gewählt, lernt dies. Alle gewählten Minions haben keine Fähigkeit."
+    "ability": "Wähle jede Nacht 1 Spieler: Falls er ein Scherge ist, erfährt er, dass er gewählt wurde. Alle gewählten Schergen haben keine Fähigkeit."
   },
   {
     "id": "chambermaid",
-    "name": "Zimmermädchen",
+    "name": "Kammerzofe",
     "edition": "bmr",
     "team": "townsfolk",
-    "firstNightReminder": "Zimmermädchen wählt 2 lebende Spieler. Gib ein Fingersignal.",
-    "otherNightReminder": "Zimmermädchen wählt 2 lebende Spieler. Gib ein Fingersignal.",
+    "firstNightReminder": "Die Kammerzofe wählt 2 lebendige Spieler. Gib ein Fingerzeichen.",
+    "otherNightReminder": "Die Kammerzofe wählt 2 lebendige Spieler. Gib ein Fingerzeichen.",
     "reminders": [],
     "setup": false,
-    "ability": "Jede Nacht, wähle zwei lebende Mitspieler: Du lernst, wie viele heute Nacht aufgrund ihrer Fähigkeit erwacht sind."
+    "ability": "Wähle jede Nacht 2 lebendige Spieler (nicht dich selbst): Du erfährst, wie viele davon heute Nacht wegen ihrer Fähigkeit aufgewacht sind."
   },
   {
     "id": "villageidiot",
     "name": "Dorftrottel",
     "team": "townsfolk",
     "edition": "carousel",
-    "firstNightReminder": "Falls es mehrere Dorftrottel gibt, markiere einen als *BETRUNKEN*. :reminder: Wecke die Dorftrottel nacheinander, damit sie einen Spieler wählen. Gib ein Daumensignal.",
-    "otherNightReminder": "Wecke die Dorftrottel nacheinander, damit sie einen Spieler wählen. Gib ein Daumensignal.",
+    "firstNightReminder": "Falls es mehrere Dorftrottel gibt, markiere einen mit der Erinnerung *Betrunken*. :reminder: Wecke jeden Dorftrottel einzeln, um sie einen Spieler wählen zu lassen. Zeige ihm einen Daumen nach oben oder einen Daumen nach unten.",
+    "otherNightReminder": "Wecke jeden Dorftrottel einzeln, um sie einen Spieler wählen zu lassen. Zeige einen Daumen nach oben oder einen Daumen nach unten.",
     "reminders": [
       "Betrunken"
     ],
     "setup": true,
-    "ability": "Jede Nacht, wähle einen Spieler: Du lernst seine Gesinnung. [+0 bis +2 Village Idiots. Einer der Extras ist betrunken.]",
+    "ability": "Wähle jede Nacht 1 Spieler: Du erfährst seine Fraktion. [+0 bis +2 Dorftrottel. 1 der zusätzlichen ist betrunken]",
     "special": [
       {
         "type": "selection",
@@ -256,221 +256,221 @@
     "name": "Schlangenbeschwörer",
     "edition": "snv",
     "team": "townsfolk",
-    "firstNightReminder": "Schlangenbeschwörer wählt einen Spieler. Falls der Dämon gewählt wurde: Zeige das *DU BIST*-Token und das Dämon-Token. Gib einen Daumen nach unten. Tausche die Token Schlangenbeschwörer und Dämon. Schicke den alten Schlangenbeschwörer wieder schlafen. Wecke den alten Dämon. Zeige das *DU BIST*-Token und das Schlangenbeschwörer-Token und gib einen Daumen nach oben. :reminder:",
-    "otherNightReminder": "Schlangenbeschwörer wählt einen Spieler. Falls der Dämon gewählt wurde: Zeige das *DU BIST*-Token und das Dämon-Token. Gib einen Daumen nach unten. Tausche die Token Schlangenbeschwörer und Dämon. Schicke den alten Schlangenbeschwörer wieder schlafen. Wecke den alten Dämon. Zeige das *DU BIST*-Token und das Schlangenbeschwörer-Token und gib einen Daumen nach oben. :reminder:",
+    "firstNightReminder": "Der Schlangenbeschwörer wählt einen Spieler. Falls er den Dämon gewählt hat: Zeige das *DU BIST* & das Dämonplättchen. Zeige einen Daumen nach unten. Vertausche das Schlangenbeschwörer- & das Dämonplättchen im Grimoire. Lasse den vorherigen Schlangenbeschwörer einschlafen. Wecke den vorherigen Dämon. Zeige das *DU BIST* und das Schlangenbeschwörerplättchen & zeige einen Daumen nach oben. :reminder:",
+    "otherNightReminder": "Der Schlangenbeschwörer wählt einen Spieler. Falls er den Dämon gewählt hat: Zeige das *DU BIST* & das Dämonplättchen. Zeige einen Daumen nach unten. Vertausche das Schlangenbeschwörer- & das Dämonplättchen im Grimoire. Lasse den vorherigen Schlangenbeschwörer einschlafen. Wecke den vorherigen Dämon. Zeige das *DU BIST* und das Schlangenbeschwörerplättchen & zeige einen Daumen nach oben. :reminder:",
     "reminders": [
       "Vergiftet"
     ],
     "setup": false,
-    "ability": "Jede Nacht, wähle einen lebenden Spieler: Ein gewählter Dämon tauscht Charaktere und Gesinnung mit dir und wird dann vergiftet."
+    "ability": "Wähle jede Nacht 1 lebendigen Spieler: Ein gewählter Dämon tauscht seinen Charakter & die Fraktion mit dir & ist dann vergiftet."
   },
   {
     "id": "mathematician",
     "name": "Mathematiker",
     "edition": "snv",
     "team": "townsfolk",
-    "firstNightReminder": "Gib ein Fingersignal.",
-    "otherNightReminder": "Gib ein Fingersignal.",
+    "firstNightReminder": "Gib ein Fingerzeichen.",
+    "otherNightReminder": "Gib ein Fingerzeichen.",
     "reminders": [
-      "Abnormal",
-      "Abnormal",
-      "Abnormal",
-      "Abnormal",
-      "Abnormal"
+      "Fehlerhaft",
+      "Fehlerhaft",
+      "Fehlerhaft",
+      "Fehlerhaft",
+      "Fehlerhaft"
     ],
     "setup": false,
-    "ability": "Jede Nacht lernst du, wie viele Fähigkeiten wegen einem anderen Charakter abnormal funktioniert haben (seit Morgengrauen)."
+    "ability": "Jede Nacht erfährst du, bei wie vielen Spielern die Fähigkeit (seit dem Morgen) wegen der Fähigkeit eines anderen Charakters fehlerhaft gearbeitet hat"
   },
   {
     "id": "king",
     "name": "König",
     "edition": "carousel",
     "team": "townsfolk",
-    "firstNightReminder": "Wecke Dämon: Zeige *DIESER SPIELER IST* und König Token, dann zeige auf the König.",
-    "otherNightReminder": "Falls die Toten genauso viele oder mehr als die Lebenden sind, zeige das Charakter-Token eines lebenden Spielers.",
+    "firstNightReminder": "Wecke den Dämon: Zeige ihm das Infoplättchen *DIESER SPIELER IST* & das König-Plättchen, dann zeige auf den König-Spieler.",
+    "otherNightReminder": "Sobald die Anzahl der toten Spieler die Anzahl der lebendigen Spieler erreicht oder übersteigt, zeige ihm ein Charakterplättchen eines lebendigen Spielers.",
     "reminders": [],
     "setup": false,
-    "ability": "Jede Nacht, wenn die Anzahl der Toten, die der Lebenden gleicht oder übersteigt, lernst du einen lebenden Charakter. Der Dämon weiß, wer du bist."
+    "ability": "Jede Nacht, falls es mindestens so viele Tote gibt wie Lebendige, erfährst du 1 lebendigen Charakter. Der Dämon weiß, dass du der König bist."
   },
   {
     "id": "dreamer",
     "name": "Träumer",
     "edition": "snv",
     "team": "townsfolk",
-    "firstNightReminder": "Der Träumer zeigt auf einen Spieler. Zeige 1 gutes und 1 böses Charakter-Token, von denen eines sein Charakter ist.",
-    "otherNightReminder": "Der Träumer zeigt auf einen Spieler. Zeige 1 gutes und 1 böses Charakter-Token, von denen eines sein Charakter ist.",
+    "firstNightReminder": "Der Träumer wählt einen Spieler. Zeige 1 gutes & 1 böses Charakterplättchen, wovon 1 der\n\nCharakter des gewählten Spielers ist.",
+    "otherNightReminder": "Der Träumer wählt einen Spieler. Zeige 1 gutes & 1 böses Charakterplättchen, wovon 1 der\n\nCharakter des gewählten Spielers ist.",
     "reminders": [],
     "setup": false,
-    "ability": "Jede Nacht, wähle einen Mitspieler (nicht Reisende). Du lernst einen guten und einen bösen Charakter, von denen einer richtig ist."
+    "ability": "Wähle jede Nacht 1 Spieler (nicht dich selbst oder Reisende): Du erfährst 1 guten & 1 bösen Charakter, 1 davon ist korrekt."
   },
   {
     "id": "fortuneteller",
     "name": "Wahrsagerin",
     "edition": "tb",
     "team": "townsfolk",
-    "firstNightReminder": "Wahrsagerin wählt 2 Spieler. Nod if either is the Dämon (or the *RED HERRING*).",
-    "otherNightReminder": "Wahrsagerin wählt 2 Spieler. Nod if either is the Dämon (or the *RED HERRING*).",
+    "firstNightReminder": "Die Wahrsagerin wählt 2 Spieler. Nicke, falls einer davon der Dämon (oder die *FALSCHE FÄHRTE*) ist.",
+    "otherNightReminder": "Die Wahrsagerin wählt 2 Spieler. Nicke, falls einer davon der Dämon (oder die *FALSCHE FÄHRTE*) ist.",
     "reminders": [
-      "Roter Hering"
+      "Falsche Fährte"
     ],
     "setup": false,
-    "ability": "Jede Nacht, wähle zwei Spieler. Du lernst, ob einer davon ein Dämon ist. Es gibt einen guten Spieler der dir als Dämon erscheint."
+    "ability": "Wähle jede Nacht 2 Spieler: Du erfährst, ob 1 davon der Dämon ist. Es gibt 1 guten Spieler, der dir als Dämon erscheint."
   },
   {
     "id": "cultleader",
     "name": "Kultführer",
     "edition": "carousel",
     "team": "townsfolk",
-    "firstNightReminder": "Kultführer könnte die Gesinnung wechseln. Falls ja, zeige das *DU BIST* Info-Token und gib ein Daumensignal.",
-    "otherNightReminder": "Kultführer könnte die Gesinnung wechseln. Falls ja, zeige das *DU BIST* Info-Token und gib ein Daumensignal.",
+    "firstNightReminder": "Die Fraktion des Kultführers könnte sich ändern. Falls dies geschieht, zeige ihm das Infoplättchen *DU BIST* & Daumen hoch oder runter.",
+    "otherNightReminder": "Die Fraktion des Kultführers könnte sich ändern. Falls dies geschieht, zeige ihm das Infoplättchen *DU BIST* & Daumen hoch oder runter.",
     "reminders": [],
     "setup": false,
-    "ability": "Jede Nacht nimmst du die Gesinnung eines lebenden Nachbarn an. Wenn sich alle guten Spieler deinem Kult anschließen, gewinnt dein Team."
+    "ability": "Jede Nacht wird deine Fraktion zu der Fraktion eines deiner lebendigen Nachbarn. Falls alle guten Spieler deinem Kult beitreten, gewinnt dein Team."
   },
   {
     "id": "flowergirl",
     "name": "Blumenmädchen",
     "edition": "snv",
     "team": "townsfolk",
-    "otherNightReminder": "Nicke oder schüttle den Kopf.",
+    "otherNightReminder": "Entweder nicke oder schüttele den Kopf.",
     "reminders": [
-      "Dämon Voted",
-      "Dämon Not Voted"
+      "Dämon hat abgestimmt",
+      "Dämon hat nicht abgestimmt"
     ],
     "setup": false,
-    "ability": "Jede Nacht* lernst du, ob ein Dämon heute abgestimmt hat."
+    "ability": "Jede Nacht* erfährst du, ob heute ein Dämon für eine Hinrichtung gestimmt hat."
   },
   {
     "id": "towncrier",
-    "name": "Stadtschreier",
+    "name": "Marktschreier",
     "edition": "snv",
     "team": "townsfolk",
-    "otherNightReminder": "Nicke oder schüttle den Kopf.",
+    "otherNightReminder": "Entweder nicke oder schüttele den Kopf.",
     "reminders": [
-      "Minions Not Nominated",
-      "Minion Nominated"
+      "Scherge hat nicht nominiert",
+      "Scherge hat nominiert"
     ],
     "setup": false,
-    "ability": "Jede Nacht* lernst du, ob ein Minion heute nominiert hat."
+    "ability": "Jede Nacht* erfährst du, ob heute ein Scherge jemanden nominiert hat."
   },
   {
     "id": "oracle",
     "name": "Orakel",
     "edition": "snv",
     "team": "townsfolk",
-    "otherNightReminder": "Gib ein Fingersignal.",
+    "otherNightReminder": "Gib ein Fingerzeichen.",
     "reminders": [],
     "setup": false,
-    "ability": "Jede Nacht* lernst du, wie viele tote Spieler böse sind."
+    "ability": "Jede Nacht* erfährst du, wie viele tote Spieler böse sind."
   },
   {
     "id": "undertaker",
     "name": "Totengräber",
     "edition": "tb",
     "team": "townsfolk",
-    "otherNightReminder": "Falls heute ein Spieler exekutiert wurde, zeige sein Charakter-Token.",
+    "otherNightReminder": "Falls heute ein Spieler durch Hinrichtung gestorben ist, zeige dem Totengräber dessen Charakterplättchen.",
     "reminders": [
       "Heute gestorben"
     ],
     "setup": false,
-    "ability": "Jede Nacht* lernst du, welcher Charakter am Tag exekutiert wurde."
+    "ability": "Jede Nacht* erfährst du, welcher Charakter heute durch Hinrichtung gestorben ist."
   },
   {
     "id": "innkeeper",
     "name": "Gastwirt",
     "edition": "bmr",
     "team": "townsfolk",
-    "otherNightReminder": "Gastwirt wählt 2 Spieler. :reminder: :reminder: :reminder:",
+    "otherNightReminder": "Der Gastwirt wählt 2 Spieler. :reminder: :reminder: :reminder:",
     "reminders": [
-      "Safe",
-      "Safe",
+      "Sicher",
+      "Sicher",
       "Betrunken"
     ],
     "setup": false,
-    "ability": "Jede Nacht*, wähle zwei Spieler: Sie können heute Nacht nicht sterben. Einer ist bis zur Abenddämmerung betrunken."
+    "ability": "Wähle jede Nacht* 2 Spieler: Sie können heute Nacht nicht sterben, aber einer von ihnen ist bis zur Abenddämmerung betrunken."
   },
   {
     "id": "monk",
     "name": "Mönch",
     "edition": "tb",
     "team": "townsfolk",
-    "otherNightReminder": "Mönch wählt einen Spieler. :reminder:",
+    "otherNightReminder": "Der Mönch wählt einen Spieler. :reminder:",
     "reminders": [
-      "Safe"
+      "Sicher"
     ],
     "setup": false,
-    "ability": "Jede Nacht*, wähle einen Mitspieler, dieser ist diese Nacht vor dem Dämon geschützt."
+    "ability": "Wähle jede Nacht* 1 Spieler (nicht dich selbst): Er ist heute Nacht sicher vor dem Dämon."
   },
   {
     "id": "gambler",
     "name": "Glücksspieler",
     "edition": "bmr",
     "team": "townsfolk",
-    "otherNightReminder": "Glücksspieler wählt einen Spieler und einen Charakter. :reminder:",
+    "otherNightReminder": "Der Glücksspieler wählt einen Spieler & einen Charakter. :reminder:",
     "reminders": [
       "Tot"
     ],
     "setup": false,
-    "ability": "Jede Nacht*, wähle einen Spieler und errate seinen Charakter: Wenn du falsch rätst, stirbst du."
+    "ability": "Wähle jede Nacht* 1 Spieler & rate seinen Charakter: Falls du falsch rätst, stirbst du."
   },
   {
     "id": "acrobat",
-    "name": "Akrobat",
+    "name": "Akrobatin",
     "edition": "carousel",
     "team": "townsfolk",
-    "otherNightReminder": "Akrobat wählt einen Spieler. :reminder:",
+    "otherNightReminder": "Die Akrobatin wählt einen Spieler. :reminder:",
     "reminders": [
       "Tot",
-      "Chosen"
+      "Gewählt"
     ],
     "setup": false,
-    "ability": "Jede Nacht*, wenn einer deiner beiden guten, lebenden Nachbarn betrunken oder vergiftet ist, stirbst du."
+    "ability": "Wähle jede Nacht* 1 Spieler: Falls er heute Nacht betrunken oder vergiftet ist oder wird, stirbst du."
   },
   {
     "id": "exorcist",
     "name": "Exorzist",
     "edition": "bmr",
     "team": "townsfolk",
-    "otherNightReminder": "Exorzist wählt einen Spieler. :reminder: Schicke Exorzist wieder schlafen. Falls Exorzist den Dämon gewählt hat: Wecke Dämon. Zeige *DIESER CHARAKTER HAT DICH AUSGEWÄHLT* und Exorzist Token. Zeige auf Exorzist.",
+    "otherNightReminder": "Der Exorzist wählt einen Spieler. :reminder: Lasse den Exorzisten einschlafen. Falls der Exorzist den Dämon gewählt hat: Wecke den Dämon. Zeige das *DIESER CHARAKTER HAT DICH GEWÄHLT* Plättchen & das Exorzistplättchen. Zeige auf den Exorzisten.",
     "reminders": [
-      "Chosen"
+      "Gewählt"
     ],
     "setup": false,
-    "ability": "Jede Nacht*, wähle einen anderen Spieler: Der Dämon, wenn gewählt, lernt wer du bist und erwacht heute Nacht nicht."
+    "ability": "Wähle jede Nacht* 1 Spieler (1 anderen als in der vorherigen Nacht): Falls du den Dämon wählst, erfährt er, wer du bist & wacht dann heute Nacht nicht auf."
   },
   {
     "id": "lycanthrope",
     "name": "Werwolf",
     "edition": "carousel",
     "team": "townsfolk",
-    "otherNightReminder": "Werwolf wählt einen Spieler. :reminder:",
+    "otherNightReminder": "Der Werwolf wählt einen Spieler. :reminder:",
     "reminders": [
-      "Faux Paw",
+      "Falsche Pfote",
       "Tot"
     ],
     "setup": false,
-    "ability": "Jede Nacht* wähle einen lebenden Spieler. Ist er gut, stirbt er und der Dämon tötet heute Nacht nicht. Ein guter Spieler gilt als böse."
+    "ability": "Wähle jede Nacht* 1 lebendigen Spieler. Falls er gut ist, stirbt er & der Dämon tötet heute Nacht nicht. 1 guter Spieler erscheint böse."
   },
   {
     "id": "gossip",
     "name": "Schwätzer",
     "edition": "bmr",
     "team": "townsfolk",
-    "otherNightReminder": "Falls Schwätzer einen Spieler töten soll, stirbt dieser. :reminder:",
+    "otherNightReminder": "Falls der Schwätzer für den Tod eines Spielers sorgen sollte, stirbt nun ein Spieler. :reminder:",
     "reminders": [
       "Tot"
     ],
     "setup": false,
-    "ability": "Jeden Tag kannst du eine öffentliche Behauptung abgeben. Heute Nacht stirbt ein Spieler, wenn sie korrekt war."
+    "ability": "Jeden Tag darfst du 1 öffentliche Aussage treffen. Falls sie wahr war, stirbt heute Nacht 1 Spieler."
   },
   {
     "id": "savant",
-    "name": "Gelehrter",
+    "name": "Savant",
     "edition": "snv",
     "team": "townsfolk",
     "reminders": [],
     "setup": false,
-    "ability": "Jeden Tag kannst du den Storyteller besuchen um zwei Dinge zu lernen: eins ist wahr und eins ist falsch."
+    "ability": "Jeden Tag darfst du den Erzähler besuchen, um geheim 2 Aussagen zu erfahren: 1 ist wahr & 1 ist falsch."
   },
   {
     "id": "alsaahir",
@@ -479,70 +479,70 @@
     "edition": "carousel",
     "reminders": [],
     "setup": false,
-    "ability": "Einmal pro Tag, wenn du öffentlich errätst, welche Spieler Minion(s) und welche Dämon(s) sind, gewinnt das gute Team."
+    "ability": "Jeden Tag: Falls du öffentlich errätst, welche Spieler Scherge(n) und welche Dämon(en) sind, gewinnt Gut."
   },
   {
     "id": "engineer",
     "name": "Ingenieur",
     "edition": "carousel",
     "team": "townsfolk",
-    "firstNightReminder": "Ingenieur könnte wählen Minions or Dämonen. Schicke Ingenieur wieder schlafen. Wecke die Ziele nacheinander. Zeige das *DU BIST*-Info-Token und das neue Charakter-Token. :reminder:",
-    "otherNightReminder": "Ingenieur könnte wählen Minions or Dämonen. Schicke Ingenieur wieder schlafen. Wecke die Ziele nacheinander. Zeige das *DU BIST*-Info-Token und das neue Charakter-Token. :reminder:",
+    "firstNightReminder": "Der Ingenieur wählt möglicherweise Schergen oder Dämonen. Lasse den Ingenieur einschlafen. Wecke einzeln jeden Spieler, der den Charakter gewechselt hat. Zeige das Infoplättchen *DU BIST* & sein neues Charakterplättchen. :reminder:",
+    "otherNightReminder": "Der Ingenieur wählt möglicherweise Schergen oder Dämonen. Lasse den Ingenieur einschlafen. Wecke einzeln jeden Spieler, der den Charakter gewechselt hat. Zeige das Infoplättchen *DU BIST* & sein neues Charakterplättchen. :reminder:",
     "reminders": [
       "Keine Fähigkeit"
     ],
     "setup": false,
-    "ability": "Einmal pro Spiel, in der Nacht, kannst du wählen, welche Minions oder welcher Dämon im Spiel sind."
+    "ability": "Einmal im Spiel, in der Nacht, wähle welche Schergen oder welcher Dämon im Spiel ist."
   },
   {
     "id": "nightwatchman",
     "name": "Nachtwächter",
     "edition": "carousel",
     "team": "townsfolk",
-    "firstNightReminder": "Nachtwächter könnte einen Spieler wählen. Schicke Nachtwächter wieder schlafen. Wecke das Ziel. Zeige *DIESER SPIELER IST* und Nachtwächter Token, dann zeige auf the Nachtwächter. :reminder:",
-    "otherNightReminder": "Nachtwächter könnte einen Spieler wählen. Schicke Nachtwächter wieder schlafen. Wecke das Ziel. Zeige *DIESER SPIELER IST* und Nachtwächter Token, dann zeige auf the Nachtwächter. :reminder:",
+    "firstNightReminder": "Der Nachtwächter wählt möglicherweise einen Spieler. Schicke den Nachtwächter schlafen. Wecke den gewählten Spieler. Zeige ihm das Infoplättchen *DIESER SPIELER IST* & das Nachtwächter-Plättchen, dann zeige auf den Nachtwächter-Spieler. :reminder:",
+    "otherNightReminder": "Der Nachtwächter wählt möglicherweise einen Spieler. Schicke den Nachtwächter schlafen. Wecke den gewählten Spieler. Zeige ihm das Infoplättchen *DIESER SPIELER IST* & das Nachtwächter-Plättchen, dann zeige auf den Nachtwächter-Spieler. :reminder:",
     "reminders": [
       "Keine Fähigkeit"
     ],
     "setup": false,
-    "ability": "Einmal pro Spiel wähle nachts einen Spieler: Er erfährt, dass du der Nachtwächter bist."
+    "ability": "Einmal im Spiel, in der Nacht, wähle 1 Spieler: Er erfährt, dass du der Nachtwächter bist."
   },
   {
     "id": "courtier",
-    "name": "Hofdame",
+    "name": "Höfling",
     "edition": "bmr",
     "team": "townsfolk",
-    "firstNightReminder": "Hofdame könnte einen Charakter wählen. :reminder: :reminder:",
-    "otherNightReminder": "Hofdame könnte einen Charakter wählen. :reminder: :reminder:",
+    "firstNightReminder": "Der Höfling wählt möglicherweise einen Charakter. :reminder: :reminder:",
+    "otherNightReminder": "Der Höfling wählt möglicherweise einen Charakter. :reminder: :reminder:",
     "reminders": [
-      "Trunkenbold 3",
-      "Trunkenbold 2",
-      "Trunkenbold 1",
+      "Betrunken 3",
+      "Betrunken 2",
+      "Betrunken 1",
       "Keine Fähigkeit"
     ],
     "setup": false,
-    "ability": "Einmal pro Spiel, in der Nacht, wähle einen Charakter: Dieser ist für drei Nächte und drei Tage betrunken."
+    "ability": "Einmal im Spiel, in der Nacht, wähle 1 Charakter: Er ist 3 Nächte & 3 Tage lang betrunken."
   },
   {
     "id": "seamstress",
     "name": "Schneiderin",
     "edition": "snv",
     "team": "townsfolk",
-    "firstNightReminder": "Schneiderin könnte 2 Spieler wählen. Nicke oder schüttle den Kopf. :reminder:",
-    "otherNightReminder": "Schneiderin könnte 2 Spieler wählen. Nicke oder schüttle den Kopf. :reminder:",
+    "firstNightReminder": "Die Schneiderin wählt möglicherweise 2 Spieler. Nicke oder schüttele den Kopf. :reminder:",
+    "otherNightReminder": "Die Schneiderin wählt möglicherweise 2 Spieler. Nicke oder schüttele den Kopf. :reminder:",
     "reminders": [
       "Keine Fähigkeit"
     ],
     "setup": false,
-    "ability": "Einmal pro Spiel, in der Nacht, wähle zwei Mitspieler: Du lernst, ob sie die gleiche Gesinnung haben."
+    "ability": "Einmal im Spiel, in der Nacht, wähle 2 Spieler (nicht dich selbst): Du erfährst, ob sie die gleiche Fraktion haben."
   },
   {
     "id": "philosopher",
     "name": "Philosoph",
     "edition": "snv",
     "team": "townsfolk",
-    "firstNightReminder": "Philosoph könnte einen Charakter wählen. Falls nötig, swap sein Charakter-Token. :reminder:",
-    "otherNightReminder": "Philosoph könnte einen Charakter wählen. Falls nötig, swap sein Charakter-Token. :reminder:",
+    "firstNightReminder": "Der Philosoph wählt möglicherweise einen Charakter. Falls nötig, tausche sein Charakterplättchen. :reminder:",
+    "otherNightReminder": "Der Philosoph wählt möglicherweise einen Charakter. Falls nötig, tausche sein Charakterplättchen. :reminder:",
     "reminders": [
       "Betrunken"
     ],
@@ -550,7 +550,7 @@
       "Ist der Philosoph"
     ],
     "setup": false,
-    "ability": "Einmal pro Spiel, in der Nacht, wähle einen guten Charakter: Erhalte diese Fähigkeit. Wenn dieser Charakter im Spiel ist, ist er betrunken.",
+    "ability": "Einmal im Spiel, in der Nacht, wähle 1 guten Charakter: Erhalte seine Fähigkeit. Falls der Charakter im Spiel ist, ist er betrunken.",
     "special": [
       {
         "type": "reveal",
@@ -563,26 +563,26 @@
     "name": "Jäger",
     "edition": "carousel",
     "team": "townsfolk",
-    "firstNightReminder": "Jäger könnte einen Spieler wählen. :reminder: Falls die Damsel gewählt wurde: Schicke Jäger wieder schlafen. Wecke das Ziel. Zeige das *DU BIST*-Info-Token und das neue Charakter-Token.",
-    "otherNightReminder": "Jäger könnte einen Spieler wählen. :reminder: Falls die Damsel gewählt wurde: Schicke Jäger wieder schlafen. Wecke das Ziel. Zeige das *DU BIST*-Info-Token und das neue Charakter-Token.",
+    "firstNightReminder": "Der Jäger wählt möglicherweise einen Spieler. :reminder: Falls er die Unschuld gewählt hat: Lasse den Jäger einschlafen. Wecke die Unschuld, zeige ihr das Infoplättchen *DU BIST* & ihr neues Charakterplättchen.",
+    "otherNightReminder": "Der Jäger wählt möglicherweise einen Spieler. :reminder: Falls er die Unschuld gewählt hat: Lasse den Jäger einschlafen. Wecke die Unschuld, zeige ihr das Infoplättchen *DU BIST* & ihr neues Charakterplättchen.",
     "reminders": [
       "Keine Fähigkeit"
     ],
     "setup": true,
-    "ability": "Einmal pro Spiel, in der Nacht, wähle einen lebenden Spieler: Damsel, falls gewählt, wird zu einem nicht im Spiel befindlichen Dorfbewohner. [+Damsel]"
+    "ability": "Einmal im Spiel, in der Nacht, wähle einen lebendigen Spieler: Die Unschuld, falls gewählt, wird ein Bürger, der nicht im Spiel ist. [+Unschuld]"
   },
   {
     "id": "professor",
     "name": "Professor",
     "edition": "bmr",
     "team": "townsfolk",
-    "otherNightReminder": "Professor könnte einen toten Spieler wählen. :reminder: :reminder:",
+    "otherNightReminder": "Der Professor wählt möglicherweise einen toten Spieler. :reminder: :reminder:",
     "reminders": [
-      "Alive",
+      "Lebendig",
       "Keine Fähigkeit"
     ],
     "setup": false,
-    "ability": "Einmal pro Spiel, in der Nacht*, wähle einen toten Spieler: Wenn es sich um ein Dorfbewohner handelt, wird er wiederbelebt."
+    "ability": "Einmal im Spiel, in der Nacht*, wähle 1 toten Spieler: Falls er ein Bürger ist, wird er wiederbelebt."
   },
   {
     "id": "artist",
@@ -593,7 +593,7 @@
       "Keine Fähigkeit"
     ],
     "setup": false,
-    "ability": "Einmal pro Spiel, während des Tages, kannst du dem Storyteller privat eine beliebige Ja-Nein-Frage stellen."
+    "ability": "Einmal im Spiel, während des Tages, stelle dem Erzähler geheim 1 beliebige Ja/Nein-Frage."
   },
   {
     "id": "slayer",
@@ -604,7 +604,7 @@
       "Keine Fähigkeit"
     ],
     "setup": false,
-    "ability": "Einmal im Spiel darfst du am Tag einen Spieler öffentlich wählen, ist es der Dämon, stirbt er."
+    "ability": "Einmal im Spiel, während des Tages, wähle öffentlich 1 Spieler: Falls er der Dämon ist, stirbt er."
   },
   {
     "id": "fisherman",
@@ -615,35 +615,35 @@
       "Keine Fähigkeit"
     ],
     "setup": false,
-    "ability": "Einmal pro Spiel, während des Tages, kannst du vom Storyteller einen Ratschlag erhalten, der deinem Team zum Sieg verhilft."
+    "ability": "Einmal im Spiel, während des Tages, erbitte vom Erzähler einen Rat, der deinem Team hilft zu gewinnen."
   },
   {
     "id": "princess",
     "name": "Prinzessin",
     "team": "townsfolk",
     "edition": "carousel",
-    "otherNightReminder": "Falls die Prinzessin den Spieler nominiert hat, der heute exekutiert wurde, wecke den Dämon wie gewohnt, aber niemand stirbt durch die Fähigkeit des Dämons. :reminder:",
+    "otherNightReminder": "Falls die Prinzessin einen Spieler nominiert hat und dieser hingerichtet wurde, wecke den Dämon wie gewohnt auf, aber niemand stirbt durch die Fähigkeit des Dämons. :reminder:",
     "reminders": [
       "Tötet nicht"
     ],
     "setup": false,
-    "ability": "An deinem ersten Tag, wenn du einen Spieler nominiert und exekutiert hast, tötet der Dämon heute Nacht nicht."
+    "ability": "Falls du an deinem 1. Tag einen Spieler nominiert hast & er hingerichtet wurde, tötet der Dämon heute Nacht nicht."
   },
   {
     "id": "juggler",
     "name": "Jongleur",
     "edition": "snv",
     "team": "townsfolk",
-    "otherNightReminder": "Gib ein Fingersignal.",
+    "otherNightReminder": "Gib ein Fingerzeichen.",
     "reminders": [
-      "Correct",
-      "Correct",
-      "Correct",
-      "Correct",
-      "Correct"
+      "Korrekt",
+      "Korrekt",
+      "Korrekt",
+      "Korrekt",
+      "Korrekt"
     ],
     "setup": false,
-    "ability": "An deinem ersten Tag, errate öffentlich Charaktere von bis zu fünf Spielern. In der Nacht lernst du, wie viele du richtig geraten hast."
+    "ability": "An deinem 1. Tag rate öffentlich den Charakter von bis zu 5 Spielern. In dieser Nacht erfährst du, wie viele davon korrekt waren."
   },
   {
     "id": "soldier",
@@ -652,20 +652,20 @@
     "team": "townsfolk",
     "reminders": [],
     "setup": false,
-    "ability": "Du bist vor dem Dämon geschützt."
+    "ability": "Du bist sicher vor dem Dämon."
   },
   {
     "id": "alchemist",
     "name": "Alchemist",
     "edition": "carousel",
     "team": "townsfolk",
-    "firstNightReminder": "Zeige das *DU BIST*-Info-Token und ein Minion-Token.",
+    "firstNightReminder": "Zeige das *DU BIST* Infoplättchen und ein Schergenplättchen.",
     "reminders": [],
     "remindersGlobal": [
       "Ist der Alchemist"
     ],
     "setup": false,
-    "ability": "Du hast eine Diener-Fähigkeit. Wenn du sie benutzt, kann der Erzähler dich auffordern, anders zu wählen.",
+    "ability": "Du hast eine Schergen-Fähigkeit. Wenn du diese einsetzt, kann der Erzähler dich auffordern, anders auszuwählen.",
     "special": [
       {
         "type": "reveal",
@@ -680,76 +680,76 @@
     "team": "townsfolk",
     "reminders": [
       "Vergiftet",
-      "Lunch"
+      "Zuletzt hingerichtet"
     ],
     "setup": false,
-    "ability": "Du hast die Fähigkeit der zuletzt exekutierten Person. Wenn es ein böser Spieler war, wirst du vergiftet, bis ein guter Spieler durch Exekution stirbt."
+    "ability": "Du hast die Fähigkeit des zuletzt durch Hinrichtung Gestorbenen. Falls er böse ist, bist du vergiftet, bis ein Guter durch Hinrichtung stirbt."
   },
   {
     "id": "amnesiac",
-    "name": "Amnesie Patient",
+    "name": "Vergessliche",
     "edition": "carousel",
     "team": "townsfolk",
-    "firstNightReminder": "Tue, was nötig ist, um die Fähigkeit des Amnesie Patients zu erfüllen.",
-    "otherNightReminder": "Tue, was nötig ist, um die Fähigkeit des Amnesie Patients zu erfüllen.",
+    "firstNightReminder": "Mache alles, was nötig ist, um die Fähigkeit der Vergesslichen zu erfüllen.",
+    "otherNightReminder": "Mache alles, was nötig ist, um die Fähigkeit der Vergesslichen zu erfüllen.",
     "reminders": [
       "?",
       "?",
       "?"
     ],
     "setup": false,
-    "ability": "Du weißt nicht, was deine Fähigkeit ist. Jeden Tag kannst du privat raten, was es ist: Du lernst, wie genau du liegst."
+    "ability": "Du weißt deine Fähigkeit nicht. Rate jeden Tag geheim, was sie ist: Du erfährst, wie nah du daran bist, sie zu erraten."
   },
   {
     "id": "farmer",
-    "name": "Bauer",
+    "name": "Farmer",
     "edition": "carousel",
     "team": "townsfolk",
-    "otherNightReminder": "Falls der Bauer heute Nacht gestorben ist, wecke einen lebenden guten Spieler. Zeige das *DU BIST*-Info-Token und ein Bauer-Token.",
+    "otherNightReminder": "Falls der Farmer heute Nacht gestorben ist, wecke einen lebendigen guten Spieler. Zeige ihm das Infoplättchen *DU BIST* und ein Farmerplättchen.",
     "reminders": [],
     "setup": false,
-    "ability": "Wenn du in der Nacht stirbst, wird ein lebender guter Spieler zum Farmer."
+    "ability": "Wenn du in der Nacht stirbst, wird 1 lebendiger guter Spieler ein Farmer."
   },
   {
     "id": "minstrel",
-    "name": "Minnesängerin",
+    "name": "Minnesänger",
     "edition": "bmr",
     "team": "townsfolk",
     "reminders": [
-      "Everyone Is Trunkenbold"
+      "Alle sind betrunken"
     ],
     "setup": false,
-    "ability": "Wenn ein Minion durch Exekution stirbt, sind alle anderen Spieler (außer Reisende) bis zur morgigen Abenddämmerung betrunken."
+    "ability": "Falls ein Scherge durch Hinrichtung stirbt, sind alle anderen Spieler (außer Reisende) bis zur Abenddämmerung des nächsten Tages betrunken."
   },
   {
     "id": "ravenkeeper",
     "name": "Rabenhüter",
     "edition": "tb",
     "team": "townsfolk",
-    "otherNightReminder": "Falls der Rabenhüter heute Nacht gestorben ist, wählt der Rabenhüter einen Spieler. Zeige das Charakter-Token dieses Spielers.",
+    "otherNightReminder": "Falls der Rabenhüter heute Nacht gestorben ist, wählt er einen Spieler. Zeige das Charakterplättchen dieses Spielers.",
     "reminders": [],
     "setup": false,
-    "ability": "Falls du nachts stirbst, erwachst du und wählst einen Spieler. Du lernst seinen Charakter."
+    "ability": "Falls du in der Nacht stirbst, wirst du aufgeweckt & wählst 1 Spieler: Du erfährst seinen Charakter."
   },
   {
     "id": "sage",
     "name": "Weise",
     "edition": "snv",
     "team": "townsfolk",
-    "otherNightReminder": "Falls der Dämon die Weise getötet hat, wecke die Weise und zeige auf 2 Spieler, von denen einer der Dämon ist.",
+    "otherNightReminder": "Falls der Dämon die Weise getötet hat, wecke die Weise und zeige auf 2 Spieler, wovon einer der Dämon ist.",
     "reminders": [],
     "setup": false,
-    "ability": "Wenn der Dämon dich tötet, lernst du, dass er 1 von 2 Spielern ist."
+    "ability": "Falls der Dämon dich tötet, erfährst du, dass er 1 von 2 bestimmten Spielern ist."
   },
   {
     "id": "choirboy",
-    "name": "Chorjunge",
+    "name": "Chorknabe",
     "edition": "carousel",
     "team": "townsfolk",
     "otherNightReminder": "Falls der Dämon den König getötet hat, zeige auf den Dämon-Spieler.",
     "reminders": [],
     "setup": true,
-    "ability": "Wenn der Dämon den King tötet, lernst du, welcher Spieler der Dämon ist. [+King]"
+    "ability": "Falls der Dämon den König tötet, erfährst du, welcher Spieler der Dämon ist. [+König]"
   },
   {
     "id": "banshee",
@@ -758,10 +758,10 @@
     "edition": "carousel",
     "otherNightReminder": "Falls die Banshee heute Nacht vom Dämon getötet wurde, verkünde, dass die Banshee gestorben ist. :reminder:",
     "reminders": [
-      "Has Ability"
+      "Hat Fähigkeit"
     ],
     "setup": false,
-    "ability": "Wenn der Dämon dich tötet, lernen das alle Spieler. Von nun an darfst du zweimal am Tag nominieren und zweimal pro Nominierung abstimmen."
+    "ability": "Falls der Dämon dich tötet, erfahren dies alle Spieler. Von nun an darfst du zweimal pro Tag nominieren und zweimal pro Nominierung abstimmen."
   },
   {
     "id": "tealady",
@@ -769,11 +769,11 @@
     "edition": "bmr",
     "team": "townsfolk",
     "reminders": [
-      "Cannot Die",
-      "Cannot Die"
+      "Kann nicht sterben",
+      "Kann nicht sterben"
     ],
     "setup": false,
-    "ability": "Wenn deine beiden lebenden Nachbarn gut sind, können sie nicht sterben."
+    "ability": "Falls deine beiden lebendigen Nachbarn gut sind, können sie nicht sterben."
   },
   {
     "id": "mayor",
@@ -782,7 +782,7 @@
     "team": "townsfolk",
     "reminders": [],
     "setup": false,
-    "ability": "Wenn nur noch 3 Spieler leben und keiner exekutiert wird, gewinnt dein Team. Falls du nachts stirbst, könnte statt dir ein anderer Spieler sterben."
+    "ability": "Falls nur noch 3 Spieler leben & es keine Hinrichtung gibt, gewinnt dein Team. Falls du in der Nacht stirbst, könnte stattdessen ein anderer Spieler sterben."
   },
   {
     "id": "fool",
@@ -793,7 +793,7 @@
       "Keine Fähigkeit"
     ],
     "setup": false,
-    "ability": "Wenn du das erste Mal stirbst, stirbst du nicht."
+    "ability": "Wenn du zum ersten Mal sterben würdest, stirbst du stattdessen nicht."
   },
   {
     "id": "virgin",
@@ -804,30 +804,30 @@
       "Keine Fähigkeit"
     ],
     "setup": false,
-    "ability": "Wenn du das 1. Mal nominiert wirst und der Nominierende ein Dorfbewohner ist, wird er sofort exekutiert."
+    "ability": "Wenn du zum 1. Mal nominiert wirst: Falls der Nominierende ein Bürger ist, wird er sofort hingerichtet."
   },
   {
     "id": "magician",
-    "name": "Magier",
+    "name": "Magierin",
     "edition": "carousel",
     "team": "townsfolk",
-    "firstNightReminder": "Während der Minion-Info, point to the Magier und the Dämon. During Dämon Info, point to the Magier und the Minions.",
+    "firstNightReminder": "Zeige während der Schergen-Info auf die Magierin und den Dämon. Zeige während der Dämon-Info auf die Magierin und die Schergen.",
     "reminders": [],
     "setup": false,
-    "ability": "Der Dämon hält dich für einen Minion. Die Minions halten dich für einen Dämon."
+    "ability": "Der Dämon hält dich für einen Schergen. Die Schergen halten dich für einen Dämon."
   },
   {
     "id": "poppygrower",
-    "name": "Mohnbauer",
+    "name": "Mohnzüchter",
     "edition": "carousel",
     "team": "townsfolk",
-    "firstNightReminder": "Überspringe Minion-Info und Dämon-Info. Wecke Dämon. Zeige das *DIESE CHARAKTERE SIND NICHT IM SPIEL*-Token. Zeige 3 nicht im Spiel befindliche gute Charakter-Token.",
-    "otherNightReminder": "Falls der Mohnbauer heute oder heute Nacht gestorben ist, wecke alle Minions. Zeige das *DIES IST DER DÄMON*-Token. Zeige auf Dämon. Schicke die Minions wieder schlafen. Wecke Dämon. Zeige das *DIES SIND DEINE MINIONS*-Token. Zeige auf Minions.",
+    "firstNightReminder": "Führe die Schritte Schergen-Info und Dämon-Info nicht aus. Wecke den Dämon. Zeige ihm das Infoplättchen *DIESE CHARAKTERE SIND NICHT IM SPIEL*. Zeige 3 nicht im Spiel befindliche gute Charakterplättchen.",
+    "otherNightReminder": "Falls der Mohnzüchter heute am Tag oder in der Nacht gestorben ist, wecke alle Schergen. Zeige das Infoplättchen *DIES IST DER DÄMON*. Zeige auf den Dämon. Lasse die Schergen einschlafen. Wecke den Dämon. Zeige das Infoplättchen *DIES SIND DEINE SCHERGEN*. Zeige auf die Schergen.",
     "reminders": [
-      "Böse Wakes"
+      "Böse erwacht"
     ],
     "setup": false,
-    "ability": "Minions und Dämons kennen einander nicht. Wenn du stirbst, lernen sie in dieser Nacht, wer die Anderen sind."
+    "ability": "Schergen & Dämonen kennen einander nicht. Falls du stirbst, lernen sie sich heute Nacht kennen."
   },
   {
     "id": "pacifist",
@@ -836,7 +836,7 @@
     "team": "townsfolk",
     "reminders": [],
     "setup": false,
-    "ability": "Exekutierte gute Spieler sterben vielleicht nicht."
+    "ability": "Hingerichtete gute Spieler sterben möglicherweise nicht."
   },
   {
     "id": "atheist",
@@ -845,7 +845,7 @@
     "team": "townsfolk",
     "reminders": [],
     "setup": true,
-    "ability": "Der Storyteller kann die Spielregeln brechen. Wenn dieser exekutiert wird, gewinnt das gute Team, selbst wenn du tot bist. [Keine bösen Charaktere]",
+    "ability": "Der Erzähler kann die Spielregeln brechen, und falls er hingerichtet wird, gewinnt Gut, sogar wenn du tot bist. [Keine bösen Charaktere]",
     "special": [
       {
         "type": "selection",
@@ -868,58 +868,58 @@
       "3"
     ],
     "setup": true,
-    "ability": "Du hast alle Außenseiter-Fähigkeiten. [-0 oder -1 Außenseiter]"
+    "ability": "Du hast die Fähigkeiten aller Außenseiter. [-0 oder -1 Außenseiter]"
   },
   {
     "id": "butler",
     "name": "Butler",
     "edition": "tb",
     "team": "outsider",
-    "firstNightReminder": "Butler wählt einen Spieler. :reminder:",
-    "otherNightReminder": "Butler wählt einen Spieler. :reminder:",
+    "firstNightReminder": "Der Butler wählt einen Spieler. :reminder:",
+    "otherNightReminder": "Der Butler wählt einen Spieler. :reminder:",
     "reminders": [
-      "Master"
+      "Meister"
     ],
     "setup": false,
-    "ability": "Jede Nacht, wähle einen Mitspieler, du darfst am Tag nur abstimmen, wenn dieser auch abstimmt."
+    "ability": "Wähle jede Nacht 1 Spieler (nicht dich selbst): Morgen darfst du nur dann abstimmen, wenn er auch abstimmt."
   },
   {
     "id": "goon",
-    "name": "Schwindler",
+    "name": "Schläger",
     "edition": "bmr",
     "team": "outsider",
     "reminders": [
       "Betrunken"
     ],
     "setup": false,
-    "ability": "Jede Nacht ist der erste Spieler der dich mit seiner Fähigkeit auswählt bis zur Abenddämmerung betrunken. Deine Gesinnung wird die Seine."
+    "ability": "Jede Nacht ist der 1. Spieler, der dich mit seiner Fähigkeit wählt, bis zur Abenddämmerung betrunken. Du wechselst zu seiner Fraktion."
   },
   {
     "id": "ogre",
     "name": "Oger",
     "team": "outsider",
     "edition": "carousel",
-    "firstNightReminder": "Oger wählt einen Spieler. :reminder:",
+    "firstNightReminder": "Der Oger wählt einen Spieler. :reminder:",
     "reminders": [
-      "Friend"
+      "Freund"
     ],
     "setup": false,
-    "ability": "In deiner ersten Nacht wählst du einen Mitspieler: Deine Gesinnung wird die Seine (du weißt nicht welche), auch wenn du betrunken oder vergiftet bist."
+    "ability": "Wähle in deiner 1. Nacht 1 Spieler (nicht dich selbst): Du wechselst zu seiner Fraktion (du erfährst sie nicht), sogar wenn du betrunken oder vergiftet bist."
   },
   {
     "id": "lunatic",
-    "name": "Wahnsinniger",
+    "name": "Verrückte",
     "edition": "bmr",
     "team": "outsider",
-    "firstNightReminder": "Falls es 7 oder mehr Spieler gibt, wecke den Wahnsinnigen: Zeige das *DIES SIND DEINE MINIONS*-Token. Zeige auf beliebige Spieler. Zeige das *DIESE CHARAKTERE SIND NICHT IM SPIEL*-Token. Zeige 3 gute Charakter-Token. Schicke Wahnsinniger wieder schlafen. Wecke Dämon. Zeige das *DU BIST*-Info-Token und das Dämon-Token. Zeige *DIESER SPIELER IST* Info-Token und das Wahnsinniger-Token, dann zeige auf den Wahnsinnigen.",
-    "otherNightReminder": "Tue, was nötig ist, um die Aktion des Dämons zu simulieren. Schicke Wahnsinniger wieder schlafen. Wecke Dämon. Zeige das Wahnsinniger-Token und zeige auf ihn, dann auf seine Ziele.",
+    "firstNightReminder": "Falls 7 oder mehr Spieler mitspielen, wecke die Verrückte: Zeige das *DIES SIND DEINE SCHERGEN* Plättchen. Zeige auf beliebige Spieler. Zeige das *DIESE CHARAKTERE SIND NICHT IM SPIEL* Plättchen. Zeige 3 gute Charakterplättchen. Lasse die Verrückte einschlafen. Wecke den Dämon. Zeige das *DU BIST* Plättchen und das Dämonplättchen. Zeige das *DIESER SPIELER IST* Plättchen, zeige das Verrückteplättchen, zeige auf die Verrückte.",
+    "otherNightReminder": "Tue, was immer du tun musst, um das Handeln des Dämons zu simulieren. Lasse die Verrückte einschlafen. Wecke den Dämon. Zeige das Verrückteplättchen & zeige auf die Verrückte, zeige dann auf ihr(e) Ziel(e).",
     "reminders": [
-      "Chosen",
-      "Chosen",
-      "Chosen"
+      "Gewählt",
+      "Gewählt",
+      "Gewählt"
     ],
     "setup": false,
-    "ability": "Du glaubst, du bist ein Dämon, bist es aber nicht. Der Dämon weiß, wer du bist und wen du nachts wählst."
+    "ability": "Du denkst fälschlicherweise, dass du der Dämon bist. Der Dämon weiß, wer du bist & wen du in der Nacht gewählt hast."
   },
   {
     "id": "drunk",
@@ -931,7 +931,7 @@
       "Ist der Trunkenbold"
     ],
     "setup": true,
-    "ability": "Du weißt nicht, dass du der Drunk bist. Du glaubst du bist ein Dorfbewohner Charakter, bist es aber nicht.",
+    "ability": "Du weißt nicht, dass du der Trunkenbold bist. Du denkst, dass du ein Bürger-Charakter bist, aber das stimmt nicht.",
     "special": [
       {
         "type": "selection",
@@ -948,7 +948,7 @@
     "name": "Bastler",
     "edition": "bmr",
     "team": "outsider",
-    "otherNightReminder": "Der Bastler könnte sterben. :reminder:",
+    "otherNightReminder": "Der Bastler stirbt möglicherweise. :reminder:",
     "reminders": [
       "Tot"
     ],
@@ -962,7 +962,7 @@
     "team": "outsider",
     "reminders": [],
     "setup": false,
-    "ability": "Du erscheinst eventuell als böse und als Minion oder Dämon, selbst wenn du tot bist."
+    "ability": "Du erscheinst möglicherweise als böse & als Scherge oder Dämon, sogar wenn du tot bist."
   },
   {
     "id": "golem",
@@ -970,34 +970,34 @@
     "edition": "carousel",
     "team": "outsider",
     "reminders": [
-      "May Not Nominate"
+      "Kann nicht nominieren"
     ],
     "setup": false,
-    "ability": "Du darfst nur einmal pro Spiel nominieren. Wenn du das tust, stirbt der Nominierte, wenn er nicht der Dämon ist."
+    "ability": "Du kannst nur einmal pro Spiel nominieren. Wenn du das tust, stirbt der Nominierte, falls er nicht der Dämon ist."
   },
   {
     "id": "sweetheart",
-    "name": "Liebling",
+    "name": "Liebchen",
     "edition": "snv",
     "team": "outsider",
-    "otherNightReminder": "Falls der Liebling gestorben ist, wurde sofort ein Spieler betrunken. Falls du das noch nicht getan hast, tue es jetzt. :reminder:",
+    "otherNightReminder": "Falls das Liebchen gestorben ist, wurde sofort ein Spieler betrunken. Falls du dies noch nicht gemacht hast, mache es jetzt. :reminder:",
     "reminders": [
       "Betrunken"
     ],
     "setup": false,
-    "ability": "Wenn du stirbst, ist ein Spieler von nun an betrunken."
+    "ability": "Wenn du stirbst, ist 1 Spieler ab jetzt betrunken."
   },
   {
     "id": "plaguedoctor",
-    "name": "Plague Doctor",
+    "name": "Pestdoktor",
     "team": "outsider",
     "edition": "carousel",
-    "otherNightReminder": "Falls der Plague Doctor gestorben ist, hat der Storyteller eine Minion-Fähigkeit erhalten. Falls du das noch nicht getan hast, tue es jetzt. :reminder:",
+    "otherNightReminder": "Falls der Pestdoktor gestorben ist, hat der Erzähler eine Schergen-Fähigkeit erhalten. Falls du dies noch nicht gemacht hast, mache es jetzt. :reminder:",
     "reminders": [
-      "Storyteller Ability"
+      "Erzählerfähigkeit"
     ],
     "setup": false,
-    "ability": "Wenn du stirbst, erhält der Storyteller eine Minion Fähigkeit."
+    "ability": "Wenn du stirbst, erhält der Erzähler eine Schergen-Fähigkeit."
   },
   {
     "id": "klutz",
@@ -1006,19 +1006,19 @@
     "team": "outsider",
     "reminders": [],
     "setup": false,
-    "ability": "Wenn du lernst, dass du gestorben bist, wählst du öffentlich einen lebenden Spieler: Wenn dieser böse ist, verliert dein Team."
+    "ability": "Wenn du erfährst, dass du gestorben bist, wähle öffentlich 1 lebendigen Spieler: Falls er böse ist, verliert dein Team."
   },
   {
     "id": "moonchild",
     "name": "Mondkind",
     "edition": "bmr",
     "team": "outsider",
-    "otherNightReminder": "Falls das Mondkind einen guten Spieler töten soll, stirbt dieser. :reminder:",
+    "otherNightReminder": "Falls das Mondkind für den Tod eines guten Spielers sorgen sollte, stirbt dieser Spieler nun. :reminder:",
     "reminders": [
       "Tot"
     ],
     "setup": false,
-    "ability": "Wenn du lernst, dass du gestorben bist, wählst du öffentlich einen lebenden Spieler: Heute Nacht, wenn es ein guter Spieler war, stirbt er."
+    "ability": "Wenn du erfährst, dass du gestorben bist, wähle öffentlich 1 lebendigen Spieler. Falls es ein guter Spieler war, stirbt er heute Nacht."
   },
   {
     "id": "saint",
@@ -1027,31 +1027,31 @@
     "team": "outsider",
     "reminders": [],
     "setup": false,
-    "ability": "Falls du exekutiert wirst, verliert dein Team."
+    "ability": "Falls du durch Hinrichtung stirbst, verliert dein Team."
   },
   {
     "id": "barber",
-    "name": "Friseur",
+    "name": "Barbier",
     "edition": "snv",
     "team": "outsider",
-    "otherNightReminder": "Falls der Friseur heute oder heute Nacht gestorben ist, zeige the Dämon the *THIS CHARACTER SELECTED YOU* und Friseur Token. Falls der Dämon 2 Spieler gewählt hat, wecke sie nacheinander. Zeige das *DU BIST*-Token und das neue Charakter-Token.",
+    "otherNightReminder": "Falls der Barbier heute am Tag oder nachts gestorben ist, zeige dem Dämon das *DIESER CHARAKTER HAT DICH GEWÄHLT* & das Barbierplättchen. Falls der Dämon 2 Spieler gewählt hat, wecke sie einzeln. Zeige ihnen das *DU BIST* Plättchen & ihr neues Charakterplättchen.",
     "reminders": [
-      "Haircuts Tonight"
+      "Haare schneiden"
     ],
     "setup": false,
-    "ability": "Wenn du heute oder heute Nacht gestorben bist, kann der Dämon zwei Spieler auswählen (keinen anderen Dämon), welche Charaktere tauschen."
+    "ability": "Wenn du stirbst, darf der Dämon in dieser Nacht 2 Spieler (keinen anderen Dämon) auswählen, die ihre Charaktere tauschen."
   },
   {
     "id": "hatter",
     "name": "Hutmacher",
     "team": "outsider",
     "edition": "carousel",
-    "otherNightReminder": "Falls der Hutmacher gestorben ist, wecke die Minions und Dämonen. Jeder darf einen neuen Charakter wählen. Falls er das tut, zeige das *DU BIST*-Token und sein neues Charakter-Token.",
+    "otherNightReminder": "Falls der Hutmacher gestorben ist, wecke die Schergen & Dämon(en). Jeder darf einen neuen Charakter wählen. Zeige jedem, der dies tut, das Infoplättchen *DU BIST* & sein neues Charakterplättchen.",
     "reminders": [
-      "Tea Party Tonight"
+      "Teeparty heute Nacht"
     ],
     "setup": false,
-    "ability": "Wenn du heute oder heute Nacht gestorben bist, können die Spieler von Minions und Dämons neue Minion und Dämon Charaktere wählen."
+    "ability": "Wenn du stirbst, dürfen sich Schergen & Dämonen in dieser Nacht neue Schergen- & Dämonencharaktere aussuchen."
   },
   {
     "id": "mutant",
@@ -1060,7 +1060,7 @@
     "team": "outsider",
     "reminders": [],
     "setup": false,
-    "ability": "Wenn du verrückt bist ein Außenseiter zu sein, könntest du exekutiert werden."
+    "ability": "Falls du “besessen” davon bist, ein Außenseiter zu sein, könntest du hingerichtet werden."
   },
   {
     "id": "politician",
@@ -1069,39 +1069,39 @@
     "team": "outsider",
     "reminders": [],
     "setup": false,
-    "ability": "Wenn du der Spieler warst, der am meisten für die Niederlage deines Teams verantwortlich war, wechselst du die Gesinnung und gewinnst, auch wenn du tot bist."
+    "ability": "Falls du hauptverantwortlich für die Niederlage deines Teams warst, wechselst du die Fraktion & gewinnst, sogar wenn du tot bist."
   },
   {
     "id": "zealot",
-    "name": "Zealot",
+    "name": "Eiferer",
     "team": "outsider",
     "edition": "carousel",
     "reminders": [],
     "setup": false,
-    "ability": "Wenn fünf oder mehr Spieler am Leben sind, musst du bei jeder Nominierung abstimmen."
+    "ability": "Falls 5 oder mehr Spieler lebendig sind, musst du für jede Nominierung abstimmen."
   },
   {
     "id": "damsel",
-    "name": "Damsel",
+    "name": "Unschuld",
     "edition": "carousel",
     "team": "outsider",
-    "firstNightReminder": "Während der Minion-Info, zeige the Minions das Damsel-Token. Falls du das noch nicht getan hast, tue es jetzt. Falls die Damsel vom Jäger gewählt wurde, zeige das *DU BIST* Info-Token und sein neues Charakter-Token.",
-    "otherNightReminder": "Falls die Damsel vom Jäger gewählt wurde, zeige das *DU BIST* Info-Token und sein neues Charakter-Token.",
+    "firstNightReminder": "Zeige den Schergen während der Schergen-Info das Plättchen der Unschuld. Falls du dies noch nicht gemacht hast, mache es jetzt. Falls die Unschuld vom Jäger gewählt wurde, zeige ihr das Infoplättchen *DU BIST* & ihr neues Charakterplättchen.",
+    "otherNightReminder": "Falls die Unschuld vom Jäger gewählt wurde, zeige ihr das Infoplättchen *DU BIST* & ihr neues Charakterplättchen.",
     "reminders": [
-      "Guess Used"
+      "Rateversuch verbraucht"
     ],
     "setup": false,
-    "ability": "Alle Diener wissen, dass eine Damsel im Spiel ist. Wenn ein Diener dich einmal öffentlich errät, verliert dein Team."
+    "ability": "Alle Schergen wissen, dass die Unschuld im Spiel ist. Falls ein Scherge öffentlich errät (einmalig), dass du es bist, verliert dein Team."
   },
   {
     "id": "snitch",
-    "name": "Verräter",
+    "name": "Petze",
     "edition": "carousel",
     "team": "outsider",
-    "firstNightReminder": "Wecke jeden Minion. Zeige das *DIESE CHARAKTERE SIND NICHT IM SPIEL*-Token. Zeige 3 nicht im Spiel befindliche Charakter-Token.",
+    "firstNightReminder": "Wecke jeden Schergen einzeln. Zeige das Infoplättchen *DIESE CHARAKTERE SIND NICHT IM SPIEL*. Zeige 3 nicht im Spiel befindliche Charakterplättchen.",
     "reminders": [],
     "setup": false,
-    "ability": "Jeder Diener erhält drei Täuschungen."
+    "ability": "Jeder Scherge erhält 3 Bluffs."
   },
   {
     "id": "heretic",
@@ -1110,19 +1110,19 @@
     "team": "outsider",
     "reminders": [],
     "setup": false,
-    "ability": "Wer gewinnt, verliert und wer verliert, gewinnt, auch wenn du tot bist."
+    "ability": "Wer gewinnen würde, verliert & wer verlieren würde, gewinnt, sogar wenn du tot bist."
   },
   {
     "id": "puzzlemaster",
-    "name": "Rätselmeister",
+    "name": "Puzzlemeister",
     "edition": "carousel",
     "team": "outsider",
     "reminders": [
       "Betrunken",
-      "Guess Used"
+      "Rateversuch verbraucht"
     ],
     "setup": false,
-    "ability": "Ein Spieler ist betrunken, auch wenn du stirbst. Wenn du (einmal) errätst, wer es ist, lernst du wer der Dämon ist. Rätst du falsch, bekommst du falsche Information."
+    "ability": "1 Spieler ist betrunken, sogar wenn du stirbst. Falls du (einmalig) errätst, wer es ist, erfährst du den Dämon-Spieler, ansonsten erhältst du falsche Info."
   },
   {
     "id": "mezepheles",
@@ -1130,61 +1130,61 @@
     "edition": "carousel",
     "team": "minion",
     "firstNightReminder": "Zeige das geheime Wort.",
-    "otherNightReminder": "Falls ein guter Spieler das geheime Wort gesagt hat, wecke diesen Spieler. Zeige das *DU BIST*-Info-Token und gib einen Daumen nach unten. :reminder: :reminder:",
+    "otherNightReminder": "Falls ein guter Spieler das geheime Wort gesagt hat, wecke diesen Spieler. Zeige ihm das Infoplättchen *DU BIST* & Daumen nach unten. :reminder: :reminder:",
     "reminders": [
       "Wird böse",
       "Keine Fähigkeit"
     ],
     "setup": false,
-    "ability": "Du beginnst mit dem Wissen eines geheimen Wortes. Der erste gute Spieler, der dieses Wort sagt, wird in dieser Nacht böse."
+    "ability": "Du weißt zu Beginn ein geheimes Wort. Der 1. gute Spieler, der dieses Wort sagt, wird in der folgenden Nacht böse."
   },
   {
     "id": "godfather",
     "name": "Pate",
     "edition": "bmr",
     "team": "minion",
-    "firstNightReminder": "Zeige the Charakter-Tokens of all in-play Außenseiters.",
+    "firstNightReminder": "Zeige die Charakterplättchen aller Außenseiter, die im Spiel sind.",
     "otherNightReminder": "Falls heute ein Außenseiter gestorben ist, wählt der Pate einen Spieler. :reminder:",
     "reminders": [
       "Heute gestorben",
       "Tot"
     ],
     "setup": true,
-    "ability": "Du beginnst mit dem Wissen, welche Außenseiter im Spiel sind. Wenn heute einer gestorben ist, wähle heute Nacht einen Spieler: Dieser stirbt. [-1 oder +1 Außenseiter]"
+    "ability": "Du weißt zu Beginn, welche Außenseiter im Spiel sind. Falls 1 Außenseiter heute starb, wähle heute Nacht 1 Spieler: Er stirbt. [-1 oder +1 Außenseiter]"
   },
   {
     "id": "poisoner",
     "name": "Giftmischer",
     "edition": "tb",
     "team": "minion",
-    "firstNightReminder": "Giftmischer wählt einen Spieler. :reminder:",
-    "otherNightReminder": "Giftmischer wählt einen Spieler. :reminder:",
+    "firstNightReminder": "Der Giftmischer wählt einen Spieler. :reminder:",
+    "otherNightReminder": "Der Giftmischer wählt einen Spieler. :reminder:",
     "reminders": [
       "Vergiftet"
     ],
     "setup": false,
-    "ability": "Jede Nacht, wähle einen Spieler: Dieser ist heute Nacht und am folgenden Tag vergiftet."
+    "ability": "Wähle jede Nacht 1 Spieler: Er ist in dieser Nacht und am folgenden Tag vergiftet."
   },
   {
     "id": "devilsadvocate",
-    "name": "Teufels Anwalt",
+    "name": "Teufelsadvokat",
     "edition": "bmr",
     "team": "minion",
-    "firstNightReminder": "Teufels Anwalt wählt einen lebenden Spieler. :reminder:",
-    "otherNightReminder": "Teufels Anwalt wählt einen lebenden Spieler. :reminder:",
+    "firstNightReminder": "Der Teufelsadvokat wählt einen lebendigen Spieler. :reminder:",
+    "otherNightReminder": "Der Teufelsadvokat wählt einen lebendigen Spieler. :reminder:",
     "reminders": [
-      "Survives Execution"
+      "Überlebt Hinrichtung"
     ],
     "setup": false,
-    "ability": "Jede Nacht, wähle einen anderen lebenden Spieler: Wenn dieser morgen exekutiert wird, stirbt er nicht."
+    "ability": "Wähle jede Nacht 1 lebendigen Spieler (1 anderen als in der vorherigen Nacht): Falls er am nächsten Tag hingerichtet wird, stirbt er nicht."
   },
   {
     "id": "spy",
     "name": "Spion",
     "edition": "tb",
     "team": "minion",
-    "firstNightReminder": "Zeige the Grimoire for as long as the Spion needs.",
-    "otherNightReminder": "Zeige the Grimoire for as long as the Spion needs.",
+    "firstNightReminder": "Zeige dem Spion das Grimoire so lange, wie er es braucht.",
+    "otherNightReminder": "Zeige dem Spion das Grimoire so lange, wie er es braucht.",
     "reminders": [],
     "setup": false,
     "special": [
@@ -1194,70 +1194,70 @@
         "time": "night"
       }
     ],
-    "ability": "Jede Nacht, siehst du das Grimoire. Du erscheinst eventuell als gut und als Dorfbewohner oder Außenseiter, selbst wenn du tot bist."
+    "ability": "Jede Nacht siehst du das Grimoire. Du erscheinst möglicherweise als gut & als ein Bürger oder Außenseiter, sogar wenn du tot bist."
   },
   {
     "id": "harpy",
-    "name": "Harpiye",
+    "name": "Harpyie",
     "team": "minion",
     "edition": "carousel",
-    "firstNightReminder": "Harpiye wählt 2 Spieler. :reminder: :reminder: Schicke Harpiye wieder schlafen. Wecke das erste Ziel. Zeige *DIESER CHARAKTER HAT DICH AUSGEWÄHLT*-Token, das Harpiye-Token, dann zeige auf the das zweite Ziel.",
-    "otherNightReminder": "Harpiye wählt 2 Spieler. :reminder: :reminder: Schicke Harpiye wieder schlafen. Wecke das erste Ziel. Zeige *DIESER CHARAKTER HAT DICH AUSGEWÄHLT*-Token, das Harpiye-Token, dann zeige auf the das zweite Ziel.",
+    "firstNightReminder": "Die Harpyie wählt 2 Spieler. :reminder: :reminder: Lasse die Harpyie einschlafen. Wecke den ersten Spieler. Zeige ihm das Infoplättchen *DIESER CHARAKTER HAT DICH AUSGEWÄHLT*, dann das Harpyien-Plättchen, dann zeige auf den zweiten Spieler.",
+    "otherNightReminder": "Die Harpyie wählt 2 Spieler. :reminder: :reminder: Lasse die Harpyie einschlafen. Wecke den ersten Spieler. Zeige ihm das Infoplättchen *DIESER CHARAKTER HAT DICH AUSGEWÄHLT*, dann das Harpyien-Plättchen, dann zeige auf den zweiten Spieler.",
     "reminders": [
-      "verrückt",
-      "2nd"
+      "Besessen",
+      "Zweiter"
     ],
     "setup": false,
-    "ability": "Jede Nacht, wähle zwei Spieler: Morgen ist der erste Spieler verrückt, dass der zweite böse ist, ansonsten könnte/n einer oder beide sterben."
+    "ability": "Wähle jede Nacht 2 Spieler: Morgen ist der 1. Spieler besessen davon, dass der 2. böse ist, oder einer davon oder beide könnten sterben."
   },
   {
     "id": "witch",
     "name": "Hexe",
     "edition": "snv",
     "team": "minion",
-    "firstNightReminder": "Hexe wählt einen Spieler. :reminder:",
-    "otherNightReminder": "Hexe wählt einen Spieler. :reminder:",
+    "firstNightReminder": "Die Hexe wählt einen Spieler. :reminder:",
+    "otherNightReminder": "Die Hexe wählt einen Spieler. :reminder:",
     "reminders": [
-      "Cursed"
+      "Verflucht"
     ],
     "setup": false,
-    "ability": "Jede Nacht, wähle einen Spieler: Wenn dieser morgen nominiert, stirbt er. Wenn nur noch drei Spieler leben, verlierst du diese Fähigkeit."
+    "ability": "Wähle jede Nacht 1 Spieler: Falls er morgen nominiert, stirbt er. Falls nur noch 3 Spieler leben, verlierst du diese Fähigkeit."
   },
   {
     "id": "cerenovus",
     "name": "Cerenovus",
     "edition": "snv",
     "team": "minion",
-    "firstNightReminder": "Cerenovus wählt einen Spieler und einen Charakter. :reminder: Schicke Cerenovus wieder schlafen. Wecke das Ziel. Zeige *DIESER CHARAKTER HAT DICH AUSGEWÄHLT*-Token, das Cerenovus-Token, dann das Wahnsinns-Charakter-Token.",
-    "otherNightReminder": "Cerenovus wählt einen Spieler und einen Charakter. :reminder: Schicke Cerenovus wieder schlafen. Wecke das Ziel. Zeige *DIESER CHARAKTER HAT DICH AUSGEWÄHLT*-Token, das Cerenovus-Token, dann das Wahnsinns-Charakter-Token.",
+    "firstNightReminder": "Der Cerenovus wählt 1 Spieler & 1 Charakter. :reminder: Lasse den Cerenovus einschlafen. Wecke den gewählten Spieler. Zeige das *DIESER CHARAKTER HAT DICH GEWÄHLT* Plättchen, das Cerenovusplättchen und dann das Plättchen des Charakters, den der Cerenovus gewählt hat.",
+    "otherNightReminder": "Der Cerenovus wählt 1 Spieler & 1 Charakter. :reminder: Lasse den Cerenovus einschlafen. Wecke den gewählten Spieler. Zeige das *DIESER CHARAKTER HAT DICH GEWÄHLT* Plättchen, das Cerenovusplättchen und dann das Plättchen des Charakters, den der Cerenovus gewählt hat.",
     "reminders": [
-      "verrückt"
+      "Besessen"
     ],
     "setup": false,
-    "ability": "Jede Nacht, wähle einen Spieler und einen guten Charakter: Morgen ist er verrückt, dass er dieser Charakter ist, ansonsten könnte er exekutiert werden."
+    "ability": "Wähle jede Nacht 1 Spieler & 1 guten Charakter: Der Spieler ist morgen “besessen” davon, dass er der Charakter ist, oder könnte hingerichtet werden."
   },
   {
     "id": "fearmonger",
-    "name": "Panikmacher",
+    "name": "Angstmacher",
     "edition": "carousel",
     "team": "minion",
-    "firstNightReminder": "Panikmacher wählt einen Spieler. :reminder: Verkünde, dass Panikmacher einen Spieler gewählt hat.",
-    "otherNightReminder": "Panikmacher wählt einen Spieler. :reminder: Falls das Ziel ein anderes als letzte Nacht ist, verkünde that the Panikmacher has gewählt a Spieler.",
+    "firstNightReminder": "Der Angstmacher wählt einen Spieler. :reminder: Verkünde, dass der Angstmacher einen Spieler gewählt hat.",
+    "otherNightReminder": "Der Angstmacher wählt einen Spieler. :reminder: Falls er einen anderen Spieler wählt als in der letzten Nacht, verkünde, dass der Angstmacher einen neuen Spieler gewählt hat.",
     "reminders": [
-      "Fear"
+      "Angst"
     ],
     "setup": false,
-    "ability": "Jede Nacht, wähle einen Spieler: Wenn du ihn nominierst und exekutierst, verliert sein Team. Alle Spieler wissen, wenn du wen neues wählst."
+    "ability": "Wähle jede Nacht 1 Spieler: Falls du ihn nominierst & er hingerichtet wird, verliert sein Team. Alle Spieler erfahren, wenn du einen neuen Spieler wählst."
   },
   {
     "id": "pithag",
-    "name": "Trankbrauerin",
+    "name": "Grubenweib",
     "edition": "snv",
     "team": "minion",
-    "otherNightReminder": "Trankbrauerin wählt einen Spieler und einen Charakter. Falls ein Charakter gewählt wurde, der nicht im Spiel ist: Schicke Trankbrauerin wieder schlafen. Wecke das Ziel. Zeige das *DU BIST*-Token und das neue Charakter-Token.",
+    "otherNightReminder": "Das Grubenweib wählt 1 Spieler & 1 Charakter. Falls es einen Charakter wählt, der nicht im Spiel ist: Lasse das Grubenweib einschlafen. Wecke sein Ziel. Zeige ihm das *DU BIST* Plättchen & sein neues Charakterplättchen.",
     "reminders": [],
     "setup": false,
-    "ability": "Jede Nacht*, wähle einen Spieler und einen Charakter, welcher er wird (falls nicht im Spiel). Wenn ein Dämon gemacht wird, sind Tode heute Nacht willkürlich."
+    "ability": "Wähle jede Nacht* 1 Spieler & 1 Charakter, der er wird (falls nicht im Spiel). Falls ein Dämon erzeugt wird, wird willkürlich getötet."
   },
   {
     "id": "psychopath",
@@ -1266,44 +1266,44 @@
     "team": "minion",
     "reminders": [],
     "setup": false,
-    "ability": "Jeden Tag, vor der Nominierung, kannst du öffentlich einen Spieler wählen: Dieser stirbt. Bei deiner Exekution stirbst du nur, wenn du Roshambo verlierst."
+    "ability": "Jeden Tag vor den Nominierungen darfst du öffentlich 1 Spieler wählen: Er stirbt. Falls du hingerichtet wirst, stirbst du nur, falls du bei Schere-Stein-Papier verlierst."
   },
   {
     "id": "assassin",
-    "name": "Assassin",
+    "name": "Meuchelmörder",
     "edition": "bmr",
     "team": "minion",
-    "otherNightReminder": "Assassin könnte einen Spieler wählen. :reminder: :reminder:",
+    "otherNightReminder": "Der Meuchelmörder wählt möglicherweise einen Spieler. :reminder: :reminder:",
     "reminders": [
       "Tot",
       "Keine Fähigkeit"
     ],
     "setup": false,
-    "ability": "Einmal pro Spiel, in der Nacht*, wähle einen Spieler: Dieser stirbt, auch wenn er es aus irgendeinem Grund nicht kann."
+    "ability": "Einmal im Spiel, in der Nacht*, wähle 1 Spieler: Er stirbt, selbst wenn er es aus irgendeinem Grund nicht könnte."
   },
   {
     "id": "wizard",
     "name": "Zauberer",
     "edition": "carousel",
     "team": "minion",
-    "firstNightReminder": "Do whatever needs to be done to satisfy the Zauberer's ability.",
-    "otherNightReminder": "Do whatever needs to be done to satisfy the Zauberer's ability.",
+    "firstNightReminder": "Tue, was auch immer nötig ist, um die Fähigkeit des Zauberers zu erfüllen.",
+    "otherNightReminder": "Tue, was auch immer nötig ist, um die Fähigkeit des Zauberers zu erfüllen.",
     "reminders": [
       "?",
       "?"
     ],
     "setup": false,
-    "ability": "Einmal im Spiel, wähle einen Wunsch. Wenn dieser gewährt wird, hat es vlt. seinen Preis und hinterlässt einen Hinweis darauf"
+    "ability": "Einmal im Spiel kannst du dir etwas wünschen. Falls gewährt, wird es möglicherweise einen Preis haben & einen Hinweis auf die Art des Wunsches hinterlassen."
   },
   {
     "id": "widow",
-    "name": "Schwarze Witwe",
+    "name": "Witwe",
     "edition": "carousel",
     "team": "minion",
-    "firstNightReminder": "Zeige das Grimoire so lange, wie die Schwarze Witwe es benötigt. Die Schwarze Witwe wählt einen Spieler. :reminder: Schicke die Schwarze Witwe wieder schlafen. Wecke den mit *WISSEN* markierten Spieler und zeige das Schwarze-Witwe-Token. :reminder:",
+    "firstNightReminder": "Zeige das Grimoire so lange, wie die Witwe es braucht. Die Witwe wählt einen Spieler. :reminder: Lasse die Witwe einschlafen. Wecke den mit der “Bekannt”-Erinnerung markierten Spieler & zeige das Charakterplättchen der Witwe :reminder:",
     "reminders": [
       "Vergiftet",
-      "Wissen"
+      "Bekannt"
     ],
     "remindersGlobal": [],
     "setup": false,
@@ -1314,36 +1314,36 @@
         "time": "night"
       }
     ],
-    "ability": "In deiner ersten Nacht schaust du im Grimoire nach und wählst einen Spieler: Dieser wird vergiftet. Ein guter Spieler weiß, dass eine Widow im Spiel ist."
+    "ability": "In deiner 1. Nacht, schau ins Grimoire & wähle 1 Spieler: Er ist vergiftet. 1 guter Spieler weiß, dass eine Witwe im Spiel ist."
   },
   {
     "id": "xaan",
     "name": "Xaan",
     "edition": "carousel",
     "team": "minion",
-    "firstNightReminder": "Falls X gleich 1 ist, markiere Xaan mit dem *X*-Reminder-Token. :reminder: :reminder:",
-    "otherNightReminder": "Ändere das Xaan-Reminder-Token auf die passende Nacht. Falls es Nacht X ist, markiere Xaan mit dem *X*-Reminder-Token. :reminder: :reminder:",
+    "firstNightReminder": "Falls X gleich 1 ist, markiere den Xaan mit der Erinnerung *X*. :reminder: :reminder:",
+    "otherNightReminder": "Ändere die Erinnerung des Xaan auf die richtige Nacht. Falls es Nacht X ist, markiere den Xaan mit der Erinnerung *X*. :reminder: :reminder:",
     "reminders": [
-      "Night 1",
-      "Night 2",
-      "Night 3",
+      "Nacht 1",
+      "Nacht 2",
+      "Nacht 3",
       "X"
     ],
     "setup": true,
-    "ability": "In Nacht X, sind alle Dorfbewohner vergiftet bis zur Abenddämmerung [X Außenseiter]"
+    "ability": "In Nacht X werden alle Bürger vergiftet bis zur Abenddämmerung. [X Außenseiter]"
   },
   {
     "id": "marionette",
     "name": "Marionette",
     "edition": "carousel",
     "team": "minion",
-    "firstNightReminder": "Wecke Dämon. Zeige *DIESER SPIELER IST* und Marionette Token. Zeige auf Marionette.",
+    "firstNightReminder": "Wecke den Dämon. Zeige das Infoplättchen *DIESER SPIELER IST*& das Marionette-Plättchen. Zeige auf den Marionetten-Spieler.",
     "reminders": [],
     "remindersGlobal": [
       "Ist die Marionette"
     ],
     "setup": true,
-    "ability": "Du glaubst, du bist ein guter Charakter, bist es aber nicht. Der Dämon weiß, wer du bist. [Du sitzt neben dem Dämon]",
+    "ability": "Du denkst, dass du ein guter Charakter bist, aber das stimmt nicht. Der Dämon weiß, wer du bist. [Du sitzt neben dem Dämon]",
     "special": [
       {
         "type": "selection",
@@ -1360,11 +1360,11 @@
     "name": "Geist",
     "team": "minion",
     "edition": "carousel",
-    "firstNightReminder": "Wecke den Geist immer dann, wenn andere böse Spieler erwachen.",
-    "otherNightReminder": "Wecke den Geist immer dann, wenn andere böse Spieler erwachen.",
+    "firstNightReminder": "Wecke den Geist jedes Mal, wenn du einen anderen bösen Spieler weckst.",
+    "otherNightReminder": "Wecke den Geist jedes Mal, wenn du einen anderen bösen Spieler weckst.",
     "reminders": [],
     "setup": false,
-    "ability": "Du darfst nachts die Augen öffnen. Du erwachst, wenn andere böse Spieler erwachen.",
+    "ability": "Du darfst während der Nacht beliebig die Augen öffnen. Du wachst auf, wenn andere böse Spieler aufwachen.",
     "special": [
       {
         "type": "player",
@@ -1375,30 +1375,30 @@
   },
   {
     "id": "summoner",
-    "name": "Summoner",
+    "name": "Beschwörer",
     "team": "minion",
     "edition": "carousel",
-    "firstNightReminder": "Zeige das *DIESE CHARAKTERE SIND NICHT IM SPIEL*-Token. Zeige 3 nicht im Spiel befindliche gute Charakter-Token.",
-    "otherNightReminder": "Ändere das Summoner-Reminder-Token auf die passende Nacht. :reminder: Falls es Nacht 3 ist, wählt der Summoner einen Spieler und einen Dämon-Charakter. Schicke Summoner wieder schlafen. Wecke das Ziel. Zeige das *DU BIST*-Token und das Dämon-Token und gib einen Daumen nach unten.",
+    "firstNightReminder": "Zeige das Infoplättchen *DIESE CHARAKTERE SIND NICHT IM SPIEL*. Zeige 3 nicht im Spiel befindliche gute Charakterplättchen.",
+    "otherNightReminder": "Ändere die Erinnerung des Beschwörers auf die richtige Nacht. :reminder: Falls es Nacht 3 ist, wählt der Beschwörer einen Spieler & einen Dämonen-Charakter. Lasse den Beschwörer einschlafen. Wecke den gewählten Spieler. Zeige das Infoplättchen *DU BIST* und das Dämon-Plättchen & zeige Daumen nach unten.",
     "reminders": [
-      "Night 1",
-      "Night 2",
-      "Night 3"
+      "Nacht 1",
+      "Nacht 2",
+      "Nacht 3"
     ],
     "setup": true,
-    "ability": "Du kriegst drei Bluffs. In der 3. Nacht wählst du einen Spieler: Dieser wird zu einem bösen Dämon deiner Wahl. [Kein Dämon]"
+    "ability": "Du erhältst 3 Bluffs. Wähle in der 3. Nacht 1 Spieler: Er wird zu einem bösen Dämon deiner Wahl. [Kein Dämon]"
   },
   {
     "id": "eviltwin",
     "name": "Böser Zwilling",
     "edition": "snv",
     "team": "minion",
-    "firstNightReminder": "Wecke beide Zwillinge. Erlaube Blickkontakt. Zeige dem Bösen Zwilling das Charakter-Token des guten Zwillings und umgekehrt.",
+    "firstNightReminder": "Wecke beide Zwillinge. Stelle sicher, dass sie Augenkontakt miteinander herstellen. Zeige dem Bösen Zwilling das Charakterplättchen des Guten Zwillings und umgekehrt.",
     "reminders": [
-      "Twin"
+      "Zwilling"
     ],
     "setup": false,
-    "ability": "Du und ein gegnerischer Spieler kennen sich. Wenn der gute Spieler exekutiert wird, gewinnt das böse Team. Das gute Team kann nicht gewinnen, wenn ihr beide lebt."
+    "ability": "Du & ein gegnerischer Spieler kennen einander. Wird der gute Spieler hingerichtet, gewinnt Böse. Gut kann nicht gewinnen, solange ihr beide lebt."
   },
   {
     "id": "goblin",
@@ -1406,19 +1406,19 @@
     "edition": "carousel",
     "team": "minion",
     "reminders": [
-      "Claimed"
+      "Behauptet"
     ],
     "setup": false,
-    "ability": "Wenn du öffentlich behauptest der Goblin zu sein, während du nominiert bist und dann exekutiert wirst, gewinnt dein Team."
+    "ability": "Falls du öffentlich behauptest, der Goblin zu sein, wenn du nominiert wirst & an diesem Tag hingerichtet wirst, gewinnt dein Team."
   },
   {
     "id": "boomdandy",
-    "name": "Boomdandy",
+    "name": "Bombenleger",
     "edition": "carousel",
     "team": "minion",
     "reminders": [],
     "setup": false,
-    "ability": "Wenn du exekutiert wirst, sterben alle bis auf drei Spieler. Nach einem Countdown von 10 bis 1 stirbt der Spieler, auf den die meisten Spieler zeigen.",
+    "ability": "Falls du hingerichtet wirst, sterben alle bis auf 3 Spieler. Nach einem Countdown von 10 bis 1 stirbt der Spieler, auf den die meisten Spieler zeigen.",
     "special": [
       {
         "type": "ability",
@@ -1429,48 +1429,48 @@
   },
   {
     "id": "mastermind",
-    "name": "Drahtzieher",
+    "name": "Strippenzieher",
     "edition": "bmr",
     "team": "minion",
     "reminders": [],
     "setup": false,
-    "ability": "Wenn der Dämon durch Exekution stirbt, wird noch ein Tag gespielt. Wenn ein Spieler dann exekutiert wird, verliert dessen Team."
+    "ability": "Falls der Dämon durch eine Hinrichtung stirbt (& das Spiel enden würde), spiele 1 weiteren Tag. Falls dann ein Spieler hingerichtet wird, verliert sein Team."
   },
   {
     "id": "scarletwoman",
-    "name": "Scharlachrote Dame",
+    "name": "Scharlachrote Frau",
     "edition": "tb",
     "team": "minion",
-    "otherNightReminder": "Falls die Scharlachrote Dame heute zum Dämon wurde, zeige ihr das *DU BIST*-Token und dann das Dämon-Token.",
+    "otherNightReminder": "Falls die Scharlachrote Frau heute zum Imp wurde, zeige ihr das *DU BIST* Plättchen, dann zeige das Impplättchen.",
     "reminders": [
       "Ist der Dämon"
     ],
     "setup": false,
-    "ability": "Falls noch fünf oder mehr Spieler leben und der Dämon stirbt, wirst du der neue Dämon. (Reisende zählen nicht)"
+    "ability": "Falls 5 oder mehr Spieler lebendig sind & der Dämon stirbt, wirst du zum Dämon. (Reisende zählen nicht.)"
   },
   {
     "id": "vizier",
-    "name": "Wesier",
+    "name": "Wesir",
     "team": "minion",
     "edition": "carousel",
-    "firstNightReminder": "Verkünde welcher Spieler the Wesier.",
+    "firstNightReminder": "Verkünde, welcher Spieler der Wesir ist.",
     "reminders": [],
     "setup": false,
-    "ability": "Alle Spieler wissen, wer du bist. Am Tag kannst du nicht sterben. Wenn gut abgestimmt hat, kannst du dich für eine sofortige Exekution entscheiden."
+    "ability": "Alle Spieler wissen, dass du der Wesir bist. Du kannst am Tag nicht sterben. Falls Gut abgestimmt hat, darfst du die Hinrichtung sofort erzwingen."
   },
   {
     "id": "organgrinder",
     "name": "Drehorgelspieler",
     "edition": "carousel",
     "team": "minion",
-    "firstNightReminder": "Der Drehorgelspieler nickt, um betrunken zu sein, oder schüttelt den Kopf, um nüchtern zu sein. :reminder:",
-    "otherNightReminder": "Der Drehorgelspieler nickt, um betrunken zu sein, oder schüttelt den Kopf, um nüchtern zu sein. :reminder:",
+    "firstNightReminder": "Der Drehorgelspieler nickt entweder, um betrunken zu sein, oder schüttelt den Kopf, um nüchtern zu sein. :reminder:",
+    "otherNightReminder": "Der Drehorgelspieler nickt entweder, um betrunken zu sein, oder schüttelt den Kopf, um nüchtern zu sein. :reminder:",
     "reminders": [
-      "About To Die",
+      "Im Begriff zu sterben",
       "Betrunken"
     ],
     "setup": false,
-    "ability": "Während der Abstimmung halten alle ihre Augen geschlossen und die Stimmenauszählung bleibt geheim. Stimmen für dich zählen nur, wenn du stimmst.",
+    "ability": "Alle Spieler schließen für Abstimmungen die Augen & das Ergebnis ist geheim. Wähle jede Nacht, ob du bis zur Abenddämmerung betrunken bist.",
     "special": [
       {
         "type": "vote",
@@ -1480,13 +1480,13 @@
   },
   {
     "id": "boffin",
-    "name": "Wissenschaftler",
+    "name": "Laborratte",
     "team": "minion",
     "edition": "carousel",
-    "firstNightReminder": "Wecke Wissenschaftler und the Dämon. Zeige das Charakter-Token *THIS CHARACTER SELECTED YOU* und Wissenschaftler Token, then the not-in-play good.",
+    "firstNightReminder": "Wecke die Laborrate und den Dämon. Zeige das Infoplättchen “Dieser Charakter hat dich gewählt” & das Plättchen der Laborratte, dann das nicht im Spiel befindliche gute Charakterplättchen.",
     "reminders": [],
     "setup": false,
-    "ability": "Der Dämon (auch wenn vergiftet oder betrunken) hat eine nicht im Spiel enthaltene Fähigkeit eines guten Charackters. Ihr wisst beide welche."
+    "ability": "Der Dämon hat (sogar wenn er betrunken oder vergiftet ist) die Fähigkeit eines nicht im Spiel befindlichen guten Charakters. Ihr wisst beide welche."
   },
   {
     "id": "baron",
@@ -1502,45 +1502,45 @@
     "name": "Yaggababble",
     "team": "demon",
     "edition": "carousel",
-    "firstNightReminder": "Zeige the Yaggababble seine geheime Phrase.",
-    "otherNightReminder": "Für jedes Mal, dass Yaggababble heute seine Phrase gesagt hat, ein Spieler könnte sterben. :reminder:",
+    "firstNightReminder": "Zeige der Yaggababble ihre geheime Phrase.",
+    "otherNightReminder": "Für jedes Mal, dass die Yaggababble heute ihre Phrase gesagt hat, könnte ein Spieler sterben. :reminder:",
     "reminders": [
       "Tot",
       "Tot",
       "Tot"
     ],
     "setup": false,
-    "ability": "Du beginnst mit dem Wissen einer geheimen Phrase. Für jedes Mal, dass du die Phrase heute öffentlich gesagt hast, könnte ein Spieler sterben."
+    "ability": "Du weißt zu Beginn 1 geheime Phrase. Für jedes Mal, dass du sie heute öffentlich gesagt hast, könnte 1 Spieler sterben."
   },
   {
     "id": "pukka",
     "name": "Pukka",
     "edition": "bmr",
     "team": "demon",
-    "firstNightReminder": "Pukka wählt einen Spieler. :reminder:",
-    "otherNightReminder": "Pukka wählt einen Spieler. :reminder: Der zuvor vergiftete Spieler stirbt und wird dann wieder gesund. :reminder:",
+    "firstNightReminder": "Die Pukka wählt einen Spieler. :reminder:",
+    "otherNightReminder": "Die Pukka wählt einen Spieler. :reminder: Der zuvor vergiftete Spieler stirbt und ist dann nicht mehr vergiftet. :reminder:",
     "reminders": [
       "Vergiftet",
       "Vergiftet",
       "Tot"
     ],
     "setup": false,
-    "ability": "Jede Nacht, wähle einen Spieler: Dieser wird vergiftet. Der zuvor vergiftete Spieler stirbt und wird wieder gesund."
+    "ability": "Wähle jede Nacht 1 Spieler: Er wird vergiftet. Der zuvor vergiftete Spieler stirbt & ist dann nicht mehr vergiftet."
   },
   {
     "id": "lilmonsta",
-    "name": "kleines Monster",
+    "name": "Lil' Monsta",
     "edition": "carousel",
     "team": "demon",
-    "firstNightReminder": "Wecke die Minions. Sie wählen einen Spieler. :reminder: Schicke die Minions wieder schlafen. Wecke das Ziel. Zeige das *DU BIST*-Token und das kleines Monster-Token.",
-    "otherNightReminder": "Wecke die Minions. Sie wählen einen Spieler. :reminder: Schicke die Minions wieder schlafen. Wecke das Ziel. Zeige das *DU BIST*-Token und das kleines Monster-Token. Ein Spieler könnte sterben. :reminder:",
+    "firstNightReminder": "Wecke die Schergen. Sie wählen einen Spieler :reminder: Lasse die Schergen einschlafen. Wecke den gewählten Spieler. Zeige das Infoplättchen *DU BIST* & das Lil' Monsta-Plättchen.",
+    "otherNightReminder": "Wecke die Schergen. Sie wählen einen Spieler :reminder: Lasse die Schergen einschlafen. Wecke den gewählten Spieler. Zeige das Infoplättchen *DU BIST* & das Lil' Monsta-Plättchen. Ein Spieler könnte sterben. :reminder:",
     "reminders": [],
     "remindersGlobal": [
       "Ist der Dämon",
       "Tot"
     ],
     "setup": true,
-    "ability": "Jede Nacht wählen die Minions, wer Lil' Monsta babysittet und \"der Dämon\" ist. Ein Spieler könnte jede Nacht* sterben. [+1 Minion]",
+    "ability": "Jede Nacht wählen die Schergen 1 Spieler: Er hütet Lil’ Monsta & “ist der Dämon”. Jede Nacht* könnte 1 Spieler sterben. [+1 Scherge]",
     "special": [
       {
         "type": "ability",
@@ -1559,123 +1559,123 @@
     "name": "No Dashii",
     "edition": "snv",
     "team": "demon",
-    "otherNightReminder": "No Dashii wählt einen Spieler. :reminder:",
+    "otherNightReminder": "Die No Dashii wählt einen Spieler. :reminder:",
     "reminders": [
       "Tot",
       "Vergiftet",
       "Vergiftet"
     ],
     "setup": false,
-    "ability": "Jede Nacht*, wähle einen Spieler: Dieser stirbt. Deine zwei Dorfbewohner Nachbarn sind vergiftet."
+    "ability": "Wähle jede Nacht* 1 Spieler: Er stirbt. Deine 2 benachbarten Bürger sind vergiftet."
   },
   {
     "id": "imp",
-    "name": "Teufel",
+    "name": "Imp",
     "edition": "tb",
     "team": "demon",
-    "otherNightReminder": "Teufel wählt einen Spieler. :reminder: Falls Teufel sich selbst gewählt hat: Ersetze 1 lebendes Minion-Token durch ein übriges Teufel-Token. Schicke den alten Teufel wieder schlafen. Wecke den neuen Teufel. Zeige das *DU BIST*-Token, dann zeige das Teufel-Token.",
+    "otherNightReminder": "Der Imp wählt einen Spieler. :reminder: Falls der Imp sich selbst wählt:\n\tErsetze das Plättchen eines lebendigen Schergen durch ein zusätzliches Impplättchen.\n\tLasse den bisherigen Imp einschlafen. Wecke den neuen Imp.\n\tZeige das *DU BIST* Plättchen, dann zeige das Impplättchen.",
     "reminders": [
       "Tot"
     ],
     "setup": false,
-    "ability": "Jede Nacht*, wähle einen Spieler: Dieser stirbt. Falls du dich selbst wählst, wird ein Scherge der neue Imp."
+    "ability": "Wähle jede Nacht* 1 Spieler: Er stirbt. Falls du dich damit selbst tötest, wird ein Scherge zum Imp."
   },
   {
     "id": "shabaloth",
     "name": "Shabaloth",
     "edition": "bmr",
     "team": "demon",
-    "otherNightReminder": "Ein zuvor gewählter Spieler könnte wiederbelebt werden. :reminder: Shabaloth wählt 2 Spieler. :reminder: :reminder:",
+    "otherNightReminder": "Ein zuvor gewählter Spieler könnte wieder auferstehen. :reminder: Der Shabaloth wählt 2 Spieler. :reminder: :reminder:",
     "reminders": [
       "Tot",
       "Tot",
-      "Alive"
+      "Lebendig"
     ],
     "setup": false,
-    "ability": "Jede Nacht*, wähle zwei Spieler: Diese sterben. Ein toter Spieler, den du letzte Nacht gewählt hast, könnte wiederbelebt werden."
+    "ability": "Wähle jede Nacht* 2 Spieler: Sie sterben. Ein toter Spieler, den du in der vorherigen Nacht gewählt hast, könnte hochgewürgt werden."
   },
   {
     "id": "ojo",
     "name": "Ojo",
     "team": "demon",
     "edition": "carousel",
-    "otherNightReminder": "Ojo wählt einen Charakter. :reminder:",
+    "otherNightReminder": "Der Ojo wählt einen Charakter. :reminder:",
     "reminders": [
       "Tot"
     ],
     "setup": false,
-    "ability": "Jede Nacht*, wähle einen Charakter: Dieser stirbt. Wenn dieser nicht im Spiel ist, wählt der Storyteller, wer stirbt."
+    "ability": "Wähle jede Nacht* 1 Charakter: Er stirbt. Falls der Charakter nicht im Spiel ist, entscheidet der Erzähler, wer stirbt."
   },
   {
     "id": "kazali",
     "name": "Kazali",
     "team": "demon",
     "edition": "carousel",
-    "firstNightReminder": "Kazali wählt, welche Spieler welche Minions sind. Wecke jedes Ziel. Zeige das *DU BIST*-Token und das Minion-Token und gib einen Daumen nach unten.",
-    "otherNightReminder": "Kazali wählt einen Spieler. :reminder:",
+    "firstNightReminder": "Die Kazali wählt, welche Spieler welche Schergen werden. Wecke jeden gewählten Spieler. Zeige ihm das Infoplättchen *DU BIST* und das Charakterplättchen des Schergen & zeige ihm einen Daumen nach unten.",
+    "otherNightReminder": "Die Kazali wählt einen Spieler. :reminder:",
     "reminders": [
       "Tot"
     ],
     "setup": true,
-    "ability": "Jede Nacht*, wähle einen Spieler: Dieser stirbt. [Du wählst, welche Spieler welche Minions sind. -? bis +? Außenseiter]"
+    "ability": "Wähle jede Nacht* 1 Spieler: Er stirbt. [Du wählst welche Spieler welche Schergen sind. -? bis +? Außenseiter]"
   },
   {
     "id": "po",
-    "name": "Po",
+    "name": "Poe",
     "edition": "bmr",
     "team": "demon",
-    "otherNightReminder": "Po darf einen Spieler wählen ODER wählt 3 Spieler, falls er letzte Nacht niemanden gewählt hat. :reminder: or :reminder: :reminder: :reminder:",
+    "otherNightReminder": "Der Poe darf einen Spieler wählen ODER wählt 3 Spieler, falls er letzte Nacht niemanden gewählt hat. :reminder: oder :reminder: :reminder: :reminder:",
     "reminders": [
       "Tot",
       "Tot",
       "Tot",
-      "3 Attacks"
+      "3 Angriffe"
     ],
     "setup": false,
-    "ability": "Jede Nacht* darfst du einen Spieler wählen: Dieser stirbt. Wenn du zuletzt niemanden gewählt hast, wähle heute Nacht drei Spieler."
+    "ability": "Jede Nacht* darfst du 1 Spieler wählen: Er stirbt. Falls du letzte Nacht niemanden gewählt hast, wähle heute Nacht 3 Spieler."
   },
   {
     "id": "zombuul",
     "name": "Zombuul",
     "edition": "bmr",
     "team": "demon",
-    "otherNightReminder": "Falls heute niemand gestorben ist, wählt Zombuul einen Spieler. :reminder:",
+    "otherNightReminder": "Falls heute niemand gestorben ist, wählt der Zombuul einen Spieler. :reminder:",
     "reminders": [
       "Heute gestorben",
       "Tot"
     ],
     "setup": false,
-    "ability": "Jede Nacht*, wenn heute niemand gestorben ist, wähle einen Spieler: Dieser stirbt. Das erste Mal wenn du stirbst, lebst du, wirst aber als tot registriert."
+    "ability": "Jede Nacht*, falls heute kein Spieler starb, wähle 1 Spieler: Er stirbt. Wenn du zum 1. Mal stirbst, überlebst du, aber erscheinst tot."
   },
   {
     "id": "vigormortis",
     "name": "Vigormortis",
     "edition": "snv",
     "team": "demon",
-    "otherNightReminder": "Vigormortis wählt einen Spieler. :reminder: Falls dieser Spieler ein Minion ist, vergifte einen benachbarten Dorfbewohner. :reminder: :reminder:",
+    "otherNightReminder": "Der Vigormortis wählt einen Spieler. :reminder: Falls dieser Spieler ein Scherge ist, vergifte einen benachbarten Bürger. :reminder: :reminder:",
     "reminders": [
       "Tot",
-      "Has Ability",
-      "Has Ability",
-      "Has Ability",
+      "Hat Fähigkeit",
+      "Hat Fähigkeit",
+      "Hat Fähigkeit",
       "Vergiftet",
       "Vergiftet",
       "Vergiftet"
     ],
     "setup": true,
-    "ability": "Jede Nacht*, wähle einen Spieler: Dieser stirbt. Minions die du tötest behalten ihre Fähigkeit und vergiften einen Dorfbewohner Nachbarn. [-1 Außenseiter]"
+    "ability": "Wähle jede Nacht* 1 Spieler: Er stirbt. Von dir getötete Schergen behalten ihre Fähigkeit & vergiften 1 benachbarten Bürger. [-1 Außenseiter]"
   },
   {
     "id": "vortox",
     "name": "Vortox",
     "edition": "snv",
     "team": "demon",
-    "otherNightReminder": "Vortox wählt einen Spieler. :reminder:",
+    "otherNightReminder": "Der Vortox wählt einen Spieler. :reminder:",
     "reminders": [
       "Tot"
     ],
     "setup": false,
-    "ability": "Jede Nacht*, wähle einen Spieler: Dieser stirbt. Die Fähigkeiten der Dorfbewohner liefern falsche Informationen. Jeden Tag, wenn niemand exekutiert wurde, gewinnt das böse Team."
+    "ability": "Wähle jede Nacht* 1 Spieler: Er stirbt. Fähigkeiten von Bürgern liefern falsche Informationen. Falls an irgendeinem Tag keiner hingerichtet wird, gewinnt Böse."
   },
   {
     "id": "legion",
@@ -1685,10 +1685,10 @@
     "otherNightReminder": "Ein Spieler könnte sterben. :reminder:",
     "reminders": [
       "Tot",
-      "About To Die"
+      "Im Begriff zu sterben"
     ],
     "setup": true,
-    "ability": "Jede Nacht* könnte ein Spieler sterben. Exekutionen scheitern, wenn nur Böse abgestimmt hat. Du registrierst auch als Minion. [Die meisten Spieler sind Legion]",
+    "ability": "Jede Nacht* könnte 1 Spieler sterben. Hinrichtungen scheitern, falls nur Böse abgestimmt haben. Du erscheinst auch als Scherge. [Die meisten Spieler sind Legion]",
     "special": [
       {
         "type": "selection",
@@ -1701,99 +1701,99 @@
     "name": "Fang Gu",
     "edition": "snv",
     "team": "demon",
-    "otherNightReminder": "Fang Gu wählt einen Spieler. :reminder: Falls ein Außenseiter gewählt wurde (nur einmal): Ersetze das Außenseiter-Token durch das übrige Fang-Gu-Token. Schicke Fang Gu wieder schlafen. Wecke das Ziel. Zeige das *DU BIST*-Token und das Fang Gu-Token und gib einen Daumen nach unten. :reminder:",
+    "otherNightReminder": "Der Fang Gu wählt einen Spieler. :reminder: Falls er einen Außenseiter wählt (passiert maximal einmal): Ersetze das Außenseiter-Plättchen durch das zusätzliche Fang Gu-Plättchen. Lasse den Fang Gu einschlafen. Wecke das Ziel. Zeige das *DU BIST* und das Fang Gu-Plättchen & zeige einen Daumen nach unten. :reminder:",
     "reminders": [
       "Tot",
-      "Once"
+      "Einmal"
     ],
     "setup": true,
-    "ability": "Jede Nacht*, wähle einen Spieler: Dieser stirbt. Den ersten Außenseiter den dies tötet wird zu einem bösen Fang Gu und du stirbst stattdessen. [+1 Außenseiter]"
+    "ability": "Wähle jede Nacht* 1 Spieler: Er stirbt. Der 1. Außenseiter, der so stirbt, wird ein böser Fang Gu & du stirbst stattdessen. [+1 Außenseiter]"
   },
   {
     "id": "lordoftyphon",
     "name": "Lord of Typhon",
     "team": "demon",
     "edition": "carousel",
-    "firstNightReminder": "Wecke Lord of Typhon's neighbors. Zeige das *DU BIST*-Token und das Minion-Token und gib einen Daumen nach unten.",
-    "otherNightReminder": "Lord of Typhon wählt einen Spieler. :reminder:",
+    "firstNightReminder": "Wecke die Nachbarn des Lord of Typhon. Zeige jedem dieser Spieler *DU BIST* und ein eigenes Schergen-Plättchen & einen Daumen nach unten.",
+    "otherNightReminder": "Der Lord of Typhon wählt einen Spieler. :reminder:",
     "reminders": [
       "Tot"
     ],
     "setup": true,
-    "ability": "Jede Nacht*, wähle einen Spieler: Dieser stirbt. [Böse Charaktere sitzen in einer Reihe. Du sitzt in der Mitte. +1 Minion. -? bis +? Außenseiter]"
+    "ability": "Wähle jede Nacht* 1 Spieler: Er stirbt. [Böse Charaktere sitzen in einer Reihe, mit dir in der Mitte. +1 Scherge. -? bis +? Außenseiter]"
   },
   {
     "id": "lleech",
-    "name": "Blutsauger",
+    "name": "Lleech",
     "edition": "carousel",
     "team": "demon",
-    "firstNightReminder": "Blutsauger wählt einen Spieler. :reminder:",
-    "otherNightReminder": "Blutsauger wählt einen Spieler. :reminder:",
+    "firstNightReminder": "Der Lleech wählt einen Spieler. :reminder:",
+    "otherNightReminder": "Der Lleech wählt einen Spieler. :reminder:",
     "reminders": [
       "Tot",
       "Vergiftet"
     ],
     "setup": false,
-    "ability": "Jede Nacht*, wähle einen Spieler: Dieser stirbt. Du beginnst, indem du einen Spieler wählst: Dieser ist vergiftet. Du stirbst dann und nur dann, wenn dieser tot ist."
+    "ability": "Wähle jede Nacht* 1 Spieler: Er stirbt. Du wählst zu Beginn 1 Spieler: Er ist vergiftet. Du stirbst, falls & nur falls er tot ist."
   },
   {
     "id": "alhadikhia",
     "name": "Al-Hadikhia",
     "edition": "carousel",
     "team": "demon",
-    "otherNightReminder": "Al-Hadikhia wählt 3 Spieler. :reminder: :reminder: :reminder: Der Reihe nach, wecke each Ziel. Sie nicken oder schütteln den Kopf. Schicke sie schlafen, bevor du das nächste Ziel weckst.",
+    "otherNightReminder": "Der Al-Hadikhia wählt 3 Spieler. :reminder: :reminder: :reminder: Wecke die gewählten Spieler der Reihe nach auf. Sie nicken oder schütteln den Kopf. Lasse sie einschlafen, bevor du das nächste Ziel weckst.",
     "reminders": [
       "1",
       "2",
       "3"
     ],
     "setup": false,
-    "ability": "Jede Nacht*, wähle drei Spieler (alle Spieler lernen wer): Jeder wählt geheim, ob er lebt oder stirbt, aber sollten alle leben, sterben alle."
+    "ability": "Jede Nacht* darfst du 3 Spieler auswählen (alle erfahren wer): Jeder davon wählt still “Leben” oder “Tod”, aber falls alle leben, sterben alle."
   },
   {
     "id": "riot",
     "name": "Riot",
     "edition": "carousel",
-    "otherNightReminder": "Ändere das Riot-Reminder-Token auf den passenden Tag. :reminder: Falls es Nacht 3 ist, darfst du die Minions wecken. Zeige das *DU BIST*-Token und das Riot-Token.",
+    "otherNightReminder": "Ändere das Erinnerungsplättchen des Riots auf den richtigen Tag. :reminder: Falls es die 3. Nacht ist, kannst du die Schergen wecken. Zeige das Infoplättchen *DU BIST* & ein Riot-Plättchen.",
     "team": "demon",
     "reminders": [
-      "Day 1",
-      "Day 2",
-      "Day 3"
+      "Tag 1",
+      "Tag 2",
+      "Tag 3"
     ],
     "setup": false,
-    "ability": "An Tag 3 werden Diener zu Riot und Nominierte sterben, nominieren aber sofort einen lebenden Spieler. Dies muss geschehen."
+    "ability": "An Tag 3 werden alle Schergen zu Riot & Nominierte sterben, aber nominieren sofort 1 lebendigen Spieler. Dies muss geschehen."
   },
   {
     "id": "leviathan",
     "name": "Leviathan",
     "edition": "carousel",
     "team": "demon",
-    "firstNightReminder": "Verkünde that the Leviathan im Spiel ist. :reminder:",
-    "otherNightReminder": "Ändere das Leviathan-Reminder-Token auf den passenden Tag. :reminder: Du darfst verkünden, dass Leviathan im Spiel ist.",
+    "firstNightReminder": "Verkünde, dass der Leviathan im Spiel ist. :reminder:",
+    "otherNightReminder": "Ändere die Erinnerung des Leviathans auf den richtigen Tag. :reminder: Du kannst verkünden, dass der Leviathan im Spiel ist.",
     "reminders": [
-      "Day 1",
-      "Day 2",
-      "Day 3",
-      "Day 4",
-      "Day 5",
-      "Gut Player Executed"
+      "Tag 1",
+      "Tag 2",
+      "Tag 3",
+      "Tag 4",
+      "Tag 5",
+      "Guter Spieler hingerichtet"
     ],
     "setup": false,
-    "ability": "Wenn mehr als ein guter Spieler exekutiert wird, gewinnt Böse. Alle Spieler wissen, dass du im Spiel bist. Nach Tag fünf gewinnt Böse."
+    "ability": "Falls mehr als 1 guter Spieler hingerichtet wird, gewinnt Böse. Alle Spieler wissen, dass der Leviathan im Spiel ist. Nach Tag 5 gewinnt Böse."
   },
   {
     "id": "thief",
-    "name": "Thief",
+    "name": "Dieb",
     "edition": "tb",
     "team": "traveller",
-    "firstNightReminder": "Thief wählt einen Spieler. :reminder:",
-    "otherNightReminder": "Thief wählt einen Spieler. :reminder:",
+    "firstNightReminder": "The Thief chooses a player. :reminder:",
+    "otherNightReminder": "The Thief chooses a player. :reminder:",
     "reminders": [
-      "Negative Vote"
+      "Negativstimme"
     ],
     "setup": false,
-    "ability": "Jede Nacht, wähle einen Mitspieler: Seine Stimme zählt morgen negativ.",
+    "ability": "Wähle jede Nacht 1 Spieler (nicht dich selbst): Seine Stimme zählt am nächsten Tag negativ.",
     "special": [
       {
         "type": "vote",
@@ -1804,16 +1804,16 @@
   },
   {
     "id": "bureaucrat",
-    "name": "Bureaucrat",
+    "name": "Bürokrat",
     "edition": "tb",
     "team": "traveller",
-    "firstNightReminder": "Bureaucrat wählt einen Spieler. :reminder:",
-    "otherNightReminder": "Bureaucrat wählt einen Spieler. :reminder:",
+    "firstNightReminder": "The Bureaucrat chooses a player. :reminder:",
+    "otherNightReminder": "The Bureaucrat chooses a player. :reminder:",
     "reminders": [
-      "3 Votes"
+      "3 Stimmen"
     ],
     "setup": false,
-    "ability": "Jede Nacht, wähle einen Mitspieler: Seine Stimme zählt morgen als drei Stimmen.",
+    "ability": "Wähle jede Nacht 1 Spieler (nicht dich selbst): Seine Stimme zählt am nächsten Tag dreifach.",
     "special": [
       {
         "type": "vote",
@@ -1827,113 +1827,113 @@
     "name": "Barista",
     "edition": "snv",
     "team": "traveller",
-    "firstNightReminder": "Wähle einen Spieler. Wecke ihn, zeige das *DIESER CHARAKTER HAT DICH AUSGEWÄHLT*-Token und das Barista-Token, dann gib ein Fingersignal. :reminder:",
-    "otherNightReminder": "Wähle einen Spieler. Wecke ihn, zeige das *DIESER CHARAKTER HAT DICH AUSGEWÄHLT*-Token und das Barista-Token, dann gib ein Fingersignal. :reminder:",
+    "firstNightReminder": "Choose a player, wake them and tell them which Barista power is affecting them. Treat them accordingly (sober/healthy/true info or activate their ability twice).",
+    "otherNightReminder": "Choose a player, wake them and tell them which Barista power is affecting them. Treat them accordingly (sober/healthy/true info or activate their ability twice).",
     "reminders": [
-      "Sober & Healthy",
-      "Acts Twice",
+      "Nüchtern & gesund",
+      "Handelt zweimal",
       "?",
       "?"
     ],
     "setup": false,
-    "ability": "Jede Nacht, bis zur Abenddämmerung, wird ein Spieler 1) nüchtern, gesund und erhält wahre Information, oder 2) seine Fähigkeit wirkt doppelt. Dieser lernt, welche Option."
+    "ability": "Jede Nacht, bis zur Abenddämmerung: 1) Ein Spieler wird nüchtern, gesund & erhält wahre Informationen, oder 2) Seine Fähigkeit findet zweimal statt. Er erfährt, welches davon passiert."
   },
   {
     "id": "harlot",
-    "name": "Harlot",
+    "name": "Dirne",
     "edition": "snv",
     "team": "traveller",
-    "otherNightReminder": "Harlot wählt einen lebenden Spieler. Schicke Harlot wieder schlafen. Wecke den gewählten Spieler, zeige ihm das *DIESER CHARAKTER HAT DICH AUSGEWÄHLT*-Token und dann das Harlot-Token. Falls dieser Spieler nickt, wecke Harlot und zeige ihr das Charakter-Token des gewählten Spielers. Beide Spieler könnten sterben. :reminder: :reminder:",
+    "otherNightReminder": "The Harlot points at any living player. Then, put the Harlot to sleep. Wake the chosen player, show them the *THIS CHARACTER SELECTED YOU* token, then the Harlot token. That player either nods their head yes or shakes their head no. If they nodded their head yes, wake the Harlot and show them the chosen player's character token. Then, you may decide that both players die.",
     "reminders": [
       "Tot",
       "Tot"
     ],
     "setup": false,
-    "ability": "Jede Nacht*, wähle einen lebenden Spieler: Wenn dieser zustimmt, lernst du seinen Charakter, aber ihr könntet beide sterben."
+    "ability": "Wähle jede Nacht* 1 lebendigen Spieler: Falls er zustimmt, erfährst du seinen Charakter, aber ihr könntet beide sterben."
   },
   {
     "id": "butcher",
-    "name": "Butcher",
+    "name": "Metzger",
     "edition": "snv",
     "team": "traveller",
     "reminders": [],
     "setup": false,
-    "ability": "Jeden Tag, nach der ersten Exekution, kannst du erneut nominieren."
+    "ability": "Du darfst jeden Tag nach der ersten Hinrichtung erneut nominieren."
   },
   {
     "id": "cacklejack",
-    "name": "Cacklejack",
+    "name": "Kicherjeck",
     "edition": "carousel",
     "team": "traveller",
-    "otherNightReminder": "Vor der Morgendämmerung, wähle einen Spieler, der nicht mit *NICHT ICH* markiert ist. Wecke das Ziel. Zeige das *DU BIST*-Info-Token und das neue Charakter-Token.",
+    "otherNightReminder": "Wähle vor der Morgendämmerung einen nicht mit “Ich nicht” markierten Spieler. Wecke diesen Spieler. Zeige das Infoplättchen “Du bist” & sein neues Charakterplättchen.",
     "reminders": [
-      "Nicht ich"
+      "Ich nicht"
     ],
     "setup": false,
-    "ability": "Wähle jeden Tag einen Spieler: Heute Nacht wechselt ein anderer Spieler den Charakter."
+    "ability": "Wähle jeden Tag 1 Spieler: Heute Nacht wechselt 1 anderer Spieler den Charakter."
   },
   {
     "id": "gunslinger",
-    "name": "Gunslinger",
+    "name": "Revolverheld",
     "edition": "tb",
     "team": "traveller",
     "reminders": [],
     "setup": false,
-    "ability": "Jeden Tag, nachdem die erste Abstimmung ausgezählt wurde, darfst du einen Spieler wählen, welcher abgestimmt hat: Dieser stirbt."
+    "ability": "Du darfst jeden Tag nach dem Ende der 1. Abstimmung 1 Spieler wählen, der abgestimmt hat: Er stirbt."
   },
   {
     "id": "matron",
-    "name": "Matron",
+    "name": "Oberin",
     "edition": "bmr",
     "team": "traveller",
     "reminders": [],
     "setup": false,
-    "ability": "Jeden Tag kannst du bis zu drei Gruppen von je zwei Spielern auswählen, die ihre Plätze tauschen. Spieler dürfen ihren Platz nicht verlassen, um unter vier Augen zu sprechen."
+    "ability": "Du darfst jeden Tag bis zu 3 Paare von Spielern wählen, die ihre Plätze tauschen. Spieler dürfen ihre Plätze nicht verlassen, um geheim zu sprechen."
   },
   {
     "id": "gangster",
-    "name": "Gängster",
+    "name": "Gangster",
     "edition": "carousel",
     "team": "traveller",
     "reminders": [],
     "setup": false,
-    "ability": "Einmal am Tag darfst du einen lebenden Nachbarn töten, wenn dein anderer lebender Nachbar damit einverstanden ist."
+    "ability": "Einmal pro Tag darfst du 1 lebendigen Nachbarn töten, falls dein anderer lebendiger Nachbar zustimmt."
   },
   {
     "id": "bonecollector",
-    "name": "Bone Collector",
+    "name": "Knochensammler",
     "edition": "snv",
     "team": "traveller",
-    "otherNightReminder": "Bone Collector könnte einen toten Spieler wählen. :reminder: Falls nötig, wecke den gewählten Spieler, damit er seine Fähigkeit benutzt.",
+    "otherNightReminder": "The Bone Collector either shakes their head no or points at any dead player. If they pointed at any dead player, put the Bone Collector's 'Has Ability' reminder by the chosen player's character token. (They may need to be woken tonight to use it.)",
     "reminders": [
       "Keine Fähigkeit",
-      "Has Ability"
+      "Hat Fähigkeit"
     ],
     "setup": false,
-    "ability": "Einmal pro Spiel wähle nachts* einen toten Spieler: Er erhält seine Fähigkeit bis zur Abenddämmerung zurück."
+    "ability": "Einmal im Spiel, in der Nacht*, wähle 1 toten Spieler: Er erhält bis zur Abenddämmerung seine Fähigkeit zurück."
   },
   {
     "id": "judge",
-    "name": "Judge",
+    "name": "Richter",
     "edition": "bmr",
     "team": "traveller",
     "reminders": [
       "Keine Fähigkeit"
     ],
     "setup": false,
-    "ability": "Einmal pro Spiel, wenn ein Mitspieler nominiert hat, kannst du die aktuelle Exekution zum Gelingen oder Scheitern zwingen."
+    "ability": "Einmal im Spiel, falls ein anderer Spieler nominiert hat, darfst du die Hinrichtung des aktuell Nominierten sofort erzwingen oder verhindern."
   },
   {
     "id": "apprentice",
-    "name": "Apprentice",
+    "name": "Lehrling",
     "edition": "bmr",
     "team": "traveller",
-    "firstNightReminder": "Zeige das *DU BIST*-Info-Token, then a Dorfbewohner or Minion-Token. Tausche die Token Apprentice und Dorfbewohner or Minion. :reminder:",
+    "firstNightReminder": "Show the Apprentice the *YOU ARE* card, then a Townsfolk or Minion token. In the Grimoire, replace the Apprentice token with that character token, and put the Apprentice's *IS THE APPRENTICE* reminder by that character token. :reminder:",
     "reminders": [
-      "Is The Apprentice"
+      "Ist der Lehrling"
     ],
     "setup": false,
-    "ability": "In deiner ersten Nacht erhältst du eine Dorfbewohner Fähigkeit (wenn du gut bist) oder eine Minion Fähigkeit (wenn du böse bist).",
+    "ability": "In deiner 1. Nacht erhältst du die Fähigkeit eines Bürgers (falls du gut bist), oder die Fähigkeit eines Schergen (falls du böse bist).",
     "special": [
       {
         "type": "signal",
@@ -1944,30 +1944,30 @@
   },
   {
     "id": "beggar",
-    "name": "Beggar",
+    "name": "Bettler",
     "edition": "tb",
     "team": "traveller",
     "reminders": [],
     "setup": false,
-    "ability": "Du musst einen Vote Token benutzen, um abzustimmen zu können. Wenn ein toter Spieler dir Seinen gibt, lernst du seine Gesinnung. Du bist nüchtern und gesund."
+    "ability": "Du musst zum Abstimmen ein Abstimmungsplättchen verwenden. Wenn dir ein toter Spieler seins gibt, erfährst du seine Fraktion. Du bist nüchtern & gesund."
   },
   {
     "id": "deviant",
-    "name": "Deviant",
+    "name": "Querulant",
     "edition": "snv",
     "team": "traveller",
     "reminders": [],
     "setup": false,
-    "ability": "Wenn du heute lustig warst, kannst du nicht verbannt werden."
+    "ability": "Falls du heute lustig warst, kannst du nicht durch Verbannung sterben."
   },
   {
     "id": "scapegoat",
-    "name": "Scapegoat",
+    "name": "Sündenbock",
     "edition": "tb",
     "team": "traveller",
     "reminders": [],
     "setup": false,
-    "ability": "Wenn ein Spieler deiner Gesinnung exekutiert wird, könntest du stattdessen exekutiert werden."
+    "ability": "Falls ein Spieler deiner Fraktion hingerichtet wird, könntest du stattdessen hingerichtet werden."
   },
   {
     "id": "gnome",
@@ -1978,19 +1978,19 @@
       "Amigo"
     ],
     "setup": false,
-    "ability": "Alle Spieler beginnen mit dem Wissen von einem Spieler deiner Gesinnung. Du darfst jeden töten, der ihn nominiert."
+    "ability": "Alle Spieler wissen zu Beginn von 1 Spieler, dass er in deiner Fraktion ist. Du darfst jeden töten, der ihn nominiert."
   },
   {
     "id": "bishop",
-    "name": "Bishop",
+    "name": "Bischof",
     "edition": "bmr",
     "team": "traveller",
     "reminders": [
-      "Nominate Gut",
-      "Nominate Böse"
+      "Nominiere Gut",
+      "Nominiere Böse"
     ],
     "setup": false,
-    "ability": "Nur der Storyteller kann nominieren. Jeden Tag muss mindestens ein entgegengesetzter Spieler nominiert werden."
+    "ability": "Nur der Erzähler kann nominieren. Unter den Nominierten muss jeden Tag mindestens 1 Spieler aus der gegnerischen Fraktion sein."
   },
   {
     "id": "voudon",
@@ -1999,83 +1999,83 @@
     "team": "traveller",
     "reminders": [],
     "setup": false,
-    "ability": "Nur du und die Toten können abstimmen. Spieler brauchen dazu keine Vote Token. Eine 50%ige Mehrheit ist nicht erforderlich."
+    "ability": "Nur du & die Toten können abstimmen. Dafür brauchen sie kein Abstimmungsplättchen. Eine 50% Mehrheit ist nicht erforderlich."
   },
   {
     "id": "angel",
-    "firstNightReminder": "Verkünde welche Spieler protected by the Angel. :reminder:",
+    "firstNightReminder": "Kündige an, welche Spieler durch den Engel beschützt sind. :reminder:",
     "reminders": [
-      "Geschützt",
-      "Geschützt",
-      "Something Bad"
+      "Beschützt",
+      "Beschützt",
+      "Etwas Schlimmes"
     ],
     "setup": false,
-    "name": "Angel",
+    "name": "Engel",
     "team": "fabled",
     "edition": "fabled",
-    "ability": "Demjenigen, der am meisten für den Tod eines neuen Spielers verantwortlich war, könnte etwas Schlimmes passieren."
+    "ability": "Etwas Schlimmes könnte demjenigen passieren, der am meisten für den Tod eines neuen Spielers verantwortlich ist."
   },
   {
     "id": "buddhist",
-    "firstNightReminder": "Verkünde welche Spieler affected by the Buddhist.",
+    "firstNightReminder": "Declare which players are affected by the Buddhist.",
     "reminders": [],
     "setup": false,
     "name": "Buddhist",
     "team": "fabled",
     "edition": "fabled",
-    "ability": "In den ersten zwei Minuten eines jeden Tages dürfen die erfahrenen Spieler nicht sprechen."
+    "ability": "In den ersten 2 Minuten jedes Tages dürfen erfahrene Spieler nicht reden."
   },
   {
     "id": "deusexfiasco",
     "reminders": [
-      "Hoppla"
+      "Ups"
     ],
     "setup": true,
     "name": "Deus ex Fiasco",
     "team": "fabled",
     "edition": "carousel",
-    "ability": "Mindestens einmal pro Spiel macht der Storyteller einen Fehler, korrigiert ihn und gibt ihn öffentlich zu."
+    "ability": "Mindestens einmal im Spiel wird der Erzähler einen Fehler machen, ihn korrigieren und öffentlich zugeben."
   },
   {
     "id": "djinn",
     "reminders": [],
     "setup": false,
-    "name": "Djinn",
+    "name": "Dschinn",
     "team": "fabled",
     "edition": "fabled",
-    "ability": "Verwende die Sonderregel des Djinn's. Alle Spieler wissen, was es ist."
+    "ability": "Beachte die Spezialregel des Dschinns. Alle Spieler kennen die Spezialregel."
   },
   {
     "id": "doomsayer",
     "reminders": [],
     "setup": false,
-    "name": "Doomsayer",
+    "name": "Unheilsprophet",
     "team": "fabled",
     "edition": "fabled",
-    "ability": "Wenn vier oder mehr Spieler leben, kann jeder lebende Spieler öffentlich wählen (einmal pro Spiel), dass ein Spieler seiner eigenen Gesinnung stirbt."
+    "ability": "Falls 4 oder mehr Spieler leben, darf jeder lebendige Spieler (einmal im Spiel) öffentlich wählen, dass ein Spieler seiner Fraktion stirbt."
   },
   {
     "id": "duchess",
-    "otherNightReminder": "Nacheinander: Wecke jeden markierten Spieler *VISITOR* or *FALSE INFO*. Zeige *DIESER CHARAKTER HAT DICH AUSGEWÄHLT* und Duchess Token, then gib ein Fingersignal.",
+    "otherNightReminder": "Wake each player marked *VISITOR* or *FALSE INFO* one at a time. Show them the Duchess token, then fingers (1, 2, 3) equaling the number of evil players marked “Visitor” or, if you are waking the player marked “False Info,” show them any number of fingers except the number of evil players marked “Visitor.”",
     "reminders": [
       "Besucher",
       "Besucher",
       "Falsche Information"
     ],
     "setup": false,
-    "name": "Duchess",
+    "name": "Herzogin",
     "team": "fabled",
     "edition": "fabled",
-    "ability": "Jeden Tag können sich drei Spieler entscheiden, dich zu besuchen. In der Nacht* lernt jeder Besucher, wie viele Besucher böse sind, aber einer bekommt falsche Information."
+    "ability": "Jeden Tag dürfen 3 Spieler wählen dich zu besuchen. In der Nacht* erfährt jeder Besucher, wie viele Besucher böse sind, aber 1 erhält falsche Informationen."
   },
   {
     "id": "ferryman",
     "reminders": [],
     "setup": false,
-    "name": "Ferryman",
+    "name": "Fährmann",
     "team": "fabled",
     "edition": "carousel",
-    "ability": "Am letzten Tag erhalten alle toten Spieler ihr Vote Token zurück.",
+    "ability": "Am letzten Tag erhalten alle toten Spieler ihr Abstimmungsplättchen zurück.",
     "special": [
       {
         "name": "ghost-votes",
@@ -2090,19 +2090,19 @@
       "Keine Fähigkeit"
     ],
     "setup": false,
-    "name": "Fibbin",
+    "name": "Märchenonkel",
     "team": "fabled",
     "edition": "fabled",
-    "ability": "Einmal pro Spiel kann ein guter Spieler falsche Informationen erhalten."
+    "ability": "Einmal im Spiel erhält 1 guter Spieler möglicherweise falsche Informationen."
   },
   {
     "id": "fiddler",
     "reminders": [],
     "setup": false,
-    "name": "Fiddler",
+    "name": "Geiger",
     "team": "fabled",
     "edition": "fabled",
-    "ability": "Einmal pro Spiel wählt der Dämon heimlich einen gegnerischen Spieler: Alle Spieler entscheiden, welcher dieser beiden Spieler gewinnt.",
+    "ability": "Einmal im Spiel wählt der Dämon geheim einen gegnerischen Spieler: Alle Spieler wählen, welcher der beiden Spieler gewinnt.",
     "special": [
       {
         "name": "pointing",
@@ -2114,59 +2114,59 @@
   {
     "id": "hellslibrarian",
     "reminders": [
-      "Something Bad"
+      "Etwas Schlimmes"
     ],
     "setup": false,
-    "name": "Hells Librarian",
+    "name": "Höllenbibliothekar",
     "team": "fabled",
     "edition": "fabled",
-    "ability": "Demjenigen, der spricht, obwohl der Storyteller um Ruhe gebeten hat, könnte etwas Schlimmes passieren."
+    "ability": "Etwas Schlimmes könnte demjenigen passieren, der spricht, nachdem der Erzähler um Ruhe gebeten hat."
   },
   {
     "id": "revolutionary",
     "reminders": [
-      "Register Falsely?",
-      "Aligned",
-      "Aligned"
+      "Erscheint falsch?",
+      "Verbündet",
+      "Verbündet"
     ],
     "setup": false,
-    "name": "Revolutionary",
+    "name": "Revolutionär",
     "team": "fabled",
     "edition": "fabled",
-    "ability": "Es ist bekannt, dass zwei benachbarte Spieler die gleiche Gesinnung haben. Einmal pro Spiel registriert einer von ihnen falsch."
+    "ability": "2 benachbarte Spieler sind bekanntermaßen in der gleichen Fraktion. Einmal im Spiel erscheint 1 von ihnen falsch."
   },
   {
     "id": "sentinel",
     "reminders": [],
     "setup": true,
-    "name": "Sentinel",
+    "name": "Wächter",
     "team": "fabled",
     "edition": "fabled",
-    "ability": "Es kann ein Außenseiter mehr oder weniger im Spiel sein."
+    "ability": "Es könnte 1 Außenseiter mehr oder 1 Außenseiter weniger im Spiel sein."
   },
   {
     "id": "spiritofivory",
     "reminders": [
-      "No More Böse"
+      "Keine weitere Bösen"
     ],
     "setup": false,
-    "name": "Spirit of Ivory",
+    "name": "Elfenbeingeist",
     "team": "fabled",
     "edition": "fabled",
-    "ability": "Es kann nicht mehr als einen zusätzlichen bösen Spieler geben."
+    "ability": "Es kann nicht mehr als 1 zusätzlichen bösen Spieler geben."
   },
   {
     "id": "toymaker",
-    "firstNightReminder": "Führe Minion-Info und Dämon-Info aus, obwohl es weniger als 7 Spieler gibt.",
-    "otherNightReminder": "Falls ein Dämonenangriff das Spiel beenden könnte und der Dämon mit *LETZTE NACHT: KEIN ANGRIFF* markiert ist, wecke den Dämon nicht.",
+    "firstNightReminder": "Resolve the Minion Info and Demon Info steps even though there are fewer than 7 players.",
+    "otherNightReminder": "If it is a night when a Demon attack could end the game, and the Demon is marked *FINAL NIGHT: NO ATTACK*, then the Demon does not act tonight. (Do not wake them.)",
     "reminders": [
       "Letzte Nacht: Kein Angriff"
     ],
     "setup": false,
-    "name": "Toymaker",
+    "name": "Spielzeugmacher",
     "team": "fabled",
     "edition": "fabled",
-    "ability": "Der Dämon kann sich entscheiden nicht anzugreifen und muss dies mindestens einmal pro Spiel tun. Böse Spieler erhalten normale Startinformationen."
+    "ability": "Der Dämon kann wählen, niemanden anzugreifen & muss dies mindestens einmal im Spiel. Böse Spieler erhalten normale Startinformationen."
   },
   {
     "id": "bootlegger",
@@ -2175,7 +2175,7 @@
       "?"
     ],
     "setup": true,
-    "name": "Bootlegger",
+    "name": "Schwarzhändler",
     "team": "loric",
     "edition": "loric",
     "ability": "Dieses Skript enthält selbst erstellte Charaktere oder Regeln."
@@ -2186,19 +2186,19 @@
     "otherNightReminder": "",
     "reminders": [],
     "setup": false,
-    "name": "Big Wig",
+    "name": "Fürsprecher",
     "team": "loric",
     "edition": "loric",
-    "ability": "Jeder Nominierte wählt einen Spieler: Bis zur Abstimmung dürfen nur diese sprechen und sie sind verrückt, dass der Nominierte gut ist, ansonsten könnten sie sterben."
+    "ability": "Jeder Nominierte wählt einen Spieler: bis zur Abstimmung darf nur dieser Spieler sprechen & er ist besessen davon, dass der Nominierte gut ist oder er könnte sterben."
   },
   {
     "id": "gardener",
     "reminders": [],
     "setup": true,
-    "name": "Gardener",
+    "name": "Gärtner",
     "team": "loric",
     "edition": "loric",
-    "ability": "Der Storyteller weist ein oder mehreren Spielern Charaktere zu.",
+    "ability": "Der Erzähler weist allen Spielern ihre Charaktere zu.",
     "special": [
       {
         "name": "distribute-roles",
@@ -2213,10 +2213,10 @@
       "Hut"
     ],
     "setup": false,
-    "name": "Gott von Ug",
+    "name": "Gott der Ugs",
     "team": "loric",
     "edition": "loric",
-    "ability": "Ein Ug-Hut. Wer den Ug-Hut trägt, muss immer nur einen Laut auf einmal sprechen, stimmt aber doppelt. Wenn das misslingt, gib den Ug-Hut weiter.",
+    "ability": "Wenn 1-Laut-Hut trag, darf nur je 1 Laut sag & stimm 2 mal ab. Wenn nicht mach, 1-Laut-Hut reist weg.",
     "special": [
       {
         "type": "vote",
@@ -2236,16 +2236,16 @@
     "name": "Hindu",
     "team": "loric",
     "edition": "loric",
-    "ability": "Die ersten 4 Spieler, die sterben, werden sofort als Reisende der gleichen Gesinnung wiedergeboren."
+    "ability": "Die ersten 4 Spieler, die sterben, werden sofort als Reisende derselben Fraktion wiedergeboren."
   },
   {
     "id": "knaves",
     "reminders": [],
     "setup": false,
-    "name": "Schurken",
+    "name": "Knappen",
     "team": "loric",
     "edition": "loric",
-    "ability": "Es gibt 2 Storyteller: Einer lügt und einer sagt die Wahrheit. Einmal pro Spiel, in der Abenddämmerung, könnten sie tauschen."
+    "ability": "Es gibt 2 Erzähler: Einer lügt, der andere sagt die Wahrheit. Einmal im Spiel können sie in der Abenddämmerung die Rollen tauschen."
   },
   {
     "id": "pope",
@@ -2254,7 +2254,7 @@
     "name": "Papst",
     "team": "loric",
     "edition": "loric",
-    "ability": "Es sind doppelte gute Charaktere im Spiel. Sie könnten auch Bluffs sein.",
+    "ability": "Mindestens ein guter Charakter ist mehrfach im Spiel. Diese Charaktere sind möglicherweise auch Bluffs.",
     "special": [
       {
         "type": "selection",
@@ -2268,37 +2268,37 @@
   },
   {
     "id": "stormcatcher",
-    "firstNightReminder": "Verkünde, welcher Charakter sturmgefangen ist. Falls dieser Charakter im Spiel ist, markiere diesen Spieler als *STURMGEFANGEN*. Wecke jeden bösen Spieler und zeige ihm das Charakter-Token, dann den markierten Spieler. Falls er nicht im Spiel ist, wecke jeden bösen Spieler, zeige ihm das *DIESE CHARAKTERE SIND NICHT IM SPIEL*-Token und das entsprechende Charakter-Token.",
+    "firstNightReminder": "Verkünde, welcher Charakter vom Sturmfänger begünstigt wird. Falls dieser Charakter im Spiel ist, markiere ihn mit der Erinnerung *Sicher*. Wecke jeden bösen Spieler und zeige ihm das Charakter-Plättchen, dann den markierten Spieler. Falls nicht im Spiel, wecke jeden bösen Spieler und zeige das Infoplättchen *DIESE CHARAKTERE SIND NICHT IM SPIEL* und das Charakterplättchen.",
     "reminders": [
-      "Sturmgefangen"
+      "Sicher"
     ],
     "setup": false,
-    "name": "Storm Catcher",
+    "name": "Sturmfänger",
     "team": "loric",
     "edition": "loric",
-    "ability": "Nenne einen guten Charakter. Wenn dieser im Spiel ist, kann er nur durch Exekution sterben, aber böse Spieler lernen, welcher Spieler es ist."
+    "ability": "Nenne 1 guten Charakter. Falls er im Spiel ist, kann er nur durch Hinrichtung sterben, aber böse Spieler erfahren den Spieler des Charakters."
   },
   {
     "id": "tor",
-    "firstNightReminder": "Überspringe Minion-Info und Dämon-Info.",
-    "otherNightReminder": "Falls heute Nacht ein Spieler gestorben ist, zeige das *DU BIST* Info-Token, sein Charakter-Token, und gib ein Daumensignal.",
+    "firstNightReminder": "Lasse die Schritte Schergen-Info und Dämon-Info weg.",
+    "otherNightReminder": "Falls heute Nacht ein Spieler gestorben ist, zeige ihm das Infoplättchen *DU BIST*, seinen Charakter & einen Daumen rauf oder runter.",
     "reminders": [],
     "setup": true,
     "name": "Tor",
     "team": "loric",
     "edition": "loric",
-    "ability": "Spieler kennen ihren Charakter oder ihre Gesinnung nicht. Sie erfahren beides, wenn sie sterben."
+    "ability": "Spieler kennen ihren Charakter und ihre Fraktion nicht. Sie erfahren beides, wenn sie sterben."
   },
   {
     "id": "ventriloquist",
     "reminders": [
-      "verrückt"
+      "Besessen"
     ],
     "setup": false,
     "name": "Bauchredner",
     "team": "loric",
     "edition": "loric",
-    "ability": "Wenn ein Spieler während seiner Nominierung verrückt ist, ein frischer Charakter zu sein, stirbt er heute bei Exekution vielleicht nicht."
+    "ability": "Falls ein Spieler während seiner Nominierung besessen davon ist, ein neuer Charakter zu sein, stirbt er möglicherweise nicht, falls er heute hingerichtet wird."
   },
   {
     "id": "zenomancer",
@@ -2311,6 +2311,6 @@
     "name": "Zenomancer",
     "team": "loric",
     "edition": "loric",
-    "ability": "Ein oder mehrere Spieler haben jeweils ein Ziel. Wenn es erreicht wird, lernt dieser Spieler eine wahre Information."
+    "ability": "Ein oder mehr Spieler haben jeweils ein Ziel. Falls ein Ziel erreicht wird, erfährt dieser Spieler eine wahre Information."
   }
 ]
