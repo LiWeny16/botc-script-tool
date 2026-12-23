@@ -7,6 +7,7 @@ import { manualPages } from './manual/index.mjs';
 import { generateDirectory, generateScriptPage } from './generate-seo-html.mjs';
 import { readCharacterNames } from './catalog-characters.mjs';
 import { escapeHtml } from './site-page.mjs';
+import { META } from '../src/utils/seoConfig.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const docs = path.join(root, 'docs');
@@ -66,10 +67,20 @@ const descriptions = new Set();
 assert.equal(urls.length, manifest.length + 4 + guides.length, 'sitemap includes directory, locale pages, guides and every script');
 for (const guide of guides) assert.ok(urls.includes(origin + guide.path), `sitemap includes ${guide.path}`);
 const startup = read('index.html');
-for (const [file, lang, home] of [['README.md', 'en', startup], ['README-CN.md', 'zh-CN', read('zh-cn/index.html')]]) {
+for (const [file, lang, home, meta] of [['README.md', 'en', startup, META.en], ['README-CN.md', 'zh-CN', read('zh-cn/index.html'), META.cn]]) {
   const readme = fs.readFileSync(path.join(root, file), 'utf8');
-  const name = features.alternateName.find(alias => home.includes(`<title>${alias} |`));
-  assert.ok(name && readme.includes(`<h1 align="center">${name}</h1>`), `${file} matches the site name`);
+  // The product name stays stable when the search title changes.
+  const graph = JSON.parse(home.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+  const app = graph.find(item => item['@type'] === 'WebApplication');
+  assert.ok(app.alternateName.includes(meta.appTitle) && features.alternateName.includes(meta.appTitle));
+  assert.ok(readme.includes(`<h1 align="center">${meta.appTitle}</h1>`), `${file} matches the site name`);
+  assert.ok(home.includes(`<title>${escapeHtml(meta.title)}</title>`));
+  assert.ok(home.includes(`<meta name="description" content="${escapeHtml(meta.description)}"`));
+  for (const field of ['title', 'description']) {
+    const value = escapeHtml(meta[field]);
+    assert.ok(home.includes(`<meta property="og:${field}" content="${value}"`), `${lang} Open Graph ${field}`);
+    assert.ok(home.includes(`<meta name="twitter:${field}" content="${value}"`), `${lang} Twitter ${field}`);
+  }
   for (const slug of ['translate-script', 'homebrew']) {
     const url = features.topics[slug][lang].url;
     assert.ok(readme.includes(url) && home.includes(`href="${new URL(url).pathname}"`), url);
