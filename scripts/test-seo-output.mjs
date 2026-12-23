@@ -22,6 +22,11 @@ const safeHttps = value => {
 };
 const sitemap = read('sitemap.xml');
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+assert.deepEqual(read('sitemap.txt').trimEnd().split(/\r?\n/), urls, 'both sitemap formats list the same canonical URLs');
+for (const ext of ['xml', 'txt']) {
+  assert.ok(read('robots.txt').split(/\r?\n/).includes(`Sitemap: ${origin}/sitemap.${ext}`));
+}
+for (const url of urls) assert.equal(new URL(url).href, url, 'URLs are escaped and absolute');
 const expectedLocales = new Map([
   ['zh-CN', `${origin}/zh-cn/`],
   ['en', `${origin}/`],
@@ -31,6 +36,14 @@ const expectedLocales = new Map([
 
 const guides = manualPages();
 const features = JSON.parse(read('features.json'));
+const practice = JSON.parse(read('examples/archivist.json'));
+assert.deepEqual(practice.slice(1).map(item => item.id || item),
+  ['washerwoman', 'chef', 'empath', 'monk', 'my_archivist', 'butler', 'poisoner', 'imp'],
+  'the worked example uses five Townsfolk and a single Outsider');
+const custom = practice.find(item => item.id === 'my_archivist');
+assert.equal(custom.team, 'townsfolk');
+assert.equal(custom.jinxes[0].id, 'chef');
+assert.match(custom.jinxes[0].reason, /number of Outsiders/);
 const full = read('llms-full.txt');
 const png = fs.readFileSync(path.join(docs, 'examples/ravenswood.png'));
 const pdf = fs.readFileSync(path.join(docs, 'examples/ravenswood.pdf')).toString('latin1');
@@ -65,6 +78,10 @@ for (const [file, lang, home] of [['README.md', 'en', startup], ['README-CN.md',
 assert.equal(startup.match(/<main class="app-startup"/g)?.length, 1);
 assert.match(startup, /<noscript>[\s\S]+Enable JavaScript[\s\S]+<\/noscript>/);
 assert.match(startup, /href="\/scripts\/"/);
+const interactiveHome = startup.replace(/<noscript>[\s\S]*?<\/noscript>/gi, '');
+for (const link of ['/docs/homebrew/', '/docs/zh-cn/translate-script/', '/examples/']) {
+  assert.ok(interactiveHome.includes(`href="${link}"`), `startup links to ${link} outside noscript`);
+}
 assert.equal(new Set(urls).size, urls.length, 'sitemap URLs are unique');
 assert.ok(!urls.some((url) => url.includes('#')), 'sitemap does not contain fragment routes');
 assert.ok(!urls.includes(`${origin}/repo`) && !urls.includes(`${origin}/changelog`), 'nonexistent paths are excluded');

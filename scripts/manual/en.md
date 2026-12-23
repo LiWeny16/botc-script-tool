@@ -1,5 +1,5 @@
-# quick-start | Make your first script
-Use seven sample characters to learn how to turn JSON into a printable script sheet.
+# quick-start | Make a Blood on the Clocktower script from JSON
+Use BOTC Script Tool by Onion to turn seven character IDs into an A4 player handout and a separate night sheet. You can edit and print both without signing in.
 
 ## Copy the example
 [Open the editor](/?lang=en). Export any work in progress first. Replace the contents of Script JSON with the example below. This small selection is for practicing layout.
@@ -14,6 +14,11 @@ Use seven sample characters to learn how to turn JSON into a printable script sh
 Click **Generate Script**. Scroll down to Ravenswood and check for four Townsfolk, one Outsider, one Minion and one Demon. Double-click the title, enter your own name for the script and save.
 
 [![The sample JSON and the Generate Script button](/manual/en-editor.png)](/manual/en-editor.png)
+
+## Check the player and Storyteller copies
+With this example, leave the two-page layout off, enable the [Storyteller sheet](../night-order/) and choose **75%** A4 export scale. Open **Export PDF** with browser print scale at **100%**. Compare your preview with the [two-page PDF](/examples/ravenswood.pdf). The Washerwoman acts on the first night and the Monk on other nights. If those reminders are missing, check the Storyteller sheet switch before adjusting the scale.
+
+To try a custom character, [open the Archivist exercise](../homebrew/). It adds a character with its own icon, night reminder and a jinx with the Chef.
 
 ## Keep two files
 Choose **Export JSON → Original JSON** for future edits. Then choose **Export PDF**, review the pages and save as PDF in the print dialog. For a group chat, [download images directly](../print-pdf/).
@@ -127,7 +132,7 @@ Choose the official IDs option. Recognized official characters become IDs and ot
 
 [Compare the A4 sheets in three languages](../translate-script/).
 
-# print-pdf | Print A4, PDF and images
+# print-pdf | Print a BOTC script as an A4 PDF or PNG
 Check page breaks and scale, then save a PDF, a single PNG or a ZIP of all pages.
 
 ## Check the A4 preview
@@ -236,7 +241,7 @@ The player PNG is 2480 × 3508 pixels. Page 1 of the PDF is for players. Page 2 
 ## What changes when I edit the JSON?
 Change the name in the metadata and generate again. The title changes on the sheet. An official ID such as “chef” is resolved in the editor language. To keep your custom artwork and fonts looking the same for everyone, share the rendered PDF or PNG alongside the JSON.
 
-# homebrew | Homebrew icons, custom jinxes and first-night order
+# homebrew | Make a BOTC homebrew script with custom icons and jinxes
 In BOTC Script Tool by Onion, you can upload a character icon, add or edit custom jinxes and set first-night order in the editor without writing JSON. Try all three with the Archivist, a fictional character created for this playtest.
 
 ## Add the Archivist
@@ -252,6 +257,9 @@ The sample already includes the Chef. Choose **Add Special Rule → Add Custom J
 
 ## Run a first-night check
 Set a positive first night position for the Archivist and set other nights to 0. Write a reminder to check whether the Chef is in play before showing a number. In the [night sheet](../night-order/), check that the Archivist appears only on the first night.
+
+## What number should the Storyteller show?
+In the eight-character practice file, the Butler is the only Outsider. Assume all eight characters are in play and the Archivist is sober and healthy. The Chef triggers the custom jinx, so the Archivist learns **1**. For a second test, replace the Chef with the Soldier. With five Townsfolk and no Chef, the Archivist learns **5**. The Storyteller checks who is in play. The editor prints the reminder and does not calculate the number.
 
 [Export Original JSON](../export-json/) and reopen the copy to check the custom ID and jinx before sharing. Print one player copy and look for clipped text before printing a full set.
 

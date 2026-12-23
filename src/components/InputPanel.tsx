@@ -719,6 +719,7 @@ const InputPanel = observer(({ onGenerate, onExportPDF, onExportImage, onExportJ
       >
         <Typography
           variant="h5"
+          component="h1"
           sx={{
             fontWeight: 'bold',
             color: '#333',

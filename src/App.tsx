@@ -1200,8 +1200,25 @@ const App = observer(() => {
             </Paper>
           )}
           <Box component="nav" aria-label={editorCopy?.resources ?? (language === 'cn' ? '剧本资源' : 'Script resources')}
-            sx={{ py: 2, textAlign: 'center', fontSize: '0.875rem', '@media print': { display: 'none' } }}>
+            sx={{
+              py: 2, display: 'flex', justifyContent: 'center', flexWrap: 'wrap', columnGap: 2.5,
+              fontSize: '0.875rem', '@media print': { display: 'none' },
+              '& a': { display: 'inline-flex', alignItems: 'center', minHeight: 40, color: '#465F4C', textUnderlineOffset: '3px' },
+            }}>
             <a href="/scripts/">{editorCopy?.directory ?? (language === 'cn' ? '浏览剧本目录' : language === 'es' ? 'Directorio de guiones' : 'Browse the script directory')}</a>
+            {language === 'cn' ? <>
+              <a href="/examples/zh-cn/" target="_blank" rel="noopener">A4 打印样张</a>
+              <a href="/docs/zh-cn/homebrew/" target="_blank" rel="noopener">自制角色与相克</a>
+              <a href="/docs/zh-cn/translate-script/" target="_blank" rel="noopener">英文剧本汉化</a>
+            </> : language === 'es' ? <>
+              <a href="/examples/es/" target="_blank" rel="noopener">Ejemplo en A4</a>
+              <a href="/docs/es/homebrew/" target="_blank" rel="noopener">Personajes propios</a>
+              <a href="/docs/es/translate-script/" target="_blank" rel="noopener">Traducir un guion</a>
+            </> : language === 'en' && <>
+              <a href="/examples/" target="_blank" rel="noopener">Sample A4 PDF</a>
+              <a href="/docs/homebrew/" target="_blank" rel="noopener">Homebrew icons and jinxes</a>
+              <a href="/docs/translate-script/" target="_blank" rel="noopener">Translate a script</a>
+            </>}
           </Box>
         </Container >
       </Box >

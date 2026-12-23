@@ -47,8 +47,8 @@ export const META = {
     ogAlternate: ['en_US', 'es_ES'],
   },
   en: {
-    title: 'BOTC Script Tool by Onion | Blood on the Clocktower Homebrew & A4 PDF',
-    description: 'Import Blood on the Clocktower JSON, switch languages, edit homebrew icons and jinxes, and print separate A4 player and Storyteller sheets with BOTC Script Tool by Onion.',
+    title: 'BOTC Script Tool by Onion | JSON to A4 PDF & Night Order',
+    description: 'Turn Blood on the Clocktower JSON into a player handout and a separate Storyteller night sheet. Edit homebrew icons and jinxes, then print free without an account.',
     keywords: 'Blood on the Clocktower, BOTC script tool, script generator, jinx editor',
     appTitle: 'BOTC Script Tool by Onion',
     ogImageAlt: 'Blood on the Clocktower script editing and preview interface',

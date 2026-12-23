@@ -69,6 +69,13 @@ try {
       assert.equal(await page.locator('a[href*="image-gen"]').count(), 0);
       assert.doesNotMatch(await page.locator('body').innerText(), /image gen/i);
       if (path === '/') {
+        await page.locator('.app-startup').waitFor({ state: 'detached' });
+        assert.equal(await page.locator('h1').count(), 1, 'the editor keeps its heading after startup');
+        for (const href of [root + 'homebrew/', root + 'translate-script/', root.replace('/docs/', '/examples/')]) {
+          const guide = page.locator(`nav a[href="${href}"]`);
+          assert.ok(await guide.isVisible(), `editor links to ${href}`);
+          assert.equal(await guide.getAttribute('target'), '_blank', 'a guide keeps the current script open');
+        }
         const opened = page.waitForEvent('popup');
         await link.click();
         const tab = await opened;

@@ -87,7 +87,7 @@ try {
   const bounds = await panel.boundingBox();
   assert.ok(bounds.x >= 0 && bounds.y >= 0 && bounds.x + bounds.width <= 360 && bounds.y + bounds.height <= 800, 'consent panel fits on mobile');
   assert.equal(await reject.evaluate(el => getComputedStyle(el).backgroundColor), await accept.evaluate(el => getComputedStyle(el).backgroundColor), 'both choices are equally prominent');
-  await page.locator('#script-preview').getByText('Falls du dich selbst wählst, wird ein Scherge der neue Imp.', { exact: false }).first().waitFor();
+  await page.locator('#script-preview').getByText(/wird ein Scherge (?:zum|der neue) Imp/).first().waitFor();
   assert.equal(requests.length, 0);
   await reject.click();
   assert.equal(await page.evaluate(key => localStorage.getItem(key), key), 'rejected');
@@ -173,6 +173,49 @@ try {
   await noStorage.locator('#botc-analytics-consent .botc-consent-panel').waitFor();
   assert.equal(unavailable.requests.length, 1, 'unavailable storage defaults back to no consent');
   await unavailable.context.close();
+
+  // A failed script request is different from an explicit refusal. Recover
+  // only for consenting visitors, and never replay a withdrawn visit.
+  for (const withdraw of [false, true]) {
+    const retry = await setup();
+    const tab = await retry.context.newPage();
+    tab.setDefaultTimeout(5000);
+    let attempts = 0;
+    await tab.route('https://www.googletagmanager.com/gtag/js*', route => {
+      attempts++;
+      return attempts === 1 ? route.abort('internetdisconnected') : route.fallback();
+    });
+    await tab.goto(new URL('/docs/homebrew/', base).href);
+    const optIn = tab.locator('[data-choice="accept"]');
+    const open = tab.locator('.botc-consent-launcher');
+    const reconnect = () => tab.evaluate(() => window.dispatchEvent(new Event('online')));
+    await reconnect();
+    assert.equal(attempts, 0, 'no retry before consent');
+    const failed = tab.waitForEvent('requestfailed', request => google(request.url()));
+    await optIn.click();
+    await failed;
+    await tab.waitForLoadState('networkidle');
+    assert.equal(attempts, 1);
+    await tab.evaluate(() => window.gtag('event', 'fixture_during_outage'));
+    if (withdraw) {
+      await open.click();
+      await tab.locator('[data-choice="reject"]').click();
+      await reconnect();
+      await tab.waitForLoadState('networkidle');
+      assert.equal(attempts, 1, 'no retry after withdrawal');
+      await open.click();
+      await optIn.click();
+    } else {
+      await reconnect();
+    }
+    await tab.waitForFunction(() => window.__testGoogleLoaded);
+    await reconnect();
+    const events = await tab.evaluate(() => window.dataLayer.map(item => [item[0], item[1]]));
+    assert.equal(attempts, 2, 'retry once and reuse a successfully loaded tag');
+    assert.equal(events.filter(([cmd]) => cmd === 'config').length, 1, 'only one initial page view');
+    assert.equal(events.some(([, event]) => event === 'fixture_during_outage'), !withdraw);
+    await retry.context.close();
+  }
   console.log('Analytics consent verified across editor and generated pages, including refusal, opt-in, withdrawal, other tabs and unavailable storage.');
 } finally {
   await browser.close();

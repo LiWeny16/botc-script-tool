@@ -296,19 +296,24 @@ export function generateDirectory(entries, links, contactEmail) {
   return staticPage({ lang: 'zh-CN', title, description, canonical: `${SITE_URL}/scripts/`, body, jsonLd });
 }
 
-function generateSitemapXml(entries, guides) {
+function generateSitemaps(entries, guides) {
   const localePaths = new Set(['/', '/zh-cn/', '/es/']);
-  const urls = [...PAGES, ...guides].map(({ path: pagePath, alternates: variants }) => {
-    const loc = `${SITE_URL}${pagePath}`;
-    const targets = localePaths.has(pagePath) ? LANGUAGE_URLS : variants;
+  const pages = [...PAGES, ...guides].map(({ path: pagePath, alternates }) => ({
+    loc: `${SITE_URL}${pagePath}`,
+    targets: localePaths.has(pagePath) ? LANGUAGE_URLS : alternates,
+  }));
+  for (const entry of entries) pages.push({ loc: entryUrl(entry) });
+  const urls = pages.map(({ loc, targets }) => {
     const alternates = targets
       ? [...LANGUAGES.map((lang) => `    <xhtml:link rel="alternate" hreflang="${LANG_TO_BCP47[lang]}" href="${targets[lang]}"/>`),
         `    <xhtml:link rel="alternate" hreflang="x-default" href="${targets.en}"/>`].join('\n')
       : '';
-    return `  <url>\n    <loc>${loc}</loc>\n${alternates ? `${alternates}\n` : ''}  </url>`;
+    return `  <url>\n    <loc>${escapeHtml(loc)}</loc>\n${alternates ? `${alternates}\n` : ''}  </url>`;
   });
-  for (const entry of entries) urls.push(`  <url><loc>${escapeHtml(entryUrl(entry))}</loc></url>`);
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`;
+  return {
+    xml: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`,
+    txt: pages.map(({ loc }) => loc).join('\n') + '\n',
+  };
 }
 
 function directoryText(entries) {
@@ -336,7 +341,9 @@ function main() {
   for (const entry of entries) writeFile(path.join(SCRIPTS_OUT_DIR, `${entrySlug(entry)}.html`), generateScriptPage(entry, characterNames, contactEmail));
   const guides = manualPages();
   for (const guide of guides) writeFile(path.join(DOCS_DIR, guide.path, 'index.html'), guide.html);
-  writeFile(path.join(DOCS_DIR, 'sitemap.xml'), generateSitemapXml(entries, guides));
+  for (const [format, contents] of Object.entries(generateSitemaps(entries, guides))) {
+    writeFile(path.join(DOCS_DIR, `sitemap.${format}`), contents);
+  }
   for (const [pathname, text] of manualResources(guides, directoryText(entries))) {
     writeFile(path.join(DOCS_DIR, pathname), text);
   }

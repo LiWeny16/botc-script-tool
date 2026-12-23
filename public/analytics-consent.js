@@ -76,7 +76,9 @@
   const reject = host.querySelector('[data-choice="reject"]');
   const accept = host.querySelector('[data-choice="accept"]');
   let choice = null;
-  let loaded = false;
+  let configured = false;
+  let tagState = 'idle';
+  const pending = new Set();
   let measurePerformance = false;
 
   function language() {
@@ -141,13 +143,47 @@
   // Consent Mode v2, basic implementation. Even the default command stays
   // local until opt-in. Advertising is never part of the analytics choice.
   function queue() {
+    if (tagState !== 'ready') pending.add(arguments);
     window.dataLayer.push(arguments);
+  }
+
+  function requestTag() {
+    if (choice !== 'accepted' || tagState !== 'idle') return;
+    tagState = 'loading';
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`;
+    script.onload = () => {
+      tagState = 'ready';
+      pending.clear();
+    };
+    script.onerror = () => {
+      tagState = 'idle';
+      script.remove();
+    };
+    document.head.appendChild(script);
+  }
+
+  function withdrawAnalytics() {
+    window[disabledKey] = true;
+    if (tagState === 'ready') {
+      queue('consent', 'update', { analytics_storage: 'denied' });
+    } else if (configured) {
+      // A delayed tag must not receive an earlier visit after withdrawal.
+      // Keep the same array and preserve entries owned by other integrations.
+      const layer = window.dataLayer;
+      for (let i = layer.length - 1; i >= 0; i--) {
+        if (pending.has(layer[i])) layer.splice(i, 1);
+      }
+      pending.clear();
+      configured = false;
+    }
   }
 
   function loadAnalytics() {
     window[disabledKey] = false;
-    if (!loaded) {
-      loaded = true;
+    if (!configured) {
+      configured = true;
       window.dataLayer = window.dataLayer || [];
       window.gtag = function (command, name, fields) {
         if (choice !== 'accepted') return;
@@ -166,10 +202,6 @@
       });
       queue('consent', 'update', { analytics_storage: 'granted' });
       queue('js', new Date());
-      const script = document.createElement('script');
-      script.async = true;
-      script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`;
-      document.head.appendChild(script);
     } else {
       queue('consent', 'update', { analytics_storage: 'granted' });
     }
@@ -179,6 +211,7 @@
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
     });
+    requestTag();
   }
 
   function applyChoice(next, save) {
@@ -189,10 +222,11 @@
     }
     if (choice === 'accepted') {
       if (previous !== 'accepted') loadAnalytics();
+      else if (save) requestTag();
     } else {
       measurePerformance = false;
-      window[disabledKey] = true;
-      if (previous === 'accepted') queue('consent', 'update', { analytics_storage: 'denied' });
+      if (previous === 'accepted') withdrawAnalytics();
+      else window[disabledKey] = true;
       if (choice === 'rejected' || previous === 'accepted') eraseAnalyticsCookies();
     }
     panel.hidden = choice !== null;
@@ -219,6 +253,7 @@
     try { stored = localStorage.getItem(storageKey); } catch { /* Default to no consent. */ }
     applyChoice(stored, false);
   }
+  window.addEventListener('online', requestTag);
   window.addEventListener('storage', event => {
     if (event.key === storageKey || event.key === null) readChoice();
   });

@@ -54,7 +54,16 @@ function manualText(guides, full) {
   const faq = full ? `\n## Frequently asked questions\n\n${META.en.faq.map(item => `### ${item.question}\n\n${item.answer}`).join('\n\n')}\n` : '';
   return `# BOTC Script Tool
 
-> An independent Blood on the Clocktower editor by Onion. Import script JSON, edit homebrew characters and jinxes, arrange night order and print player and Storyteller sheets.
+> BOTC Script Tool by Onion is an independent Blood on the Clocktower script maker. It imports JSON, edits homebrew icons and jinxes, and prints player handouts separately from the Storyteller night sheet.
+
+## Worked examples
+
+- [JSON to A4 PDF](${SITE_URL}/docs/quick-start/) — [Seven-character JSON](${SITE_URL}/examples/ravenswood.json) and [two-page PDF](${SITE_URL}/examples/ravenswood.pdf). For this example, page 1 goes to players and page 2 to the Storyteller.
+- [Homebrew script](${SITE_URL}/docs/homebrew/) — [Archivist practice file](${SITE_URL}/examples/archivist.json) with a custom Chef jinx and a first-night reminder. The Archivist is a fictional exercise character.
+- [英文血染钟楼剧本转中文](${SITE_URL}/docs/zh-cn/translate-script/) — 按官方 ID 切换角色语言，自制角色文字需手动翻译。
+- [Which BOTC script maker should I use?](${SITE_URL}/docs/choose-a-tool/) — move a character list from the official tool to Onion's editor with JSON.
+
+## Editor and reference
 
 - [Open the editor](${SITE_URL}/)
 - [Translate a BOTC script and compare English, Chinese and Spanish A4 sheets](${SITE_URL}/docs/translate-script/)
