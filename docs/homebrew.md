@@ -1,4 +1,4 @@
-# Homebrew icons, custom jinxes and first-night order
+# Make a BOTC homebrew script with custom icons and jinxes
 
 [BOTC Script Tool · Docs](https://botc.letshare.fun/docs/homebrew/)
 
@@ -21,5 +21,9 @@ The sample already includes the Chef. Choose **Add Special Rule → Add Custom J
 ## Run a first-night check
 
 Set a positive first night position for the Archivist and set other nights to 0. Write a reminder to check whether the Chef is in play before showing a number. In the [night sheet](https://botc.letshare.fun/docs/night-order/), check that the Archivist appears only on the first night.
+
+## What number should the Storyteller show?
+
+In the eight-character practice file, the Butler is the only Outsider. Assume all eight characters are in play and the Archivist is sober and healthy. The Chef triggers the custom jinx, so the Archivist learns **1**. For a second test, replace the Chef with the Soldier. With five Townsfolk and no Chef, the Archivist learns **5**. The Storyteller checks who is in play. The editor prints the reminder and does not calculate the number.
 
 [Export Original JSON](https://botc.letshare.fun/docs/export-json/) and reopen the copy to check the custom ID and jinx before sharing. Print one player copy and look for clipped text before printing a full set.

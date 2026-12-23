@@ -1,6 +1,15 @@
 # BOTC Script Tool
 
-> An independent Blood on the Clocktower editor by Onion. Import script JSON, edit homebrew characters and jinxes, arrange night order and print player and Storyteller sheets.
+> BOTC Script Tool by Onion is an independent Blood on the Clocktower script maker. It imports JSON, edits homebrew icons and jinxes, and prints player handouts separately from the Storyteller night sheet.
+
+## Worked examples
+
+- [JSON to A4 PDF](https://botc.letshare.fun/docs/quick-start/) — [Seven-character JSON](https://botc.letshare.fun/examples/ravenswood.json) and [two-page PDF](https://botc.letshare.fun/examples/ravenswood.pdf). For this example, page 1 goes to players and page 2 to the Storyteller.
+- [Homebrew script](https://botc.letshare.fun/docs/homebrew/) — [Archivist practice file](https://botc.letshare.fun/examples/archivist.json) with a custom Chef jinx and a first-night reminder. The Archivist is a fictional exercise character.
+- [英文血染钟楼剧本转中文](https://botc.letshare.fun/docs/zh-cn/translate-script/) — 按官方 ID 切换角色语言，自制角色文字需手动翻译。
+- [Which BOTC script maker should I use?](https://botc.letshare.fun/docs/choose-a-tool/) — move a character list from the official tool to Onion's editor with JSON.
+
+## Editor and reference
 
 - [Open the editor](https://botc.letshare.fun/)
 - [Translate a BOTC script and compare English, Chinese and Spanish A4 sheets](https://botc.letshare.fun/docs/translate-script/)
@@ -53,7 +62,7 @@ Recognized official IDs load localized character data. Unrecognized homebrew ent
 
 BOTC Script Tool is a community editor by Onion. Import JSON, edit homebrew jinxes and night order, then print separate player and Storyteller sheets. Editing and export are free without an account.
 
-- [Make your first script](https://botc.letshare.fun/docs/quick-start/) — Use seven sample characters to learn how to turn JSON into a printable script sheet.
+- [Make a Blood on the Clocktower script from JSON](https://botc.letshare.fun/docs/quick-start/) — Use BOTC Script Tool by Onion to turn seven character IDs into an A4 player handout and a separate night sheet. You can edit and print both without signing in.
 - [Import JSON and sync files](https://botc.letshare.fun/docs/import-json/) — Paste a script, drop a local file or keep edits in sync with a file on your computer.
 - [Find and adapt a script](https://botc.letshare.fun/docs/repository/) — Browse the script repository, edit a copy or print a reference sheet of all characters.
 - [Characters and homebrew](https://botc.letshare.fun/docs/characters/) — Pick characters, upload custom icons and edit abilities, teams, IDs and reminders.
@@ -62,20 +71,20 @@ BOTC Script Tool is a community editor by Onion. Import JSON, edit homebrew jinx
 - [Arrange the canvas](https://botc.letshare.fun/docs/layout/) — Position titles, credits, scrolls and images and divide a long script across two pages.
 - [Themes, fonts and backgrounds](https://botc.letshare.fun/docs/themes/) — Change the paper, night rails, typefaces and card spacing without editing script JSON.
 - [Which JSON should I export?](https://botc.letshare.fun/docs/export-json/) — Choose a format for continued editing, localized character text or language switching.
-- [Print A4, PDF and images](https://botc.letshare.fun/docs/print-pdf/) — Check page breaks and scale, then save a PDF, a single PNG or a ZIP of all pages.
+- [Print a BOTC script as an A4 PDF or PNG](https://botc.letshare.fun/docs/print-pdf/) — Check page breaks and scale, then save a PDF, a single PNG or a ZIP of all pages.
 - [Cloud scripts and sharing](https://botc.letshare.fun/docs/cloud/) — Save and reopen scripts across devices or create a link for someone to preview your work.
 - [AI Storyteller](https://botc.letshare.fun/docs/assistant/) — Connect a model, ask about rules with screenshots and review proposed edits before applying them.
 - [Frequently asked questions](https://botc.letshare.fun/docs/faq/) — Resolve unexpected characters, missing pictures, extra pages and lost layout settings.
 - [Which BOTC script maker should I use?](https://botc.letshare.fun/docs/choose-a-tool/) — For a list of official characters, start with The Pandemonium Institute’s Script Tool. For custom art, editable jinxes or separate print layouts, try Onion’s independent BOTC Script Tool. You can move between them with JSON.
 - [From BOTC JSON to a printable A4 script](https://botc.letshare.fun/examples/) — Ravenswood is a seven-character layout exercise. Compare the input with a player handout and a separate Storyteller night sheet exported from BOTC Script Tool. The sample files are in English.
-- [Homebrew icons, custom jinxes and first-night order](https://botc.letshare.fun/docs/homebrew/) — In BOTC Script Tool by Onion, you can upload a character icon, add or edit custom jinxes and set first-night order in the editor without writing JSON. Try all three with the Archivist, a fictional character created for this playtest.
+- [Make a BOTC homebrew script with custom icons and jinxes](https://botc.letshare.fun/docs/homebrew/) — In BOTC Script Tool by Onion, you can upload a character icon, add or edit custom jinxes and set first-night order in the editor without writing JSON. Try all three with the Archivist, a fictional character created for this playtest.
 - [How to translate a BOTC script and print it in another language](https://botc.letshare.fun/docs/translate-script/) — BOTC Script Tool by Onion loads translated names and abilities for recognized Blood on the Clocktower character IDs. Import a JSON file, choose the target language and check custom text before printing.
 
-## Make your first script
+## Make a Blood on the Clocktower script from JSON
 
 [BOTC Script Tool · Docs](https://botc.letshare.fun/docs/quick-start/)
 
-Use seven sample characters to learn how to turn JSON into a printable script sheet.
+Use BOTC Script Tool by Onion to turn seven character IDs into an A4 player handout and a separate night sheet. You can edit and print both without signing in.
 
 ### Copy the example
 
@@ -96,6 +105,12 @@ Use seven sample characters to learn how to turn JSON into a printable script sh
 Click **Generate Script**. Scroll down to Ravenswood and check for four Townsfolk, one Outsider, one Minion and one Demon. Double-click the title, enter your own name for the script and save.
 
 [![The sample JSON and the Generate Script button](https://botc.letshare.fun/manual/en-editor.png)](https://botc.letshare.fun/manual/en-editor.png)
+
+### Check the player and Storyteller copies
+
+With this example, leave the two-page layout off, enable the [Storyteller sheet](https://botc.letshare.fun/docs/night-order/) and choose **75%** A4 export scale. Open **Export PDF** with browser print scale at **100%**. Compare your preview with the [two-page PDF](https://botc.letshare.fun/examples/ravenswood.pdf). The Washerwoman acts on the first night and the Monk on other nights. If those reminders are missing, check the Storyteller sheet switch before adjusting the scale.
+
+To try a custom character, [open the Archivist exercise](https://botc.letshare.fun/docs/homebrew/). It adds a character with its own icon, night reminder and a jinx with the Chef.
 
 ### Keep two files
 
@@ -258,7 +273,7 @@ Choose the official IDs option. Recognized official characters become IDs and ot
 
 [Compare the A4 sheets in three languages](https://botc.letshare.fun/docs/translate-script/).
 
-## Print A4, PDF and images
+## Print a BOTC script as an A4 PDF or PNG
 
 [BOTC Script Tool · Docs](https://botc.letshare.fun/docs/print-pdf/)
 
@@ -407,7 +422,7 @@ The player PNG is 2480 × 3508 pixels. Page 1 of the PDF is for players. Page 2 
 
 Change the name in the metadata and generate again. The title changes on the sheet. An official ID such as “chef” is resolved in the editor language. To keep your custom artwork and fonts looking the same for everyone, share the rendered PDF or PNG alongside the JSON.
 
-## Homebrew icons, custom jinxes and first-night order
+## Make a BOTC homebrew script with custom icons and jinxes
 
 [BOTC Script Tool · Docs](https://botc.letshare.fun/docs/homebrew/)
 
@@ -430,6 +445,10 @@ The sample already includes the Chef. Choose **Add Special Rule → Add Custom J
 ### Run a first-night check
 
 Set a positive first night position for the Archivist and set other nights to 0. Write a reminder to check whether the Chef is in play before showing a number. In the [night sheet](https://botc.letshare.fun/docs/night-order/), check that the Archivist appears only on the first night.
+
+### What number should the Storyteller show?
+
+In the eight-character practice file, the Butler is the only Outsider. Assume all eight characters are in play and the Archivist is sober and healthy. The Chef triggers the custom jinx, so the Archivist learns **1**. For a second test, replace the Chef with the Soldier. With five Townsfolk and no Chef, the Archivist learns **5**. The Storyteller checks who is in play. The editor prints the reminder and does not calculate the number.
 
 [Export Original JSON](https://botc.letshare.fun/docs/export-json/) and reopen the copy to check the custom ID and jinx before sharing. Print one player copy and look for clipped text before printing a full set.
 
@@ -844,6 +863,10 @@ For the seven-character sample use **75%** A4 export scale and **100%** browser 
 ### 核对首夜提醒
 
 给档案员的首夜顺序填一个正数，其他夜晚填 0。首夜提醒写「先确认厨师是否在场，再展示数字」。打开[说书人表](https://botc.letshare.fun/docs/zh-cn/night-order/)，档案员应该只出现在首夜一栏。
+
+### 档案员首夜该看到几？
+
+假设练习文件里的八个角色都在场，档案员清醒健康。厨师在场，按这条自制相克，档案员得知外来者数量。只有管家一个外来者，所以展示 **1**。第二轮把厨师换成士兵，五个镇民都在场，档案员按原能力得知 **5**。编辑器负责打印提醒，数字由说书人根据实际在场角色判断。
 
 [导出原始 JSON](https://botc.letshare.fun/docs/zh-cn/export-json/)，重新打开副本，核对自制 ID 和相克说明。先试印一份玩家页，确认长句没有被裁掉，再印全桌的份数。
 

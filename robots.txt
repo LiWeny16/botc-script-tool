@@ -34,3 +34,4 @@ User-agent: Googlebot
 Allow: /
 
 Sitemap: https://botc.letshare.fun/sitemap.xml
+Sitemap: https://botc.letshare.fun/sitemap.txt

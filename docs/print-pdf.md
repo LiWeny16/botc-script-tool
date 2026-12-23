@@ -1,4 +1,4 @@
-# Print A4, PDF and images
+# Print a BOTC script as an A4 PDF or PNG
 
 [BOTC Script Tool · Docs](https://botc.letshare.fun/docs/print-pdf/)
 

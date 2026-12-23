@@ -12,8 +12,8 @@
   <link rel="describedby" type="application/json" href="/features.json"  />
 
   <!-- 基础SEO标签 -->
-  <title>BOTC Script Tool by Onion | Blood on the Clocktower Homebrew &amp; A4 PDF</title>
-  <meta name="description" content="Import Blood on the Clocktower JSON, switch languages, edit homebrew icons and jinxes, and print separate A4 player and Storyteller sheets with BOTC Script Tool by Onion." />
+  <title>BOTC Script Tool by Onion | JSON to A4 PDF &amp; Night Order</title>
+  <meta name="description" content="Turn Blood on the Clocktower JSON into a player handout and a separate Storyteller night sheet. Edit homebrew icons and jinxes, then print free without an account." />
   <meta name="keywords" content="Blood on the Clocktower, BOTC script tool, script generator, jinx editor" />
   <meta name="author" content="Onion" />
   <meta name="msvalidate.01" content="411D1135BD0F14F46E1AE89FE6D56B0B" />
@@ -22,8 +22,8 @@
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="BOTC Script Tool by Onion | Blood on the Clocktower Homebrew &amp; A4 PDF" />
-  <meta property="og:description" content="Import Blood on the Clocktower JSON, switch languages, edit homebrew icons and jinxes, and print separate A4 player and Storyteller sheets with BOTC Script Tool by Onion." />
+  <meta property="og:title" content="BOTC Script Tool by Onion | JSON to A4 PDF &amp; Night Order" />
+  <meta property="og:description" content="Turn Blood on the Clocktower JSON into a player handout and a separate Storyteller night sheet. Edit homebrew icons and jinxes, then print free without an account." />
   <meta property="og:url" content="https://botc.letshare.fun/" />
   <meta property="og:locale" content="en_US" />
       <meta property="og:image" content="https://botc.letshare.fun/imgs/images/screenshots/promo-gpt.png" />
@@ -32,8 +32,8 @@
   <meta property="og:image:alt" content="Blood on the Clocktower script editing and preview interface" />
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="BOTC Script Tool by Onion | Blood on the Clocktower Homebrew &amp; A4 PDF" />
-  <meta name="twitter:description" content="Import Blood on the Clocktower JSON, switch languages, edit homebrew icons and jinxes, and print separate A4 player and Storyteller sheets with BOTC Script Tool by Onion." />
+  <meta name="twitter:title" content="BOTC Script Tool by Onion | JSON to A4 PDF &amp; Night Order" />
+  <meta name="twitter:description" content="Turn Blood on the Clocktower JSON into a player handout and a separate Storyteller night sheet. Edit homebrew icons and jinxes, then print free without an account." />
   <meta name="twitter:image" content="https://botc.letshare.fun/imgs/images/screenshots/promo-gpt.png" />
   <meta name="twitter:image:alt" content="Blood on the Clocktower script editing and preview interface" />
   <!-- Keep the startup view independent of the application bundle and web fonts. -->
@@ -127,7 +127,7 @@
       .app-startup .hand, .app-startup [role="status"]::before { animation: none }
     }
   </style>
-  <script type="module" crossorigin src="/assets/main-CxEc4IvE.js"></script>
+  <script type="module" crossorigin src="/assets/main-Cj2Cu4k3.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-C_JxhDyB.js">
   <link rel="modulepreload" crossorigin href="/assets/src-CmkkodFs.js">
   <link rel="modulepreload" crossorigin href="/assets/dnd-vendor-C0rXw_YN.js">
@@ -147,14 +147,14 @@
   <link rel="modulepreload" crossorigin href="/assets/canonicalCharacters-BiLKy_p7.js">
   <link rel="modulepreload" crossorigin href="/assets/scriptRepository-H3QLoPe3.js">
   <link rel="modulepreload" crossorigin href="/assets/scriptGenerator-BEBYHLCq.js">
-  <link rel="modulepreload" crossorigin href="/assets/ScriptStore-D0MomANq.js">
+  <link rel="modulepreload" crossorigin href="/assets/ScriptStore-D-lRqJko.js">
   <link rel="modulepreload" crossorigin href="/assets/supabase-5yhVECVh.js">
   <link rel="modulepreload" crossorigin href="/assets/agentApiConfig-CVgbcih7.js">
   <link rel="modulepreload" crossorigin href="/assets/imagePathMap-CRiaAm4M.js">
   <link rel="modulepreload" crossorigin href="/assets/AuthStore-RPaMPLex.js">
   <link rel="modulepreload" crossorigin href="/assets/cloudScripts-DFCVfzw-.js">
   <link rel="modulepreload" crossorigin href="/assets/markdown-it-CVZcFcEA.js">
-  <link rel="modulepreload" crossorigin href="/assets/ScriptRenderer-yLp2mEND.js">
+  <link rel="modulepreload" crossorigin href="/assets/ScriptRenderer-IM2M7XKY.js">
   <link rel="stylesheet" crossorigin href="/assets/src-EZZI4-F5.css">
   <link rel="stylesheet" crossorigin href="/assets/react-vendor-DLioOiRN.css">
   <link rel="stylesheet" crossorigin href="/assets/main-DQ8rI66K.css">
@@ -185,7 +185,7 @@
         "@type": "CollectionPage",
         "url": "https://botc.letshare.fun/docs/"
       },
-      "description": "Import Blood on the Clocktower JSON, switch languages, edit homebrew icons and jinxes, and print separate A4 player and Storyteller sheets with BOTC Script Tool by Onion.",
+      "description": "Turn Blood on the Clocktower JSON into a player handout and a separate Storyteller night sheet. Edit homebrew icons and jinxes, then print free without an account.",
       "url": "https://botc.letshare.fun/",
       "applicationCategory": "DesignApplication",
       "browserRequirements": "JavaScript",
@@ -276,12 +276,16 @@
       <noscript>
         <p>BOTC Script Tool is an independent Blood on the Clocktower editor by Onion. Import JSON, customize character icons and jinxes, arrange night order and print separate A4 player and Storyteller sheets.</p>
         <p>Editing and export are free without an account. Enable JavaScript to use the editor. These guides and downloads work without it.</p>
-        <p><a href="/docs/choose-a-tool/">Compare script tools</a> · <a href="/examples/">Sample JSON, PNG and PDF</a> · <a href="/docs/homebrew/">Build a homebrew script</a> · <a href="/docs/translate-script/">Translate a BOTC script</a> · <a href="/docs/faq/">FAQ</a></p>
+        <p><a href="/docs/choose-a-tool/">Compare script tools</a> · <a href="/docs/translate-script/">Translate a BOTC script</a> · <a href="/docs/faq/">FAQ</a></p>
       </noscript>
     </section>
     <nav aria-label="Resources">
       <a href="/scripts/">Script directory</a><i></i>
       <a href="/docs/">Docs</a><i></i>
+      <a href="/examples/">Sample A4 PDF</a><i></i>
+      <a href="/docs/print-pdf/">Print settings</a><i></i>
+      <a href="/docs/homebrew/">Homebrew guide</a><i></i>
+      <a href="/docs/zh-cn/translate-script/" hreflang="zh-CN">剧本汉化教程</a><i></i>
       <a href="/zh-cn/" lang="zh-CN">中文</a><i></i>
       <a href="/es/" lang="es">Español</a>
     </nav>

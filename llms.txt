@@ -1,6 +1,15 @@
 # BOTC Script Tool
 
-> An independent Blood on the Clocktower editor by Onion. Import script JSON, edit homebrew characters and jinxes, arrange night order and print player and Storyteller sheets.
+> BOTC Script Tool by Onion is an independent Blood on the Clocktower script maker. It imports JSON, edits homebrew icons and jinxes, and prints player handouts separately from the Storyteller night sheet.
+
+## Worked examples
+
+- [JSON to A4 PDF](https://botc.letshare.fun/docs/quick-start/) — [Seven-character JSON](https://botc.letshare.fun/examples/ravenswood.json) and [two-page PDF](https://botc.letshare.fun/examples/ravenswood.pdf). For this example, page 1 goes to players and page 2 to the Storyteller.
+- [Homebrew script](https://botc.letshare.fun/docs/homebrew/) — [Archivist practice file](https://botc.letshare.fun/examples/archivist.json) with a custom Chef jinx and a first-night reminder. The Archivist is a fictional exercise character.
+- [英文血染钟楼剧本转中文](https://botc.letshare.fun/docs/zh-cn/translate-script/) — 按官方 ID 切换角色语言，自制角色文字需手动翻译。
+- [Which BOTC script maker should I use?](https://botc.letshare.fun/docs/choose-a-tool/) — move a character list from the official tool to Onion's editor with JSON.
+
+## Editor and reference
 
 - [Open the editor](https://botc.letshare.fun/)
 - [Translate a BOTC script and compare English, Chinese and Spanish A4 sheets](https://botc.letshare.fun/docs/translate-script/)
@@ -26,7 +35,7 @@ The browser editor requires JavaScript. Editing and export are free without an a
 ## Documentation
 
 - [Docs](https://botc.letshare.fun/docs/) ([Markdown](https://botc.letshare.fun/docs/index.md))
-- [Make your first script](https://botc.letshare.fun/docs/quick-start/) ([Markdown](https://botc.letshare.fun/docs/quick-start.md))
+- [Make a Blood on the Clocktower script from JSON](https://botc.letshare.fun/docs/quick-start/) ([Markdown](https://botc.letshare.fun/docs/quick-start.md))
 - [Import JSON and sync files](https://botc.letshare.fun/docs/import-json/) ([Markdown](https://botc.letshare.fun/docs/import-json.md))
 - [Find and adapt a script](https://botc.letshare.fun/docs/repository/) ([Markdown](https://botc.letshare.fun/docs/repository.md))
 - [Characters and homebrew](https://botc.letshare.fun/docs/characters/) ([Markdown](https://botc.letshare.fun/docs/characters.md))
@@ -35,13 +44,13 @@ The browser editor requires JavaScript. Editing and export are free without an a
 - [Arrange the canvas](https://botc.letshare.fun/docs/layout/) ([Markdown](https://botc.letshare.fun/docs/layout.md))
 - [Themes, fonts and backgrounds](https://botc.letshare.fun/docs/themes/) ([Markdown](https://botc.letshare.fun/docs/themes.md))
 - [Which JSON should I export?](https://botc.letshare.fun/docs/export-json/) ([Markdown](https://botc.letshare.fun/docs/export-json.md))
-- [Print A4, PDF and images](https://botc.letshare.fun/docs/print-pdf/) ([Markdown](https://botc.letshare.fun/docs/print-pdf.md))
+- [Print a BOTC script as an A4 PDF or PNG](https://botc.letshare.fun/docs/print-pdf/) ([Markdown](https://botc.letshare.fun/docs/print-pdf.md))
 - [Cloud scripts and sharing](https://botc.letshare.fun/docs/cloud/) ([Markdown](https://botc.letshare.fun/docs/cloud.md))
 - [AI Storyteller](https://botc.letshare.fun/docs/assistant/) ([Markdown](https://botc.letshare.fun/docs/assistant.md))
 - [Frequently asked questions](https://botc.letshare.fun/docs/faq/) ([Markdown](https://botc.letshare.fun/docs/faq.md))
 - [Which BOTC script maker should I use?](https://botc.letshare.fun/docs/choose-a-tool/) ([Markdown](https://botc.letshare.fun/docs/choose-a-tool.md))
 - [From BOTC JSON to a printable A4 script](https://botc.letshare.fun/examples/) ([Markdown](https://botc.letshare.fun/docs/examples.md))
-- [Homebrew icons, custom jinxes and first-night order](https://botc.letshare.fun/docs/homebrew/) ([Markdown](https://botc.letshare.fun/docs/homebrew.md))
+- [Make a BOTC homebrew script with custom icons and jinxes](https://botc.letshare.fun/docs/homebrew/) ([Markdown](https://botc.letshare.fun/docs/homebrew.md))
 - [How to translate a BOTC script and print it in another language](https://botc.letshare.fun/docs/translate-script/) ([Markdown](https://botc.letshare.fun/docs/translate-script.md))
 - [使用文档](https://botc.letshare.fun/docs/zh-cn/) ([Markdown](https://botc.letshare.fun/docs/zh-cn/index.md))
 - [制作第一份剧本](https://botc.letshare.fun/docs/zh-cn/quick-start/) ([Markdown](https://botc.letshare.fun/docs/zh-cn/quick-start.md))

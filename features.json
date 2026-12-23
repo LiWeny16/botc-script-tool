@@ -141,8 +141,8 @@
     },
     "quick-start": {
       "en": {
-        "title": "Make your first script",
-        "summary": "Use seven sample characters to learn how to turn JSON into a printable script sheet.",
+        "title": "Make a Blood on the Clocktower script from JSON",
+        "summary": "Use BOTC Script Tool by Onion to turn seven character IDs into an A4 player handout and a separate night sheet. You can edit and print both without signing in.",
         "url": "https://botc.letshare.fun/docs/quick-start/",
         "markdown": "https://botc.letshare.fun/docs/quick-start.md"
       },
@@ -321,7 +321,7 @@
     },
     "print-pdf": {
       "en": {
-        "title": "Print A4, PDF and images",
+        "title": "Print a BOTC script as an A4 PDF or PNG",
         "summary": "Check page breaks and scale, then save a PDF, a single PNG or a ZIP of all pages.",
         "url": "https://botc.letshare.fun/docs/print-pdf/",
         "markdown": "https://botc.letshare.fun/docs/print-pdf.md"
@@ -441,7 +441,7 @@
     },
     "homebrew": {
       "en": {
-        "title": "Homebrew icons, custom jinxes and first-night order",
+        "title": "Make a BOTC homebrew script with custom icons and jinxes",
         "summary": "In BOTC Script Tool by Onion, you can upload a character icon, add or edit custom jinxes and set first-night order in the editor without writing JSON. Try all three with the Archivist, a fictional character created for this playtest.",
         "url": "https://botc.letshare.fun/docs/homebrew/",
         "markdown": "https://botc.letshare.fun/docs/homebrew.md"
